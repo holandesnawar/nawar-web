@@ -35,6 +35,7 @@ Referencias visuales: `Modulo 7 - Leccion 1 - Het lichaam en klachten.html` (voc
 - **Números**: «1 ·» en negrita del color de acento. **Nunca un círculo o fondo detrás de una cifra.**
 - **Nada de texto rojo**: el rojo solo en la pastilla ⏸ PAUZEER y en frases tachadas de «Wat is fout?». Las etiquetas ⚠️ van en azul `#025DC7`.
 - **Flechas** → y ↔ dibujadas en negrita del color del texto (Inter de Google Fonts no las trae: usar SVG).
+- **Cierre** «👋 Tot ziens!» sin círculo decorativo (igual que la portada).
 - **Correcciones**: etiqueta verde «✅ DE ANTWOORDEN · LAS RESPUESTAS» sobre el título, diapositiva blanca, tarjeta lateral oscura `#120081` «👀 ¡OJO!».
 - **Ejercicios**: diapositiva azul, pastilla ⏸ PAUZEER DE VIDEO + español corto al lado, título con ✍️, tarjeta «🫵🏼 Nu jij!» en la columna izquierda.
 - Contenido a ~24px bajo el título (`top:266px`); tarjeta lateral en `top:352px`.

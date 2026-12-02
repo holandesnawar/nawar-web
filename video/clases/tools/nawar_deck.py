@@ -258,15 +258,14 @@ def cover(module, h1, lesson, notes):
 
 
 def closing(n, summary, pills, notes):
-    """the reference «Tot ziens» slide: big title with 👋, light-blue line, summary, two pills"""
+    """the reference «Tot ziens» slide: big title with 👋, light-blue line, summary, two pills; no decorative circle"""
     pl = "".join(
         f'<div style="margin-top:{40 if i == 0 else 16}px;"><span style="display:inline-flex;align-items:center;'
         + ("background:#9AD8FF;color:#120081;" if i == 0 else "background:rgba(255,255,255,0.10);border:1.5px solid rgba(255,255,255,0.45);color:#fff;")
         + f'border-radius:999px;padding:14px 28px;font-size:24px;font-weight:700;letter-spacing:1px;">{p}</span></div>'
         for i, p in enumerate(pills))
     body = "\n".join([
-        '<div style="position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>',
-        LOGO_BIG,
+        LOGO_BIG,      # no decorative circle (Rida removed it, dic 2026)
         '<div style="position:absolute;left:560px;top:0;width:1240px;height:1080px;display:flex;flex-direction:column;justify-content:center;">'
         f'<h1 style="margin:0;font-size:118px;font-weight:800;letter-spacing:-3px;line-height:1.0;{SHADOW}">{emo("👋", 100, gap=26, valign=-0.08)}Tot ziens!</h1>'
         f'<div style="margin-top:22px;font-size:46px;font-weight:700;color:#9AD8FF;">¡Hasta la próxima clase!</div>'
