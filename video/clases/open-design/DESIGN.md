@@ -27,10 +27,22 @@ Referencias visuales: `Modulo 7 - Leccion 1 - Het lichaam en klachten.html` (voc
 - **Diapositivas blancas** (sí se usan, ritmo 3 azules / 2 blancas): fondo blanco radial, tarjetas `#fff` con borde `2px #CBD7F2` y sombra suave, texto `#120081`, español `#1B2A6B`, acentos `#025DC7`. Mismo tamaño y composición que las azules; solo cambian los colores.
 - **Portada completa**: incluye «Holandés Nawar» abajo en el panel blanco y la línea de descripción en `#9AD8FF` (§5.4).
 
+## Marca — lo que no se negocia (de las lecciones aprobadas M4 L3 y M6 L3, dic 2026)
+- **Portada idéntica a las aprobadas**: panel blanco 0–632 + línea `#9AD8FF` 4px; a la derecha, centrado en vertical: módulo en cursiva 34px/400; título en minúsculas normales (no mayúsculas) 104px/800 con sombra suave de texto; «Lección N → tema» 56px/700; 👨🏻‍💻 grande + «SILENCIA EL MÓVIL, CIERRA PESTAÑAS / Y TOMA APUNTES» 34px/600. **Sin círculo decorativo, sin descripción, sin «Holandés Nawar».**
+- **Emojis de Apple** (imágenes, no la fuente del sistema), con **un espacio después**. Dan vida: uno al principio de cada fila de ejemplos o vocabulario, en los títulos de ejercicio (✍️), en las etiquetas de las tarjetas laterales.
+- **Tarjetas planas**: sin sombras exteriores. En azul, degradado `#203FAF→#202DA6` + borde 1.5px `rgba(154,216,255,0.6)`; en blanco, `#fff` + borde 2px `#CBD7F2`. Las diapositivas blancas son **blanco puro** `#FFFFFF`.
+- **Títulos** 80px/800 (68/60 si son largos, siempre en una línea) con sombra de texto suave solo en azul.
+- **Números**: «1 ·» en negrita del color de acento. **Nunca un círculo o fondo detrás de una cifra.**
+- **Nada de texto rojo**: el rojo solo en la pastilla ⏸ PAUZEER y en frases tachadas de «Wat is fout?». Las etiquetas ⚠️ van en azul `#025DC7`.
+- **Flechas** → y ↔ dibujadas en negrita del color del texto (Inter de Google Fonts no las trae: usar SVG).
+- **Correcciones**: etiqueta verde «✅ DE ANTWOORDEN · LAS RESPUESTAS» sobre el título, diapositiva blanca, tarjeta lateral oscura `#120081` «👀 ¡OJO!».
+- **Ejercicios**: diapositiva azul, pastilla ⏸ PAUZEER DE VIDEO + español corto al lado, título con ✍️, tarjeta «🫵🏼 Nu jij!» en la columna izquierda.
+- Contenido a ~24px bajo el título (`top:266px`); tarjeta lateral en `top:352px`.
+
 ## Encabezado y marcas de texto (decidido con Rida, dic 2026)
-- **Encabezado = opción 1.** Arriba (`top:96px`), en una línea: la pastilla si la hay (⏸ PAUZEER / ✓ NAKIJKEN) y, a su lado, el **español del título en pequeño y gris** (26px/500, `#5A6A92` en blanco, `rgba(234,242,255,0.72)` en azul). Debajo, con 22px de aire, **el título en neerlandés solo** (72px/800; 60px si es largo, siempre en una línea). **Nunca una frase debajo del título.** El contenido empieza en `top:318px`.
+- **Encabezado = opción 1.** Arriba (`top:112px`) una etiqueta pequeña en MAYÚSCULAS espaciadas (24px/700, letter-spacing 3px, `#9AD8FF` en azul, `#025DC7` en blanco) con el **español del título**, o la pastilla ⏸ con el español al lado. Debajo, con 18px de aire, **el título en neerlandés solo**. **Nunca una frase debajo del título.**
 - **Sin cambios de color dentro de una frase.** La palabra clave va en **negrita del mismo color**. Si hay que señalar una forma (p. ej. el adjetivo sin -e), negrita + **subrayado** de color (4px, separado 8px del texto).
-- **Respuestas (NAKIJKEN)**: la respuesta en **negrita con subrayado verde `#17C85D`**. Sin pistas entre paréntesis en la corrección. Número en un círculo discreto (46px, fondo `#EAF2FF`, número `#025DC7`).
+- **Respuestas (NAKIJKEN)**: la respuesta en **negrita con subrayado verde `#17C85D`**. Sin pistas entre paréntesis en la corrección. Número «1 ·» en negrita, sin círculo.
 - El español de tarjetas y filas, en gris suave (`#5A6A92` en blanco, `rgba(234,242,255,0.72)` en azul), un punto más pequeño que el neerlandés.
 
 ## Requisitos técnicos (para que Claude pueda montar el vídeo)

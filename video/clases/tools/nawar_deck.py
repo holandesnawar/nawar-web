@@ -18,11 +18,11 @@ EMOJI_SRC = os.path.join(ROOT, ".raw", "apple-emoji", "package", "img", "apple",
 _used_emoji = {}
 
 BLUE = "radial-gradient(circle at 50% 50%, #025DC7 0%, #120081 100%)"
-WHITE = "radial-gradient(circle at 50% 38%, #FBFCFF 0%, #E7EEFB 100%)"
+WHITE = "#FFFFFF"
 LOGO = '<img src="assets/nawar.png" alt="Nawar" style="position:absolute;top:40px;right:60px;height:60px;">'
 LOGO_BIG = '<img src="assets/nawar.png" alt="Nawar" style="position:absolute;top:44px;right:60px;height:66px;">'
 X0, CW = 564, 1296          # content column
-TOP, BOTTOM = 300, 1010     # content area under the header
+TOP, BOTTOM = 266, 1010     # content area: ~24px under the title (the references)
 SHADOW = "text-shadow:0 4px 16px rgba(0,0,0,0.28);"   # titles on blue only
 CHECK = ('<svg width="40" height="40" viewBox="0 0 24 24" fill="none" style="flex:none;"><circle cx="12" cy="12" r="12" '
          'fill="#17C85D"></circle><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" '
@@ -61,7 +61,8 @@ class C:
         self.accent = "#025DC7" if white else "#9AD8FF"      # kickers, numbers, Spanish on cards
         self.es = "#025DC7" if white else "#9AD8FF"
         self.card = ("background:#fff;border:2px solid #CBD7F2;" if white else
-                     "background:linear-gradient(180deg,#203FAF,#202DA6);border:1.5px solid rgba(154,216,255,0.40);")
+                     "background:linear-gradient(180deg,#203FAF,#202DA6);border:1.5px solid rgba(154,216,255,0.60);")
+        self.num = "#120081" if white else "#9AD8FF"
         self.shadow = "" if white else SHADOW
 
 
@@ -73,7 +74,7 @@ def section(n, label, notes, body, white=False):
 
 
 def slot(white):
-    b, f = ("rgba(18,0,129,0.12)", "rgba(2,93,199,0.05)") if white else ("rgba(255,255,255,0.14)", "rgba(255,255,255,0.05)")
+    b, f = ("rgba(18,0,129,0.55)", "#F2F6FC") if white else ("rgba(255,255,255,0.50)", "rgba(255,255,255,0.05)")
     return (f'<div style="position:absolute;left:64px;top:92px;width:412px;height:230px;border:1.5px solid {b};'
             f'border-radius:20px;background:{f};"></div>')
 
@@ -103,7 +104,7 @@ def title(h1, kicker, white, kind=None, top=112):
             top -= 58
     elif kind == "answers":
         extra = f' · {kicker}' if kicker else ""
-        head = (f'<div style="font-size:24px;font-weight:700;letter-spacing:3px;color:#17C85D;">{emo("✅", 30, gap=12)}'
+        head = (f'<div style="font-size:24px;font-weight:700;letter-spacing:3px;color:{"#0E9F4A" if white else "#17C85D"};">{emo("✅", 30, gap=12)}'
                 f'DE ANTWOORDEN · LAS RESPUESTAS{extra.upper()}</div>')
     else:
         head = k
@@ -126,15 +127,13 @@ def side_card(white, kicker, text, top=352, dark=False):
         box, kc, tc = "background:#9AD8FF;", "#025DC7", "#1B2A6B"
     return (f'<div style="position:absolute;left:64px;top:{top}px;width:412px;{box}border-radius:20px;padding:26px 30px;">'
             f'<div style="font-size:24px;font-weight:800;letter-spacing:1px;color:{kc};">{_emojify(kicker, 28)}</div>'
-            f'<div style="margin-top:10px;font-size:27px;font-weight:600;color:{tc};line-height:1.32;">{text}</div></div>')
+            f'<div style="margin-top:10px;font-size:27px;font-weight:500;color:{tc};line-height:1.36;text-wrap:pretty;">{text}</div></div>')
 
 
 def nu_jij(white, text, top=352):
-    box = "background:#9AD8FF;" if not white else "background:#9AD8FF;"
-    return (f'<div style="position:absolute;left:64px;top:{top}px;width:412px;{box}border-radius:20px;padding:24px 30px;'
-            f'display:flex;gap:18px;align-items:flex-start;">{emo("🫵🏼", 48, gap=0)}<div>'
-            f'<div style="font-size:32px;font-weight:900;color:#120081;">Nu jij!</div>'
-            f'<div style="margin-top:4px;font-size:26px;font-weight:600;color:#1B2A6B;line-height:1.32;">{text}</div></div></div>')
+    return (f'<div style="position:absolute;left:64px;top:{top}px;width:412px;background:#9AD8FF;border-radius:20px;padding:24px 30px;">'
+            f'<div style="font-size:32px;font-weight:900;color:#120081;">{emo("🫵🏼", 40, gap=12, valign=-0.2)}Nu jij!</div>'
+            f'<div style="margin-top:8px;font-size:26px;font-weight:500;color:#1B2A6B;line-height:1.36;text-wrap:pretty;">{text}</div></div>')
 
 
 # ---------- content blocks ----------------------------------------------------------------------------------------
@@ -156,16 +155,17 @@ def ans(t, white=True):
 
 
 def num(i, white):
-    return f'<span style="font-weight:800;color:{C(white).accent};">{i} ·</span> '
+    return f'<span style="font-weight:800;color:{C(white).num};">{i} ·</span> '
 
 
-def rule_card(white, nl, es=None, top=TOP, label=None):
+def rule_card(white, nl, es=None, top=None, label=None):
     """the key rule: light-blue card, dark text (the reference «op + dag» / «S + V + rest» card)"""
     lab = (f'<div style="font-size:22px;font-weight:700;letter-spacing:3px;color:#025DC7;margin-bottom:10px;">{label}</div>'
            if label else "")
+    top = TOP if top is None else top
     sub = f'<div style="margin-top:10px;font-size:27px;font-weight:500;color:#1B2A6B;line-height:1.35;">{es}</div>' if es else ""
     return (f'<div style="position:absolute;left:{X0}px;top:{top}px;width:{CW}px;background:#9AD8FF;border-radius:20px;padding:30px 36px;">'
-            f'{lab}<div style="font-size:34px;font-weight:700;color:#120081;line-height:1.3;">{nl}</div>{sub}</div>')
+            f'{lab}<div style="font-size:34px;font-weight:700;color:#120081;line-height:1.3;text-wrap:balance;">{nl}</div>{sub}</div>')
 
 
 def rows(white, items, top=TOP, gap=16, fs=38, fs_es=28, row_h=96, pad="0 36px", es_right=True):
@@ -182,7 +182,7 @@ def rows(white, items, top=TOP, gap=16, fs=38, fs_es=28, row_h=96, pad="0 36px",
         else:
             sub = f'<div style="margin-top:8px;font-size:{fs_es}px;font-weight:500;color:{c.es};">{es}</div>' if es else ""
             out.append(f'<div{hl} style="{c.card}border-radius:20px;min-height:{row_h}px;display:flex;flex-direction:column;'
-                       f'justify-content:center;padding:{pad};"><div style="font-size:{fs}px;font-weight:700;color:{c.text};line-height:1.3;">{nl}</div>{sub}</div>')
+                       f'justify-content:center;padding:{pad};"><div style="font-size:{fs}px;font-weight:700;color:{c.text};line-height:1.3;text-wrap:balance;">{nl}</div>{sub}</div>')
     return (f'<div style="position:absolute;left:{X0}px;top:{top}px;width:{CW}px;display:flex;flex-direction:column;gap:{gap}px;">'
             + "".join(out) + "</div>")
 
@@ -252,7 +252,7 @@ def cover(module, h1, lesson, notes):
         f'<div style="font-style:italic;font-size:34px;font-weight:400;color:#EAF2FF;{SHADOW}">{module}</div>'
         f'<h1 style="margin:34px 0 0;font-size:104px;font-weight:800;letter-spacing:-3px;line-height:1.0;{SHADOW}">{h1}</h1>'
         f'<div style="margin-top:34px;font-size:56px;font-weight:700;line-height:1.2;{SHADOW}">{lesson}</div>'
-        f'<div style="display:flex;align-items:center;gap:34px;margin-top:56px;">{emo("👨🏻‍💻", 104, gap=0)}'
+        f'<div style="display:flex;align-items:center;gap:34px;margin-top:56px;">{emo("👨🏻‍💻", 88, gap=0)}'
         '<span style="font-size:34px;font-weight:600;line-height:1.45;">SILENCIA EL MÓVIL, CIERRA PESTAÑAS<br>Y TOMA APUNTES</span></div></div>'])
     return section(1, "Portada", notes, body)
 
@@ -262,17 +262,28 @@ def closing(n, summary, pills, notes):
     pl = "".join(
         f'<div style="margin-top:{40 if i == 0 else 16}px;"><span style="display:inline-flex;align-items:center;'
         + ("background:#9AD8FF;color:#120081;" if i == 0 else "background:rgba(255,255,255,0.10);border:1.5px solid rgba(255,255,255,0.45);color:#fff;")
-        + f'border-radius:999px;padding:16px 34px;font-size:28px;font-weight:800;letter-spacing:1.5px;">{p}</span></div>'
+        + f'border-radius:999px;padding:14px 28px;font-size:24px;font-weight:700;letter-spacing:1px;">{p}</span></div>'
         for i, p in enumerate(pills))
     body = "\n".join([
         '<div style="position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>',
         LOGO_BIG,
         '<div style="position:absolute;left:560px;top:0;width:1240px;height:1080px;display:flex;flex-direction:column;justify-content:center;">'
-        f'<h1 style="margin:0;font-size:118px;font-weight:800;letter-spacing:-3px;line-height:1.0;{SHADOW}">{emo("👋", 112, gap=26, valign=-0.1)}Tot ziens!</h1>'
-        f'<div style="margin-top:22px;font-size:52px;font-weight:700;color:#9AD8FF;">¡Hasta la próxima clase!</div>'
-        f'<div style="margin-top:30px;font-size:38px;font-weight:400;color:#fff;max-width:1100px;line-height:1.45;">{summary}</div>'
+        f'<h1 style="margin:0;font-size:118px;font-weight:800;letter-spacing:-3px;line-height:1.0;{SHADOW}">{emo("👋", 100, gap=26, valign=-0.08)}Tot ziens!</h1>'
+        f'<div style="margin-top:22px;font-size:46px;font-weight:700;color:#9AD8FF;">¡Hasta la próxima clase!</div>'
+        f'<div style="margin-top:30px;font-size:34px;font-weight:400;color:#fff;max-width:1100px;line-height:1.5;">{summary}</div>'
         f'{pl}</div>'])
     return section(n, "Cierre", notes, body)
+
+
+ARROW = ('<svg viewBox="0 0 24 16" style="display:inline-block;width:0.78em;height:0.52em;margin:0 0.26em;vertical-align:0.04em;" '
+         'fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h19M14 2l7 6-7 6"/></svg>')
+ARROW2 = ('<svg viewBox="0 0 24 16" style="display:inline-block;width:0.78em;height:0.52em;margin:0 0.26em;vertical-align:0.04em;" '
+          'fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M8 3L3 8l5 5M16 3l5 5-5 5"/></svg>')
+
+
+def _arrows(htm):
+    """→ and ↔ in text (not inside tags/attributes) become bold SVG arrows in the text colour"""
+    return re.sub(r">([^<]*)<", lambda m: ">" + m.group(1).replace("→", ARROW).replace("↔", ARROW2) + "<", htm)
 
 
 def deck(title_text, slides, out_path):
@@ -289,10 +300,10 @@ def deck(title_text, slides, out_path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>*{{box-sizing:border-box}} body{{margin:0;background:#0b0b1a;}} section{{display:block;width:1920px;height:1080px;margin:0 auto 40px;}}</style>
+<style>*{{box-sizing:border-box}} body{{margin:0;background:#0b0b1a;}} strong,b{{font-weight:700}} section{{display:block;width:1920px;height:1080px;margin:0 auto 40px;}}</style>
 </head>
 <body>
 """
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write(head + "\n".join(slides) + "\n</body>\n</html>\n")
+        f.write(head + _arrows("\n".join(slides)) + "\n</body>\n</html>\n")
     return out_path
