@@ -36,6 +36,13 @@ Basado en el análisis de **28 vídeos finales** (M1 L1–6, M2 L1–6, M3 L1/3�
 
 **Audio:** solo la voz del profe, limpia (reducción de ruido suave), normalizada. Los finales no eran coherentes (−14 a −27,6 LUFS); propuesta **−19 LUFS, pico −1 dBTP** (lo más repetido en M2/M3).
 
+## 2b. Brutos con imagen entrecortada o desincronizada (M5, dic 2026)
+Algunas cámaras graban a ~8–12 imágenes reales por segundo y repiten fotogramas para llegar a 30 fps; además la imagen llega tarde respecto al sonido (Rida lo arreglaba en local con RIFE + `reparar.sh`).
+1. **Detectar**: `ffmpeg -ss 700 -t 30 -i BRUTO -an -vf mpdecimate,showinfo -f null -` → si salen muchas menos de 900 imágenes en 30 s, hay fotogramas repetidos.
+2. **Interpolar a 30 fps reales**: `mpdecimate` + `minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1` a 1280×720 (lo que se ve en el recuadro y la portada), en 4 trozos en paralelo de 186 s (múltiplo de fotograma). ~2,5× la duración del tramo.
+3. **Medir el desfase**: `tools/bilabial_sync.py VIDEO SCRIBE.json --crop … --from … --to …` mide, en cada palabra que empieza por p/b/m, cuándo se abren los labios respecto al inicio de la palabra. Referencia en sincronía (M7 L1): **−0,11 s**. M5 L4 bruto: +0,19 s → imagen 0,30 s tarde → retrasar el audio 0,30 s. Confirmar midiendo otra vez en el resultado.
+4. Montar la fuente `…_sync.mp4` = vídeo interpolado + audio original desplazado, y usarla en `plan.json`.
+
 ## 3. Errores del montaje antiguo que NO hay que repetir
 - Fotogramas negros con solo la cámara (1–25 frames) en las uniones cámara completa → diapositiva. Aparecen en casi todos los módulos. El render de una sola línea de tiempo lo evita: comprobar que no hay huecos.
 - La cámara desaparece del hueco en los últimos 0,1–0,2 s.
