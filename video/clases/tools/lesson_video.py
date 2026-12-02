@@ -63,7 +63,8 @@ def main():
     base = os.path.dirname(os.path.abspath(plan_path))
     P = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
     raw, slides, out = P(plan["raw"]), P(plan["slides"]), P(plan["out"])
-    keep = plan["keep"]
+    # pieces on the frame grid, so every piece has exactly the same length in picture and sound (no drift)
+    keep = [[round(a * FPS) / FPS, round(b * FPS) / FPS] for a, b in plan["keep"]]
     total = sum(b - a for a, b in keep)
     _, rw, rh = probe(raw)
 
@@ -123,7 +124,9 @@ def main():
         piece_inputs = []
         for i, (a, b) in enumerate(pieces):
             piece_inputs += ["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", raw]
-            fc.append(f"[{i}:v]setpts=PTS-STARTPTS[v{i}];[{i}:a]asetpts=PTS-STARTPTS[a{i}]")
+            nf = round((b - a) * FPS)
+            fc.append(f"[{i}:v]setpts=PTS-STARTPTS,fps={FPS},tpad=stop_mode=clone:stop=2,trim=end_frame={nf},setpts=PTS-STARTPTS[v{i}];"
+                      f"[{i}:a]asetpts=PTS-STARTPTS,aresample=48000,apad,atrim=end_sample={round(nf / FPS * 48000)},asetpts=PTS-STARTPTS[a{i}]")
         fc.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
         crop_w = round(rh * COVER_W / H / 2) * 2
         fc.append(f"[cv]fps={FPS},crop=iw:ih-2:0:0,scale={rw}:{rh},split[c1][c2]")   # 2px: some raws carry a green bottom line
