@@ -25,6 +25,20 @@ def first(words, toks, t0, t1):
     sys.exit(f"not found: {toks} in {t0}-{t1}")
 
 
+def phrase(words, toks, t0, t1, pre=("ik", "ben", "heb", "moet", "het", "de")):
+    """start of the phrase that ends in one of `toks`: walks back over the words in `pre` said right before it
+    (the article of a noun, «ik ben / ik heb / ik moet»), so a highlight leads the whole phrase."""
+    toks = [toks] if isinstance(toks, str) else toks
+    for i, x in enumerate(words):
+        if t0 <= x["start"] < t1 and x["n"] in toks:
+            j = i
+            while j > 0 and words[j - 1]["n"] in pre and x["start"] - words[j - 1]["start"] < 2.5 \
+                    and words[j]["start"] - words[j - 1]["end"] < 0.5:
+                j -= 1
+            return words[j]["start"]
+    sys.exit(f"not found: {toks} in {t0}-{t1}")
+
+
 def end_before(words, t):
     """end of the last word that starts before t"""
     return max(x["end"] for x in words if x["start"] < t)
@@ -45,23 +59,22 @@ def main():
         9: first(W, "terminamos", 656, 659),        # «Terminamos la clase aquí. Has aprendido…»
         10: first(W, "goed", 669, 671),             # «Goed gedaan. No olvides… Doei. Tot ziens.»
     }
-    change = {n: end_before(W, t) + AFTER for n, t in starts.items()}
-    for n, t in starts.items():
-        change[n] = min(change[n], t - 0.15)       # never late
+    # a slide arrives ~0.7 s before she talks about it, and at least 0.15 s after the last word about the previous one
+    change = {n: min(max(end_before(W, t) + 0.15, t - 0.7), t - 0.15) for n, t in starts.items()}
     shots = [{"t": 0.0, "img": "slide-01.png", "layout": "cover"}]
     hl = {n: [] for n in range(2, 11)}
 
-    def mark(n, key, toks, t0=None, t1=None):
+    def mark(n, key, toks, t0=None, t1=None, pre=("ik", "ben", "heb", "moet", "het", "de")):
         a = change[n] if t0 is None else t0
         b = change.get(n + 1, dur_raw) if t1 is None else t1
-        hl[n].append((first(W, toks, a, b) - LEAD, key))
+        hl[n].append((phrase(W, toks, a, b, pre) - LEAD, key))
 
     # objectives: she reads them at the start; summary at the end
-    mark(2, "obj1", "entender", 22, 30)
-    mark(2, "obj2", "expresar", 39, 46)
+    mark(2, "obj1", "vas", 22, 24, pre=())
+    mark(2, "obj2", "además", 39, 46, pre=())
     mark(2, "obj3", "frases", 39, 47)
-    mark(9, "obj1", "entender")
-    mark(9, "obj2", "expresar")
+    mark(9, "obj1", "has", pre=())
+    mark(9, "obj2", "además", pre=("y",))
     mark(9, "obj3", "frases")
     vocab = {
         3: [("hoofd", "hoofd"), ("oog", "oog"), ("oor", "oor"), ("neus", "neus"), ("mond", "mond"), ("lip", "lip"),
@@ -84,6 +97,7 @@ def main():
     mark(8, "hoesten", "hoest", t_last3, 590)               # ik hoest, ik nies, ik geef over (quick list)
     mark(8, "niezen", "nies", t_last3, 590)
     mark(8, "overgeven", "geef", t_last3, 590)
+    hl[8].append((first(W, "una", 589, 592) - LEAD - 0.2, None))   # «Y una variante más larga:» — no highlight
     mark(8, "hoesten", "hoesten", 590, 596)                 # ik moet hoesten / niezen / overgeven
     mark(8, "niezen", "niezen", 590, 597)
     mark(8, "overgeven", "overgeven", 596, 600)
@@ -98,6 +112,11 @@ def main():
         for t, key in sorted(hl[n], key=lambda x: x[0]):
             shots.append({"t": round(max(t, change[n] + 0.05), 3),
                           "img": f"slide-{n:02d}--{key}.png" if key else f"slide-{n:02d}.png", "layout": "slot"})
+    # never switch inside a word: a time that falls inside one moves to its end
+    for s in shots:
+        for x in W:
+            if x["start"] < s["t"] < x["end"]:
+                s["t"] = round(x["end"] + 0.02, 3)
     shots.sort(key=lambda s: s["t"])
     plan = {"raw": "../../.raw/m7l1-bruto/m7l1.mp4", "slides": "../../.raw/render-m7l1",
             "out": "../../.raw/out/Modulo 7 - Leccion 1.mp4", "keep": [[0.0, dur_raw]], "shots": shots,

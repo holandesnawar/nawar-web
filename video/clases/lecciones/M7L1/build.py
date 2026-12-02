@@ -70,6 +70,7 @@ def word_card(white, key, art, noun, plural, es, img, img_h):
         box = ("background:linear-gradient(180deg,#203FAF,#202DA6);border:1.5px solid rgba(154,216,255,0.40);"
                "box-shadow:0 6px 18px rgba(0,0,0,0.16);")
         c_nl, c_art, c_pl, c_es, sep = "#fff", "#9AD8FF", "#9AD8FF", "#EAF2FF", ""
+    es = " · ".join(f'<span style="white-space:nowrap;">{part}</span>' for part in es.split(" · "))
     pl = (f'<div style="margin-top:4px;font-size:25px;font-weight:700;color:{c_pl};">{plural}</div>' if plural else "")
     return (f'<div data-hl="{key}" style="{box}border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">'
             f'<div style="height:{img_h}px;background:#fff;flex:none;"><img src="assets/m7l1_{img}.jpg" alt="{noun}" '
@@ -87,11 +88,9 @@ def vocab_slide(n, white, part, name, sub, words, cols, notes, side=None):
     grid = (f'<div style="position:absolute;left:564px;top:262px;width:1296px;height:760px;display:grid;'
             f'grid-template-columns:repeat({cols},1fr);grid-template-rows:repeat({rows},1fr);gap:22px;">{cards}</div>')
     body = [slot(white), LOGO, title("Het menselijk lichaam", sub, white), grid]
+    body.append(progress(white, part, name, 352))
     if side:
-        body.append(side_card(white, *side))
-        body.append(progress(white, part, name, 812))
-    else:
-        body.append(progress(white, part, name, 352))
+        body.append(side_card(white, *side, top=500))
     return section(n, f"Het lichaam {part} · {name}", notes, "\n".join(body), white)
 
 
@@ -133,7 +132,7 @@ COVER = section(1, "Portada", "Bienvenida de Margreet: módulo 7, la salud. Hoy,
 
 HOOFD = [("hoofd", "het", "hoofd", "", "la cabeza", "hoofd"),
          ("oog", "het", "oog", "de ogen", "el ojo · los ojos", "oog"),
-         ("oor", "het", "oor", "de oren", "la oreja, el oído", "oor"),
+         ("oor", "het", "oor", "de oren", "la oreja, el oído · las orejas, los oídos", "oor"),
          ("neus", "de", "neus", "", "la nariz", "neus"),
          ("mond", "de", "mond", "", "la boca", "mond"),
          ("lip", "de", "lip", "de lippen", "el labio · los labios", "lip"),
@@ -197,7 +196,6 @@ def klachten_slide(n):
 
 
 CLOSING = section(10, "Cierre", "Despedida: goed gedaan, repasa con los ejercicios. Doei, tot ziens.", "\n".join([
-    '<div style="position:absolute;left:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>',
     '<div style="position:absolute;right:-120px;bottom:-180px;width:560px;height:560px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>',
     LOGO_BIG,
     '<div style="position:absolute;left:560px;top:320px;width:1240px;">'
@@ -214,7 +212,7 @@ SLIDES = [
                      "Los tres objetivos: el cuerpo humano, las molestias físicas y frases simples sobre la salud."),
     vocab_slide(3, False, 1, "La cabeza y la cara", "el cuerpo humano · la cabeza y la cara", HOOFD, 4,
                 "Margreet lee cada palabra dos veces, el alumno repite, y luego da la traducción. Con las partes que tenemos dos o más, también el plural.",
-                side=("👂 LUISTER EN HERHAAL", "Escucha cada palabra <strong>dos veces</strong> y repítela imitando la pronunciación.")),
+                side=("👂 LET OP", "Escucha cada palabra <strong>dos veces</strong> y repítela imitando la pronunciación.")),
     vocab_slide(4, True, 2, "El torso", "el cuerpo humano · el torso", ROMP, 3, "Las partes del torso."),
     vocab_slide(5, True, 3, "El brazo", "el cuerpo humano · el brazo", ARM, 3, "Las partes del brazo, con plural."),
     vocab_slide(6, False, 4, "La pierna", "el cuerpo humano · la pierna", BEEN, 3, "Las partes de la pierna, con plural."),

@@ -272,7 +272,7 @@ try {
             e.dataset.rdSaved = e.getAttribute('style') || '';
             if (e.dataset.hl === key) {
               e.style.boxShadow = white ? '0 0 0 5px #025DC7, 0 14px 34px rgba(2,93,199,0.30)' : '0 0 0 5px #9AD8FF, 0 14px 34px rgba(0,0,0,0.35)';
-              e.style.transform = e.offsetWidth > 800 ? 'scale(1.012)' : 'scale(1.04)'; e.style.zIndex = '5'; if (!e.style.position) e.style.position = 'relative';
+              e.style.transform = e.offsetWidth > 800 ? 'scale(1.008)' : 'scale(1.025)'; e.style.zIndex = '5'; if (!e.style.position) e.style.position = 'relative';
             } else e.style.opacity = '0.42';
           }
         }, { n: info.n, key });
