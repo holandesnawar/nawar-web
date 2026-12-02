@@ -22,7 +22,7 @@ Basado en el análisis de **28 vídeos finales** (M1 L1–6, M2 L1–6, M3 L1/3�
 |---|---|---|
 | Portada | Saludo inicial: hasta el final de la frase que nombra el tema (6–33 s, típico 10–17 s) | Cámara a toda altura en el panel izquierdo x 0–636, recorte centrado en la cara; el deck en el resto |
 | Diapositiva + cámara | Casi todo el vídeo | Diapositiva a pantalla completa; cámara 16:9 con esquinas redondeadas (r≈20) en **x54 y92, 424×239**: tapa el hueco del deck (64,92 412×230) |
-| Cámara completa | Frases de transición sin contenido en la diapositiva: «vamos a practicar», «¿has terminado?», anunciar una regla nueva, comentarios personales, gestos, demostraciones con objetos. 2–20 s, 4–30 % del vídeo (más reciente, M6/M8: ~7–9 %) | Cámara 1920×1080 |
+| Cámara completa (ya no se usa: decisión dic 2026) | Frases de transición sin contenido en la diapositiva: «vamos a practicar», «¿has terminado?», anunciar una regla nueva, comentarios personales, gestos, demostraciones con objetos. 2–20 s, 4–30 % del vídeo (más reciente, M6/M8: ~7–9 %) | Cámara 1920×1080 |
 | Partido (opcional) | Diapositivas «práctica intensa» / ejercicios ⏸ / pronunciación | Como la portada: cámara en el panel izquierdo, diapositiva a la derecha |
 
 **Tiempos de corte (medidos en M6 L2):**
@@ -68,4 +68,5 @@ Basado en el análisis de **28 vídeos finales** (M1 L1–6, M2 L1–6, M3 L1/3�
 - PPTX del profe: 9 diapositivas. Bruto: 677,9 s, 1280×720 30 fps (se escala a 1080p). La transcripción ya está hecha.
 - Deck previsto (sin ejercicios): Portada · Wat ga je leren? (3 objetivos del profe) · El cuerpo: cabeza · Torso · Brazo · Pierna · Dentro del cuerpo · Klachten (10, quizá en 2 diapositivas de 5) · Wat heb je geleerd? · Tot ziens. 10–11 diapositivas, imágenes del profe (image2–34).
 - Secciones en el audio: ~41 s cabeza, ~175 s torso, ~229 s brazo, ~300 s pierna, ~385 s dentro del cuerpo, ~470 s klachten, ~652 s resumen y despedida. El bruto está limpio; quedará en ~10 min.
-- A decidir con Rida: el objetivo de loudness (−19 LUFS), si los planos de cámara completa siguen la regla de M6 L2, y si se quiere resaltar la palabra que el profe está leyendo (opcional).
+- Decidido con Rida (dic 2026): **−19 LUFS**, **sin planos de cámara completa**, y **resaltado** de la tarjeta / fila / objetivo que el profe está leyendo (la activa con anillo y algo más grande, las demás atenuadas).
+- Archivos: `lecciones/M7L1/build.py` (deck), `plan.py` → `plan.json` (montaje), render con `tools/render_deck.mjs … --highlights` y `tools/lesson_video.py lecciones/M7L1/plan.json`.

@@ -4,7 +4,10 @@
 // the deck's own JavaScript (support.js / deck-stage.js / image-slot.js are NOT executed).
 //
 //   node tools/render_deck.mjs DECK.html OUTDIR [--slides 1,5,7-9] [--no-webfonts] [--scale 1]
-//                              [--fallback-root DIR ...]
+//                              [--fallback-root DIR ...] [--highlights]
+//   --highlights: also render one extra PNG per [data-hl="key"] element of each slide, with that element
+//         highlighted (ring + slight lift) and the slide's other [data-hl] elements dimmed:
+//         OUTDIR/slide-NN--key.png. Used by the lesson video to follow the word the teacher is reading.
 //   --fallback-root: extra folder(s) searched (same relative path) when a file is missing next to
 //   the deck, e.g. images recovered from the teacher PPTX into DIR/assets/m6/l3_x.png.
 //
@@ -37,6 +40,7 @@ function usage(msg) {
 }
 
 const args = process.argv.slice(2);
+let highlights = false;
 const pos = [];
 let only = null, webfonts = true, scale = 1;
 const fallbackRoots = [];
@@ -52,6 +56,7 @@ for (let i = 0; i < args.length; i++) {
   } else if (a === '--no-webfonts') webfonts = false;
   else if (a === '--scale') scale = parseFloat(args[++i]) || 1;
   else if (a === '--fallback-root') fallbackRoots.push(path.resolve(String(args[++i] || '')));
+  else if (a === '--highlights') highlights = true;
   else if (a.startsWith('--')) usage('unknown option ' + a);
   else pos.push(a);
 }
@@ -252,6 +257,33 @@ try {
     const file = path.join(outDir, `slide-${String(info.n).padStart(2, '0')}.png`);
     await page.screenshot({ path: file, clip: { x: 0, y: 0, width: W, height: H } });
     rendered++;
+    if (highlights) {
+      const keys = await page.evaluate((n) => {
+        const sl = document.querySelector(`.rd-slide[data-rd-index="${n}"]`);
+        return [...new Set([...sl.querySelectorAll('[data-hl]')].map((e) => e.dataset.hl))];
+      }, info.n);
+      info.highlights = keys;
+      for (const key of keys) {
+        if (!/^[a-z0-9_-]+$/i.test(key)) { console.log(`skipping highlight key ${JSON.stringify(key)} (slide ${info.n})`); continue; }
+        await page.evaluate(({ n, key }) => {
+          const sl = document.querySelector(`.rd-slide[data-rd-index="${n}"]`);
+          const white = /FBFCFF/i.test(sl.innerHTML.slice(0, 600));
+          for (const e of sl.querySelectorAll('[data-hl]')) {
+            e.dataset.rdSaved = e.getAttribute('style') || '';
+            if (e.dataset.hl === key) {
+              e.style.boxShadow = white ? '0 0 0 5px #025DC7, 0 14px 34px rgba(2,93,199,0.30)' : '0 0 0 5px #9AD8FF, 0 14px 34px rgba(0,0,0,0.35)';
+              e.style.transform = e.offsetWidth > 800 ? 'scale(1.012)' : 'scale(1.04)'; e.style.zIndex = '5'; if (!e.style.position) e.style.position = 'relative';
+            } else e.style.opacity = '0.42';
+          }
+        }, { n: info.n, key });
+        await page.waitForTimeout(20);
+        await page.screenshot({ path: path.join(outDir, `slide-${String(info.n).padStart(2, '0')}--${key}.png`), clip: { x: 0, y: 0, width: W, height: H } });
+        await page.evaluate((n) => {
+          const sl = document.querySelector(`.rd-slide[data-rd-index="${n}"]`);
+          for (const e of sl.querySelectorAll('[data-hl]')) { e.setAttribute('style', e.dataset.rdSaved); delete e.dataset.rdSaved; }
+        }, info.n);
+      }
+    }
   }
 
   const summary = {
