@@ -14,6 +14,17 @@
 - **Hueco de cámara** en todas las diapositivas salvo portada y cierre: `left:64px; top:92px; 412×230; radius 20`, vacío, sin texto. En el montaje la cámara se coloca encima a 424×239 en x54 y92 (lo tapa entero). Nada de contenido en x < 490 por encima de y 340.
 - **Cierre**: no lleva hueco dibujado, pero esa zona también queda libre: el profe se despide en ella.
 - Las reglas de ejercicios de abajo (⏸ PAUZEER / NAKIJKEN, «Nu jij!») solo se aplican si el profe trae ejercicios.
+
+## Requisitos técnicos (para que Claude pueda montar el vídeo)
+- Un solo archivo `.html`. Cada diapositiva es un `<section>` con un `<div>` de exactamente 1920×1080 dentro; todo con estilos en línea. Nada de JavaScript.
+- Imágenes con `<img>` normales (nada de `image-slot` ni fondos CSS para fotos), con ruta relativa `assets/…` o incrustadas.
+- **Resaltado**: cada elemento que el profe lee en voz alta lleva `data-hl="clave"` (minúsculas, sin espacios ni acentos):
+  - tarjetas de vocabulario → la palabra (`data-hl="hoofd"`);
+  - filas de una tabla o lista → la palabra clave (`data-hl="koorts"`);
+  - objetivos → `obj1`, `obj2`, `obj3`;
+  - frases de ejemplo → `ej1`, `ej2`…
+  El vídeo ilumina ese elemento cuando el profe lo dice y atenúa los demás de la misma diapositiva.
+- Referencia completa del formato: `lecciones/M7L1/Modulo 7 - Leccion 1 - Het lichaam en klachten.html`.
 - **Portada**: panel blanco izquierdo 0–632 px a toda altura + línea #9AD8FF de 4px en x632. En el vídeo ese panel lo ocupa la cámara del profe.
 - Nada importante pegado a los bordes: margen mínimo 60px.
 

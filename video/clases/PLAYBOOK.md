@@ -55,7 +55,8 @@ Basado en el análisis de **28 vídeos finales** (M1 L1–6, M2 L1–6, M3 L1/3�
 ## 5. Open Design (ajustes manuales sin gastar tokens de API)
 - **Una vez**: Ajustes → «Sistemas de diseño» → nuevo → pegar `open-design/DESIGN.md`, con el nombre «Holandés Nawar — Lecciones».
 - **Coste**: el motor debe ser **Claude Code** con tu suscripción. En la terminal del Mac, `claude` → `/status` debe mostrar tu cuenta Claude (no «API key») y `echo $ANTHROPIC_API_KEY` debe salir vacío. Ignora el panel «Consigue créditos / Registrarse».
-- **Ida y vuelta**: Claude genera el HTML → lo abres en Open Design → mueves y ajustas (textos, espacios, tamaños) → **Exportar → HTML** → lo subes a la carpeta de Drive «lecciones/ajustadas» (o lo pegas aquí) → Claude lo usa tal cual para el vídeo.
+- **Flujo (desde dic 2026)**: el deck se crea y se ajusta **en Open Design** (con `open-design/PROMPT-nueva-leccion.md` + la PPTX del profe) → **Exportar → HTML** → a Claude con el bruto → Claude lo valida (render + checklist + `data-hl`), monta el vídeo y devuelve el MP4. Los cambios de reglas van a `open-design/DESIGN.md` en el repo (fuente única) y se vuelven a pegar en Open Design.
+- Para abrir un deck del repo en Open Design: `python3 tools/inline_assets.py DECK.html OUT.html` da un solo archivo con las imágenes dentro.
 - **No tocar**: el hueco de cámara (arriba a la izquierda) ni el panel blanco de la portada. El vídeo coloca ahí al profe.
 - Si Open Design cambia la estructura (no una `<section>` por diapositiva de 1920×1080), exportar también PDF: se puede montar el vídeo desde el PDF.
 
