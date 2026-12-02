@@ -1,0 +1,71 @@
+# Lecciones grabadas — flujo completo (PPTX del profe + vídeo bruto → clase terminada)
+
+Basado en el análisis de **28 vídeos finales** (M1 L1–6, M2 L1–6, M3 L1/3–6, M4 L1/2/4–6, M5 L1–3, M6 L1–2, M8 L1; M4 L3 no se pudo bajar: enlace roto), el bruto de M5 L1 comparado con su final, los 33 decks del proyecto Claude Design y la guía «CLAUDE-CODE - Lecciones grabadas Nawar.md». Fecha: dic 2026.
+
+## 0. Entrada y salida
+- **Entra**: PPTX del profe (sin diseño) + vídeo bruto de su cámara (MP4 / MOV, 720p–1080p).
+- **Sale**: `Modulo X - Leccion Y - Tema.html` (deck diseñado) + `Modulo X - Leccion Y.mp4` (1920×1080, 30 fps, H.264 + AAC). Opcional: `.fcpxml` para retocar en Final Cut.
+
+## 1. Paso a paso
+1. **Descargar** a `.raw/` (ignorado por git; el contenedor se borra, así que se vuelve a bajar cada sesión): `python3 -I tools/drive_mirror.py FOLDER_ID .raw/DEST`.
+2. **Extraer la PPTX**: texto por diapositiva y `ppt/media/*` (imágenes del profe). Las imágenes se comprimen (≤ 1600 px, JPG/WebP) para que el deck pese poco.
+3. **Transcribir** el bruto con ElevenLabs Scribe (`scribe_v1`, palabras con tiempos). Con eso se sabe cuándo habla de cada diapositiva.
+4. **Deck** (Claude): HTML con una `<section>` por diapositiva según `open-design/DESIGN.md`. **Solo lo que trae el profe**, sin ejercicios añadidos. Comprobar con `node tools/render_deck.mjs DECK.html OUT/` (PNG por diapositiva + `slides.json`).
+5. **Ajustes visuales** (Rida, en Open Design): ver §5. Devuelve el HTML exportado.
+6. **Guion de montaje** (Claude): `edit.json` = lista de tramos `{desde, hasta, layout, diapositiva}` sacada de la transcripción, con las reglas de §2.
+7. **Render** (ffmpeg): diapositivas PNG + cámara recortada/escalada + audio limpio → MP4. Una sola línea de tiempo, sin huecos (§3).
+8. **Revisión**: `python3 tools/analyze_final.py VIDEO OUT/` + hojas de contacto, y Scribe sobre el resultado para comprobar que no se ha cortado ninguna palabra.
+
+## 2. Reglas de montaje (lo que hacía el editor)
+**Layouts (solo 4):**
+| Layout | Cuándo | Geometría |
+|---|---|---|
+| Portada | Saludo inicial: hasta el final de la frase que nombra el tema (6–33 s, típico 10–17 s) | Cámara a toda altura en el panel izquierdo x 0–636, recorte centrado en la cara; el deck en el resto |
+| Diapositiva + cámara | Casi todo el vídeo | Diapositiva a pantalla completa; cámara 16:9 con esquinas redondeadas (r≈20) en **x54 y92, 424×239**: tapa el hueco del deck (64,92 412×230) |
+| Cámara completa | Frases de transición sin contenido en la diapositiva: «vamos a practicar», «¿has terminado?», anunciar una regla nueva, comentarios personales, gestos, demostraciones con objetos. 2–20 s, 4–30 % del vídeo (más reciente, M6/M8: ~7–9 %) | Cámara 1920×1080 |
+| Partido (opcional) | Diapositivas «práctica intensa» / ejercicios ⏸ / pronunciación | Como la portada: cámara en el panel izquierdo, diapositiva a la derecha |
+
+**Tiempos de corte (medidos en M6 L2):**
+- Cambio de diapositiva en el silencio entre frases, nunca dentro de una palabra: **0,15–0,4 s después** de la última palabra; la nueva diapositiva llega **0,3–0,9 s antes** de que empiece a hablar de ella. Nunca tarde.
+- Entrada a cámara completa 0,2–0,4 s antes de la frase; salida 0,1–0,2 s después.
+- Cierre: la diapositiva «Tot ziens» entra justo antes de la despedida, con la cámara en el hueco; el vídeo termina 0,2 s después de la última palabra o del saludo con la mano. Sin fundido.
+- Silencios: los de más de ~1,5 s se dejan en 0,5–0,8 s (0,3 s tras la última palabra, 0,25 s antes de la siguiente). Se quitan repeticiones y equivocaciones. Tras «pon el vídeo en pausa» se dejan 3–4 s. Los saltos de corte se ven en la cámara: el editor no los disimulaba.
+- Ritmo natural: en el final se habla el ~56 % del tiempo. No se recorta al máximo.
+
+**Siempre:** cortes secos. **Nunca:** música, efectos de sonido, transiciones, zooms, rótulos, subtítulos ni intro/outro (el logo ya va en las diapositivas).
+
+**Audio:** solo la voz del profe, limpia (reducción de ruido suave), normalizada. Los finales no eran coherentes (−14 a −27,6 LUFS); propuesta **−19 LUFS, pico −1 dBTP** (lo más repetido en M2/M3).
+
+## 3. Errores del montaje antiguo que NO hay que repetir
+- Fotogramas negros con solo la cámara (1–25 frames) en las uniones cámara completa → diapositiva. Aparecen en casi todos los módulos. El render de una sola línea de tiempo lo evita: comprobar que no hay huecos.
+- La cámara desaparece del hueco en los últimos 0,1–0,2 s.
+- Hueco vacío + silencio digital de 1,5–4 s en diapositivas de pausa o corrección (M3, M8).
+- Medios equivocados en el panel (M4 L6: 95 s de recuadro gris; M3 L5: código de tiempo «IMG_2825» quemado en la imagen).
+- Diapositiva equivocada en pantalla (M6 L2: los objetivos se quedan durante toda la corrección del ejercicio 3).
+- Línea verde de 2 px abajo en los brutos de Clipchamp (M5): recortar 2 px.
+- Erratas en portada («→El alfabeto» en M1 L5).
+
+## 4. Diseño (resumen; detalle en `open-design/DESIGN.md`)
+- Base: el deck más reciente **M6 L3 «Voorzetsels van plaats»**: 1 a 1 con las diapositivas del profe + cierre.
+- Portada §5.4 siempre igual (panel blanco 632 px = sitio de la cámara). Objetivos, resumen y cierre en azul. Ritmo 3 azules / 2 blancas.
+- Imágenes del profe en tarjetas blancas `object-fit:contain`. Nunca dibujos SVG.
+- Problemas conocidos del proyecto Claude Design: faltan las imágenes de más de 1 MB en la copia de Drive (M6 L2: 5, M6 L3: 6, recuperables desde la PPTX del profe); hay huecos de imagen vacíos en M1 L2 v2, M2 L1 v2, M2 L5 v2, M4 L2 v2 y M8 L1.
+- Decks que faltan: M3 L2–6, M5 L6, M6 L4–6 (hay PPTX del profe para M6 L4 y L6), M7 entero, M8 L2+.
+
+## 5. Open Design (ajustes manuales sin gastar tokens de API)
+- **Una vez**: Ajustes → «Sistemas de diseño» → nuevo → pegar `open-design/DESIGN.md`, con el nombre «Holandés Nawar — Lecciones».
+- **Coste**: el motor debe ser **Claude Code** con tu suscripción. En la terminal del Mac, `claude` → `/status` debe mostrar tu cuenta Claude (no «API key») y `echo $ANTHROPIC_API_KEY` debe salir vacío. Ignora el panel «Consigue créditos / Registrarse».
+- **Ida y vuelta**: Claude genera el HTML → lo abres en Open Design → mueves y ajustas (textos, espacios, tamaños) → **Exportar → HTML** → lo subes a la carpeta de Drive «lecciones/ajustadas» (o lo pegas aquí) → Claude lo usa tal cual para el vídeo.
+- **No tocar**: el hueco de cámara (arriba a la izquierda) ni el panel blanco de la portada. El vídeo coloca ahí al profe.
+- Si Open Design cambia la estructura (no una `<section>` por diapositiva de 1920×1080), exportar también PDF: se puede montar el vídeo desde el PDF.
+
+## 6. Herramientas
+- `tools/analyze_final.py VIDEO OUT/`: estructura de un final (layouts por segundo, cambios, loudness, hojas de contacto). Avisos: confunde el layout partido con «cover»; si el profe viste de azul puede fallar; los «slide_changes» dentro de cámara completa son movimiento, no cortes.
+- `tools/render_deck.mjs DECK.html OUT/ [--slides 1,3-5] [--fallback-root DIR]`: diapositivas a PNG sin ejecutar el JS del deck (~4 s por deck). Lee `.dc.html` de Claude Design y HTML normal.
+- `tools/drive_mirror.py FOLDER_ID DEST`: copia una carpeta pública de Drive.
+
+## 7. Próxima: M7 L1 «Het lichaam & klachten» (Margreet)
+- PPTX del profe: 9 diapositivas. Bruto: 677,9 s, 1280×720 30 fps (se escala a 1080p). La transcripción ya está hecha.
+- Deck previsto (sin ejercicios): Portada · Wat ga je leren? (3 objetivos del profe) · El cuerpo: cabeza · Torso · Brazo · Pierna · Dentro del cuerpo · Klachten (10, quizá en 2 diapositivas de 5) · Wat heb je geleerd? · Tot ziens. 10–11 diapositivas, imágenes del profe (image2–34).
+- Secciones en el audio: ~41 s cabeza, ~175 s torso, ~229 s brazo, ~300 s pierna, ~385 s dentro del cuerpo, ~470 s klachten, ~652 s resumen y despedida. El bruto está limpio; quedará en ~10 min.
+- A decidir con Rida: el objetivo de loudness (−19 LUFS), si los planos de cámara completa siguen la regla de M6 L2, y si se quiere resaltar la palabra que el profe está leyendo (opcional).
