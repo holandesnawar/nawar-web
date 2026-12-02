@@ -9,7 +9,7 @@ removed: the teacher's wrong explanation «het modern winkelcentrum, niet modern
 «het moderne») and the slip «¿eh? Con -en final» after «een leuke hobby»."""
 import json, re, sys
 
-T0 = 672.0                  # raw time of the source's t = 0
+T0 = 671.64                 # raw AUDIO time at the source's t = 0 (picture starts at raw 672.0; voice delayed 0.36 s to match the lips)
 OFF = 640.0                 # the transcript started at raw 640 s
 START, END = 672.30, 1414.53
 LEAD = 0.3
