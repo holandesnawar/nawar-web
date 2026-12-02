@@ -118,21 +118,27 @@ def main():
         cov_en = "+".join(f"between(t\\,{a:.3f}\\,{b - 0.0005:.3f})" for a, b in cover) or "0"
         # camera pieces → one stream
         fc, n = [], len(pieces)
+        # one input per kept piece (-ss/-t on the input): trims of a single input make ffmpeg buffer every frame
+        # waiting for the later pieces (out of memory on long lessons with many cuts)
+        piece_inputs = []
         for i, (a, b) in enumerate(pieces):
-            fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}]")
+            piece_inputs += ["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", raw]
+            fc.append(f"[{i}:v]setpts=PTS-STARTPTS[v{i}];[{i}:a]asetpts=PTS-STARTPTS[a{i}]")
         fc.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
         crop_w = round(rh * COVER_W / H / 2) * 2
         fc.append(f"[cv]fps={FPS},crop=iw:ih-2:0:0,scale={rw}:{rh},split[c1][c2]")   # 2px: some raws carry a green bottom line
-        fc.append(f"[c1]scale={w}:{h}:flags=lanczos,format=yuva420p[s0];[s0][2:v]alphamerge[slotcam]")
+        fc.append(f"[c1]scale={w}:{h}:flags=lanczos,format=yuva420p[s0];[s0][{n + 1}:v]alphamerge[slotcam]")
         fc.append(f"[c2]crop={crop_w}:{rh}:(iw-{crop_w})/2:0,scale={COVER_W}:{H}:flags=lanczos[covcam]")
-        fc.append(f"[1:v]fps={FPS},scale={W}:{H},format=yuv420p,trim=0:{dur:.3f}[bg]")
+        fc.append(f"[{n}:v]fps={FPS},scale={W}:{H},format=yuv420p,trim=0:{dur:.3f}[bg]")
         fc.append(f"[bg][slotcam]overlay={x}:{y}:enable='not({cov_en})':eof_action=pass[b1]")
         fc.append(f"[b1][covcam]overlay=0:0:enable='{cov_en}':eof_action=pass,format=yuv420p[vout]")
         audio_chain = "[ca]highpass=f=70"
         # loudness: measure the kept audio, then normalise (two-pass)
-        meas = subprocess.run(["ffmpeg", "-nostats", "-i", raw, "-filter_complex",
+        meas = subprocess.run(["ffmpeg", "-nostats", *piece_inputs, "-filter_complex",
                                ";".join(fc[:n + 1]).replace("[cv]", "[cvx]") + f";[cvx]nullsink;{audio_chain},loudnorm=I={plan.get('lufs', -19)}:TP={plan.get('true_peak', -1)}:LRA=11:print_format=json[aout]",
                                "-map", "[aout]", "-f", "null", "-"], capture_output=True, text=True).stderr
+        if "{" not in meas:
+            sys.exit("loudness measurement failed:\n" + meas[-3000:])
         js = json.loads(meas[meas.rindex("{"):meas.rindex("}") + 1])
         ln = (f"loudnorm=I={plan.get('lufs', -19)}:TP={plan.get('true_peak', -1)}:LRA=11:measured_I={js['input_i']}:"
               f"measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:"
@@ -141,7 +147,7 @@ def main():
         enc = ["-c:v", "libx264", "-preset", "veryfast" if draft else "medium", "-crf", "26" if draft else "18",
                "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"]
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        run(["ffmpeg", "-v", os.environ.get("LV_LOG", "error"), "-y", "-i", raw, "-f", "concat", "-safe", "0", "-i", lst, "-loop", "1", "-i", mask,
+        run(["ffmpeg", "-v", os.environ.get("LV_LOG", "error"), "-y", *piece_inputs, "-f", "concat", "-safe", "0", "-i", lst, "-loop", "1", "-i", mask,
              "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]", "-t", f"{dur:.3f}", *enc, out])
     print(json.dumps({"out": out, "duration": round(dur, 2), "shots": len(shots), "pieces": len(pieces),
                       "measured_input_I": js["input_i"]}))
