@@ -16,8 +16,10 @@
 - Las reglas de ejercicios de abajo (⏸ PAUZEER / NAKIJKEN, «Nu jij!») solo se aplican si el profe trae ejercicios.
 
 ## Composición — lo que hace que una diapositiva se vea bien (modelo: M7 L1)
-Abre `Modulo 7 - Leccion 1 - Het lichaam en klachten.html` como referencia visual y copia su forma de componer.
-- **Llenar el lienzo.** El contenido ocupa de `top:262px` a `~1020px` (debajo del título). La rejilla o la lista estira sus filas para llenar ese alto (`display:grid; height:760px; grid-template-rows:repeat(N,1fr)`). Nunca más de ~80px vacíos abajo.
+Referencias visuales: `Modulo 7 - Leccion 1 - Het lichaam en klachten.html` (vocabulario con fotos) y `Modulo 5 - Leccion 4 - Bijvoeglijke naamwoorden.html` (reglas, ejemplos, ejercicios y listas). Copia su forma de componer.
+- **Llenar sin inflar.** El contenido empieza en `top:262px`. Las rejillas con imágenes y las listas largas bajan hasta ~1020px. Las listas de texto **no estiran sus filas más de ~104px**: si hay poco contenido, la letra sube (hasta 36–40px) y el bloque queda arriba con aire debajo, en vez de tarjetas gigantes medio vacías.
+- **Peso de letra con jerarquía (no todo en negrita).** Título 800. Frases en neerlandés **600**, y solo la palabra clave en 800 o en color (`#9AD8FF` en azul, `#025DC7` en blanco). Español **500** y un punto más pequeño. Etiquetas pequeñas en mayúsculas 800. Si todo va en negrita, nada destaca.
+- **Márgenes y padding fijos.** Tarjetas y filas: padding lateral 28–40px, separación entre filas 10–14px (listas) o 18–22px (tarjetas). La tarjeta de regla (celeste `#9AD8FF`) va arriba del bloque y deja 20px antes de la primera fila.
 - **Texto grande.** Neerlandés de las tarjetas 34–40px/800; español 24–28px/600; filas de tabla 30px. El título h1 68px, subtítulo 32px. Nada por debajo de 24px.
 - **Imágenes que llenan su hueco.** Fotos con `object-fit:cover` ocupando todo el alto que deja el texto de la tarjeta (la imagen es la parte flexible: `flex:1`). `contain` solo para esquemas, dibujos muy verticales o imágenes que no se pueden recortar.
 - **Tarjetas de vocabulario** = imagen arriba (sin márgenes, esquinas de la tarjeta) + debajo «artículo + palabra», plural y español.
