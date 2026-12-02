@@ -16,7 +16,7 @@ CHECK = ('<svg width="40" height="40" viewBox="0 0 24 24" fill="none" style="fle
 LOGO = '<img src="assets/nawar.png" alt="Nawar" style="position:absolute;top:40px;right:60px;height:60px;">'
 LOGO_BIG = '<img src="assets/nawar.png" alt="Nawar" style="position:absolute;top:44px;right:60px;height:66px;">'
 X0, CW = 564, 1296          # content column
-TOP, BOTTOM = 262, 1020     # content area under the title
+TOP, BOTTOM = 318, 1020     # content area under the title (the header has air above and below)
 ROW_MAX = 104               # a text row never gets taller than this
 
 
@@ -56,14 +56,40 @@ def pill(kind):
             'font-weight:700;letter-spacing:2px;border-radius:999px;padding:8px 22px;">✓ NAKIJKEN · CORREGIR</span>')
 
 
-def title(h1, sub, white, pill_kind=None, top=104):
-    c = C(white)
-    p = f'<div style="margin-bottom:14px;">{pill(pill_kind)}</div>' if pill_kind else ""
-    if pill_kind:
-        top -= 30
-    return (f'<div style="position:absolute;left:{X0}px;top:{top}px;width:{CW}px;">{p}'
-            f'<h1 style="margin:0;font-size:68px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;">{h1}</h1>'
-            f'<div style="margin-top:10px;font-size:32px;font-weight:500;color:{c.sub};">{sub}</div></div>')
+def title(h1, es, white, pill_kind=None, top=96):
+    """the header: [pill] + the Spanish of the title, small and grey, on one line; the Dutch title below it, alone.
+    No sentence under the title (Rida, dic 2026): it looked cramped."""
+    grey = "#5A6A92" if white else "rgba(234,242,255,0.72)"
+    p = pill(pill_kind) if pill_kind else ""
+    import re as _re
+    size = 72 if len(_re.sub(r"<[^>]+>", "", h1)) <= 34 else 60     # a long title stays on one line
+    return (f'<div style="position:absolute;left:{X0}px;top:{top}px;width:{CW}px;">'
+            f'<div style="display:flex;align-items:center;gap:18px;min-height:46px;">{p}'
+            f'<span style="font-size:26px;font-weight:500;color:{grey};">{es}</span></div>'
+            f'<h1 style="margin:22px 0 0;font-size:{size}px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;white-space:nowrap;">{h1}</h1></div>')
+
+
+def kw(t, white=False):
+    """a key word inside a sentence: weight only, same colour (no colour changes mid-sentence)"""
+    return f'<span style="font-weight:800;">{t}</span>'
+
+
+def mark(t, white=False, color=None):
+    """a form the slide is about (e.g. the adjective without -e): bold + coloured underline, same text colour"""
+    col = color or ("#025DC7" if white else "#9AD8FF")
+    return (f'<span style="font-weight:800;text-decoration:underline;text-decoration-color:{col};text-decoration-thickness:4px;'
+            f'text-underline-offset:8px;">{t}</span>')
+
+
+def ans(t, white=True):
+    """an answer on a NAKIJKEN slide: bold + green underline"""
+    return mark(t, white, "#17C85D")
+
+
+def badge(i, white=True):
+    bg, fg = ("#EAF2FF", "#025DC7") if white else ("rgba(154,216,255,0.18)", "#9AD8FF")
+    return (f'<span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;'
+            f'border-radius:50%;background:{bg};color:{fg};font-size:24px;font-weight:800;">{i}</span>')
 
 
 def side_card(white, kicker, text, top=352, tone="light"):
@@ -110,7 +136,7 @@ def rows(white, items, top=TOP, bottom=BOTTOM, gap=14, cols="1fr 360px", fs=34, 
         tds = []
         for i, cell in enumerate(cells):
             last = i == len(cells) - 1 and len(cells) > 1
-            st = (f"font-size:{fs_es}px;font-weight:500;color:{c.es};" if last else
+            st = (f"font-size:{fs_es}px;font-weight:500;color:{'#5A6A92' if white else 'rgba(234,242,255,0.72)'};" if last else
                   f"font-size:{fs}px;font-weight:600;color:{c.text};")
             tds.append(f'<span style="{st}">{cell}</span>')
         hl = f' data-hl="{key}"' if key else ""
@@ -120,16 +146,18 @@ def rows(white, items, top=TOP, bottom=BOTTOM, gap=14, cols="1fr 360px", fs=34, 
             + "".join(out) + "</div>")
 
 
-def grid_cards(white, items, cols, top=TOP, bottom=BOTTOM, gap=18, fs=32, fs_es=24, row_max=150):
-    """short items in a grid (exercise items, answers): items = [(key, nl_html, es_html_or_None)]"""
+def grid_cards(white, items, cols, top=TOP, bottom=BOTTOM, gap=18, fs=32, fs_es=24, row_max=150, numbered=True):
+    """short items in a grid (exercise items, answers): items = [(key, nl_html, es_html_or_None)]; a number badge each"""
     c = C(white)
+    grey = "#5A6A92" if white else "rgba(234,242,255,0.72)"
     nrows = (len(items) + cols - 1) // cols
     h = min(row_max, (bottom - top - gap * (nrows - 1)) / nrows)
     cards = "".join(
-        f'<div data-hl="{k}" style="{c.card}border-radius:18px;height:{h:.0f}px;padding:0 28px;display:flex;flex-direction:column;justify-content:center;">'
-        f'<div style="font-size:{fs}px;font-weight:600;color:{c.text};line-height:1.25;">{nl}</div>'
-        + (f'<div style="margin-top:6px;font-size:{fs_es}px;font-weight:500;color:{c.es};">{es}</div>' if es else "") + "</div>"
-        for k, nl, es in items)
+        f'<div data-hl="{k}" style="{c.card}border-radius:18px;height:{h:.0f}px;padding:0 32px;display:flex;align-items:center;gap:24px;">'
+        + (badge(i + 1, white) if numbered else "") +
+        f'<div><div style="font-size:{fs}px;font-weight:600;color:{c.text};line-height:1.4;">{nl}</div>'
+        + (f'<div style="margin-top:4px;font-size:{fs_es}px;font-weight:500;color:{grey};">{es}</div>' if es else "") + "</div></div>"
+        for i, (k, nl, es) in enumerate(items))
     return (f'<div style="position:absolute;left:{X0}px;top:{top}px;width:{CW}px;display:grid;'
             f'grid-template-columns:repeat({cols},1fr);gap:{gap}px;">{cards}</div>')
 
@@ -159,13 +187,13 @@ def objectives(n, label, h1, sub, items, notes, img=None):
         f'<span style="font-size:32px;font-weight:500;color:#EAF2FF;line-height:1.3;">{t}</span></div>' for key, t in items)
     left = (f'<div style="position:absolute;left:64px;top:352px;width:412px;height:290px;background:#fff;border-radius:20px;overflow:hidden;">'
             f'<img src="{img}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>') if img else ""
-    top = 200 if k <= 3 else 150
+    top = 180 if k <= 3 else 120
     body = "\n".join([
         slot(False), left, LOGO,
         f'<div style="position:absolute;left:{X0}px;top:{top}px;width:{CW}px;">'
-        f'<h1 style="margin:0;font-size:80px;font-weight:800;letter-spacing:-1.5px;line-height:1.0;">{h1}</h1>'
-        f'<div style="margin-top:14px;font-size:32px;font-weight:500;color:#9AD8FF;">{sub}</div>'
-        f'<div style="display:flex;flex-direction:column;gap:{gap}px;margin-top:{52 if k <= 3 else 40}px;">{rows_}</div></div>'])
+        f'<div style="font-size:26px;font-weight:500;color:rgba(234,242,255,0.72);">{sub}</div>'
+        f'<h1 style="margin:18px 0 0;font-size:80px;font-weight:800;letter-spacing:-1.5px;line-height:1.0;">{h1}</h1>'
+        f'<div style="display:flex;flex-direction:column;gap:{gap}px;margin-top:{56 if k <= 3 else 44}px;">{rows_}</div></div>'])
     return section(n, label, notes, body)
 
 

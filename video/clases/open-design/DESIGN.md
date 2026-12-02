@@ -17,15 +17,21 @@
 
 ## Composición — lo que hace que una diapositiva se vea bien (modelo: M7 L1)
 Referencias visuales: `Modulo 7 - Leccion 1 - Het lichaam en klachten.html` (vocabulario con fotos) y `Modulo 5 - Leccion 4 - Bijvoeglijke naamwoorden.html` (reglas, ejemplos, ejercicios y listas). Copia su forma de componer.
-- **Llenar sin inflar.** El contenido empieza en `top:262px`. Las rejillas con imágenes y las listas largas bajan hasta ~1020px. Las listas de texto **no estiran sus filas más de ~104px**: si hay poco contenido, la letra sube (hasta 36–40px) y el bloque queda arriba con aire debajo, en vez de tarjetas gigantes medio vacías.
-- **Peso de letra con jerarquía (no todo en negrita).** Título 800. Frases en neerlandés **600**, y solo la palabra clave en 800 o en color (`#9AD8FF` en azul, `#025DC7` en blanco). Español **500** y un punto más pequeño. Etiquetas pequeñas en mayúsculas 800. Si todo va en negrita, nada destaca.
+- **Llenar sin inflar.** El contenido empieza en `top:318px`. Las rejillas con imágenes y las listas largas bajan hasta ~1020px. Las listas de texto **no estiran sus filas más de ~104px**: si hay poco contenido, la letra sube (hasta 36–40px) y el bloque queda arriba con aire debajo, en vez de tarjetas gigantes medio vacías.
+- **Peso de letra con jerarquía (no todo en negrita).** Título 800. Frases en neerlandés **600**, y solo la palabra clave en 800 (mismo color). Español **500** y un punto más pequeño. Etiquetas pequeñas en mayúsculas 800. Si todo va en negrita, nada destaca.
 - **Márgenes y padding fijos.** Tarjetas y filas: padding lateral 28–40px, separación entre filas 10–14px (listas) o 18–22px (tarjetas). La tarjeta de regla (celeste `#9AD8FF`) va arriba del bloque y deja 20px antes de la primera fila.
-- **Texto grande.** Neerlandés de las tarjetas 34–40px/800; español 24–28px/600; filas de tabla 30px. El título h1 68px, subtítulo 32px. Nada por debajo de 24px.
+- **Texto grande.** Neerlandés de las tarjetas 34–40px/800; español 24–28px/600; filas de tabla 30px. Título 72px (ver «Encabezado»). Nada por debajo de 24px.
 - **Imágenes que llenan su hueco.** Fotos con `object-fit:cover` ocupando todo el alto que deja el texto de la tarjeta (la imagen es la parte flexible: `flex:1`). `contain` solo para esquemas, dibujos muy verticales o imágenes que no se pueden recortar.
 - **Tarjetas de vocabulario** = imagen arriba (sin márgenes, esquinas de la tarjeta) + debajo «artículo + palabra», plural y español.
 - **Columna izquierda** (debajo de la cámara): primero un bloque de sección o progreso (p. ej. «HET LICHAAM · 2/5»), luego como mucho una tarjeta de apoyo corta. Puede quedar aire; el contenido de la derecha no.
 - **Diapositivas blancas** (sí se usan, ritmo 3 azules / 2 blancas): fondo blanco radial, tarjetas `#fff` con borde `2px #CBD7F2` y sombra suave, texto `#120081`, español `#1B2A6B`, acentos `#025DC7`. Mismo tamaño y composición que las azules; solo cambian los colores.
 - **Portada completa**: incluye «Holandés Nawar» abajo en el panel blanco y la línea de descripción en `#9AD8FF` (§5.4).
+
+## Encabezado y marcas de texto (decidido con Rida, dic 2026)
+- **Encabezado = opción 1.** Arriba (`top:96px`), en una línea: la pastilla si la hay (⏸ PAUZEER / ✓ NAKIJKEN) y, a su lado, el **español del título en pequeño y gris** (26px/500, `#5A6A92` en blanco, `rgba(234,242,255,0.72)` en azul). Debajo, con 22px de aire, **el título en neerlandés solo** (72px/800; 60px si es largo, siempre en una línea). **Nunca una frase debajo del título.** El contenido empieza en `top:318px`.
+- **Sin cambios de color dentro de una frase.** La palabra clave va en **negrita del mismo color**. Si hay que señalar una forma (p. ej. el adjetivo sin -e), negrita + **subrayado** de color (4px, separado 8px del texto).
+- **Respuestas (NAKIJKEN)**: la respuesta en **negrita con subrayado verde `#17C85D`**. Sin pistas entre paréntesis en la corrección. Número en un círculo discreto (46px, fondo `#EAF2FF`, número `#025DC7`).
+- El español de tarjetas y filas, en gris suave (`#5A6A92` en blanco, `rgba(234,242,255,0.72)` en azul), un punto más pequeño que el neerlandés.
 
 ## Requisitos técnicos (para que Claude pueda montar el vídeo)
 - Un solo archivo `.html`. Cada diapositiva es un `<section>` con un `<div>` de exactamente 1920×1080 dentro; todo con estilos en línea. Nada de JavaScript.

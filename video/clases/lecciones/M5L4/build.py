@@ -5,7 +5,7 @@ Teacher content kept as is (order, examples, both exercises with their answers).
 slides. Fixed teacher slips (to confirm with Rida): «het modern winkelcentrum» → «het moderne»; «sympatiek» →
 «sympathiek»; Spanish «interesante – irrelevante» → «interesante – poco interesante», «justo – injusto» →
 «correcto – incorrecto»; word bank of exercise 1: «bijzondere» → «mooie» (the answers use mooie); the template line «Oraciones con ‘om...te’ = para» left on every teacher slide is dropped."""
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 from nawar_deck import *  # noqa
 
@@ -14,13 +14,13 @@ OUT = os.path.join(HERE, "Modulo 5 - Leccion 4 - Bijvoeglijke naamwoorden.html")
 
 
 def a(t, white=False):
-    """the adjective in a Dutch phrase: accent colour + 800"""
-    return f'<span style="font-weight:800;color:{"#025DC7" if white else "#9AD8FF"};">{t}</span>'
+    """the adjective in a Dutch phrase: bold, same colour"""
+    return kw(t, white)
 
 
 def g(t, white=False):
-    """a form with no -e (rule A): green"""
-    return f'<span style="font-weight:800;color:{"#0FA84B" if white else "#5BE38F"};">{t}</span>'
+    """a form with no -e (rule A): bold + underline"""
+    return mark(t, white)
 
 
 ARROW = '<span style="opacity:.55;font-weight:500;"> → </span>'
@@ -69,23 +69,23 @@ Q1 = [("q1", "het", "gewicht"), ("q2", "de", "vraag"), ("q3", "de", "tekening"),
 A1 = ["zware", "interessante", "mooie", "moeilijke", "leuke", "groene", "houten", "nieuwe"]
 ES1 = ["el peso pesado", "la pregunta interesante", "el dibujo bonito", "el ejercicio difícil", "la actividad divertida",
        "el jardín verde", "la casa de madera", "el proyecto nuevo"]
-bank = ('<div style="position:absolute;left:564px;top:284px;width:1296px;display:flex;flex-wrap:nowrap;gap:10px;">' + "".join(
+bank = ('<div style="position:absolute;left:564px;top:318px;width:1296px;display:flex;flex-wrap:nowrap;gap:10px;">' + "".join(
     f'<span style="display:inline-flex;align-items:center;background:#EAF2FF;border:2px solid #CBD7F2;color:#025DC7;font-size:26px;'
     f'font-weight:700;border-radius:999px;padding:6px 18px;">{w}</span>' for w in BANK) + "</div>")
-num = lambda i: f'<span style="color:#025DC7;font-weight:800;">{i}</span>&nbsp;&nbsp;'
-dots = '<span style="color:#025DC7;font-weight:700;letter-spacing:2px;"> … </span>'
+num = lambda i: ''   # the number is a badge now (grid_cards)
+dots = '<span style="color:#7C8DB5;font-weight:500;letter-spacing:2px;"> … </span>'
 S.append(section(5, "Oefening 1", "Ejercicio: elige el adjetivo que mejor encaja con cada sustantivo. Pausa el vídeo.", "\n".join([
     slot(True), LOGO, title("Oefening 1", "Schrijf het bijvoeglijk naamwoord dat het beste past.", True, pill_kind="pause"),
     section_block(True, "OEFENING 1", "Kies het woord"),
     side_card(True, "🫵🏼 Nu jij!", "Pausa el vídeo y escribe el adjetivo que mejor encaja. Cada palabra, una vez.", top=470),
     bank,
-    grid_cards(True, [(k, f'{num(i + 1)}{art}{dots}{n}', None) for i, (k, art, n) in enumerate(Q1)], 2, top=376, row_max=120, fs=34),
+    grid_cards(True, [(k, f'{num(i + 1)}{art}{dots}{n}', None) for i, (k, art, n) in enumerate(Q1)], 2, top=TOP + 112, row_max=120, fs=34),
 ]), white=True))
 S.append(section(6, "Nakijken 1", "Corrección del ejercicio 1.", "\n".join([
     slot(True), LOGO, title("De juiste antwoorden", "las respuestas correctas · oefening 1", True, pill_kind="check"),
     section_block(True, "NAKIJKEN", "Oefening 1"),
     side_card(True, "👀 FÍJATE", "Con <strong>de</strong> o <strong>het</strong> delante, el adjetivo termina en <strong>-e</strong>. Solo <strong>houten</strong> termina en <strong>-en</strong> (de madera).", top=470),
-    grid_cards(True, [(f"a{i + 1}", f'{num(i + 1)}{art} {a(A1[i], True)} {n}', ES1[i]) for i, (k, art, n) in enumerate(Q1)], 2, top=262, row_max=170, fs=34),
+    grid_cards(True, [(f"a{i + 1}", f'{art} {ans(A1[i])} {n}', ES1[i]) for i, (k, art, n) in enumerate(Q1)], 2, row_max=160, fs=34),
 ]), white=True))
 
 # 7 — rule A (blue)
@@ -100,7 +100,7 @@ S.append(section(7, "Regel A", "Regla A: con un het-woord y een delante, el adje
     side_card(False, "⚠️ LET OP", "<strong>het-woord + een</strong> → sin -e<br>een groot museum<br>een groen park", top=470),
     rule_card(False, "… het zelfstandig naamwoord een <u>het-woord</u> is en er <u>‘een’</u> voor staat. Kijk goed naar de voorbeelden.",
               "… el sustantivo es una palabra con <strong>het</strong> y lleva <strong>een</strong> delante. Mira bien los ejemplos."),
-    rows(False, [(k, [nl, es]) for k, nl, es in RA], top=456, cols="1fr 330px", fs=32, fs_es=25),
+    rows(False, [(k, [nl, es]) for k, nl, es in RA], top=TOP + 196, cols="1fr 330px", fs=32, fs_es=25),
 ])))
 
 # 8 — rule B (blue)
@@ -115,7 +115,7 @@ S.append(section(8, "Regel B", "Regla B: si el adjetivo indica un material, term
               '<div style="margin-top:6px;font-size:24px;">Los materiales nuevos no cambian.</div>', top=470),
     rule_card(False, "… een bijvoeglijk naamwoord <u>een stof</u> aangeeft (dus waar iets van gemaakt is): dan komt er <strong>-en</strong> achter.",
               "… el adjetivo indica un material (de qué está hecho algo): entonces se añade <strong>-en</strong>."),
-    rows(False, [(k, [nl, es]) for k, nl, es in RB], top=456, cols="1fr 330px", fs=32, fs_es=25),
+    rows(False, [(k, [nl, es]) for k, nl, es in RB], top=TOP + 196, cols="1fr 330px", fs=32, fs_es=25),
 ])))
 
 # 9/10 — exercise 2 (white pair)
@@ -128,19 +128,19 @@ ES2 = ["Ayer le compré a mi querido perro un collar de cuero bonito.",
        "El cine nuevo tiene una cafetería agradable donde también puedes comer.",
        "El gimnasio grande está cerca del centro comercial moderno.",
        "Montar en bici es un hobby divertido y patinar sobre hielo es una experiencia especial."]
-blank = '<span style="color:#025DC7;font-weight:700;letter-spacing:2px;">……</span>'
+blank = '<span style="color:#7C8DB5;font-weight:500;letter-spacing:2px;">……</span>'
 S.append(section(9, "Oefening 2", "Ejercicio: escribe el adjetivo en la forma correcta. Pausa el vídeo.", "\n".join([
     slot(True), LOGO, title("Oefening 2", "Vul de juiste vorm in · completa con la forma correcta del adjetivo", True, pill_kind="pause"),
     section_block(True, "OEFENING 2", "Vul in"),
     side_card(True, "🫵🏼 Nu jij!", "Pausa el vídeo y completa las cuatro frases: ¿con -e, sin -e o con -en?", top=470),
-    grid_cards(True, [(f"q{i + 1}", f'{num(i + 1)}' + q.format(*([blank] * q.count("{}"))).replace("(", '<span style="color:#025DC7;font-weight:500;">(').replace(")", ")</span>"), None)
+    grid_cards(True, [(f"q{i + 1}", f'{num(i + 1)}' + q.format(*([blank] * q.count("{}"))).replace("(", '<span style="color:#7C8DB5;font-weight:500;">(').replace(")", ")</span>"), None)
                       for i, q in enumerate(Q2)], 1, row_max=170, fs=32),
 ]), white=True))
 S.append(section(10, "Nakijken 2", "Corrección del ejercicio 2.", "\n".join([
     slot(True), LOGO, title("De juiste antwoorden", "las respuestas correctas · oefening 2", True, pill_kind="check"),
     section_block(True, "NAKIJKEN", "Oefening 2"),
     side_card(True, "👀 ¡OJO!", "<strong>een fijn café</strong> → het-woord + een: sin -e.<br><strong>het moderne winkelcentrum</strong> → con het, sí lleva -e.", top=470),
-    grid_cards(True, [(f"a{i + 1}", f'{num(i + 1)}' + q.replace("(", '<span style="color:#7C8DB5;font-weight:500;font-size:26px;">(').replace(")", ")</span>").format(*[a(w, True) for w in A2[i]]), ES2[i])
+    grid_cards(True, [(f"a{i + 1}", re.sub(r" ?\([^)]*\)", "", q).format(*[ans(w) for w in A2[i]]), ES2[i])
                       for i, q in enumerate(Q2)], 1, row_max=180, fs=32),
 ]), white=True))
 
