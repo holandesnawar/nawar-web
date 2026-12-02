@@ -62,6 +62,11 @@ def progress(white, part, name, top):
             f'<div style="margin-top:4px;font-size:30px;font-weight:700;color:{c2};">{name}</div></div>')
 
 
+# photos fill their box (cover); a few need another crop or must stay whole
+FIT = {"bot": "contain"}
+POS = {"hoofd": "50% 30%", "rug": "50% 40%", "hand": "50% 35%", "vinger": "50% 30%", "nek": "50% 40%"}
+
+
 def word_card(white, key, art, noun, plural, es, img, img_h):
     if white:
         box = "background:#fff;border:2px solid #CBD7F2;box-shadow:0 6px 20px rgba(2,93,199,0.10);"
@@ -73,9 +78,9 @@ def word_card(white, key, art, noun, plural, es, img, img_h):
     es = " · ".join(f'<span style="white-space:nowrap;">{part}</span>' for part in es.split(" · "))
     pl = (f'<div style="margin-top:4px;font-size:25px;font-weight:700;color:{c_pl};">{plural}</div>' if plural else "")
     return (f'<div data-hl="{key}" style="{box}border-radius:20px;overflow:hidden;display:flex;flex-direction:column;">'
-            f'<div style="height:{img_h}px;background:#fff;flex:none;"><img src="assets/m7l1_{img}.jpg" alt="{noun}" '
-            f'style="width:100%;height:100%;object-fit:contain;display:block;"></div>'
-            f'<div style="flex:1;{sep}padding:14px 20px 16px;display:flex;flex-direction:column;justify-content:center;">'
+            f'<div style="flex:1;min-height:0;background:#fff;"><img src="assets/m7l1_{img}.jpg" alt="{noun}" '
+            f'style="width:100%;height:100%;object-fit:{FIT.get(img, "cover")};object-position:{POS.get(img, "50% 50%")};display:block;"></div>'
+            f'<div style="flex:none;{sep}padding:14px 20px 16px;display:flex;flex-direction:column;justify-content:center;">'
             f'<div style="font-size:34px;font-weight:800;color:{c_nl};line-height:1.1;">'
             f'<span style="font-weight:600;color:{c_art};">{art}</span> {noun}</div>{pl}'
             f'<div style="margin-top:4px;font-size:24px;font-weight:600;color:{c_es};">{es}</div></div></div>')

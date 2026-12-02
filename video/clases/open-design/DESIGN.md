@@ -15,6 +15,16 @@
 - **Cierre**: no lleva hueco dibujado, pero esa zona también queda libre: el profe se despide en ella.
 - Las reglas de ejercicios de abajo (⏸ PAUZEER / NAKIJKEN, «Nu jij!») solo se aplican si el profe trae ejercicios.
 
+## Composición — lo que hace que una diapositiva se vea bien (modelo: M7 L1)
+Abre `Modulo 7 - Leccion 1 - Het lichaam en klachten.html` como referencia visual y copia su forma de componer.
+- **Llenar el lienzo.** El contenido ocupa de `top:262px` a `~1020px` (debajo del título). La rejilla o la lista estira sus filas para llenar ese alto (`display:grid; height:760px; grid-template-rows:repeat(N,1fr)`). Nunca más de ~80px vacíos abajo.
+- **Texto grande.** Neerlandés de las tarjetas 34–40px/800; español 24–28px/600; filas de tabla 30px. El título h1 68px, subtítulo 32px. Nada por debajo de 24px.
+- **Imágenes que llenan su hueco.** Fotos con `object-fit:cover` ocupando todo el alto que deja el texto de la tarjeta (la imagen es la parte flexible: `flex:1`). `contain` solo para esquemas, dibujos muy verticales o imágenes que no se pueden recortar.
+- **Tarjetas de vocabulario** = imagen arriba (sin márgenes, esquinas de la tarjeta) + debajo «artículo + palabra», plural y español.
+- **Columna izquierda** (debajo de la cámara): primero un bloque de sección o progreso (p. ej. «HET LICHAAM · 2/5»), luego como mucho una tarjeta de apoyo corta. Puede quedar aire; el contenido de la derecha no.
+- **Diapositivas blancas** (sí se usan, ritmo 3 azules / 2 blancas): fondo blanco radial, tarjetas `#fff` con borde `2px #CBD7F2` y sombra suave, texto `#120081`, español `#1B2A6B`, acentos `#025DC7`. Mismo tamaño y composición que las azules; solo cambian los colores.
+- **Portada completa**: incluye «Holandés Nawar» abajo en el panel blanco y la línea de descripción en `#9AD8FF` (§5.4).
+
 ## Requisitos técnicos (para que Claude pueda montar el vídeo)
 - Un solo archivo `.html`. Cada diapositiva es un `<section>` con un `<div>` de exactamente 1920×1080 dentro; todo con estilos en línea. Nada de JavaScript.
 - Imágenes con `<img>` normales (nada de `image-slot` ni fondos CSS para fotos), con ruta relativa `assets/…` o incrustadas.
