@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Edit plan of M5 L5 «Trappen van vergelijking» from the raw transcript (Scribe, word times from raw 0 s).
+   python3 -I lecciones/M5L5/plan.py ../../.raw/m5l5-bruto/scribe.json > lecciones/M5L5/plan.json
+Source = ../../.raw/m5l5-bruto/les5_sync.mp4: the whole raw, motion-interpolated to a real 30 fps (the camera delivered
+~8 unique frames/s), with the voice delayed by D s to match the lips (picture at raw t ↔ source t; voice at raw t ↔ source t + D).
+Rules (PLAYBOOK.md §2 + Rida): no full-camera shots; the card / row / objective being read is highlighted;
+long silences shortened (> 1.3 s → ~0.65 s), the «pausa el vídeo» silences kept at ~3.5 s.
+Removed: the wrong «logischter» explanation and «me equivoqué… voy a repetir» (330.6–381.1, he repeats it right after);
+«meest, sorry,» (veel, meer, meest slip); the answer «Foto's maken is net zo interessant als vogels spotten» + «Drie,»
+(not on the slide: the deck's answer 2 is «dit boek … interessanter»); the repeated «Uit eten gaan,».
+Back to slide 6 (its LET OP card: meest logisch) while he explains «meest» for long adjectives (381–426)."""
+import json, re, sys
+
+D = 0.36                    # voice delay (s) measured with tools/bilabial_sync.py — see PLAYBOOK §2b
+T0 = -D                     # raw AUDIO time at the source's t = 0
+START, END = 0.40, 841.20
+LEAD = 0.3
+
+
+def load(path):
+    w = [x for x in json.load(open(path))["words"] if x.get("type") == "word"]
+    for x in w:
+        x["n"] = re.sub(r"[^\wäëïöüéáíóúñ'-]", "", x["text"].lower())
+    return [x for x in w if START <= x["start"] <= END]
+
+
+def first(W, tok, t0, t1):
+    for x in W:
+        if t0 <= x["start"] < t1 and x["n"] == tok:
+            return x["start"]
+    sys.exit(f"not found: {tok} in {t0}-{t1}")
+
+
+def main():
+    W = load(sys.argv[1])
+    # ---- cuts (raw time) ----
+    cuts = [(331.05, 380.80),     # «logischter … no, me he equivocado … voy a repetir ese último párrafo»
+            (580.05, 584.20),     # «veel, meest, sorry,» → «… máximo, veel, meer en meest»
+            (705.85, 720.85),     # «Foto's maken is net zo interessant als vogels spotten. Hacer fotos… Drie,»
+            (773.75, 775.15)]     # first «Uit eten gaan,»
+    pauses = {455.05, 680.21}     # «… en cuanto hayas terminado» / «Mucha suerte.»: the student's time
+    for a, b in zip(W, W[1:]):
+        g = b["start"] - a["end"]
+        if any(abs(a["end"] - p) < 0.3 for p in pauses):
+            if g > 3.8:
+                cuts.append((a["end"] + 0.4, b["start"] - 3.1))
+        elif g > 1.3:
+            cuts.append((a["end"] + 0.35, b["start"] - 0.30))
+    cuts = sorted(c for c in cuts if c[1] - c[0] > 0.05)
+    merged = []
+    for a, b in cuts:
+        if merged and a <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    keep, t = [], START
+    for a, b in merged:
+        if a > t:
+            keep.append([t, a])
+        t = max(t, b)
+    keep.append([t, END])
+
+    # ---- slides (raw time of the change) ----
+    S = {
+        2: 14.25,                                    # after «Hoy hablamos de las comparaciones»
+        3: 35.70,                                    # «En primer lugar, te quiero enseñar esta imagen»
+        4: 102.20,                                   # «Bueno, si miramos las diferentes escalas»
+        5: 137.20,                                   # «Sin embargo, si voy a comparar»
+        6: 229.10,                                   # «Segundo nivel de la comparación»
+        7: 284.70,                                   # «Finalmente, el tercer nivel»
+        "6b": 380.80,                                # «Cuando la pronunciación resulta complicada … meest»
+        8: 428.40,                                   # «Bueno, vamos a practicar»
+        9: 459.30,                                   # «Oké, hier hebben we de antwoorden»
+        10: 557.10,                                  # «También existen … irregulares»
+        11: 664.50,                                  # «Para finalizar esta lección, te propongo …»
+        12: 684.75,                                  # «Y aquí te muestro las respuestas»
+        13: 791.20,                                  # «Bueno, en esta lección hemos podido ver»
+        14: 837.25,                                  # «y nos vemos en una próxima lección. Doei.»
+    }
+    HL = {
+        2: [(14.6 - LEAD, "obj1"), (23.46 - LEAD, "obj2"), (28.50 - LEAD, "obj3")],
+        3: [(first(W, "de", 50, 51) - LEAD, "ej1"), (53.0, None),   # «net zo groot als»: no card for it
+            (69.34 - LEAD, "ej2"), (87.10 - LEAD, "ej3")],
+        4: [(124.46 - LEAD, "mooi"), (128.38 - LEAD, "groot"), (132.44 - LEAD, "leuk")],
+        5: [(147.92 - LEAD, "ej1"), (157.10 - LEAD, "ej2"), (167.12 - LEAD, "ej3"), (179.50 - LEAD, "regel")],
+        6: [(240.56 - LEAD, "regel"), (253.98 - LEAD, "ej1"), (259.74 - LEAD, "ej2"), (267.78 - LEAD, "ej3"),
+            (276.18 - LEAD, "regel")],
+        7: [(295.22 - LEAD, "regel"), (317.56 - LEAD, "ej1"), (322.54 - LEAD, "ej2"), (327.82 - LEAD, "ej3")],
+        9: [(465.69 - LEAD, "fijn"), (476.69 - LEAD, "nieuw"), (482.87 - LEAD, "groot"), (490.53 - LEAD, "interessant"),
+            (502.73 - LEAD, "sportief"), (514.17 - LEAD, "gezellig"), (523.87 - LEAD, "prettig"), (532.67 - LEAD, "ontspannend")],
+        10: [(571.63 - LEAD, "goed"), (575.91 - LEAD, "veel"), (587.39 - LEAD, "weinig"), (595.63 - LEAD, "graag")],
+        12: [(first(W, "voetballen", 690, 692) - LEAD, "a1"), (first(W, "dit", 720, 722) - LEAD, "a2"),
+             (733.53 - LEAD, "a3"), (744.23 - LEAD, "a4"), (754.49 - LEAD, "a6"), (762.03 - LEAD, "a7"),
+             (first(W, "uit", 775, 776) - LEAD, "a8")],
+        13: [(799.45 - LEAD, "obj1"), (818.67 - LEAD, "obj2"), (829.83 - LEAD, "obj3")],
+    }
+    shots = [{"t": START, "img": "slide-01.png", "layout": "cover"}]
+    for k, t in S.items():
+        n = int(str(k).rstrip("b"))
+        shots.append({"t": t, "img": f"slide-{n:02d}.png", "layout": "slot"})
+        for th, key in HL.get(k, []):
+            shots.append({"t": max(th, t + 0.05), "img": f"slide-{n:02d}--{key}.png" if key else f"slide-{n:02d}.png", "layout": "slot"})
+    for s in shots:                                   # never switch inside a word
+        for x in W:
+            if x["start"] < s["t"] < x["end"]:
+                s["t"] = x["end"] + 0.02
+    shots.sort(key=lambda s: s["t"])
+    for s in shots:
+        s["t"] = round(s["t"] - T0, 3)
+    plan = {"raw": "../../.raw/m5l5-bruto/les5_sync.mp4", "slides": "../../.raw/render-m5l5",
+            "out": "../../.raw/out/Modulo 5 - Leccion 5.mp4",
+            "keep": [[round(a - T0, 3), round(b - T0, 3)] for a, b in keep], "shots": shots, "lufs": -19, "true_peak": -1}
+    json.dump(plan, sys.stdout, indent=1)
+    kept = sum(b - a for a, b in keep)
+    print(f"{len(keep)} pieces, {kept:.1f} s kept of {END - START:.1f} s, {len(shots)} shots", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
