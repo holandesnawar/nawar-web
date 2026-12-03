@@ -9,7 +9,8 @@ Removed (checked by an independent review of the transcript): the wrong «logisc
 «meest, sorry,» (veel, meer, meest slip); the answer «Foto's maken is net zo interessant als vogels spotten» + «Drie,»
 (not on the slide: the deck's answer 2 is «dit boek … interessanter»); the repeated «Uit eten gaan,».
 Back to slide 6 (its LET OP card: meest logisch) while he explains «meest» for long adjectives (381–426)."""
-import json, re, sys
+import json, os, re, subprocess, sys
+import numpy as np
 
 D = 0.42                    # voice delay (s): bilabial_sync +0.217 on the raw (M5 L4: +0.19 → 0.36); err on the late side
 T0 = -D                     # raw AUDIO time at the source's t = 0
@@ -24,6 +25,18 @@ def load(path):
     return [x for x in w if START <= x["start"] <= END]
 
 
+def energy(raw):
+    """dB of the raw voice in 20 ms windows (Scribe word ends can be ~0.3–0.8 s early: snap cuts to real silence)"""
+    cache = os.path.join(os.path.dirname(raw), "a16.raw")
+    if not os.path.exists(cache):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", cache], check=True)
+    a = np.fromfile(cache, np.int16).astype(np.float64)
+    return lambda t: 20 * np.log10(np.sqrt(np.mean(a[max(0, int(t * 16000) - 160):int(t * 16000) + 160] ** 2)) + 1)
+
+
+QUIET = 42
+
+
 def first(W, tok, t0, t1):
     for x in W:
         if t0 <= x["start"] < t1 and x["n"] == tok:
@@ -34,28 +47,35 @@ def first(W, tok, t0, t1):
 def main():
     W = load(sys.argv[1])
     # ---- cuts (raw time) ----
-    cuts = [(14.45, 15.10),       # «y, y bueno» stutter
-            (288.55, 290.10),     # «sería, eh, la-- el superlativo»
+    cuts = [(14.45, 15.26),       # «y, y» stutter (energy: both «y» end at 15.26)
+            (288.65, 290.27),     # «sería, eh, la-- el superlativo» (voiced through; the dip is at 290.27)
             (331.05, 380.80),     # «logischter … no, me he equivocado … voy a repetir ese último párrafo»
-            (391.65, 396.35),     # «algunas, eh, pala-- eh, adjetivos, eh,»
-            (432.22, 435.65),     # «een tabel, we hebben hier een tabel met drie koloms» (koloms → kolommen: wrong Dutch)
+            (391.40, 396.45),     # «algunas, eh, pala-- eh, adjetivos, eh,»
+            (432.33, 435.70),     # «een tabel, we hebben hier een tabel met drie koloms» (koloms → kolommen: wrong Dutch)
             (536.95, 542.40),     # «también meer ontspannen, más relajado» (another adjective; not on the slide)
             (546.05, 548.50),     # first of «meest ontspannen, meest ontspannen»
             (580.05, 584.17),     # «veel, meest, sorry,» → «… máximo, veel, meer en meest»
-            (609.10, 611.70),     # «Esto-- esta ta-- esta,»
-            (630.90, 632.47),     # «me agradaría, me,»
+            (609.10, 611.82),     # «Esto-- esta ta-- esta,»
+            (630.90, 632.40),     # «me agradaría, me,»
             (705.85, 720.90),     # «Foto's maken is net zo interessant als vogels spotten. Hacer fotos… Drie,» (not on the slide)
             (773.50, 775.08),     # first «Uit eten gaan,»
-            (796.55, 797.25),     # «Como, como último ejemplo»
+            (796.58, 797.44),     # «Como, como último ejemplo» (energy: the first «Como» runs to 797.40)
             (798.95, 800.17)]     # «het boek, het boek is interessant»
     pauses = {455.05, 680.21}     # «… en cuanto hayas terminado» / «Mucha suerte.»: the student's time
+    db = energy(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "les5.mp4"))
     for a, b in zip(W, W[1:]):
         g = b["start"] - a["end"]
         if any(abs(a["end"] - p) < 0.3 for p in pauses):
             if g > 3.8:
                 cuts.append((a["end"] + 0.4, b["start"] - 3.1))
         elif g > 1.3:
-            cuts.append((a["end"] + 0.35, b["start"] - 0.30))
+            s0, e0 = a["end"] + 0.35, b["start"] - 0.30
+            while db(s0) > QUIET and s0 < e0:          # the word really ends later
+                s0 += 0.01
+            while db(e0) > QUIET and e0 > s0:          # the next word really starts earlier
+                e0 -= 0.01
+            if e0 - s0 > 0.3:
+                cuts.append((s0 + 0.15, e0 - 0.05))
     cuts = sorted(c for c in cuts if c[1] - c[0] > 0.05)
     merged = []
     for a, b in cuts:
@@ -69,6 +89,9 @@ def main():
             keep.append([t, a])
         t = max(t, b)
     keep.append([t, END])
+    for (x0, x1), (y0, y1) in zip(keep, keep[1:]):   # report joins that still land on speech
+        if db(x1) > 50 or db(y0) > 50:
+            print(f"  loud join: piece ends {x1:.2f} ({db(x1):.0f} dB), next starts {y0:.2f} ({db(y0):.0f} dB)", file=sys.stderr)
 
     # ---- slides (raw time of the change) ----
     S = {
