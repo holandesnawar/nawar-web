@@ -10,7 +10,8 @@ create the video → upload the file with one PUT (streamed from disk) → wait 
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://video.bunnycdn.com"
-STATUS = {0: "created", 1: "uploaded", 2: "processing", 3: "transcoding", 4: "finished", 5: "error", 6: "upload failed"}
+STATUS = {0: "created", 1: "uploaded", 2: "processing", 3: "transcoding", 4: "finished", 5: "error", 6: "upload failed",
+          7: "jit segmenting", 8: "jit playlists created"}
 
 
 def arg(name, default=None):
@@ -98,11 +99,11 @@ def main():
             v = call("GET", f"{L}/videos/{guid}")
             st = v.get("status")
             print(f"  Bunny: {STATUS.get(st, st)} {v.get('encodeProgress', 0)}%", file=sys.stderr)
-            if st in (4, 5, 6):
+            if st in (4, 5, 6) or (st in (7, 8) and v.get("encodeProgress", 0) >= 100):
                 break
             time.sleep(10)
         if st in (5, 6):
-            sys.exit(f"Bunny no pudo procesar el vídeo (estado {STATUS[st]})")
+            sys.exit(f"Bunny no pudo procesar el vídeo (estado {STATUS[st]}): {v.get('transcodingMessages')}")
     print(json.dumps({"guid": guid, "title": title, "collection": coll_name, "status": STATUS.get(st, st),
                       "embed": f"https://iframe.mediadelivery.net/embed/{lib}/{guid}"}, ensure_ascii=False))
 
