@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Upload a finished lesson to Bunny Stream (no download / re-upload by hand).
-  python3 tools/bunny_upload.py VIDEO.mp4 --library ID [--title "Modulo 5 - Leccion 4"] [--collection "Modulo 5"]
+  python3 tools/bunny_upload.py VIDEO.mp4 --library ID [--title "Modulo 5 - Leccion 4"] [--collection "Modulo 5" | --collection-id GUID]
                                 [--replace] [--no-wait]
 The API key is NOT read here: the session's proxy adds the `AccessKey` header to every request to video.bunny.net
 (environment → Network secrets). The library ID can also come from $BUNNY_LIBRARY_ID.
@@ -64,8 +64,10 @@ def main():
     coll_name = arg("--collection")
     L = f"/library/{urllib.parse.quote(lib)}"
 
-    coll = None
-    if coll_name:
+    coll = arg("--collection-id")
+    if coll:
+        coll_name = call("GET", f"{L}/collections/{coll}?includeThumbnails=false").get("name", coll)
+    elif coll_name:
         found = call("GET", f"{L}/collections?" + urllib.parse.urlencode({"page": 1, "itemsPerPage": 100, "search": coll_name}))
         coll = next((c["guid"] for c in found.get("items", []) if c.get("name") == coll_name), None)
         if not coll:
