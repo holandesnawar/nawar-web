@@ -11,7 +11,7 @@ Removed (checked by an independent review of the transcript): the wrong «logisc
 Back to slide 6 (its LET OP card: meest logisch) while he explains «meest» for long adjectives (381–426)."""
 import json, re, sys
 
-D = 0.36                    # voice delay (s) measured with tools/bilabial_sync.py — see PLAYBOOK §2b
+D = 0.42                    # voice delay (s): bilabial_sync +0.217 on the raw (M5 L4: +0.19 → 0.36); err on the late side
 T0 = -D                     # raw AUDIO time at the source's t = 0
 START, END = 0.40, 841.20
 LEAD = 0.3
