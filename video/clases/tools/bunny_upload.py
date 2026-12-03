@@ -9,7 +9,7 @@ create the video → upload the file with one PUT (streamed from disk) → wait 
 (status 4) → print the embed URL as JSON."""
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
-API = "https://video.bunny.net"
+API = "https://video.bunnycdn.com"
 STATUS = {0: "created", 1: "uploaded", 2: "processing", 3: "transcoding", 4: "finished", 5: "error", 6: "upload failed"}
 
 
