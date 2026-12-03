@@ -78,3 +78,10 @@ Algunas cámaras graban a ~8–12 imágenes reales por segundo y repiten fotogra
 - Secciones en el audio: ~41 s cabeza, ~175 s torso, ~229 s brazo, ~300 s pierna, ~385 s dentro del cuerpo, ~470 s klachten, ~652 s resumen y despedida. El bruto está limpio; quedará en ~10 min.
 - Decidido con Rida (dic 2026): **−19 LUFS**, **sin planos de cámara completa**, y **resaltado** de la tarjeta / fila / objetivo que el profe está leyendo (la activa con anillo y algo más grande, las demás atenuadas).
 - Archivos: `lecciones/M7L1/build.py` (deck), `plan.py` → `plan.json` (montaje), render con `tools/render_deck.mjs … --highlights` y `tools/lesson_video.py lecciones/M7L1/plan.json`.
+
+## 8. Subir a Bunny Stream (dic 2026)
+- Biblioteca **675650**; colección «Modulo 5» = `46b0bbd2-c8e9-47a1-badd-235d7cfb6ac5` (una colección por módulo).
+- La clave es la **API Key de la biblioteca** (Stream → biblioteca → API), guardada en el entorno como *Network secret*: host `video.bunnycdn.com`, encabezado `AccessKey`, **sin prefijo**. El proxy la añade; el script manda `AccessKey: proxy`.
+- `python3 tools/bunny_upload.py "VIDEO.mp4" --library 675650 --collection-id GUID --title "Modulo 5 - Leccion 4"` → crea el vídeo, lo sube, espera a que Bunny lo codifique y da la URL de inserción. Si ya existe el título, para (`--replace` lo sustituye).
+- Comprobar la clave: `curl -s -H "AccessKey: proxy" "https://video.bunnycdn.com/library/675650/collections?page=1&itemsPerPage=1&orderBy=date"` → 200. Un 401 = clave equivocada, con «Bearer» o aún no cargada (un secreto nuevo puede necesitar sesión nueva).
+- Pendiente: M5 L4 (`.raw/out/Modulo 5 - Leccion 4.mp4`, versión aprobada sin cámara completa) aún no se ha subido: la clave daba 401 en la sesión del 3 dic. En una sesión nueva hay que regenerarlo (§2b: interpolar el bruto + `lecciones/M5L4/plan.py` → `tools/lesson_video.py`) y subirlo.
