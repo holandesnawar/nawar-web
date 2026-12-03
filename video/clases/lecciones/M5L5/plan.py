@@ -5,7 +5,7 @@ Source = ../../.raw/m5l5-bruto/les5_sync.mp4: the whole raw, motion-interpolated
 ~8 unique frames/s), with the voice delayed by D s to match the lips (picture at raw t ↔ source t; voice at raw t ↔ source t + D).
 Rules (PLAYBOOK.md §2 + Rida): no full-camera shots; the card / row / objective being read is highlighted;
 long silences shortened (> 1.3 s → ~0.65 s), the «pausa el vídeo» silences kept at ~3.5 s.
-Removed: the wrong «logischter» explanation and «me equivoqué… voy a repetir» (330.6–381.1, he repeats it right after);
+Removed (checked by an independent review of the transcript): the wrong «logischter» explanation and «me equivoqué… voy a repetir» (330.6–381.1, he repeats it right after);
 «meest, sorry,» (veel, meer, meest slip); the answer «Foto's maken is net zo interessant als vogels spotten» + «Drie,»
 (not on the slide: the deck's answer 2 is «dit boek … interessanter»); the repeated «Uit eten gaan,».
 Back to slide 6 (its LET OP card: meest logisch) while he explains «meest» for long adjectives (381–426)."""
@@ -34,10 +34,20 @@ def first(W, tok, t0, t1):
 def main():
     W = load(sys.argv[1])
     # ---- cuts (raw time) ----
-    cuts = [(331.05, 380.80),     # «logischter … no, me he equivocado … voy a repetir ese último párrafo»
-            (580.05, 584.20),     # «veel, meest, sorry,» → «… máximo, veel, meer en meest»
-            (705.85, 720.85),     # «Foto's maken is net zo interessant als vogels spotten. Hacer fotos… Drie,»
-            (773.75, 775.15)]     # first «Uit eten gaan,»
+    cuts = [(14.45, 15.10),       # «y, y bueno» stutter
+            (288.55, 290.10),     # «sería, eh, la-- el superlativo»
+            (331.05, 380.80),     # «logischter … no, me he equivocado … voy a repetir ese último párrafo»
+            (391.65, 396.35),     # «algunas, eh, pala-- eh, adjetivos, eh,»
+            (432.22, 435.65),     # «een tabel, we hebben hier een tabel met drie koloms» (koloms → kolommen: wrong Dutch)
+            (536.95, 542.40),     # «también meer ontspannen, más relajado» (another adjective; not on the slide)
+            (546.05, 548.50),     # first of «meest ontspannen, meest ontspannen»
+            (580.05, 584.17),     # «veel, meest, sorry,» → «… máximo, veel, meer en meest»
+            (609.10, 611.70),     # «Esto-- esta ta-- esta,»
+            (630.90, 632.47),     # «me agradaría, me,»
+            (705.85, 720.90),     # «Foto's maken is net zo interessant als vogels spotten. Hacer fotos… Drie,» (not on the slide)
+            (773.50, 775.08),     # first «Uit eten gaan,»
+            (796.55, 797.25),     # «Como, como último ejemplo»
+            (798.95, 800.17)]     # «het boek, het boek is interessant»
     pauses = {455.05, 680.21}     # «… en cuanto hayas terminado» / «Mucha suerte.»: the student's time
     for a, b in zip(W, W[1:]):
         g = b["start"] - a["end"]
@@ -65,7 +75,7 @@ def main():
         2: 14.25,                                    # after «Hoy hablamos de las comparaciones»
         3: 35.70,                                    # «En primer lugar, te quiero enseñar esta imagen»
         4: 102.20,                                   # «Bueno, si miramos las diferentes escalas»
-        5: 137.20,                                   # «Sin embargo, si voy a comparar»
+        5: 136.85,                                   # «Sin embargo, si voy a comparar»
         6: 229.10,                                   # «Segundo nivel de la comparación»
         7: 284.70,                                   # «Finalmente, el tercer nivel»
         "6b": 380.80,                                # «Cuando la pronunciación resulta complicada … meest»
@@ -79,26 +89,33 @@ def main():
     }
     HL = {
         2: [(14.6 - LEAD, "obj1"), (23.46 - LEAD, "obj2"), (28.50 - LEAD, "obj3")],
-        3: [(first(W, "de", 50, 51) - LEAD, "ej1"), (53.0, None),   # «net zo groot als»: no card for it
+        3: [(first(W, "podríamos", 46, 47) - LEAD, "ej1"), (53.0, None),   # «net zo groot als»: no card for it
             (69.34 - LEAD, "ej2"), (87.10 - LEAD, "ej3")],
         4: [(124.46 - LEAD, "mooi"), (128.38 - LEAD, "groot"), (132.44 - LEAD, "leuk")],
         5: [(147.92 - LEAD, "ej1"), (157.10 - LEAD, "ej2"), (167.12 - LEAD, "ej3"), (179.50 - LEAD, "regel")],
         6: [(240.56 - LEAD, "regel"), (253.98 - LEAD, "ej1"), (259.74 - LEAD, "ej2"), (267.78 - LEAD, "ej3"),
             (276.18 - LEAD, "regel")],
         7: [(295.22 - LEAD, "regel"), (317.56 - LEAD, "ej1"), (322.54 - LEAD, "ej2"), (327.82 - LEAD, "ej3")],
-        9: [(465.69 - LEAD, "fijn"), (476.69 - LEAD, "nieuw"), (482.87 - LEAD, "groot"), (490.53 - LEAD, "interessant"),
+        9: [(465.69 - LEAD, "fijn"), (473.59 - LEAD, "nieuw"), (482.87 - LEAD, "groot"), (490.53 - LEAD, "interessant"),
             (502.73 - LEAD, "sportief"), (514.17 - LEAD, "gezellig"), (523.87 - LEAD, "prettig"), (532.67 - LEAD, "ontspannend")],
         10: [(571.63 - LEAD, "goed"), (575.91 - LEAD, "veel"), (587.39 - LEAD, "weinig"), (595.63 - LEAD, "graag")],
-        12: [(first(W, "voetballen", 690, 692) - LEAD, "a1"), (first(W, "dit", 720, 722) - LEAD, "a2"),
+        12: [(first(W, "voetballen", 690, 692) - LEAD, "a1"), (705.75, "a2"),
              (733.53 - LEAD, "a3"), (744.23 - LEAD, "a4"), (754.49 - LEAD, "a6"), (762.03 - LEAD, "a7"),
-             (first(W, "uit", 775, 776) - LEAD, "a8")],
-        13: [(799.45 - LEAD, "obj1"), (818.67 - LEAD, "obj2"), (829.83 - LEAD, "obj3")],
+             (771.65, "a8")],
+        "6b": [(380.85, "letop")],
+        13: [(793.60, "obj1"), (818.67 - LEAD, "obj2"), (829.83 - LEAD, "obj3")],
     }
     shots = [{"t": START, "img": "slide-01.png", "layout": "cover"}]
     for k, t in S.items():
         n = int(str(k).rstrip("b"))
-        shots.append({"t": t, "img": f"slide-{n:02d}.png", "layout": "slot"})
-        for th, key in HL.get(k, []):
+        hl = HL.get(k, [])
+        if hl and hl[0][0] - t < 0.1:               # the first highlight comes with the slide: no 1–2 frame flash of the plain slide
+            th, key = hl[0]
+            shots.append({"t": t, "img": f"slide-{n:02d}--{key}.png", "layout": "slot"})
+            hl = hl[1:]
+        else:
+            shots.append({"t": t, "img": f"slide-{n:02d}.png", "layout": "slot"})
+        for th, key in hl:
             shots.append({"t": max(th, t + 0.05), "img": f"slide-{n:02d}--{key}.png" if key else f"slide-{n:02d}.png", "layout": "slot"})
     for s in shots:                                   # never switch inside a word
         for x in W:
