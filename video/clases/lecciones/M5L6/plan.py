@@ -13,7 +13,7 @@ highlighted; back to slide 7 for the next word."""
 import json, os, re, subprocess, sys
 import numpy as np
 
-D = 0.42                    # voice delay (s); set from tools/bilabial_sync.py (see PLAYBOOK §2b) before rendering
+D = 0.36                    # voice delay (s): bilabial_sync +0.177 on the raw; 0.36 → −0.10 (in-sync reference −0.11)
 T0 = -D                     # raw AUDIO time at the source's t = 0
 START, END = 0.35, 477.45
 LEAD = 0.3
