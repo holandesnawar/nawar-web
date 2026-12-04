@@ -112,8 +112,10 @@ def main():
     }
     HL = {
         2: [(14.6 - LEAD, "obj1"), (23.46 - LEAD, "obj2"), (28.50 - LEAD, "obj3")],
-        3: [(first(W, "podríamos", 46, 47) - LEAD, "ej1"), (53.0, None),   # «net zo groot als»: no card for it
-            (69.34 - LEAD, "ej2"), (87.10 - LEAD, "ej3")],
+        3: [(first(W, "podríamos", 46, 47) - LEAD, "ej1"),      # «la manzana es verde … De appel is groen»
+            (53.26 - LEAD, "ej2"),                                  # «net zo groot als de rode appel»
+            (69.34 - LEAD, "ej3"),                                  # «más redonda … ronder dan» (card: groter dan)
+            (87.10 - LEAD, "ej4")],                                 # «la más bonita … het mooist» (card: het grootst)
         4: [(124.46 - LEAD, "mooi"), (128.38 - LEAD, "groot"), (132.44 - LEAD, "leuk")],
         5: [(147.92 - LEAD, "ej1"), (157.10 - LEAD, "ej2"), (167.12 - LEAD, "ej3"), (179.50 - LEAD, "regel")],
         6: [(240.56 - LEAD, "regel"), (253.98 - LEAD, "ej1"), (259.74 - LEAD, "ej2"), (267.78 - LEAD, "ej3"),
