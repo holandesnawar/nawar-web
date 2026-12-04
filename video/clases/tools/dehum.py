@@ -19,7 +19,7 @@ def main():
     s = float(sys.argv[sys.argv.index("--strength") + 1]) if "--strength" in sys.argv else 12
     chain = f"pan=mono|c0=0.5*c0+0.5*c1,anlmdn=s={s}:p=0.002:r=0.006"
     before = float(lufs(src)["input_i"])
-    after = float(lufs(src, chain)["input_i"])
+    after = float(lufs(src, chain + ",pan=stereo|c0=c0|c1=c0")["input_i"])   # measured as stereo, like the input
     gain = before - after
     af = f"{chain},volume={gain:.2f}dB,alimiter=limit=0.89:level=disabled,pan=stereo|c0=c0|c1=c0,aresample=48000"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy",
