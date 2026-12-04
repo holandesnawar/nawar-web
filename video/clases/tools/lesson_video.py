@@ -75,6 +75,8 @@ def main():
         t1 = out_time(keep, plan["shots"][i + 1]["t"]) if i + 1 < len(plan["shots"]) else total
         if t1 - t0 > 1e-3:
             shots.append([t0, t1, s["img"], s.get("layout", "slot")])
+    if shots and shots[0][0] < 1.0 / FPS + 1e-6:      # the first kept piece starts up to a frame before the first shot (frame-grid rounding)
+        shots[0][0] = 0.0
     if not shots or shots[0][0] > 1e-3:
         sys.exit("the first shot must start at the beginning of the first kept piece")
     for s in shots:
