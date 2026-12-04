@@ -45,6 +45,8 @@ def main():
             picked.append(s)
         if len(picked) == n:
             break
+    if not picked:                                    # no face found: a frame 1 s in
+        picked = [(0.0, 1.0)]
     base, ext = os.path.splitext(out)
     for i, (s, t) in enumerate(picked):
         path = out if i == 0 else f"{base}-{i + 1}{ext}"
