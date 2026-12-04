@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Upload a finished lesson to Bunny Stream (no download / re-upload by hand).
   python3 tools/bunny_upload.py VIDEO.mp4 --library ID [--title "Modulo 5 - Leccion 4"] [--collection "Modulo 5" | --collection-id GUID]
-                                [--replace] [--no-wait]
+                                [--replace] [--no-wait] [--thumbnail auto|IMG.jpg]
+  python3 tools/bunny_upload.py --set-thumbnail IMG.jpg --library ID --video GUID
 The API key is NOT read here: the session's proxy adds the `AccessKey` header to every request to video.bunny.net
 (environment → Network secrets). The library ID can also come from $BUNNY_LIBRARY_ID.
 Steps: find/create the collection → if a video with the same title exists, stop (or delete it with --replace) →
 create the video → upload the file with one PUT (streamed from disk) → wait until Bunny has encoded it
-(status 4) → print the embed URL as JSON."""
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+(status 4) → set the thumbnail (auto: the cover frame where the teacher smiles, tools/cover_thumbnail.py)
+→ print the embed URL as JSON."""
+import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://video.bunnycdn.com"
 STATUS = {0: "created", 1: "uploaded", 2: "processing", 3: "transcoding", 4: "finished", 5: "error", 6: "upload failed",
@@ -55,9 +57,20 @@ class FileBody:
             yield b
 
 
+def set_thumbnail(lib, guid, img):
+    with open(img, "rb") as f:
+        res = call("POST", f"/library/{urllib.parse.quote(lib)}/videos/{guid}/thumbnail", data=f.read(),
+                   headers={"Content-Type": "image/jpeg"})
+    if res and res.get("success") is False:
+        sys.exit(f"la miniatura falló: {res}")
+    print(f"miniatura puesta: {img}", file=sys.stderr)
+
+
 def main():
-    video = sys.argv[1]
     lib = arg("--library", os.environ.get("BUNNY_LIBRARY_ID"))
+    if "--set-thumbnail" in sys.argv:
+        return set_thumbnail(lib, arg("--video"), arg("--set-thumbnail"))
+    video = sys.argv[1]
     if not lib:
         sys.exit("falta --library ID (o BUNNY_LIBRARY_ID)")
     title = arg("--title", os.path.splitext(os.path.basename(video))[0])
@@ -106,6 +119,12 @@ def main():
             time.sleep(10)
         if st in (5, 6):
             sys.exit(f"Bunny no pudo procesar el vídeo (estado {STATUS[st]}): {v.get('transcodingMessages')}")
+    thumb = arg("--thumbnail")
+    if thumb == "auto":
+        thumb = os.path.splitext(video)[0] + " (miniatura).jpg"
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "cover_thumbnail.py"), video, thumb], check=True)
+    if thumb:
+        set_thumbnail(lib, guid, thumb)
     print(json.dumps({"guid": guid, "title": title, "collection": coll_name, "status": STATUS.get(st, st),
                       "embed": f"https://iframe.mediadelivery.net/embed/{lib}/{guid}"}, ensure_ascii=False))
 
