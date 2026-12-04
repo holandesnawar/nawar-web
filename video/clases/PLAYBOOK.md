@@ -84,6 +84,6 @@ Algunas cámaras graban a ~8–12 imágenes reales por segundo y repiten fotogra
 - La clave es la **API Key de la biblioteca** (Stream → biblioteca → API), guardada en el entorno como *Network secret*: host `video.bunnycdn.com`, encabezado `AccessKey`, **sin prefijo**. El proxy la añade; el script manda `AccessKey: proxy`.
 - `python3 tools/bunny_upload.py "VIDEO.mp4" --library 675650 --collection-id GUID --title "Modulo 5 - Leccion 4"` → crea el vídeo, lo sube, espera a que Bunny lo codifique y da la URL de inserción. Si ya existe el título, para (`--replace` lo sustituye).
 - Comprobar la clave: `curl -s -H "AccessKey: proxy" "https://video.bunnycdn.com/library/675650/collections?page=1&itemsPerPage=1&orderBy=date"` → 200. Un 401 = clave equivocada, con «Bearer» o aún no cargada (un secreto nuevo puede necesitar sesión nueva).
-- Subidos: **M5 L4** → `0ccbd7fa-15aa-4fea-ba6a-7c3067a771d3` (https://iframe.mediadelivery.net/embed/675650/0ccbd7fa-15aa-4fea-ba6a-7c3067a771d3).
+- Subidos: **M5 L4** → `f688a6e8-490e-4377-a3fa-8066b991a426` (https://iframe.mediadelivery.net/embed/675650/f688a6e8-490e-4377-a3fa-8066b991a426; sustituye al 0ccbd7fa del 3 dic).
   **M5 L5** → `9604e1b4-9c36-48af-881c-1fea4cfd747d` (https://iframe.mediadelivery.net/embed/675650/9604e1b4-9c36-48af-881c-1fea4cfd747d). Para rehacer y subir una lección en un contenedor nuevo, ver `lecciones/M5L4/rebuild_and_upload.sh`.
 - Ojo: un *Network secret* nuevo solo lo carga una sesión nueva; la que estaba abierta seguía dando 401.
