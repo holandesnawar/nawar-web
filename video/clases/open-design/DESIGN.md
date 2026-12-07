@@ -30,6 +30,7 @@ Referencias visuales: `Modulo 7 - Leccion 1 - Het lichaam en klachten.html` (voc
 ## Marca — lo que no se negocia (de las lecciones aprobadas M4 L3 y M6 L3, dic 2026)
 - **Portada idéntica a las aprobadas**: panel blanco 0–632 + línea `#9AD8FF` 4px; a la derecha, centrado en vertical: módulo en cursiva 34px/400; título en minúsculas normales (no mayúsculas) 104px/800 con sombra suave de texto; «Lección N → tema» 56px/700; 👨🏻‍💻 grande + «SILENCIA EL MÓVIL, CIERRA PESTAÑAS / Y TOMA APUNTES» 34px/600. **Sin círculo decorativo, sin descripción, sin «Holandés Nawar».**
 - **Emojis de Apple** (imágenes, no la fuente del sistema), con **un espacio después**. Dan vida: uno al principio de cada fila de ejemplos o vocabulario, en los títulos de ejercicio (✍️), en las etiquetas de las tarjetas laterales.
+  También en los micro-títulos de las tarjetas (✅ NORMAAL, 👂 KORTE KLINKER…): el emoji va como imagen o en su propio `<span style="margin-right:10px">`, nunca escrito como carácter pegado al texto en mayúsculas (en el navegador se monta encima de la primera letra).
 - **Tarjetas planas**: sin sombras exteriores. En azul, degradado `#203FAF→#202DA6` + borde 1.5px `rgba(154,216,255,0.6)`; en blanco, `#fff` + borde 2px `#CBD7F2`. Las diapositivas blancas son **blanco puro** `#FFFFFF`.
 - **Títulos** 80px/800 (68/60 si son largos, siempre en una línea) con sombra de texto suave solo en azul.
 - **Números**: «1 ·» en negrita del color de acento. **Nunca un círculo o fondo detrás de una cifra.**
