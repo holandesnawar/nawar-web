@@ -33,7 +33,7 @@ from «Muy bien» on, each row highlighted while he reads it."""
 import json, os, re, subprocess, sys
 import numpy as np
 
-D = 0.40                    # voice delay (s): PLACEHOLDER, to be measured with tools/bilabial_sync.py on the raw
+D = 0.36                    # voice delay (s): bilabial_sync on les3_30fps +0.18 / +0.165 (in sync ≈ −0.11), like M5 L4–L6
 T0 = -D                     # raw AUDIO time at the source's t = 0
 START, END = 0.40, 731.95   # voice from 0.65 («Hallo»); «Doei» ends at 731.69 (energy)
 LEAD = 0.3
