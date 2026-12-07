@@ -84,8 +84,8 @@ export const SoundTrack: React.FC<{ voices: VoiceCue[]; sfx: SfxCue[]; audio: Au
   music = 'music/lofi-1.mp3',
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
-  const MUSIC = 0.07; // sin voz (unos 19 dB por debajo de la voz)
-  const DUCKED = 0.035; // con voz (unos 25 dB por debajo)
+  const MUSIC = 0.035; // sin voz: fondo, casi ni se nota
+  const DUCKED = 0.014; // con voz: muy por debajo
   const musicVolume = (f: number) => {
     const s = f / fps;
     // 0 = sin voz, 1 = voz; con rampas de 0,15 s para que no salte.
@@ -218,7 +218,7 @@ export const Outro: React.FC<{
       <Hearts from={tap + 0.05} />
       <div style={{ position: 'absolute', top: 440, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         <Band text={top} bg={C.celeste} color={C.marino} progress={b1} from={-1} />
-        <Band text={bottom} bg={C.naranjaCinta} color="#fff" progress={b2} from={1} />
+        <Band text={bottom} bg={C.marino} color="#fff" progress={b2} from={1} />
       </div>
       <div
         style={{

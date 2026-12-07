@@ -71,7 +71,38 @@ export type ListaSpec = {
   };
 };
 
-export type ReelSpec = ListaSpec;
+/** Plantilla "errores": lo que decimos mal los hispanos ❌ y cómo se dice de verdad ✅. */
+export type ErrorItem = {
+  /** Lo que quieres decir, en español (se ve). */
+  es: string;
+  /** Cómo lo lee la voz si no es igual (por ejemplo, números en letra). */
+  esSay?: string;
+  emoji?: string;
+  /** El error típico. */
+  wrong: string;
+  /** Cómo se dice de verdad. */
+  right: string;
+  /** Explicación corta (se teclea en pantalla). */
+  tip: string;
+};
+
+export type ErroresSpec = {
+  id: string;
+  template: 'errores';
+  theme: Theme;
+  /** Cabecera fija arriba (por ejemplo "Errores típicos 🇳🇱"). */
+  title: string;
+  hook: { say: string; show?: string; emoji?: string };
+  items: ErrorItem[];
+  /** Persona del equipo que firma los trucos. */
+  teacher?: { name: string; photo: string };
+  cta: { top: string; bottom: string; say: string };
+  cover: CoverSpec;
+  music?: string | false;
+  voice?: { es?: string; nl?: string };
+};
+
+export type ReelSpec = ListaSpec | ErroresSpec;
 
 export type WordTime = { w: string; start: number; end: number };
 

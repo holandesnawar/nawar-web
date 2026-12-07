@@ -1,5 +1,6 @@
 // Calcula, a partir del guion y de la duración real de cada audio de voz,
 // en qué segundo pasa cada cosa y qué efecto de sonido suena.
+import { VOL } from './sfx';
 import type { AudioMap, ListaSpec } from './types';
 
 export type Sfx =
@@ -56,17 +57,7 @@ const RISER_LEAD = 1.2;
 const PAGE_GAP = 0.7;
 const OUTRO_GAP = 0.5;
 
-// Volumen de cada efecto respecto a la voz (1).
-// (medido: el bass impact viene muy alto y la campana y el tecleo, bajos).
-const VOL = {
-  bass: 0.09,
-  pop: 0.12,
-  whoosh: 0.12,
-  typing: 0.4,
-  riser: 0.22,
-  flash: 0.22,
-  bell: 0.4,
-};
+
 
 export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline => {
   const perPage = spec.perPage ?? 5;

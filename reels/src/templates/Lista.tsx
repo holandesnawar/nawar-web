@@ -140,10 +140,11 @@ const Hook: React.FC<{ show: string; words?: WordTime[]; voiceAt: number; out: n
                 textShadow: w.strong ? 'none' : '0 8px 28px rgba(0,10,60,.35)',
                 ...(w.strong
                   ? {
-                      background: C.naranjaCinta,
+                      background: C.celeste,
+                      color: C.marino,
                       borderRadius: 24,
                       padding: '0 22px 10px',
-                      boxShadow: '0 16px 34px rgba(120,40,0,.35)',
+                      boxShadow: '0 16px 34px rgba(0,20,80,.35)',
                     }
                   : {}),
               }}
@@ -215,8 +216,8 @@ const Header: React.FC<{ text: string; at: number; done: number; total: number }
               width: `${(done / total) * 100}%`,
               height: '100%',
               borderRadius: 6,
-              background: `linear-gradient(90deg, ${C.naranja}, #FFB547)`,
-              boxShadow: '0 0 18px rgba(255,150,40,.7)',
+              background: `linear-gradient(90deg, ${C.celeste}, #fff)`,
+              boxShadow: '0 0 18px rgba(154,216,255,.8)',
             }}
           />
         </div>
@@ -310,7 +311,7 @@ const Row: React.FC<{
             fontSize: 60,
             fontWeight: 900,
             letterSpacing: -1,
-            background: hi > 0.01 ? `rgba(240,120,15,${hi})` : 'transparent',
+            background: hi > 0.01 ? `rgba(27,35,126,${hi})` : 'transparent',
             color: hi > 0.5 ? '#fff' : ink,
             transform: `scale(${1 + 0.08 * hi})`,
           }}
@@ -346,14 +347,14 @@ const Row: React.FC<{
                   ...(isKey && said
                     ? active
                       ? {
-                          background: C.naranjaCinta,
+                          background: C.azul,
                           color: '#fff',
                           borderRadius: 14,
                           padding: '0 12px 4px',
                           margin: '0 -4px',
                           transform: `scale(${0.8 + 0.2 * pop}) rotate(-2deg)`,
                         }
-                      : { color: '#FFC27A' }
+                      : { color: C.celeste }
                     : {}),
                 }}
               >

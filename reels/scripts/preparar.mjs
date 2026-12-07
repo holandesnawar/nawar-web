@@ -28,7 +28,7 @@ const SETTINGS = { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: tru
 // El neerlandés, un poco más despacio para que se entienda bien.
 const SETTINGS_NL = { ...SETTINGS, speed: 0.9 };
 // Emojis que usan las plantillas aunque no estén en el JSON.
-const TEMPLATE_EMOJIS = ['👉🏻', '👆🏻', '❤️', '✅'];
+const TEMPLATE_EMOJIS = ['👉🏻', '👆🏻', '❤️', '✅', '❌', '💡'];
 
 const apiKey = process.env.ELEVENLABS_API_KEY ?? process.env.XI_API_KEY;
 
@@ -160,7 +160,15 @@ async function prepare(file) {
   const es = spec.voice?.es ?? YAIR;
   const nl = spec.voice?.nl ?? es;
   const jobs = [['hook', spec.hook.say, es, 'es']];
-  spec.items?.forEach((it, i) => jobs.push([`item-${i}`, it.say ?? it.nl, nl, 'nl']));
+  if (spec.template === 'errores') {
+    spec.items.forEach((it, i) => {
+      jobs.push([`item-${i}-es`, it.esSay ?? it.es, es, 'es']);
+      jobs.push([`item-${i}-wrong`, it.wrong, nl, 'nl']);
+      jobs.push([`item-${i}-right`, it.right, nl, 'nl']);
+    });
+  } else {
+    spec.items?.forEach((it, i) => jobs.push([`item-${i}`, it.say ?? it.nl, nl, 'nl']));
+  }
   jobs.push(['cta', spec.cta.say, es, 'es']);
 
   const out = {};

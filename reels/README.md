@@ -62,6 +62,35 @@ Open Sauce Sans (licencia OFL), que las tiene curvas como en los originales.
 - **Caché:** cada frase se genera una sola vez (`public/voice/`). Si cambias un texto, solo
   se vuelve a generar ese audio.
 
+## Plantilla `errores` (errores típicos de hispanohablantes)
+
+Ejemplo: `src/reels/errores-hispanos.json`. Gancho rápido con frases cortas enormes al ritmo
+de la voz; luego, por cada error: lo que quieres decir → ❌ «así no» (se tacha) → subida
+metálica con hueco de «¿Cómo se dice?» → ✅ «así sí» → el truco de un profe del equipo, con su
+foto (`teacher`), tecleado. La voz dice la frase en español, el error y la forma correcta.
+
+```jsonc
+{
+  "template": "errores",
+  "title": "Errores típicos 🇳🇱",
+  "hook": { "say": "Si dices esto...", "show": "Si dices *esto*...", "emoji": "😬" },
+  "teacher": { "name": "Rida", "photo": "photos/rida.webp" },
+  "items": [{
+    "es": "Tengo 30 años", "esSay": "Tengo treinta años.", "emoji": "🎂",
+    "wrong": "Ik heb dertig jaar.", "right": "Ik ben dertig jaar.",
+    "tip": "La edad va con «zijn» (ser), no con «hebben» (tener)."
+  }]
+}
+```
+
+Antes de producir, el neerlandés se revisa con la skill de revisión de contenido (uso nativo,
+no solo gramática).
+
+## Colores y volumen
+
+- Paleta de los reels actuales: azul, azul marino, celeste, blanco y crema. Sin naranja.
+- La voz manda: música y efectos van 15-20 dB por debajo (`src/lib/sfx.ts` y `SoundTrack`).
+
 ## Formato del JSON (plantilla `lista`)
 
 ```jsonc
