@@ -31,7 +31,7 @@ forward to the silence (+0.04 s), or, when there is none before the next word, b
 import json, os, re, subprocess, sys
 import numpy as np
 
-D = 0.40                    # voice delay (s): PLACEHOLDER, measured later with tools/bilabial_sync.py (only D changes)
+D = 0.40                    # voice delay (s): bilabial_sync on les2_30fps at scribe offsets 0 / 0.25 / 0.40 / 0.50 → +0.200 / −0.010 / −0.116 / −0.160 (in sync −0.11)
 T0 = -D                     # raw AUDIO time at the source's t = 0
 START, END = 0.40, 671.25   # «Hallo» starts 0.85; «tot ziens» ends 671.05 (energy), + 0.2 s
 LEAD = 0.3
