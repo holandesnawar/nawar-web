@@ -10,19 +10,24 @@ the silence after each exercise question kept (the student's time, ~3.2–3.5 s)
 (voice energy, QUIET = 42 dB); the db at both ends of each manual cut is printed to stderr.
 Removed (exact words in the cuts list below):
   wrong Dutch: «de boek» → «boek» (het boek; the slide says het boek), «O de slot» → «slot» (het slot);
+  wrong term: «Es como una V vibrante, ¿de acuerdo?» and «es una Z también vibrante,» («vibrante» is a trill in Spanish
+  phonetics; v / z are sonoras, the slide says «más suaves»; both or neither, «también» refers back);
   false starts / self-corrections: «que terminan en E-N o» (→ «las palabras que forman el plural en E-N»),
   «eh, en la, en la--», «por--» (la palabra barco), «perdón» (after «V de Fran-- de Victoria»), «hemos, eh,»,
-  «este-- esta desinencia, este--» (→ «tienen esta formación?»), «¿eh? Es una--» (→ «un kopje koffie es …»),
-  «cariño o sí, algo así,» (→ «lieverd, cariño, eh, lieverds»), «De se--» (→ «de tener una vocal corta»);
+  «-te-- esta desinencia, este-- es-» (→ «tienen es|ta formación?», spliced /t/ closure to /t/ closure: no silence
+  in that run), «¿eh? Es una--» (→ «un kopje koffie es …»), «cariño o sí, algo así,» (→ «lieverd, cariño, eh,
+  lieverds»), «¿eh? De» (→ «sloten, se-- de tener una vocal corta»: «se-- de» is glued, the stutter stays);
   repetitions: the middle «como,» of «como, como, como si», the second «eieren,»; the «mmm,» before «todo tipo».
   A 2.4 s silence that Scribe hides inside «¿Qué» (146.1–148.55) is shortened like the others.
-Kept (glued to the next word, no silence to cut at): «de Fran-- de Victoria», «eh-- ha pasado», «¿eh? No, no
+Kept (glued to the next word, no silence to cut at): «de Fran-- de Victoria», «se-- de tener», «eh-- ha pasado», «¿eh? No, no
 necesariamente», «no se, no se nota», «sommelier, sommelier» (probably said once in Spanish, once in Dutch).
 Not wrong: «-el, -en, -er, -em o -ert» (-erd, as in lieverd, sounds /ert/), «hobbies» (spoken: sounds like hobby's).
 Slides: exercise 1 = slide 6 during the question, slide 7 (answers) from «Muy bien … aquí tienes las respuestas»
 (he comments only numbers 2 and 7: those rows are highlighted); exercise 2 = slide 10, then slide 11 with each row as he
 reads it; exercise 3 = slide 13 only (not corrected in the video: «las respuestas las vas a encontrar en la unidad»),
-so slide 14 is never shown. Slide 15 (Wat heb je geleerd?) is skipped: there is no summary. Slide 16 from «Mucha suerte»."""
+so slide 14 is never shown. Slide 15 (Wat heb je geleerd?) is skipped: there is no summary. Slide 16 from «Mucha suerte».
+Shot times: after «never inside a word» (Scribe), a shot still on voice (db > QUIET: Scribe ends can be early) moves
+forward to the silence (+0.04 s), or, when there is none before the next word, back to the gap before it."""
 import json, os, re, subprocess, sys
 import numpy as np
 
@@ -86,16 +91,24 @@ def main():
         (129.47, 129.80),     # «por--» → «por ejemplo, | la palabra barco»
         (146.55, 148.20),     # silence 146.10–148.55 hidden by Scribe inside «¿Qué» → ~0.8 s left
         (158.78, 159.48),     # «perdón» after «una V de Fran-- de Victoria» («Fran-- de» is glued: no silence, kept)
+        (175.12, 178.84),     # «Es como una V vibrante, ¿de acuerdo?»: wrong term («vibrante» = a trill in Spanish
+                              #   phonetics; the v is sonora, the slide says «más suaves») → «… en plural tarieven. |
+                              #   Brieven, tarieven.» Both ends real silence (28 / 29 dB), ~0.43 s pause left
+        (204.86, 206.81),     # «es una Z también vibrante,» (same wrong term; cut both or neither: «también» refers
+                              #   back to the first) → «Esta Z no la tenemos en español, | /z/, sonido como si …».
+                              #   Start real silence (27 dB), end the 40 ms dip between «vibrante» and «/z/» (38 dB)
         (209.12, 209.45),     # the middle «como,» of «sonido como, como, como si imitáramos»
         (234.25, 235.64),     # «hemos, eh,» → «Muy bien, | eh-- ha pasado el tiempo» («eh-- ha» glued, kept)
-        (272.17, 274.54),     # «este-- esta desinencia, este--» → «tienen | esta formación?» (both ends are dips
-                              #   between words, 42 / 41 dB)
+        (272.46, 274.535),    # «-te-- esta desinencia, este-- es-» → «tienen es|ta formación?». No silence anywhere
+                              #   in this run, so the splice goes from the /t/ closure of the first «este» (40 dB) to
+                              #   the /t/ closure of the last «esta» (40 dB). (272.17 / 274.54 left «tienen ta formación»)
         (298.97, 300.05),     # «¿eh? Es una--» → «no necesariamente es un diminutivo, | un kopje koffie es una taza de café»
         (413.95, 416.35),     # «cariño o sí, algo así,» → «lieverd, | cariño, eh, lieverds, cariños» (416.35: the dip
                               #   between «así» and the second «cariño»)
         (572.55, 573.755),    # «O de» of «O de slot»: wrong article (het slot) → «wegen. | slot, cerradura, sloten»
-        (577.62, 578.21),     # «De se--» false start → «¿eh? | de tener una vocal corta» (dips 43 / 44 dB, voiced
-                              #   on both sides: no full silence there)
+        (577.35, 578.03),     # «¿eh? De» false start → «sloten, | se-- de tener una vocal corta» («se-- de» is glued:
+                              #   no silence between them, the small stutter stays). Both ends real silence (28 / 27 dB);
+                              #   cutting «se--» too would end on voice (the e of «se» runs into the d of «de», 55–60 dB)
         (629.05, 630.20),     # the second «eieren,» → «huevo, eieren, | ¿eh?»
         (647.60, 648.55),     # «mmm,» → «palabras en las que hay, | todo tipo de formaciones»
     ]
@@ -148,7 +161,7 @@ def main():
         11: 481.70,                                  # «Bien, vamos a corregir»
         12: 543.90,                                  # «también es importante mencionar que hay excepciones»
         13: 634.95,                                  # «Ahora sí, … una última actividad» (not corrected: never slide 14)
-        16: 662.55,                                  # «Mucha suerte y nos vemos en la próxima clase … tot ziens»
+        16: 662.62,                                  # «Mucha suerte y nos vemos en la próxima clase … tot ziens»
     }
     HL = {
         2: [(first(W, "eh", 13.5, 14) - LEAD, "obj2"),            # «Eh, aprenderemos, eh, las diferentes variantes»
@@ -162,7 +175,8 @@ def main():
             (77.50 - LEAD, "kort"),                              # «… una vocal corta … bal, ballen … mes, messen»
             (116.92 - LEAD, "lang")],                            # «un segundo subgrupo … vocal larga … boot, boten»
         5: [(148.55 - LEAD, "fv"),                               # «¿Qué pasa con las palabras que terminan en F»
-            (175.22 - LEAD, "uitspraak"),                        # «Es como una V vibrante … Brieven, tarieven»
+            (174.92, "uitspraak"),                               # «Brieven, tarieven» (pronunciation; 0.3 s before it in
+                                                                 #   output time, the «vibrante» sentence being cut)
             (182.60 - LEAD, "sz"),                               # «palabras que terminan en S … huis, huizen»
             (201.96 - LEAD, "uitspraak")],                       # «Esta Z no la tenemos en español … huizen, kluizen»
         7: [(first(W, "la", 244, 245) - LEAD, "vraag"),         # «la número dos, de vraag, pasa a ser de vragen»
@@ -198,6 +212,16 @@ def main():
         for x in W:
             if x["start"] < s["t"] < x["end"]:
                 s["t"] = x["end"] + 0.02
+        if db(s["t"]) > QUIET:                        # Scribe ends can be early: the word may still be sounding
+            t0 = s["t"]
+            f = next((t0 + i / 100 for i in range(31) if db(t0 + i / 100) < QUIET), None)   # forward ≤ 0.3 s
+            if f is not None:
+                s["t"] = f + 0.04 if db(f + 0.04) < QUIET else f
+            else:                                     # no silence ahead before the next word: go back to the gap
+                f = next((t0 - i / 100 for i in range(31) if db(t0 - i / 100) < QUIET), None)
+                if f is not None:
+                    s["t"] = f - 0.04 if db(f - 0.04) < QUIET else f
+            print(f"  shot {s['img']}: {t0:.2f} ({db(t0):.0f} dB) → {s['t']:.2f} ({db(s['t']):.0f} dB)", file=sys.stderr)
     shots.sort(key=lambda s: s["t"])
     for s in shots:
         s["t"] = round(s["t"] - T0, 3)

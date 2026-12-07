@@ -15,9 +15,17 @@ Removed (every manual cut snapped to the voice energy, both ends printed below t
     «wa-- eh,» (Dat boek … is niet meer te koop), «De wandelrou--» and «perdón,» (Die wandelroute was erg moeilijk),
     «he ido o sí,» (→ «Con esa bicicleta me he desplazado ahí»);
   - repetitions: the hesitant first «Dit pad, eh, is goed om te rennen.» (he reads it again cleanly), «Esa, eh,» (esa ruta),
-    «este,» (este, este libro), «Die,» (Die, die daar), the second «Heb je die film al gezien?», and the hesitation stack
-    «eh, bueno,» in «Entonces, eh, bueno, pues, eh, lejos».
-Kept (no silence to cut at, they run into the next word): «con, con» (×2), «ese aquel no, no existe», «po-- se podría».
+    «este,» (este, este libro), «Die,» (Die, die daar), the second «Heb je die film al gezien?», the stutters «con, con»
+    (×2: «Y lo mismo con la otra forma», «practicar con, este cambio»), and the hesitation stack «eh, bueno,» in
+    «Entonces, eh, bueno, pues, eh, lejos».
+Kept (no silence to cut at, they run into the next word): «ese aquel no, no existe», «po-- se podría».
+Loud joins (no silence exists, each cut at the energy minimum, listed by the run): 250.64 (n→e before «este»), 386.00
+(«eh» → «is»), 407.91 (just before «die wandelroute»), 409.00 (the p closure of «perdón»). Preview them before delivery.
+Kept on purpose: Scribe writes «deze and die» / «dit and dat» (209.1, 212.8) and «deze and dat» (557.2); every «and» is
+followed by a d-word and its vowel has the same formants as his «en» (F1 ≈ 430 Hz, F2 ≈ 1900 Hz, no [æ]): most likely
+Dutch «en» + the d of the next word. Listen there; if it is English «and», cut 205.78–215.39 and 550.20–559.34.
+The raw audio has ~60 digital dropouts (exact zero samples, 50–130 ms), 47 of them inside the kept speech: energy()
+ignores zeros (a cut never snaps onto one) and they must be repaired in the audio of les3_sync.mp4 before rendering.
 Never talked about, so never highlighted: objective 2 (slides 2 and 13; only objectives 1 and 3 are said), the plural
 cards (slide-04 «meervoud», slide-05 «parken» / «sportscholen»: the only plural statement was the wrong one, cut).
 The exercises: slides 6 / 8 / 11 (no answers) during the question and the student's time, the Nakijken slides 7 / 9 / 12
@@ -49,7 +57,15 @@ def energy(raw):
     if not os.path.exists(cache):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", cache], check=True)
     a = np.fromfile(cache, np.int16).astype(np.float64)
-    return lambda t: 20 * np.log10(np.sqrt(np.mean(a[max(0, int(t * 16000) - 160):int(t * 16000) + 160] ** 2)) + 1)
+
+    def db(t):
+        # the raw has ~60 digital dropouts (runs of exact zero samples, 50–130 ms) inside the speech: they are NOT
+        # silence. Exact zeros are left out of the RMS; a window that is (almost) all zeros counts as loud (99 dB),
+        # so a cut can never snap onto a dropout again (the old «De wandelrou--» end at 407.43 did).
+        s = a[max(0, int(t * 16000) - 160):int(t * 16000) + 160]
+        s = s[s != 0]
+        return 99.0 if len(s) < 64 else 20 * np.log10(np.sqrt(np.mean(s ** 2)) + 1)
+    return db
 
 
 def main():
@@ -60,13 +76,20 @@ def main():
         (150.80, 152.78),     # «eh, bueno,» of «Entonces, eh, bueno, pues, eh, lejos» (quiet 150.61–151.28 / 152.71–152.86)
         (232.68, 236.08),     # «Dit boek se convierte, eh, perdón,» → «…o ese libro. Het boek se convierte en dit boek…»
                               #   (quiet 232.60–232.75 / 235.98–236.16)
+        (241.40, 241.855),    # the first «con,» of «Y lo mismo con, con la otra forma» (start: the dip between «mismo» and the k
+                              #   of «con», 40 dB; end: the k closure of the second «con», 24 dB)
+        (250.17, 250.64),     # the second «con» of «practicar con, con este cambio» → «practicar con, este cambio» (start: its k
+                              #   closure, 27 dB; end: the n→e dip before «este», 42 dB; no real silence there, a soft join)
         (293.70, 299.30),     # the hesitant first «Dit pad, eh, is goed om te rennen.»; he reads it again cleanly
                               #   (quiet 293.31–294.48 / 298.94–299.46)
         (385.31, 386.00),     # «wa-- eh,» in «Dat boek, wa-- eh, is niet meer te koop» (quiet before «wa» to 385.31; «eh»
                               #   runs into «is»: the end is the energy minimum between them, 52 dB — see the loud-join report)
-        (406.55, 407.43),     # «De wandelrou--» (quiet 406.40–406.72 / 407.39–407.46)
-        (408.74, 409.50),     # «perdón,» in «die wandelroute, perdón, eh, was» (start: the p closure, 47 dB; end: quiet 409.46–409.53)
-        (412.40, 414.50),     # «Esa, eh,» → «Esa ruta para caminar…» (quiet 412.20–412.50 / 414.38–414.64)
+        (406.55, 407.91),     # «De wandelrou--» (quiet 406.40–406.72; the false start runs into «die» with no silence: the end
+                              #   is the energy minimum 47 dB at 407.91, just before «die» — a justified loud join. The 0 dB
+                              #   at 407.40–407.47 is a digital dropout INSIDE «wandelrou», not a pause)
+        (409.00, 409.50),     # «perdón,» in «die wandelroute, perdón, eh, was» (start: the p closure of «perdón», 46 dB at 409.00,
+                              #   after the final «-te» of «wandelroute» voiced to 408.96 — justified loud join; end: quiet 409.46–409.53)
+        (412.40, 414.58),     # «Esa, eh,» → «Esa ruta para caminar…» (quiet 412.20–412.50; end after the tail of «eh», 33 dB, «esa» at 414.66)
         (512.15, 514.20),     # the first «este,» of «decimos este, este libro» (quiet 512.00–512.31 / 513.90–514.36)
         (543.00, 543.80),     # the first «Die,» of «¿no? Die, die daar.» (quiet 542.90–543.11 / 543.61–543.91)
         (596.85, 599.30),     # «he ido o sí,» → «Con esa bicicleta me he desplazado ahí» (quiet 596.68–597.00 / 599.22–599.37)
@@ -107,7 +130,7 @@ def main():
         t = max(t, b)
     keep.append([t, END])
     for (x0, x1), (y0, y1) in zip(keep, keep[1:]):   # report joins that still land on speech
-        if db(x1) > 50 or db(y0) > 50:
+        if db(x1) > 45 or db(y0) > 45:
             print(f"  loud join: piece ends {x1:.2f} ({db(x1):.0f} dB), next starts {y0:.2f} ({db(y0):.0f} dB)", file=sys.stderr)
 
     def chg(end, nxt):
@@ -123,7 +146,7 @@ def main():
         2: chg(28.28, 29.06),         # after «Los cuatro con D. Dit, deze, dat en die.» → «Y bueno, vamos a aprender…»
         3: chg(46.28, 47.88),         # «Bueno, en primer lugar, la pregunta … si el objeto … está cerca o lejos»
         4: chg(162.78, 165.16),       # «Eh, la segunda pregunta … si la palabra tiene un artículo de o … het»
-        5: chg(213.36, 215.74),       # «Bueno, pues, eh, como ya habéis visto, el pronombre sustituye al artículo»
+        5: 213.66,                    # after «…y het se convierte en dit en dat.» (quiet 213.62–213.80) → «Bueno, pues, eh, como ya habéis visto, el pronombre sustituye al artículo»
         6: chg(243.00, 245.12),       # «Eh, vamos a hacer una actividad … dit of deze … tómate un par de minutos»
         7: round(272.52 - 0.35, 2),   # the answers from «Muy bien. Bueno, pues vamos a ver las respuestas» (after the pause)
         8: chg(330.96, 332.64),       # «Vamos a hacer una más … dat o die … coloca el artículo y el pronombre»
@@ -135,7 +158,8 @@ def main():
         14: 719.96,                   # at the join after the cut plural rule: «Bueno, espero que esta lección te haya servido … Doei.»
     }
     HL = {
-        2: [(29.82 - LEAD, "obj1"),                 # «vamos a aprender en qué situación vamos a utilizar cada uno de ellos»
+        2: [(S[2], "obj1"),                         # from «Y bueno, vamos a aprender en qué situación vamos a utilizar cada uno…»:
+                                                    #   no silence before «vamos», so the slide starts in obj1 (28.50, quiet)
             (35.68 - LEAD, "obj3")],                # «y vamos a aprender a identificar o señalar seres vivos, objetos»
         3: [(82.06 - LEAD, "dichtbij"),             # «Entonces, si yo quiero señalar estos dos objetos que están cerca … dit boek»
             (113.62 - LEAD, "ver"),                 # «Y ¿qué pasa cuando el objeto está lejos? … dat boek … die telefoon»
@@ -145,22 +169,24 @@ def main():
             (206.70 - LEAD, "dewoord"),             # «De se convierte en deze en die,»
             (210.00 - LEAD, "hetwoord")],           # «y het se convierte en dit en dat.»
         5: [(S[5], "regel"),                        # the rule card from the start: «el pronombre sustituye al artículo»
-            (226.98 - LEAD, "park"),                # «El libro se convierte en este libro o ese libro … het boek → dit boek of dat boek»
+            (226.86, "park"),                       # in the quiet 226.84–226.92 after «¿no?» (voiced to 226.80): «El libro se convierte en este libro o ese libro … het boek → dit boek of dat boek»
             (240.70 - LEAD, "sportschool")],        # «Y lo mismo con, con la otra forma.» (de-woord → deze / die)
-        7: [(276.30 - LEAD, "spel"), (285.68 - LEAD, "fiets"), (292.12 - LEAD, "pad"), (306.24 - LEAD, "museum"),
+        7: [(276.28, "spel"),                       # after the «-s» of «respuestas» (44 dB), before «Como»
+            (285.68 - LEAD, "fiets"), (292.12 - LEAD, "pad"), (306.24 - LEAD, "museum"),
             (314.24 - LEAD, "tent"), (324.18 - LEAD, "puzzel")],
         9: [(356.68 - LEAD, "camera"),              # «Esto sería el artículo correcto, de camera»
             (366.83 - LEAD, "tekening"), (373.57 - LEAD, "bordspel"), (381.07 - LEAD, "boek"),
             (392.99 - LEAD, "training"), (403.23 - LEAD, "wandelroute"), (419.75 - LEAD, "film")],
         10: [(445.97 - LEAD, "hier"),               # «Por ejemplo … «Este parque de aquí…» … Dit park hier is fijn om te sporten»
-             (473.41 - LEAD, "daar"),               # «Of die bibliotheek daar is fijn om te studeren»
+             (473.18, "daar"),                      # after «deporte» (voiced to 473.12), quiet               # «Of die bibliotheek daar is fijn om te studeren»
              (486.47 - LEAD, None),                 # «En este caso, hier, aquí, daar, allí o allá … no existe en holandés» (DE TRUC)
              (522.13 - LEAD, "daar"),               # «a veces lo que hacemos es utilizar la palabra daar … Die daar»
              (550.57 - LEAD, None)],                # «pero vamos, que en holandés tenemos dit, die o deze en dat»
         12: [(588.71 - LEAD, "fiets"),              # «La primera oración sería: Met die fiets…»
              (606.93 - LEAD, "park"), (616.34 - LEAD, "podcast"), (628.19 - LEAD, "comics"),
              (639.07 - LEAD, "fotos"), (654.13 - LEAD, "film")],   # «Y la última oración: Heb je die film al gezien?»
-        13: [(677.97 - LEAD, "obj1")],              # «hemos, eh, en esta lección practicado con los pronombres dit, deze…»
+        13: [(677.10, "obj1")],                     # in the silence after «con todo,» (677.00–677.34): «eh, hemos, eh, en esta
+                                                    #   lección practicado con los pronombres dit, deze…» («eh» runs into «hemos»)
     }
     shots = [{"t": START, "img": "slide-01.png", "layout": "cover"}]
     for n, t in S.items():
