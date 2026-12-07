@@ -258,12 +258,12 @@ const Row: React.FC<{
   const caret = revealed && typed < es.length && Math.floor(frame / 4) % 2 === 0;
   const bulletPop = spring({ frame: f(timing.reveal), fps, config: { damping: 9, stiffness: 220 } });
 
-  const bg =
-    off > 0.001
-      ? interpolateColors(off, [0, 1], [C.crema, C.filaAzul])
-      : interpolateColors(on, [0, 1], ['rgba(120,185,255,0.30)', C.crema]);
+  const GLASS = 'rgba(120,185,255,0.30)';
+  const bg = off > 0.001 ? interpolateColors(off, [0, 1], [C.crema, GLASS]) : interpolateColors(on, [0, 1], [GLASS, C.crema]);
   const upcoming = 1 - focus;
-  const ink = interpolateColors(upcoming, [0, 1], [C.marino, '#FFFFFF']);
+  // Texto: blanco esperando, azul oscuro mientras le toca y blanco otra vez al terminar.
+  const ink = interpolateColors(hi, [0, 1], ['#FFFFFF', C.marino]);
+  const past = off > 0.5;
   const top = ROW_TOP + timing.slot * (ROW_H + ROW_GAP);
 
   const nlWords = nl.split(' ');
@@ -281,14 +281,15 @@ const Row: React.FC<{
         height: ROW_H,
         borderRadius: 34,
         background: bg,
-        border: `2px solid rgba(255,255,255,${0.35 * upcoming})`,
+        border: `2px solid rgba(255,255,255,${0.35 * (1 - hi)})`,
+        backdropFilter: hi < 0.99 ? 'blur(6px)' : undefined,
         transform: `translateY(${(1 - enter) * 80}px) scale(${(0.9 + 0.1 * enter) * (1 + 0.05 * hi) * (1 + exit * 0.35)})`,
         opacity: Math.min(enter, 1 - exit),
         filter: exit > 0 ? `blur(${exit * 14}px)` : undefined,
         boxShadow:
           hi > 0.01
             ? `0 ${16 + 20 * hi}px ${36 + 40 * hi}px rgba(3,15,70,${0.2 + 0.25 * hi}), 0 0 0 ${5 * hi}px rgba(255,255,255,.55)`
-            : `0 10px 26px rgba(3,15,70,${0.18 * (1 - upcoming)})`,
+            : `0 10px 26px rgba(3,15,70,${past ? 0.12 : 0})`,
         display: 'flex',
         alignItems: 'center',
         fontFamily: FONT,
@@ -328,7 +329,7 @@ const Row: React.FC<{
           opacity: 1 - 0.35 * upcoming,
         }}
       >
-        <div style={{ fontSize: 54, fontWeight: 700, letterSpacing: -0.6, display: 'flex', gap: 14 }}>
+        <div style={{ fontSize: 54, fontWeight: hi > 0.5 ? 800 : 700, letterSpacing: -0.6, display: 'flex', gap: 14 }}>
           {nlWords.map((w, k) => {
             const said = f(timing.voiceAt + wt[k].start) >= 0;
             const pop = spring({ frame: f(timing.voiceAt + wt[k].start), fps, config: { damping: 10, stiffness: 240 } });
@@ -352,7 +353,7 @@ const Row: React.FC<{
                           margin: '0 -4px',
                           transform: `scale(${0.8 + 0.2 * pop}) rotate(-2deg)`,
                         }
-                      : { textDecoration: `underline ${C.naranjaCinta}`, textDecorationThickness: 6, textUnderlineOffset: 8 }
+                      : { color: '#FFC27A' }
                     : {}),
                 }}
               >
@@ -361,7 +362,18 @@ const Row: React.FC<{
             );
           })}
         </div>
-        <div style={{ fontSize: 40, fontWeight: 600, height: 50, display: 'flex', alignItems: 'center', gap: 12, letterSpacing: -0.3 }}>
+        <div
+          style={{
+            fontSize: 42,
+            fontWeight: 600,
+            height: 52,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            letterSpacing: -0.3,
+            opacity: past ? 0.92 : 1,
+          }}
+        >
           {revealed && (
             <span style={{ display: 'inline-block', transform: `scale(${bulletPop})` }}>
               <Emoji char={bullet} size={44} style={{ verticalAlign: 'middle' }} />

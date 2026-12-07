@@ -22,9 +22,11 @@ const APPLE_160 = join(ROOT, 'node_modules/emoji-image/images');
 const EMOJI_DIR = join(ROOT, 'public/emoji');
 
 const YAIR = 'LP0ZBLgGaLqbDU1l9PDX';
-const SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true, speed: 1.0 };
+// Eleven v3, el modelo más natural de ElevenLabs (en v3 la estabilidad solo admite 0, 0,5 o 1).
+const MODEL = 'eleven_v3';
+const SETTINGS = { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: true };
 // El neerlandés, un poco más despacio para que se entienda bien.
-const SETTINGS_NL = { ...SETTINGS, stability: 0.55, speed: 0.88 };
+const SETTINGS_NL = { ...SETTINGS, speed: 0.9 };
 // Emojis que usan las plantillas aunque no estén en el JSON.
 const TEMPLATE_EMOJIS = ['👉🏻', '👆🏻', '❤️', '✅'];
 
@@ -33,12 +35,11 @@ const apiKey = process.env.ELEVENLABS_API_KEY ?? process.env.XI_API_KEY;
 const sha = (s) => createHash('sha1').update(s).digest('hex').slice(0, 16);
 
 async function tts({ text, voiceId, lang }) {
-  // Español: multilingual v2 (mejor calidad). Neerlandés: turbo v2.5 forzando el idioma "nl"
-  // para que no lo pronuncie con acento español.
+  // El neerlandés forzando el idioma "nl" para que no lo pronuncie con acento español.
   const body =
     lang === 'nl'
-      ? { text, model_id: 'eleven_turbo_v2_5', language_code: 'nl', voice_settings: SETTINGS_NL }
-      : { text, model_id: 'eleven_multilingual_v2', voice_settings: SETTINGS };
+      ? { text, model_id: MODEL, language_code: 'nl', voice_settings: SETTINGS_NL }
+      : { text, model_id: MODEL, language_code: 'es', voice_settings: SETTINGS };
   const key = sha(JSON.stringify({ voiceId, ...body }));
   const mp3 = join(VOICE_DIR, `${key}.mp3`);
   const meta = join(VOICE_DIR, `${key}.json`);

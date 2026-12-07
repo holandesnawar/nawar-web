@@ -23,7 +23,7 @@ export type ItemTiming = {
   active: number;
   /** Empieza la voz. */
   voiceAt: number;
-  /** Empieza a escribirse la traducción. */
+  /** Sale la traducción (se escribe muy rápido). */
   reveal: number;
   typing: number;
   /** Deja de estar resaltada. */
@@ -47,25 +47,25 @@ export type ListaTimeline = {
 };
 
 // Ajustes de ritmo (segundos)
-const HOOK_VOICE_AT = 0.25;
-const ROW_STAGGER = 0.09;
-const VOICE_AFTER_ZOOM = 0.15;
-const HOLD_AFTER_PHRASE = 1.1; // tiempo para repetir la frase
-const TYPE_PER_CHAR = 0.03;
+const HOOK_VOICE_AT = 0.3;
+const ROW_STAGGER = 0.1;
+const VOICE_AFTER_ZOOM = 0.3;
+const HOLD_AFTER_PHRASE = 1.9; // tiempo para leerla y repetirla en voz alta
+const TYPE_TIME = 0.35; // la traducción sale casi a la vez que la frase
 const RISER_LEAD = 1.2;
-const PAGE_GAP = 0.5;
-const OUTRO_GAP = 0.4;
+const PAGE_GAP = 0.7;
+const OUTRO_GAP = 0.5;
 
 // Volumen de cada efecto respecto a la voz (1).
 // (medido: el bass impact viene muy alto y la campana y el tecleo, bajos).
 const VOL = {
-  bass: 0.14,
-  pop: 0.25,
-  whoosh: 0.22,
-  typing: 0.9,
-  riser: 0.38,
-  flash: 0.4,
-  bell: 0.6,
+  bass: 0.09,
+  pop: 0.12,
+  whoosh: 0.12,
+  typing: 0.4,
+  riser: 0.22,
+  flash: 0.22,
+  bell: 0.4,
 };
 
 export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline => {
@@ -81,7 +81,7 @@ export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline =
   // Gancho: golpe de bajo y el texto palabra a palabra.
   sfx.push({ name: 'bass-impact', at: 0, volume: VOL.bass });
   say('hook', HOOK_VOICE_AT);
-  const hookOut = HOOK_VOICE_AT + speech('hook') + 0.3;
+  const hookOut = HOOK_VOICE_AT + speech('hook') + 0.5;
   sfx.push({ name: 'swish-whoosh', at: hookOut - 0.08, volume: VOL.whoosh });
 
   let t = hookOut;
@@ -116,10 +116,11 @@ export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline =
       const voiceAt = active + VOICE_AFTER_ZOOM;
       say(`item-${i}`, voiceAt);
       const phraseEnd = voiceAt + speech(`item-${i}`);
-      const reveal = phraseEnd + 0.05;
-      const typing = Math.min(0.9, Math.max(0.35, spec.items[i].es.length * TYPE_PER_CHAR));
+      // La traducción se escribe enseguida, junto con la frase.
+      const reveal = active + 0.12;
+      const typing = TYPE_TIME;
       sfx.push({ name: 'keyboard-typing', at: reveal, volume: VOL.typing, maxDuration: typing + 0.05 });
-      const next = Math.max(phraseEnd + HOLD_AFTER_PHRASE, reveal + typing + 0.45);
+      const next = Math.max(phraseEnd + HOLD_AFTER_PHRASE, reveal + typing + 1.5);
       items.push({ page: p, slot: s, appear: rowsIn + s * ROW_STAGGER, active, voiceAt, reveal, typing, inactive: next });
       t = next;
     }

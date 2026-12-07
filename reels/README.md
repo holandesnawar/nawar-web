@@ -39,16 +39,17 @@ Open Sauce Sans (licencia OFL), que las tiene curvas como en los originales.
 | ------------------------------ | ------------------------------------------------------------- | --------------- |
 | Gancho (segundo 0)             | Logo y el texto palabra a palabra al ritmo de la voz           | bass impact     |
 | Entra la lista                 | El gancho se va con zoom y cae el título                       | swish whoosh    |
-| Cada fila aparece              | Entra borrosa (no se lee hasta que le toca)                    | pop             |
+| Cada fila aparece              | Entra borrosa (no se lee hasta que le toca); al acabar su turno queda en blanco, legible | pop |
 | Le toca a una frase            | Se enfoca, se acerca la cámara, número naranja                 | swish whoosh    |
 | Mientras suena la frase        | Cada palabra se ilumina al decirla; la clave (`highlight`) en naranja | (voz)    |
-| Se escribe la traducción       | Texto que se teclea con cursor y 👉🏻; avanza la barra 3/10     | keyboard typing |
+| Sale la traducción             | Junto con la frase, tecleada muy rápido con 👉🏻; barra 3/10     | keyboard typing |
 | Antes de la segunda página     | Brillo que recorre las filas                                   | metallic riser  |
 | Cambio de página y cierre      | Destello blanco                                                | camera flash    |
 | Llamada a la acción            | Cintas + tarjeta del perfil; un dedo pulsa "Seguir"            | bell ding       |
 
-- **Voz:** Yair (ElevenLabs). El español con `eleven_multilingual_v2`; el neerlandés con
-  `eleven_turbo_v2_5` forzando el idioma `nl` y un poco más despacio. La sincronización usa
+- **Voz:** Yair con Eleven v3 (`eleven_v3`), el modelo más natural de ElevenLabs, en los dos
+  idiomas; el neerlandés forzando el idioma `nl` y un poco más despacio. Después de cada frase
+  hay casi 2 s para leerla y repetirla. La sincronización usa
   los tiempos por palabra que devuelve ElevenLabs, así que no hay que ajustar nada a mano.
   Todas las frases se igualan de volumen (ElevenLabs las da a niveles distintos).
   Para usar otra voz en las frases en neerlandés: `"voice": { "nl": "<voice_id>" }`.

@@ -254,7 +254,7 @@ export const Outro: React.FC<{
         <div style={{ marginTop: 26, fontSize: 54, fontWeight: 800, color: '#111', letterSpacing: -0.6 }}>Holandés Nawar</div>
         <div style={{ marginTop: 4, fontSize: 36, fontWeight: 500, color: '#8E8E93' }}>@holandes.nawar</div>
         <div style={{ marginTop: 14, fontSize: 34, fontWeight: 600, color: '#3A3A3C', textAlign: 'center', lineHeight: 1.3 }}>
-          Aprende neerlandés en español 🇳🇱
+          Aprende neerlandés desde el español 🇳🇱
         </div>
         <div style={{ position: 'relative', marginTop: 40, width: '100%' }}>
           <div
