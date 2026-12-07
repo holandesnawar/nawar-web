@@ -33,13 +33,15 @@ export type CoverEmoji = {
 
 export type CoverSpec = {
   theme: Theme;
-  /** Foto de fondo, ruta dentro de public/ (por ejemplo photos/estudiando.jpg). */
-  photo: string;
+  /** Foto de fondo, ruta dentro de public/ (por ejemplo photos/estudiando.jpg). Sin foto, sale el fondo de la marca. */
+  photo?: string;
   /** Encuadre de la foto (CSS object-position). */
   photoPosition?: string;
   align?: 'left' | 'center';
   lines: CoverLine[];
   emojis?: CoverEmoji[];
+  /** Tarjetas ❌ / ✅ debajo del título (para los reels de errores). */
+  compare?: { wrong: string; right: string };
 };
 
 export type ListaSpec = {

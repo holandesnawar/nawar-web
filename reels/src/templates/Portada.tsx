@@ -46,24 +46,40 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
   const align = cover.align ?? 'center';
   return (
     <AbsoluteFill style={{ backgroundColor: azul ? C.azul : C.crema, fontFamily: FONT }}>
-      <Img
-        src={staticFile(cover.photo)}
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: cover.photoPosition ?? 'center',
-          filter: 'saturate(0.95)',
-          transform: 'scale(1.03)',
-        }}
-      />
-      <AbsoluteFill
-        style={{
-          background: azul
-            ? 'linear-gradient(170deg, rgba(25,80,200,.68) 0%, rgba(13,60,170,.80) 45%, rgba(20,30,150,.92) 100%)'
-            : 'linear-gradient(180deg, rgba(253,248,225,.80), rgba(253,248,225,.74))',
-        }}
-      />
+      {cover.photo ? (
+        <>
+          <Img
+            src={staticFile(cover.photo)}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: cover.photoPosition ?? 'center',
+              filter: 'saturate(0.95)',
+              transform: 'scale(1.03)',
+            }}
+          />
+          <AbsoluteFill
+            style={{
+              background: azul
+                ? 'linear-gradient(170deg, rgba(25,80,200,.68) 0%, rgba(13,60,170,.80) 45%, rgba(20,30,150,.92) 100%)'
+                : 'linear-gradient(180deg, rgba(253,248,225,.80), rgba(253,248,225,.74))',
+            }}
+          />
+        </>
+      ) : (
+        // Sin foto: el fondo de dibujos de la marca, con luz en el centro.
+        <>
+          <Img src={staticFile(`brand/bg-${cover.theme}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <AbsoluteFill
+            style={{
+              background: azul
+                ? 'radial-gradient(ellipse 70% 45% at 50% 45%, rgba(120,190,255,.30), rgba(0,0,0,0) 70%), radial-gradient(ellipse 90% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(4,14,60,.5) 100%)'
+                : 'radial-gradient(ellipse 90% 75% at 50% 45%, rgba(255,255,255,.4), rgba(0,0,0,0) 70%)',
+            }}
+          />
+        </>
+      )}
       <Img
         src={staticFile('brand/logo-nawar.webp')}
         style={{
@@ -77,9 +93,9 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
       />
       <AbsoluteFill
         style={{
-          justifyContent: 'center',
+          justifyContent: cover.compare ? 'flex-start' : 'center',
           alignItems: align === 'left' ? 'flex-start' : 'center',
-          padding: '0 100px',
+          padding: cover.compare ? '585px 90px 0' : '0 100px',
           top: -10,
         }}
       >
@@ -100,6 +116,74 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
           ))}
         </div>
       </AbsoluteFill>
+      {cover.compare && (
+        <div style={{ position: 'absolute', top: 1015, left: 110, width: 860, display: 'flex', flexDirection: 'column', gap: 26 }}>
+          {[
+            { text: cover.compare.wrong, label: 'Así no', mark: '❌', bg: '#fff', strike: true },
+            { text: cover.compare.right, label: 'Así sí', mark: '✅', bg: C.celeste, strike: false },
+          ].map((c) => (
+            <div
+              key={c.label}
+              style={{
+                height: 170,
+                borderRadius: 36,
+                background: c.bg,
+                border: c.strike ? 'none' : '5px solid #fff',
+                boxShadow: '0 20px 44px rgba(0,8,50,.32)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 26,
+                padding: '0 38px',
+                boxSizing: 'border-box',
+                transform: c.strike ? 'rotate(-1.2deg) scale(.97)' : 'none',
+              }}
+            >
+              <Emoji char={c.mark} size={76} style={{ verticalAlign: 'middle', flexShrink: 0 }} />
+              <div>
+                <div
+                  style={{
+                    color: c.strike ? '#FF453A' : C.marino,
+                    fontSize: 28,
+                    fontWeight: 800,
+                    letterSpacing: 1.5,
+                    textTransform: 'uppercase',
+                    opacity: c.strike ? 1 : 0.75,
+                  }}
+                >
+                  {c.label}
+                </div>
+                <div
+                  style={{
+                    position: 'relative',
+                    display: 'inline-block',
+                    color: C.marino,
+                    fontSize: 60,
+                    fontWeight: c.strike ? 700 : 900,
+                    letterSpacing: -1,
+                    opacity: c.strike ? 0.8 : 1,
+                  }}
+                >
+                  {c.text}
+                  {c.strike && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: -6,
+                        right: -6,
+                        top: '52%',
+                        height: 8,
+                        borderRadius: 4,
+                        background: '#FF453A',
+                        transform: 'rotate(-2deg)',
+                      }}
+                    />
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       {(cover.emojis ?? []).map((e, i) => {
         const size = e.size ?? 150;
         return (

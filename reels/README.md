@@ -109,7 +109,7 @@ no solo gramática).
   "cta": { "top": "COMENTA SI TE HA GUSTADO", "bottom": "Y SÍGUENOS PARA MÁS", "say": "..." },
   "cover": {
     "theme": "azul",
-    "photo": "photos/estudiando.jpg", // también hay fotos del equipo en photos/
+    "photo": "photos/estudiando.jpg", // opcional: sin foto sale el fondo de la marca
     "align": "left",
     "lines": [
       { "text": "Título", "style": "title" },   // title | naranja | celeste | sub | acento
