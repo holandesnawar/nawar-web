@@ -12,15 +12,17 @@ export type Sfx =
   | 'bell-ding';
 
 export type SfxCue = { name: Sfx; at: number; volume: number; maxDuration?: number };
-export type VoiceCue = { key: string; at: number };
+export type VoiceCue = { key: string; at: number; end: number };
 
 export type ItemTiming = {
   page: number;
   slot: number;
-  /** Aparece la fila. */
+  /** Aparece la fila (borrosa). */
   appear: number;
-  /** Se resalta (zoom). */
+  /** Se resalta (zoom) y se desenfoca. */
   active: number;
+  /** Empieza la voz. */
+  voiceAt: number;
   /** Empieza a escribirse la traducción. */
   reveal: number;
   typing: number;
@@ -30,26 +32,41 @@ export type ItemTiming = {
 
 export type ListaTimeline = {
   duration: number;
-  titleIn: number;
+  hookVoiceAt: number;
+  /** El gancho sale y entra la lista. */
+  hookOut: number;
   pages: { start: number; end: number }[];
   items: ItemTiming[];
   flashes: number[];
   outro: number;
   ctaIn: number;
+  cardIn: number;
+  tap: number;
   voices: VoiceCue[];
   sfx: SfxCue[];
 };
 
 // Ajustes de ritmo (segundos)
-const HOOK_VOICE_AT = 0.35;
-const ROW_STAGGER = 0.11;
-const AFTER_HOOK = 0.3;
-const VOICE_AFTER_ZOOM = 0.18;
-const HOLD_AFTER_PHRASE = 1.15; // tiempo para repetir la frase
-const TYPE_PER_CHAR = 0.032;
-const RISER_LEAD = 1.25;
-const PAGE_GAP = 0.55;
-const OUTRO_GAP = 0.45;
+const HOOK_VOICE_AT = 0.25;
+const ROW_STAGGER = 0.09;
+const VOICE_AFTER_ZOOM = 0.15;
+const HOLD_AFTER_PHRASE = 1.1; // tiempo para repetir la frase
+const TYPE_PER_CHAR = 0.03;
+const RISER_LEAD = 1.2;
+const PAGE_GAP = 0.5;
+const OUTRO_GAP = 0.4;
+
+// Volumen de cada efecto respecto a la voz (1).
+// (medido: el bass impact viene muy alto y la campana y el tecleo, bajos).
+const VOL = {
+  bass: 0.14,
+  pop: 0.25,
+  whoosh: 0.22,
+  typing: 0.9,
+  riser: 0.38,
+  flash: 0.4,
+  bell: 0.6,
+};
 
 export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline => {
   const perPage = spec.perPage ?? 5;
@@ -59,14 +76,17 @@ export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline =
   const flashes: number[] = [];
   const items: ItemTiming[] = [];
   const pages: { start: number; end: number }[] = [];
+  const say = (key: string, at: number) => voices.push({ key, at, end: at + speech(key) });
 
-  // Gancho: el título entra con un golpe de bajo.
-  sfx.push({ name: 'bass-impact', at: 0, volume: 0.9 });
-  voices.push({ key: 'hook', at: HOOK_VOICE_AT });
+  // Gancho: golpe de bajo y el texto palabra a palabra.
+  sfx.push({ name: 'bass-impact', at: 0, volume: VOL.bass });
+  say('hook', HOOK_VOICE_AT);
+  const hookOut = HOOK_VOICE_AT + speech('hook') + 0.3;
+  sfx.push({ name: 'swish-whoosh', at: hookOut - 0.08, volume: VOL.whoosh });
 
-  let t = HOOK_VOICE_AT + speech('hook') + AFTER_HOOK;
+  let t = hookOut;
   const pageCount = Math.ceil(spec.items.length / perPage);
-  let pageStart = 0;
+  let pageStart = hookOut;
 
   for (let p = 0; p < pageCount; p++) {
     const first = p * perPage;
@@ -74,9 +94,9 @@ export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline =
 
     if (p > 0) {
       // Revelación: subida metálica y flash de cámara al cambiar de página.
-      sfx.push({ name: 'metallic-riser', at: t, volume: 0.45, maxDuration: RISER_LEAD + 0.1 });
+      sfx.push({ name: 'metallic-riser', at: t, volume: VOL.riser, maxDuration: RISER_LEAD + 0.1 });
       const flash = t + RISER_LEAD;
-      sfx.push({ name: 'camera-flash', at: flash - 0.05, volume: 0.8 });
+      sfx.push({ name: 'camera-flash', at: flash - 0.05, volume: VOL.flash });
       flashes.push(flash);
       pages[p - 1].end = flash;
       pageStart = flash;
@@ -84,40 +104,42 @@ export const listaTimeline = (spec: ListaSpec, audio: AudioMap): ListaTimeline =
     }
 
     // Las filas de la página entran en cascada con un "pop" cada una.
-    const rowsIn = p === 0 ? 0.32 : pageStart + 0.12;
-    for (let s = 0; s < count; s++) {
-      sfx.push({ name: 'pop', at: rowsIn + s * ROW_STAGGER, volume: 0.32 });
-    }
-    if (p === 0) t = Math.max(t, rowsIn + count * ROW_STAGGER + 0.2);
-    else t = Math.max(t, rowsIn + count * ROW_STAGGER + 0.15);
-
+    const rowsIn = pageStart + (p === 0 ? 0.35 : 0.12);
+    for (let s = 0; s < count; s++) sfx.push({ name: 'pop', at: rowsIn + s * ROW_STAGGER, volume: VOL.pop });
+    t = Math.max(t, rowsIn + count * ROW_STAGGER + 0.25);
     pages.push({ start: pageStart, end: 0 });
 
     for (let s = 0; s < count; s++) {
       const i = first + s;
       const active = t;
-      sfx.push({ name: 'swish-whoosh', at: active, volume: 0.35 });
+      sfx.push({ name: 'swish-whoosh', at: active - 0.05, volume: VOL.whoosh });
       const voiceAt = active + VOICE_AFTER_ZOOM;
-      voices.push({ key: `item-${i}`, at: voiceAt });
+      say(`item-${i}`, voiceAt);
       const phraseEnd = voiceAt + speech(`item-${i}`);
       const reveal = phraseEnd + 0.05;
-      const typing = Math.min(0.95, Math.max(0.35, spec.items[i].es.length * TYPE_PER_CHAR));
-      sfx.push({ name: 'keyboard-typing', at: reveal, volume: 0.45, maxDuration: typing + 0.05 });
-      const next = Math.max(phraseEnd + HOLD_AFTER_PHRASE, reveal + typing + 0.5);
-      items.push({ page: p, slot: s, appear: rowsIn + s * ROW_STAGGER, active, reveal, typing, inactive: next });
+      const typing = Math.min(0.9, Math.max(0.35, spec.items[i].es.length * TYPE_PER_CHAR));
+      sfx.push({ name: 'keyboard-typing', at: reveal, volume: VOL.typing, maxDuration: typing + 0.05 });
+      const next = Math.max(phraseEnd + HOLD_AFTER_PHRASE, reveal + typing + 0.45);
+      items.push({ page: p, slot: s, appear: rowsIn + s * ROW_STAGGER, active, voiceAt, reveal, typing, inactive: next });
       t = next;
     }
   }
 
-  // Cierre: flash, campana y llamada a la acción.
+  // Cierre: flash, cintas, perfil de la cuenta y el toque en "Seguir" con la campana.
   const outro = t + OUTRO_GAP;
   pages[pages.length - 1].end = outro;
   flashes.push(outro);
-  sfx.push({ name: 'camera-flash', at: outro - 0.05, volume: 0.6 });
-  const ctaIn = outro + 0.35;
-  sfx.push({ name: 'bell-ding', at: ctaIn, volume: 0.7 });
-  voices.push({ key: 'cta', at: outro + 0.3 });
-  const duration = Math.max(outro + 0.3 + speech('cta') + 1.0, outro + 3.2);
+  sfx.push({ name: 'camera-flash', at: outro - 0.05, volume: VOL.flash });
+  const ctaIn = outro + 0.25;
+  sfx.push({ name: 'pop', at: ctaIn, volume: VOL.pop }, { name: 'pop', at: ctaIn + 0.12, volume: VOL.pop });
+  const cardIn = outro + 0.5;
+  const ctaVoice = outro + 0.3;
+  say('cta', ctaVoice);
+  // El dedo pulsa "Seguir" cuando la voz dice "síguenos" (o casi al final si no se encuentra).
+  const follow = audio.cta?.words?.find((w) => /^s[ií]gu/i.test(w.w));
+  const tap = Math.max(cardIn + 0.9, ctaVoice + (follow ? follow.start : speech('cta') * 0.6));
+  sfx.push({ name: 'bell-ding', at: tap, volume: VOL.bell });
+  const duration = Math.max(tap + 2.0, ctaVoice + speech('cta') + 1.0);
 
-  return { duration, titleIn: 0, pages, items, flashes, outro, ctaIn, voices, sfx };
+  return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, pages, items, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
 };

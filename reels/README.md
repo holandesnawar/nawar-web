@@ -19,28 +19,44 @@ Está aparte de la web: nada de esta carpeta entra en el build de Astro ni en Ve
    Salen en `out/mi-reel.mp4` y `out/mi-reel-portada.png`.
 4. Para verlo y retocarlo en directo: `npm run studio`.
 
-La primera vez: `npm install` dentro de `reels/`.
+La primera vez: `npm install` dentro de `reels/`, y la letra SF Pro (ver abajo).
+
+### La letra: SF Pro Display
+
+Los reels usan SF Pro Display, la letra de Apple (la misma que los reels actuales). Su licencia
+no deja subirla al repositorio, así que cada uno la pone en su ordenador:
+
+- **En Mac:** instala SF Pro desde <https://developer.apple.com/fonts/> y listo.
+- **En otro ordenador:** copia `SF-Pro-Display-Medium/Semibold/Bold/Heavy/Black.otf` del
+  instalador de Apple a `public/fonts/sf/` (esa carpeta no se sube a git).
+
+Si no la encuentra, el vídeo sale con Inter (y avisa en la consola). Las comillas “ ” salen de
+Open Sauce Sans (licencia OFL), que las tiene curvas como en los originales.
 
 ## Qué hace solo
 
-| Momento                          | Imagen                                  | Sonido            |
-| -------------------------------- | --------------------------------------- | ----------------- |
-| Gancho (segundo 0)               | El título entra de golpe                | bass impact       |
-| Cada fila aparece                | Entrada en cascada                      | pop               |
-| Se resalta una frase             | Zoom sobre la fila                      | swish whoosh      |
-| Se escribe la traducción         | Texto que se teclea con cursor          | keyboard typing   |
-| Antes de la segunda página       | (tensión)                               | metallic riser    |
-| Cambio de página y cierre        | Destello blanco                         | camera flash      |
-| Llamada a la acción              | Cintas de "comenta / síguenos"          | bell ding         |
+| Momento                        | Imagen                                                        | Sonido          |
+| ------------------------------ | ------------------------------------------------------------- | --------------- |
+| Gancho (segundo 0)             | Logo y el texto palabra a palabra al ritmo de la voz           | bass impact     |
+| Entra la lista                 | El gancho se va con zoom y cae el título                       | swish whoosh    |
+| Cada fila aparece              | Entra borrosa (no se lee hasta que le toca)                    | pop             |
+| Le toca a una frase            | Se enfoca, se acerca la cámara, número naranja                 | swish whoosh    |
+| Mientras suena la frase        | Cada palabra se ilumina al decirla; la clave (`highlight`) en naranja | (voz)    |
+| Se escribe la traducción       | Texto que se teclea con cursor y 👉🏻; avanza la barra 3/10     | keyboard typing |
+| Antes de la segunda página     | Brillo que recorre las filas                                   | metallic riser  |
+| Cambio de página y cierre      | Destello blanco                                                | camera flash    |
+| Llamada a la acción            | Cintas + tarjeta del perfil; un dedo pulsa "Seguir"            | bell ding       |
 
 - **Voz:** Yair (ElevenLabs). El español con `eleven_multilingual_v2`; el neerlandés con
   `eleven_turbo_v2_5` forzando el idioma `nl` y un poco más despacio. La sincronización usa
-  los tiempos que devuelve ElevenLabs, así que no hay que ajustar nada a mano.
+  los tiempos por palabra que devuelve ElevenLabs, así que no hay que ajustar nada a mano.
+  Todas las frases se igualan de volumen (ElevenLabs las da a niveles distintos).
   Para usar otra voz en las frases en neerlandés: `"voice": { "nl": "<voice_id>" }`.
-- **Pronunciación del gancho:** la voz lee `hook.say`, no el título. Escribe ahí cómo debe
-  sonar (por ejemplo «ye» para que diga *je* bien).
-- **Música:** `public/music/lofi-1.mp3`, generada con ElevenLabs Music, al 11 % y con fundido.
-  `"music": false` la quita.
+- **Pronunciación del gancho:** la voz lee `hook.say`; en pantalla sale `hook.show`, con el
+  mismo número de palabras (por ejemplo «ye» en la voz para que diga *je* bien, y “je” en
+  pantalla). Lo que va `*entre asteriscos*` sale en una cápsula naranja.
+- **Música:** `public/music/lofi-1.mp3` (ElevenLabs Music), muy baja: unos 19 dB por debajo
+  de la voz, y baja aún más mientras habla. `"music": false` la quita.
 - **Volumen final:** normalizado a −14 LUFS, el estándar de Instagram.
 - **Caché:** cada frase se genera una sola vez (`public/voice/`). Si cambias un texto, solo
   se vuelve a generar ese audio.
@@ -53,7 +69,11 @@ La primera vez: `npm install` dentro de `reels/`.
   "template": "lista",
   "theme": "azul",                  // azul | crema
   "title": "Línea 1\nLínea 2 🇳🇱",   // caja de arriba, admite emojis
-  "hook": { "say": "Lo que dice Yair al empezar" },
+  "hook": {
+    "say": "Diez preguntas con «ye» que...",       // lo que dice Yair
+    "show": "10 preguntas con *“je”* que..."       // lo que se ve (mismas palabras)
+  },
+  "highlight": "je",                // palabra que se resalta en cada frase
   "items": [{ "nl": "Ben je klaar?", "es": "¿Estás listo/a?" }],
   "perPage": 5,
   "cta": { "top": "COMENTA SI TE HA GUSTADO", "bottom": "Y SÍGUENOS PARA MÁS", "say": "..." },
@@ -76,8 +96,9 @@ La primera vez: `npm install` dentro de `reels/`.
 - `public/brand/`: fondos azul y crema con los dibujos de la marca (sacados de los reels
   originales), logo y avatar de la cuenta.
 - `public/sfx/`: los 7 efectos, generados con ElevenLabs Sound Effects.
-- `public/fonts/`: Inter (licencia OFL), la tipografía del Brand Board.
-- Emojis: Fluent Emoji 3D de Microsoft (licencia MIT). `npm run preparar` copia a
-  `public/emoji/` los que usa cada reel.
+- `public/fonts/`: Inter y Open Sauce Sans (licencia OFL). SF Pro va aparte (ver arriba).
+- Emojis: los de Apple. `npm run preparar` copia a `public/emoji/` los que usa cada reel
+  (diseño actual de `emoji-datasource-apple` y, para los grandes, 160 px de `emoji-image`).
+  Son imágenes de Apple, así que tampoco se suben a git.
 - Remotion es gratis para particulares y empresas de hasta 3 personas; con más, necesita
   licencia de empresa (remotion.pro).

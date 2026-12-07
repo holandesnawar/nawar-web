@@ -37,7 +37,7 @@ const lineStyle = (style: CoverLine['style'], theme: CoverSpec['theme']): React.
         padding: '6px 24px 10px',
       };
     case 'sub':
-      return { fontSize: 60, fontWeight: 600, color: ink, letterSpacing: -0.5 };
+      return { fontSize: 58, fontWeight: 500, color: ink, letterSpacing: -0.3 };
   }
 };
 
@@ -53,15 +53,15 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
           height: '100%',
           objectFit: 'cover',
           objectPosition: cover.photoPosition ?? 'center',
-          filter: 'blur(2px) saturate(0.9)',
+          filter: 'saturate(0.95)',
           transform: 'scale(1.03)',
         }}
       />
       <AbsoluteFill
         style={{
           background: azul
-            ? 'linear-gradient(170deg, rgba(25,80,200,.80) 0%, rgba(13,60,170,.86) 45%, rgba(20,30,150,.93) 100%)'
-            : 'linear-gradient(180deg, rgba(253,248,225,.86), rgba(253,248,225,.80))',
+            ? 'linear-gradient(170deg, rgba(25,80,200,.68) 0%, rgba(13,60,170,.80) 45%, rgba(20,30,150,.92) 100%)'
+            : 'linear-gradient(180deg, rgba(253,248,225,.80), rgba(253,248,225,.74))',
         }}
       />
       <Img
@@ -123,8 +123,8 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
             color: azul ? '#fff' : C.azul,
             borderRadius: 60,
             padding: '12px 46px 16px',
-            fontSize: 46,
-            fontWeight: 400,
+            fontSize: 42,
+            fontWeight: 500,
             fontFamily: FONT,
           }}
         >

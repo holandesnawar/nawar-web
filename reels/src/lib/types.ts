@@ -48,8 +48,13 @@ export type ListaSpec = {
   theme: Theme;
   /** Título de la caja superior. Usa \n para saltos de línea. */
   title: string;
-  /** Lo que dice la voz al empezar (gancho). */
-  hook: { say: string };
+  /**
+   * Gancho. `say` es lo que dice la voz; `show`, lo que sale en pantalla palabra a palabra
+   * (mismo número de palabras que `say`; *entre asteriscos* va resaltado en naranja).
+   */
+  hook: { say: string; show?: string };
+  /** Palabra que se resalta en naranja dentro de cada frase (por ejemplo "je"). */
+  highlight?: string;
   items: ListItem[];
   perPage?: number;
   /** Viñeta delante de la traducción. */
@@ -68,13 +73,19 @@ export type ListaSpec = {
 
 export type ReelSpec = ListaSpec;
 
+export type WordTime = { w: string; start: number; end: number };
+
 export type VoiceClip = {
   /** Ruta dentro de public/. */
   src: string;
+  /** Volumen para que todas las frases suenen igual de alto. */
+  gain?: number;
   /** Segundos hasta que termina de hablar. */
   speechEnd: number;
   /** Segundos que dura el archivo. */
   duration: number;
+  /** Cuándo se dice cada palabra (para los subtítulos y el karaoke). */
+  words?: WordTime[];
 };
 
 export type AudioMap = Record<string, VoiceClip>;

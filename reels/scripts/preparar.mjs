@@ -1,6 +1,6 @@
 // Prepara un reel antes de renderizarlo:
 //  1. Genera la voz con ElevenLabs (Yair por defecto) y guarda cuándo termina de hablar.
-//  2. Copia a public/emoji los emojis 3D que usa el reel.
+//  2. Copia a public/emoji los emojis de Apple que usa el reel.
 //
 // Uso: node scripts/preparar.mjs [id-del-reel ...]   (sin id prepara todos)
 // Necesita ELEVENLABS_API_KEY en el entorno.
@@ -9,12 +9,16 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REELS = join(ROOT, 'src/reels');
 const GENERATED = join(ROOT, 'src/generated');
 const VOICE_DIR = join(ROOT, 'public/voice');
-const EMOJI_SRC = join(ROOT, 'node_modules/@lobehub/fluent-emoji-3d/assets');
+// Emojis de Apple: diseño actual a 64 px (emoji-datasource-apple, con tonos de piel) y,
+// para los grandes, la versión de 160 px de emoji-image.
+const APPLE_64 = join(ROOT, 'node_modules/emoji-datasource-apple');
+const APPLE_160 = join(ROOT, 'node_modules/emoji-image/images');
 const EMOJI_DIR = join(ROOT, 'public/emoji');
 
 const YAIR = 'LP0ZBLgGaLqbDU1l9PDX';
@@ -22,7 +26,7 @@ const SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_spea
 // El neerlandés, un poco más despacio para que se entienda bien.
 const SETTINGS_NL = { ...SETTINGS, stability: 0.55, speed: 0.88 };
 // Emojis que usan las plantillas aunque no estén en el JSON.
-const TEMPLATE_EMOJIS = ['👉🏻'];
+const TEMPLATE_EMOJIS = ['👉🏻', '👆🏻', '❤️', '✅'];
 
 const apiKey = process.env.ELEVENLABS_API_KEY ?? process.env.XI_API_KEY;
 
@@ -38,7 +42,10 @@ async function tts({ text, voiceId, lang }) {
   const key = sha(JSON.stringify({ voiceId, ...body }));
   const mp3 = join(VOICE_DIR, `${key}.mp3`);
   const meta = join(VOICE_DIR, `${key}.json`);
-  if (existsSync(mp3) && existsSync(meta)) return { key, ...JSON.parse(readFileSync(meta, 'utf8')) };
+  if (existsSync(mp3) && existsSync(meta)) {
+    const cached = JSON.parse(readFileSync(meta, 'utf8'));
+    return { key, ...cached, words: words(cached.alignment) };
+  }
 
   if (!apiKey) throw new Error('Falta ELEVENLABS_API_KEY');
   const res = await fetch(
@@ -57,7 +64,7 @@ async function tts({ text, voiceId, lang }) {
   writeFileSync(mp3, audio);
   writeFileSync(meta, JSON.stringify({ ...info, alignment: al }, null, 1));
   console.log(`  voz ${lang} ${info.speechEnd.toFixed(2)}s  «${text}»`);
-  return { key, ...info };
+  return { key, ...info, words: words(al) };
 }
 
 function emojisOf(text) {
@@ -68,19 +75,78 @@ function emojisOf(text) {
 const emojiKey = (g) =>
   [...g].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
 
+let appleIndex;
+function apple(k) {
+  if (!appleIndex) {
+    appleIndex = new Map();
+    const strip = (u) => u.toLowerCase().replace(/-fe0f/g, '');
+    for (const e of JSON.parse(readFileSync(join(APPLE_64, 'emoji.json'), 'utf8'))) {
+      const entry = { file: e.image, names: e.short_names };
+      appleIndex.set(strip(e.unified), entry);
+      for (const v of Object.values(e.skin_variations ?? {})) appleIndex.set(strip(v.unified), { file: v.image, names: [] });
+    }
+  }
+  return appleIndex.get(k);
+}
+
 function copyEmojis(spec) {
   mkdirSync(EMOJI_DIR, { recursive: true });
   const all = new Set([...emojisOf(JSON.stringify(spec)), ...TEMPLATE_EMOJIS]);
-  const available = new Map(readdirSync(EMOJI_SRC).map((f) => [f.replace('.webp', '').replace(/-fe0f/g, ''), f]));
   for (const g of all) {
     const k = emojiKey(g);
-    const src = available.get(k) ?? available.get(k.split('-')[0]);
-    if (!src) {
-      console.warn(`  ⚠️  no hay emoji 3D para ${g} (${k})`);
+    const e = apple(k);
+    if (!e) {
+      console.warn(`  ⚠️  no hay emoji de Apple para ${g} (${k})`);
       continue;
     }
-    copyFileSync(join(EMOJI_SRC, src), join(EMOJI_DIR, `${k}.webp`));
+    const small = join(APPLE_64, 'img/apple/64', e.file);
+    copyFileSync(small, join(EMOJI_DIR, `${k}.png`));
+    const big = e.names.map((n) => join(APPLE_160, `${n}.png`)).find((f) => existsSync(f));
+    copyFileSync(big ?? small, join(EMOJI_DIR, `${k}-xl.png`));
   }
+}
+
+// Palabras con su segundo de inicio y fin, a partir de los tiempos por letra de ElevenLabs.
+function words(al) {
+  const out = [];
+  let cur = null;
+  al.characters.forEach((ch, i) => {
+    if (/\s/.test(ch)) {
+      cur = null;
+      return;
+    }
+    if (!cur) out.push((cur = { w: '', start: al.character_start_times_seconds[i], end: 0 }));
+    cur.w += ch;
+    cur.end = al.character_end_times_seconds[i];
+  });
+  return out.map((x) => ({ w: x.w, start: +x.start.toFixed(3), end: +x.end.toFixed(3) }));
+}
+
+// Nivel de la voz (dB, solo las partes con sonido) para igualar todas las frases:
+// el español y el neerlandés salen de ElevenLabs con volúmenes distintos.
+const VOICE_TARGET_DB = -22;
+function voiceGain(mp3) {
+  const r = spawnSync('npx', ['remotion', 'ffmpeg', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', '-f', 'wav', '-'], {
+    cwd: ROOT,
+    maxBuffer: 64 * 1024 * 1024,
+    shell: process.platform === 'win32',
+  });
+  if (r.status !== 0 || !r.stdout?.length) return 1;
+  const data = r.stdout.indexOf('data') + 8; // saltar la cabecera WAV
+  const bytes = r.stdout.subarray(data, data + ((r.stdout.length - data) & ~1));
+  const pcm = new Int16Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length));
+  let sum = 0;
+  let n = 0;
+  for (let i = 0; i < pcm.length; i += 800) {
+    let w = 0;
+    const end = Math.min(pcm.length, i + 800);
+    for (let j = i; j < end; j++) w += (pcm[j] / 32768) ** 2;
+    const rms = Math.sqrt(w / (end - i));
+    if (rms > 0.003) (sum += rms * rms), n++;
+  }
+  if (!n) return 1;
+  const db = 20 * Math.log10(Math.sqrt(sum / n));
+  return Math.round(Math.min(1, 10 ** ((VOICE_TARGET_DB - db) / 20)) * 1000) / 1000;
 }
 
 async function prepare(file) {
@@ -99,7 +165,8 @@ async function prepare(file) {
   const out = {};
   for (const [name, text, voiceId, lang] of jobs) {
     const r = await tts({ text, voiceId, lang });
-    out[name] = { src: `voice/${r.key}.mp3`, speechEnd: r.speechEnd, duration: r.duration };
+    const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
+    out[name] = { src: `voice/${r.key}.mp3`, gain, speechEnd: r.speechEnd, duration: r.duration, words: r.words };
   }
   writeFileSync(join(GENERATED, `${spec.id}.audio.json`), JSON.stringify(out, null, 2) + '\n');
   console.log(`✔ ${spec.id}: ${jobs.length} audios`);

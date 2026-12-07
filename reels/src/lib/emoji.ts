@@ -1,4 +1,4 @@
-// Emojis 3D (Fluent, licencia MIT). scripts/emoji.mjs copia a public/emoji los que usa cada reel.
+// Emojis de Apple. scripts/preparar.mjs copia a public/emoji los que usa cada reel.
 
 const PICTO = /\p{Extended_Pictographic}|\p{Regional_Indicator}|⃣/u;
 

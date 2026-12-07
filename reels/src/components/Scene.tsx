@@ -14,21 +14,52 @@ import {
 import { C, FONT } from '../lib/brand';
 import type { SfxCue, VoiceCue } from '../lib/timeline';
 import type { AudioMap, Theme } from '../lib/types';
+import { Emoji } from './Text';
 
-/** Fondo con los dibujos de la marca y un zoom muy lento para que no se vea estático. */
-export const Background: React.FC<{ theme: Theme; punchAt?: number }> = ({ theme, punchAt = 0 }) => {
+const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+
+/**
+ * Fondo con los dibujos de la marca: zoom lento, una luz que se mueve detrás
+ * y viñeta en los bordes, para que tenga profundidad y no se vea plano.
+ */
+export const Background: React.FC<{ theme: Theme; punchAt?: number[] }> = ({ theme, punchAt = [0] }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const drift = interpolate(frame, [0, durationInFrames], [1.0, 1.05]);
-  const punch = interpolate(frame - punchAt * fps, [0, 9], [1.05, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const t = frame / fps;
+  const drift = interpolate(frame, [0, durationInFrames], [1.02, 1.1]);
+  const punch = punchAt.reduce(
+    (acc, p) => acc * (frame >= p * fps ? interpolate(frame - p * fps, [0, 10], [1.06, 1], clamp) : 1),
+    1,
+  );
+  const gx = 50 + Math.sin(t * 0.45) * 22;
+  const gy = 38 + Math.cos(t * 0.33) * 14;
+  const azul = theme === 'azul';
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: theme === 'azul' ? C.azul : C.crema }}>
+    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: azul ? C.azul : C.crema }}>
       <Img
         src={staticFile(`brand/bg-${theme}.jpg`)}
-        style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${drift * punch})` }}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          transform: `scale(${drift * punch}) translateY(${Math.sin(t * 0.25) * 10}px)`,
+          opacity: azul ? 0.9 : 1,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: azul
+            ? `radial-gradient(900px 900px at ${gx}% ${gy}%, rgba(120,190,255,.38), rgba(60,120,255,0) 70%)`
+            : `radial-gradient(900px 900px at ${gx}% ${gy}%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%)`,
+          mixBlendMode: 'screen',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: azul
+            ? 'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(4,14,60,.55) 100%)'
+            : 'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(120,100,40,.18) 100%)',
+        }}
       />
     </AbsoluteFill>
   );
@@ -38,16 +69,14 @@ export const Background: React.FC<{ theme: Theme; punchAt?: number }> = ({ theme
 export const Flash: React.FC<{ at: number[] }> = ({ at }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const o = Math.max(
-    0,
-    ...at.map((t) =>
-      interpolate(frame - t * fps, [-3, 0, 7], [0, 0.92, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
-    ),
-  );
+  const o = Math.max(0, ...at.map((t) => interpolate(frame - t * fps, [-2, 0, 8], [0, 0.95, 0], clamp)));
   return <AbsoluteFill style={{ backgroundColor: '#fff', opacity: o, pointerEvents: 'none' }} />;
 };
 
-/** Voz y efectos de sonido colocados en su segundo exacto. */
+/**
+ * Voz, efectos en su segundo exacto y música muy baja que además se aparta
+ * (baja todavía más) mientras habla la voz.
+ */
 export const SoundTrack: React.FC<{ voices: VoiceCue[]; sfx: SfxCue[]; audio: AudioMap; music?: string | false }> = ({
   voices,
   sfx,
@@ -55,24 +84,25 @@ export const SoundTrack: React.FC<{ voices: VoiceCue[]; sfx: SfxCue[]; audio: Au
   music = 'music/lofi-1.mp3',
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
+  const MUSIC = 0.07; // sin voz (unos 19 dB por debajo de la voz)
+  const DUCKED = 0.035; // con voz (unos 25 dB por debajo)
+  const musicVolume = (f: number) => {
+    const s = f / fps;
+    // 0 = sin voz, 1 = voz; con rampas de 0,15 s para que no salte.
+    const duck = Math.max(
+      0,
+      ...voices.map((v) => interpolate(s, [v.at - 0.15, v.at, v.end, v.end + 0.25], [0, 1, 1, 0], clamp)),
+    );
+    const fade = interpolate(f, [0, 10, durationInFrames - 30, durationInFrames], [0, 1, 1, 0], clamp);
+    return (MUSIC + (DUCKED - MUSIC) * duck) * fade;
+  };
   return (
     <>
-      {music && (
-        <Audio
-          src={staticFile(music)}
-          volume={(f) =>
-            0.11 *
-            interpolate(f, [0, 12, durationInFrames - 30, durationInFrames], [0, 1, 1, 0], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            })
-          }
-        />
-      )}
+      {music && <Audio src={staticFile(music)} volume={musicVolume} />}
       {voices.map((v) =>
         audio[v.key] ? (
           <Sequence key={`v-${v.key}`} from={Math.round(v.at * fps)} layout="none">
-            <Audio src={staticFile(audio[v.key].src)} />
+            <Audio src={staticFile(audio[v.key].src)} volume={audio[v.key].gain ?? 1} />
           </Sequence>
         ) : null,
       )}
@@ -90,17 +120,7 @@ export const SoundTrack: React.FC<{ voices: VoiceCue[]; sfx: SfxCue[]; audio: Au
   );
 };
 
-const Heart: React.FC<{ size: number }> = ({ size }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="48" fill={C.corazon} stroke="#fff" strokeWidth="3" />
-    <path
-      d="M50 74 C 22 55, 24 34, 38 31 C 45 30, 49 35, 50 39 C 51 35, 55 30, 62 31 C 76 34, 78 55, 50 74 Z"
-      fill="#fff"
-    />
-  </svg>
-);
-
-/** Corazones que suben por los lados, como en el cierre actual. */
+/** Corazones ❤️ que suben por los lados después de pulsar "Seguir". */
 export const Hearts: React.FC<{ from: number }> = ({ from }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -108,23 +128,29 @@ export const Hearts: React.FC<{ from: number }> = ({ from }) => {
   if (local < 0) return null;
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      {Array.from({ length: 16 }).map((_, i) => {
+      {Array.from({ length: 18 }).map((_, i) => {
         const side = i % 2 === 0 ? 'l' : 'r';
-        const delay = random(`d${i}`) * 40;
+        const delay = random(`d${i}`) * 30;
         const t = local - delay;
         if (t < 0) return null;
-        const speed = 9 + random(`s${i}`) * 7;
-        const size = 70 + random(`z${i}`) * 70;
-        const x0 = side === 'l' ? 10 + random(`x${i}`) * 170 : 1080 - 10 - size - random(`x${i}`) * 170;
-        const y = 1950 - t * speed;
-        const sway = Math.sin(t / 9 + i) * 18;
-        const scale = interpolate(t, [0, 8], [0.3, 1], { extrapolateRight: 'clamp' });
+        const speed = 10 + random(`s${i}`) * 8;
+        const size = 60 + random(`z${i}`) * 60;
+        const x0 = side === 'l' ? 20 + random(`x${i}`) * 160 : 1080 - 20 - size - random(`x${i}`) * 160;
+        const y = 1800 - t * speed;
+        const sway = Math.sin(t / 9 + i) * 20;
+        const scale = interpolate(t, [0, 8], [0.3, 1], clamp);
         return (
           <div
             key={i}
-            style={{ position: 'absolute', left: x0 + sway, top: y, transform: `scale(${scale})`, opacity: 0.95 }}
+            style={{
+              position: 'absolute',
+              left: x0 + sway,
+              top: y,
+              transform: `scale(${scale}) rotate(${(random(`r${i}`) - 0.5) * 30}deg)`,
+              opacity: interpolate(y, [200, 500], [0, 1], clamp),
+            }}
           >
-            <Heart size={size} />
+            <Emoji char="❤️" size={size} style={{ verticalAlign: 'top' }} />
           </div>
         );
       })}
@@ -132,72 +158,156 @@ export const Hearts: React.FC<{ from: number }> = ({ from }) => {
   );
 };
 
-/** Cierre: avatar de la cuenta, corazones y las dos cintas de la llamada a la acción. */
-export const Outro: React.FC<{ at: number; ctaIn: number; top: string; bottom: string; theme: Theme }> = ({
-  at,
-  ctaIn,
-  top,
-  bottom,
-  theme,
-}) => {
+/** Cinta de color girada, como las del cierre de los reels actuales. */
+const Band: React.FC<{ text: string; bg: string; color: string; progress: number; from: 1 | -1 }> = ({
+  text,
+  bg,
+  color,
+  progress,
+  from,
+}) => (
+  <div
+    style={{
+      fontFamily: FONT,
+      fontWeight: 900,
+      fontSize: 56,
+      letterSpacing: -0.5,
+      color,
+      background: bg,
+      padding: '12px 30px 16px',
+      borderRadius: 10,
+      boxShadow: '0 14px 30px rgba(0,0,0,.22)',
+      transform: `translateX(${(1 - progress) * 1000 * from}px) rotate(-2.5deg)`,
+    }}
+  >
+    {text}
+  </div>
+);
+
+/**
+ * Cierre: las dos cintas de la llamada a la acción y la tarjeta del perfil de Instagram.
+ * Un dedo pulsa "Seguir", el botón pasa a "Siguiendo" y suena la campana.
+ */
+export const Outro: React.FC<{
+  at: number;
+  ctaIn: number;
+  cardIn: number;
+  tap: number;
+  top: string;
+  bottom: string;
+  theme: Theme;
+}> = ({ at, ctaIn, cardIn, tap, top, bottom, theme }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const local = frame - at * fps;
-  if (local < 0) return null;
-  const pop = spring({ frame: local, fps, config: { damping: 11, stiffness: 140 } });
-  const band = (delay: number) =>
-    spring({ frame: frame - (ctaIn + delay) * fps, fps, config: { damping: 14, stiffness: 120 } });
-  const b1 = band(0);
-  const b2 = band(0.12);
+  if (frame < at * fps) return null;
+  const sp = (t: number, config = { damping: 14, stiffness: 130 }) => spring({ frame: frame - t * fps, fps, config });
+  const b1 = sp(ctaIn);
+  const b2 = sp(ctaIn + 0.12);
+  const card = sp(cardIn, { damping: 13, stiffness: 120 });
+  const tapF = frame - tap * fps;
+  // Dedo: entra 0,7 s antes, pulsa y se va.
+  const hand = interpolate(tapF, [-21, -4], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+  const press = interpolate(tapF, [-4, 0, 5], [0, 1, 0], clamp);
+  const handOut = interpolate(tapF, [12, 24], [0, 1], clamp);
+  const followed = tapF >= 0;
+  const ripple = interpolate(tapF, [0, 14], [0, 1], clamp);
+
   return (
     <AbsoluteFill>
-      <Background theme={theme} />
-      <Hearts from={at + 0.1} />
-      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ position: 'relative', top: -40, transform: `scale(${pop})` }}>
+      <Background theme={theme} punchAt={[at, tap]} />
+      <Hearts from={tap + 0.05} />
+      <div style={{ position: 'absolute', top: 440, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+        <Band text={top} bg={C.celeste} color={C.marino} progress={b1} from={-1} />
+        <Band text={bottom} bg={C.naranjaCinta} color="#fff" progress={b2} from={1} />
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          top: 790,
+          left: 150,
+          width: 780,
+          borderRadius: 56,
+          background: 'rgba(255,255,255,.97)',
+          boxShadow: '0 40px 90px rgba(3,15,70,.45), 0 0 0 1px rgba(255,255,255,.6)',
+          padding: '56px 56px 52px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          fontFamily: FONT,
+          transform: `translateY(${(1 - card) * 260}px) scale(${0.85 + 0.15 * card})`,
+          opacity: Math.min(1, card * 1.5),
+        }}
+      >
+        <div
+          style={{
+            width: 236,
+            height: 236,
+            borderRadius: '50%',
+            padding: 9,
+            background: 'conic-gradient(from 210deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)',
+          }}
+        >
+          <div style={{ width: '100%', height: '100%', borderRadius: '50%', padding: 7, background: '#fff' }}>
+            <Img src={staticFile('brand/avatar-nawar.png')} style={{ width: '100%', height: '100%', borderRadius: '50%' }} />
+          </div>
+        </div>
+        <div style={{ marginTop: 26, fontSize: 54, fontWeight: 800, color: '#111', letterSpacing: -0.6 }}>Holandés Nawar</div>
+        <div style={{ marginTop: 4, fontSize: 36, fontWeight: 500, color: '#8E8E93' }}>@holandes.nawar</div>
+        <div style={{ marginTop: 14, fontSize: 34, fontWeight: 600, color: '#3A3A3C', textAlign: 'center', lineHeight: 1.3 }}>
+          Aprende neerlandés en español 🇳🇱
+        </div>
+        <div style={{ position: 'relative', marginTop: 40, width: '100%' }}>
           <div
             style={{
-              width: 360,
-              height: 360,
-              borderRadius: '50%',
-              border: '16px solid #fff',
+              height: 108,
+              borderRadius: 26,
+              background: followed ? C.iosGris : C.iosAzul,
+              color: followed ? '#111' : '#fff',
+              fontSize: 44,
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 14,
+              transform: `scale(${1 - 0.05 * press})`,
               overflow: 'hidden',
-              boxShadow: '0 20px 60px rgba(0,0,0,.25)',
+              position: 'relative',
             }}
           >
-            <Img src={staticFile('brand/avatar-nawar.png')} style={{ width: '100%', height: '100%' }} />
+            {followed ? 'Siguiendo ✓' : 'Seguir'}
+            {followed && ripple < 1 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  left: '50%',
+                  top: '50%',
+                  width: 900,
+                  height: 900,
+                  marginLeft: -450,
+                  marginTop: -450,
+                  borderRadius: '50%',
+                  background: C.iosAzul,
+                  opacity: 0.35 * (1 - ripple),
+                  transform: `scale(${ripple})`,
+                }}
+              />
+            )}
           </div>
         </div>
-        <div style={{ position: 'absolute', top: 1110, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div
-            style={{
-              fontFamily: FONT,
-              fontWeight: 900,
-              fontSize: 50,
-              color: C.marino,
-              background: C.celeste,
-              padding: '10px 26px',
-              transform: `translateX(${(1 - b1) * -900}px) rotate(-2.5deg)`,
-            }}
-          >
-            {top}
-          </div>
-          <div
-            style={{
-              marginTop: 8,
-              fontFamily: FONT,
-              fontWeight: 900,
-              fontSize: 50,
-              color: '#fff',
-              background: C.naranjaCinta,
-              padding: '10px 26px',
-              transform: `translateX(${(1 - b2) * 900}px) rotate(-2.5deg)`,
-            }}
-          >
-            {bottom}
-          </div>
+      </div>
+      {hand > 0 && handOut < 1 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: interpolate(hand, [0, 1], [900, 560]),
+            top: interpolate(hand, [0, 1], [1780, 1465]) + handOut * 300,
+            transform: `scale(${1 - 0.12 * press}) rotate(-12deg)`,
+            opacity: 1 - handOut,
+          }}
+        >
+          <Emoji char="👆🏻" size={150} style={{ verticalAlign: 'top', filter: 'drop-shadow(0 12px 18px rgba(0,0,0,.3))' }} />
         </div>
-      </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };
