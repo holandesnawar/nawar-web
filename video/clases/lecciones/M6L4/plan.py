@@ -15,7 +15,14 @@ Left in (glued to the next word, no silence to cut at): «Yo como, yo voy a come
 the «Eh,» before «y luego tienes que terminar» and before «hij is aan het lezen», «O también indico» (indica).
 Exercises: the question slide (no answers) during the instructions and the pause; the Nakijken slide arrives just
 before «Okay, vamos a corregir / a corregir / Okey, ahora tengo para ti…», each answer row highlighted as she reads it.
-Slide 11's photo highlights (dansen / slapen / douchen) are not used: she corrects the three photos on slides 12–14."""
+Slide 11's photo highlights (dansen / slapen / douchen) are not used: she corrects the three photos on slides 12–14.
+Slides 13/14 start directly in --ej1 (she reads row 1 at once); a highlight that would fall < 0.1 s after a jump cut
+switches exactly at the cut.
+DECK BLOCKERS (fix in the deck + re-render .raw/render-m6l4 before rendering the video; this plan needs no change):
+  slides 07/08 pair the wrong photo with each subject/answer — her audio and her PPTX are boy reading = Hij … lezen,
+  man mopping = Ik … schoonmaken, girls singing = Zij … zingen (Ellas); slide 11 must be dansen | douchen | bed so that
+  «foto 2» (slide 13, shower) and «foto 3» (slide 14, bed) are right; the ¡OJO! card on 13/14 repeats slide 12's
+  «in de woonkamer, voor de bank»."""
 import json, os, re, subprocess, sys
 import numpy as np
 
@@ -61,7 +68,8 @@ def main():
     db = energy(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "les4.mp4"))
     # ---- cuts (raw time) ----
     manual = [(77.14, 78.24),     # «correspondida» (forma 76.76–77.10, k-closure dip 40 dB at 77.14; «de» starts 78.29, 23 dB at 78.24)
-              (257.05, 258.68),   # «para escribir estas fotos» (silence 19 dB before «para»; 40 dB gap before «y ahora» at 258.68)
+              (257.05, 258.70),   # «para escribir estas fotos» (silence 19 dB before «para»; 40–41 dB floor 258.63–258.70 after
+                                  #  the /s/ of «fotos», before «y ahora» — 258.70 is the last point of it, review nit)
               (283.32, 284.07)]   # «Eh,» before «hay más opciones» (17 dB before; 37–39 dB dip before «hay» at 284.07)
     for a, b in manual:
         print(f"  manual cut {a:.2f}–{b:.2f}: {db(a):.0f} dB / {db(b):.0f} dB", file=sys.stderr)
@@ -161,7 +169,9 @@ def main():
     for k, t in S.items():
         print(f"  slide {k:2d} at {t:7.2f} ({db(t):.0f} dB)", file=sys.stderr)
         hl = HL.get(k, [])
-        if hl and out_time(hl[0][0]) - out_time(t) < 0.1:   # the first highlight comes with the slide: no 1–2 frame flash
+        # the first highlight comes with the slide: no 1–2 frame flash. Slides 13/14: she reads row 1 as soon as the
+        # slide is up and nothing is said while it would be plain (0.30 / 0.43 s) → start them directly in --ej1.
+        if hl and out_time(hl[0][0]) - out_time(t) < (0.5 if k in (13, 14) else 0.1):
             th, key = hl[0]
             shots.append({"t": t, "img": f"slide-{k:02d}--{key}.png", "layout": "slot"})
             hl = hl[1:]
@@ -173,7 +183,13 @@ def main():
         for x in W:
             if x["start"] < s["t"] < x["end"]:
                 s["t"] = x["end"] + 0.02
+    for s in shots:                                   # a switch just after a jump cut goes WITH the cut (no 1–2 frame old state)
+        for a, b in keep[1:]:
+            if 0 < s["t"] - a < 0.1:
+                print(f"  shot {s['img']} {s['t']:.3f} → keep start {a:.3f}", file=sys.stderr)
+                s["t"] = a
     shots.sort(key=lambda s: s["t"])
+    assert all(x["t"] < y["t"] for x, y in zip(shots, shots[1:])), "two shots at the same time"
     for s in shots:
         s["t"] = round(s["t"] - T0, 3)
     plan = {"raw": "../../.raw/m6l4-bruto/les4.mp4", "slides": "../../.raw/render-m6l4",

@@ -7,16 +7,21 @@ Rules (PLAYBOOK.md §2 + Rida): no full-camera shots (cover only on slide 1 unti
 objective being read is highlighted (LEAD s before the word); slides change in the silence after the last word about
 the previous slide, except the answer slides (Nakijken), which arrive just before she starts correcting, so the
 student's pause shows the exercise without answers.
-Silences over 1.3 s → ~0.65 s, snapped to real silence with the voice energy (QUIET dB). Kept untouched:
+Silences over 1.3 s → ~0.65 s of real silence: the voice end / start are found on the energy curve (QUIET dB; Scribe
+word ends can be early or late) and the cut leaves 0.35 s after the voice + 0.30 s before the next word. Every cut is
+checked at the frame-grid time where lesson_video.py really cuts (it rounds source times to 30 fps). Kept untouched:
   - the preposition list on slide 4 (98–186 s): «op, … op, … sobre» is said twice on purpose and the gaps between
     (1.0–2.1 s) are the student's time to repeat (only gaps over 2.2 s would be shortened there, to ~1.4 s: none are);
   - the pauses after «pon el vídeo en pausa / te doy un momento / hacer la tarea» and the kitchen task (no «pausa»,
     but a 4.5 s gap for the student): kept whole when ≤ 3.8 s, else cut to ~3.5 s.
 Removed (teacher errors that cut cleanly; the exact words are next to each cut below):
   - 485.4–489.3 «La planta está delante la ventana.» (Spanish slip, «delante de»; the Dutch example stays);
-  - 513.3–521.2 «pero, mmm, generalmente no los usamos para indicar muebles, sino solamente para indicar personas o
+  - 513.2–521.2 «pero, mmm, generalmente no los usamos para indicar muebles, sino solamente para indicar personas o
     animales.» (wrong rule: liggen / zitten are normal for things: het boek ligt op tafel, de sleutels zitten in de tas);
-  - 706.0–708.3 «y hacer las ejercicios» (Spanish slip «las ejercicios»; no clean cut inside «hacer las»).
+  - «y hacer las ejercicios» (706–708) stays: it is her homework instruction, and slide 22's pill now says the same.
+Highlights / slide changes never fall inside a word: a highlight still on voice (Scribe end too early) moves to the
+middle of the next silence; a change up to 0.2 s after a jump cut goes on the cut, and one up to 0.2 s before a cut
+waits for the next piece (one visual change, not a jump and then a flicker).
 No other slips or false starts in this raw. Every deck slide is talked about; slides 7, 9, 11 and 15 stay plain during
 the task (she does not read the questions), slide 6's eleven answers are one drawing (no row highlight: only the
 «tussen + de dozen» card while she explains it)."""
@@ -47,6 +52,11 @@ def energy(raw):
     return lambda t: 20 * np.log10(np.sqrt(np.mean(a[max(0, int(t * 16000) - 160):int(t * 16000) + 160] ** 2)) + 1)
 
 
+def grid(t):
+    """raw time where lesson_video.py really cuts: it rounds the SOURCE time (t - T0) to the 30 fps grid"""
+    return round((t - T0) * 30) / 30 + T0
+
+
 def first(W, tok, t0, t1):
     for x in W:
         if t0 <= x["start"] < t1 and x["n"] == tok:
@@ -62,15 +72,16 @@ def main():
     # ---- manual cuts (raw time); both ends checked on the energy curve (printed below) ----
     manual = [(485.45, 489.30),   # «La planta está delante la ventana.» (missing «de»): «… voor het raam. | Het hangt»
                                   #   485.45 = 21 dB, 489.30 = 19 dB; keeps 0.25 s after «raam» + 0.4 s before «Het»
-              (513.25, 521.20),   # «pero, mmm, generalmente no los usamos para indicar muebles, sino solamente para
+              (513.22, 521.20)]   # «pero, mmm, generalmente no los usamos para indicar muebles, sino solamente para
                                   #   indicar personas o animales.» (wrong) → «… para indicar el lugar, | Miramos algunos
-                                  #   ejemplos.»  513.25 = the 41 dB dip between «lugar» and «pero» (513.23–513.27, the
-                                  #   only gap: she runs on); 521.20 = 23 dB, 0.4 s before «Miramos»
-              (706.00, 708.27)]   # «y hacer las ejercicios» → «… repasar la clase alguna vez | y nos vemos en otra les.»
-                                  #   706.00 = 42 dB, the minimum between «vez» and «y» (coarticulated, no longer gap);
-                                  #   708.27 = 20 dB, just before «y nos»
-    for a, b in manual:
-        print(f"  manual cut {a:.2f}–{b:.2f}: {db(a):.0f} dB / {db(b):.0f} dB", file=sys.stderr)
+                                  #   ejemplos.»  513.22 → frame grid 513.230 = 41 dB, in the dip between «lugar» and
+                                  #   «pero» (513.21–513.27, the only gap: she runs on), ~50 ms before the «p» burst
+                                  #   (rise at 513.28); 521.20 = 23 dB, 0.4 s before «Miramos»
+    # «y hacer las ejercicios» (706–708) is KEPT: it is her homework instruction (the slide-22 pill says the same);
+    # the «las» slip is small and has no clean cut inside «hacer las».
+    for a, b in manual:              # dB where the renderer really cuts (keep times rounded to the 30 fps source grid)
+        print(f"  manual cut {a:.2f}–{b:.2f}: {db(grid(a)):.0f} dB at {grid(a):.3f} / {db(grid(b)):.0f} dB at {grid(b):.3f}",
+              file=sys.stderr)
     cuts = list(manual)
     # the student's time: after these words the silence is kept (cut to ~3.5 s only when longer than 3.8 s)
     pauses = {f("tarea", 206, 208.5): "Pon el vídeo en pausa para hacer la tarea.",
@@ -97,13 +108,17 @@ def main():
         slow = any(x0 <= a["end"] < x1 for x0, x1 in SLOW)
         if (slow and g > 2.2) or (not slow and g > 1.3):
             keep_gap = 1.4 if slow else 0.65
-            s0, e0 = a["end"] + 0.35, b["start"] - 0.30
-            while db(s0) > QUIET and s0 < e0:          # the word really ends later
-                s0 += 0.01
-            while db(e0) > QUIET and e0 > s0:          # the next word really starts earlier
-                e0 -= 0.01
+            ve, vs = a["end"], b["start"]              # the real voice end / start (Scribe ends can be early or late)
+            while db(ve) <= QUIET and db(ve - 0.01) <= QUIET and ve > max(a["start"], a["end"] - 0.3):
+                ve -= 0.01
+            while db(vs) <= QUIET and db(vs + 0.01) <= QUIET and vs < min(b["end"], b["start"] + 0.3):
+                vs += 0.01
+            while vs - ve > 0.1 and not all(db(ve + i * 0.01) <= QUIET for i in range(3)):
+                ve += 0.01
+            while vs - ve > 0.1 and not all(db(vs - i * 0.01) <= QUIET for i in range(3)):
+                vs -= 0.01
             extra = max(0.0, keep_gap - 0.65)
-            s0, e0 = s0 + 0.15 + extra * 0.6, e0 - 0.05 - extra * 0.4
+            s0, e0 = ve + 0.35 + extra * 0.6, vs - 0.30 - extra * 0.4   # keeps ~0.65 s of real silence
             if e0 - s0 > 0.3:
                 cuts.append((s0, e0))
     cuts = sorted(c for c in cuts if c[1] - c[0] > 0.05)
@@ -119,9 +134,10 @@ def main():
             keep.append([t, a])
         t = max(t, b)
     keep.append([t, END])
-    for (x0, x1), (y0, y1) in zip(keep, keep[1:]):   # report joins that still land on speech
-        if db(x1) > 50 or db(y0) > 50:
-            print(f"  loud join: piece ends {x1:.2f} ({db(x1):.0f} dB), next starts {y0:.2f} ({db(y0):.0f} dB)", file=sys.stderr)
+    for (x0, x1), (y0, y1) in zip(keep, keep[1:]):   # report joins that still land on speech (at the frame-grid times)
+        if db(grid(x1)) > 50 or db(grid(y0)) > 50:
+            print(f"  loud join: piece ends {grid(x1):.3f} ({db(grid(x1)):.0f} dB), next starts {grid(y0):.3f} "
+                  f"({db(grid(y0)):.0f} dB)", file=sys.stderr)
 
     # ---- slides (raw time of the change) ----
     # after a word: its real end (energy) + ~0.2 s; answer slides: ~0.4 s before «Okey/Okay» (the pause stays on the task)
@@ -132,7 +148,8 @@ def main():
         5: 186.45,      # after «…enfrente de.» (186.24) → «Vemos aquí algunas imágenes de un gato…» (186.95)
         6: 209.25,      # pause kept on slide 5 → «Okey, vamos a ver las respuestas correctas.» (209.61)
         7: 286.15,      # after «…enfrente del otro gato.» (285.94) → «Okey, ahora vamos a ver una foto de un woonkamer» (286.64)
-        8: 301.05,      # pause kept on slide 7 → «Okey, ahora vamos a corregir.» (301.42)
+        8: 301.10,      # pause kept on slide 7 (as late as possible: 1.38 s) → «Okey, ahora vamos a corregir.»
+                        #   (Scribe 301.62, but the voice rises at 301.40: 0.3 s before it)
         9: 328.62,      # after «…los cuadros.» (328.42) → «Okey, vamos a hacer otra tarea con un slaapkamer.» (329.23)
         10: 337.85,     # pause kept on slide 9 → «Y vamos a corregir.» (338.20)
         11: 364.40,     # after «…sobre la mesilla de noche.» (364.20) → «Okay, y ahora vamos a describir este werkkamer.»
@@ -140,7 +157,8 @@ def main():
         13: 443.31,     # after «Los libros están en la estantería.» (443.11) → «Como ya has visto, también hay diferentes verbos» (443.54)
         14: 510.27,     # after «…decimos hangt o hangen.» (510.07) → «También tenemos otros verbos…» (510.57)
         15: 549.32,     # after «El gato está sentado en la mesa.» (549.17) → «Vamos a ver si lo has entendido… badkamer» (549.53)
-        16: 571.50,     # after «…para hacer la tarea.» (quiet from 571.24) → «Okay, ahora comprobamos.» (voice from 571.97)
+        16: 571.65,     # after «…para hacer la tarea.» (quiet from 571.24; as late as possible: 0.98 s of pause)
+                        #   → «Okay, ahora comprobamos.» (voice from 571.96: 0.3 s before it; 18 dB)
         17: 607.91,     # after «De spiegel hangt boven de wasbak.» (607.71) → «Okay, ahora te doy la oportunidad… woonkamer» (608.59)
         18: 632.95,     # pause kept on slide 17 → «Okay, hay muchas opciones, ¿no? Pero te doy unos ejemplos.» (633.33)
         19: 650.63,     # after «De lamp hangt boven de tafel.» (650.43) → «Okay, y ahora terminamos con … esta cocina.» (652.54)
@@ -199,6 +217,7 @@ def main():
              (f("de", 648.3, 648.5) - LEAD, "a4")],                # «De lamp hangt boven de tafel»
         19: [(f("tres", 657.5, 657.7) - LEAD, "opdracht"),         # «Tres muebles, tres preposiciones de lugar»
              (f("y", 660.6, 660.9) - LEAD, "bonus")],              # «y un bonus para staat/staan, hangt/hangen»
+                                                                   #   (lands in «lugar»: energy-snapped below to ~660.55)
         20: [(f("de", 672, 672.3) - LEAD, "a1"),                   # «De gootsteen staat voor het raam»
              (f("het", 675.5, 675.7) - LEAD, "a2"),                # «Het schilderij hangt links van de kookplaat»
              (f("de", 679.2, 679.4) - LEAD, "a3"),                 # «De oven bevindt zich onder de kookplaat»
@@ -223,10 +242,40 @@ def main():
         for x in W:
             if x["start"] < s["t"] < x["end"]:
                 s["t"] = x["end"] + 0.02
+    slide_t = set(S.values())
+    for s in shots[1:]:                               # …nor on voice: Scribe word ends can be early, so a highlight on
+        t = s["t"]                                    # voice moves forward to the first quiet window (max 0.35 s)
+        if t in slide_t or db(t) <= QUIET:
+            continue
+        q = next((t + i * 0.01 for i in range(36) if db(t + i * 0.01) <= QUIET), None)
+        if q is not None:                             # the middle of that silence (max 0.15 s in: keep the lead)
+            r = q
+            while db(r + 0.01) <= QUIET and r - q < 0.3:
+                r += 0.01
+            q = min(q + 0.15, (q + r) / 2)
+        else:                                         # no silence (she runs on): the quietest point nearby
+            q = min((t + i * 0.01 for i in range(-10, 31)), key=db)
+        print(f"  highlight {s['img']} {t:.2f} ({db(t):.0f} dB) → {q:.2f} ({db(q):.0f} dB)", file=sys.stderr)
+        s["t"] = q
+    for s in shots[1:]:                               # a switch 1–6 frames after a jump cut goes ON the cut (one change,
+        for a, b in keep:                             # not a cut and then a highlight flicker)
+            if a - 0.05 < s["t"] <= a + 0.2:
+                print(f"  {s['img']} {s['t']:.2f} → piece start {grid(a):.3f}", file=sys.stderr)
+                s["t"] = grid(a)
+        for (a, b), (c, d) in zip(keep, keep[1:]):   # …and a switch up to 6 frames before a cut waits for it
+            if b - 0.2 <= s["t"] < b:
+                print(f"  {s['img']} {s['t']:.2f} (piece ends {b:.2f}) → next piece start {grid(c):.3f}", file=sys.stderr)
+                s["t"] = grid(c)
     shots.sort(key=lambda s: s["t"])
+    shots = [s for i, s in enumerate(shots)          # two states at the same instant: the later one wins
+             if i + 1 == len(shots) or shots[i + 1]["t"] - s["t"] > 1e-6]
     for k, t in S.items():                            # slide changes must land in silence
         if db(t) > QUIET:
             print(f"  slide {k} change at {t:.2f} is on voice ({db(t):.0f} dB)", file=sys.stderr)
+    for s in shots[1:]:                               # every state change in silence (or on a cut)
+        if db(s["t"]) > QUIET and not any(abs(s["t"] - grid(a)) < 1e-6 for a, b in keep):
+            print(f"  {s['img']} at {s['t']:.2f} is on voice ({db(s['t']):.0f} dB)", file=sys.stderr)
+    # known: slide-17--bonus at 618.27 (43 dB) = the dip between «lugar» and «y te doy un bonus» (no silence there)
     for s in shots:
         s["t"] = round(s["t"] - T0, 3)
     plan = {"raw": "../../.raw/m6l3-bruto/les3_sync.mp4", "slides": "../../.raw/render-m6l3",
