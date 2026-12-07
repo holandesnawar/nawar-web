@@ -1,0 +1,80 @@
+// Formato de un reel. Cada reel es un JSON en src/reels/<id>.json.
+
+export type Theme = 'azul' | 'crema';
+
+export type ListItem = {
+  /** Frase en neerlandés (se ve y se lee). */
+  nl: string;
+  /** Traducción que se escribe en pantalla cuando se ha dicho la frase. */
+  es: string;
+  /** Texto que dice la voz si no es igual a `nl` (por ejemplo, para corregir la pronunciación). */
+  say?: string;
+};
+
+export type CoverLine = {
+  text: string;
+  /**
+   * title: texto grande (blanco en azul, azul en crema)
+   * naranja / celeste: cápsula de color
+   * sub: subtítulo
+   * acento: texto naranja sin cápsula
+   */
+  style: 'title' | 'naranja' | 'celeste' | 'sub' | 'acento';
+};
+
+export type CoverEmoji = {
+  char: string;
+  /** Posición en píxeles sobre 1080×1920 (centro del emoji). */
+  x: number;
+  y: number;
+  size?: number;
+  rotate?: number;
+};
+
+export type CoverSpec = {
+  theme: Theme;
+  /** Foto de fondo, ruta dentro de public/ (por ejemplo photos/estudiando.jpg). */
+  photo: string;
+  /** Encuadre de la foto (CSS object-position). */
+  photoPosition?: string;
+  align?: 'left' | 'center';
+  lines: CoverLine[];
+  emojis?: CoverEmoji[];
+};
+
+export type ListaSpec = {
+  id: string;
+  template: 'lista';
+  theme: Theme;
+  /** Título de la caja superior. Usa \n para saltos de línea. */
+  title: string;
+  /** Lo que dice la voz al empezar (gancho). */
+  hook: { say: string };
+  items: ListItem[];
+  perPage?: number;
+  /** Viñeta delante de la traducción. */
+  bullet?: string;
+  cta: { top: string; bottom: string; say: string };
+  cover: CoverSpec;
+  /** Música de fondo (ruta en public/), o false para no poner. Por defecto music/lofi-1.mp3. */
+  music?: string | false;
+  voice?: {
+    /** Voz de ElevenLabs para el español (por defecto Yair). */
+    es?: string;
+    /** Voz para el neerlandés (por defecto la misma que el español). */
+    nl?: string;
+  };
+};
+
+export type ReelSpec = ListaSpec;
+
+export type VoiceClip = {
+  /** Ruta dentro de public/. */
+  src: string;
+  /** Segundos hasta que termina de hablar. */
+  speechEnd: number;
+  /** Segundos que dura el archivo. */
+  duration: number;
+};
+
+export type AudioMap = Record<string, VoiceClip>;
