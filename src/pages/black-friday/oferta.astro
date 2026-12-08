@@ -127,6 +127,18 @@ import '../../styles/black-friday.css'
 export const prerender = true
 
 const WWW = 'https://www.holandesnawar.com'
+/**
+ * Redirección TEMPORAL (08/12/2026, usuario: "una redirección temporal para
+ * los links del ebook y códigos QR… a la básica de agendar llamada"). Black
+ * Friday terminó el 30/11, pero el PDF del ebook lleva enlaces y QR a esta
+ * página (`?utm_source=ebook&utm_medium=pdf&utm_campaign=black-friday`) y no
+ * se puede cambiar lo ya repartido. Toda visita a /oferta (también los
+ * botones de los correos de la campaña) va al formulario de la llamada sin
+ * vídeo, /proceso-agendar, CONSERVANDO los ?utm_… para que la escuela sepa
+ * que vino del ebook. Es una página estática, así que va en el navegador
+ * (`location.replace`, no deja /oferta en el historial). Para quitarla, ''.
+ */
+const REDIRIGIR_A = `${WWW}/proceso-agendar`
 const ADMISION = bfRuta('/admision')
 const DESPUES = `${WWW}/proceso-de-admision`
 const flecha = icono('flecha', 16, 2.5)
@@ -207,6 +219,11 @@ const DUDAS = [
   description="Adelántate al Black Friday: acceso anticipado a las condiciones especiales de la Formación Nawar A0-A1. Neerlandés de cero a A1 en 16 semanas, explicado en español."
   noindex={true}
 >
+  {REDIRIGIR_A ? (
+    <script is:inline define:vars={{ destino: REDIRIGIR_A }}>
+      location.replace(destino + location.search + location.hash)
+    </script>
+  ) : null}
   <div class="bf lp">
     <!-- Antes de pintar nada: ¿acaba de pagar el ebook? ¿ya lo tenía? -->
     <script is:inline>
