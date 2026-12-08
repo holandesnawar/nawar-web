@@ -22,6 +22,8 @@ const APPLE_160 = join(ROOT, 'node_modules/emoji-image/images');
 const EMOJI_DIR = join(ROOT, 'public/emoji');
 
 const YAIR = 'LP0ZBLgGaLqbDU1l9PDX';
+// Voz holandesa nativa de la biblioteca de ElevenLabs.
+const HANNEKE = 'tfweP7lGJyLeNV9dH1Rm';
 // Eleven v3, el modelo más natural de ElevenLabs (en v3 la estabilidad solo admite 0, 0,5 o 1).
 const MODEL = 'eleven_v3';
 const SETTINGS = { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: true };
@@ -160,7 +162,13 @@ async function prepare(file) {
   const es = spec.voice?.es ?? YAIR;
   const nl = spec.voice?.nl ?? es;
   const jobs = [['hook', spec.hook.say, es, 'es']];
-  if (spec.template === 'errores') {
+  if (spec.template === 'chat') {
+    // La otra persona con una voz holandesa nativa; "tú" con Yair.
+    const them = spec.voice?.them ?? HANNEKE;
+    const me = spec.voice?.me ?? es;
+    spec.messages.forEach((m, i) => jobs.push([`msg-${i}`, m.nl, m.from === 'them' ? them : me, 'nl']));
+    jobs.push(['reveal', spec.reveal.say, es, 'es']);
+  } else if (spec.template === 'errores') {
     spec.items.forEach((it, i) => {
       jobs.push([`item-${i}-es`, it.esSay ?? it.es, es, 'es']);
       jobs.push([`item-${i}-wrong`, it.wrong, nl, 'nl']);
@@ -172,7 +180,9 @@ async function prepare(file) {
   jobs.push(['cta', spec.cta.say, es, 'es']);
 
   const out = {};
-  for (const [name, text, voiceId, lang] of jobs) {
+  for (const [name, raw, voiceId, lang] of jobs) {
+    // La voz no lee los emojis.
+    const text = raw.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
     const r = await tts({ text, voiceId, lang });
     const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
     out[name] = { src: `voice/${r.key}.mp3`, gain, speechEnd: r.speechEnd, duration: r.duration, words: r.words };

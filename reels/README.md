@@ -86,6 +86,25 @@ foto (`teacher`), tecleado. La voz dice la frase en español, el error y la form
 Antes de producir, el neerlandés se revisa con la skill de revisión de contenido (uso nativo,
 no solo gramática).
 
+## Plantilla `chat` (conversación de mensajes, sin fondo de plantilla)
+
+Ejemplo: `src/reels/chat-vecina.json`. Gancho rápido; se abre una pantalla de mensajes estilo
+iPhone y la conversación avanza sola: «escribiendo…» y la burbuja con su voz (voz holandesa
+nativa para la otra persona, Yair para ti), y la traducción debajo. En `reveal` se elige el
+mensaje del giro: zoom, rotulador sobre `mark`, subida metálica y una tarjeta con la
+explicación. La portada se monta sola con los dos mensajes del giro.
+
+```jsonc
+{
+  "template": "chat",
+  "contact": { "name": "Sanne (buurvrouw)", "initials": "S" },
+  "time": "17:42",
+  "messages": [{ "from": "them", "nl": "...", "es": "..." }, { "from": "me", "nl": "...", "es": "..." }],
+  "reveal": { "message": 3, "mark": "half zeven", "title": "half zeven = 6:30 🕡", "text": "...", "say": "..." },
+  "cover": { "title": "Tu vecina holandesa\nte escribe esto…", "pill": "¿Lo entenderías?", "emoji": "📦" }
+}
+```
+
 ## Colores y volumen
 
 - Paleta de los reels actuales: azul, azul marino, celeste, blanco y crema. Sin naranja.

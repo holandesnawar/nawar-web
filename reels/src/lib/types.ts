@@ -104,7 +104,32 @@ export type ErroresSpec = {
   voice?: { es?: string; nl?: string };
 };
 
-export type ReelSpec = ListaSpec | ErroresSpec;
+/** Plantilla "chat": una conversación de mensajes en neerlandés con traducción y un giro. */
+export type ChatMessage = {
+  from: 'them' | 'me';
+  nl: string;
+  es: string;
+};
+
+export type ChatSpec = {
+  id: string;
+  template: 'chat';
+  /** Contacto de la conversación (arriba, como en el móvil). */
+  contact: { name: string; initials: string };
+  /** Hora que sale en la barra de estado y encima de los mensajes. */
+  time: string;
+  hook: { say: string; show?: string; emoji?: string };
+  messages: ChatMessage[];
+  /** El momento clave: zoom sobre una parte de un mensaje y una explicación. */
+  reveal: { message: number; mark: string; title: string; text: string; say: string };
+  cta: { top: string; bottom: string; say: string };
+  /** Título de la portada (la portada se monta sola con dos mensajes del chat). */
+  cover: { title: string; pill: string; emoji?: string };
+  music?: string | false;
+  voice?: { es?: string; them?: string; me?: string };
+};
+
+export type ReelSpec = ListaSpec | ErroresSpec | ChatSpec;
 
 export type WordTime = { w: string; start: number; end: number };
 
