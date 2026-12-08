@@ -105,6 +105,47 @@ explicación. La portada se monta sola con los dos mensajes del giro.
 }
 ```
 
+### Quiz en el chat
+
+En vez de `reveal`, un chat puede llevar `quiz` (ejemplo: `src/reels/chat-jefe.json`). Tras el
+mensaje `message` sale la pregunta con 2-3 opciones, una cuenta atrás 3-2-1 con la subida
+metálica y, con el flash, se marca la correcta (`correct`, empieza en 0). Yair dice `say` y se
+ve `explain`. La traducción de ese mensaje no aparece hasta la respuesta.
+
+```jsonc
+"quiz": {
+  "message": 0,
+  "question": "¿Qué te pide tu jefe? 🤔",
+  "options": ["Que le llames un momento", "Que le llames esta tarde", "Que le mandes un audio"],
+  "correct": 0,
+  "explain": "«Even» = un momento…",
+  "say": "Even es un momento: que le llames ya."
+}
+```
+
+## Plantilla `flash` (palabras trampa a toda velocidad)
+
+Ejemplo: `src/reels/falsos-amigos.json`. Cada palabra: la palabra enorme con su artículo (voz
+holandesa nativa), lo que el hispano cree (`trap`, se tacha en rojo) y, con flash y subida
+metálica, el corte a fondo celeste con lo que significa de verdad (`means`, Yair dice `meansSay`).
+
+```jsonc
+{
+  "template": "flash",
+  "title": "Falsos amigos 🇳🇱",
+  "hook": { "say": "...", "show": "Palabras en neerlandés que *NO* significan lo que crees", "emoji": "😳" },
+  "items": [{ "nl": "pan", "art": "de", "trap": "🍞 pan", "means": "🍳 sartén", "meansSay": "Sartén" }],
+  "cta": "¿CUÁL TE HA PILLADO? 👇"
+}
+```
+
+## Gancho y fondo
+
+- Gancho (`TitleHook`): el título entero en pantalla desde el primer fotograma, mini zoom con un
+  golpe de bajo suave y la voz más rápida. Las palabras `*entre asteriscos*` van en celeste.
+- Fondo liso en degradado azul, sin dibujos. Las portadas se hacen al final, cuando el reel
+  está aprobado: sin `cover` en el JSON, `render.mjs` no saca portada.
+
 ## Colores y volumen
 
 - Paleta de los reels actuales: azul, azul marino, celeste, blanco y crema. Sin naranja.

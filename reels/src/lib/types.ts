@@ -121,15 +121,44 @@ export type ChatSpec = {
   hook: { say: string; show?: string; emoji?: string };
   messages: ChatMessage[];
   /** El momento clave: zoom sobre una parte de un mensaje y una explicación. */
-  reveal: { message: number; mark: string; title: string; text: string; say: string };
+  reveal?: { message: number; mark: string; title: string; text: string; say: string };
+  /** Quiz sobre un mensaje: opciones A/B/C, cuenta atrás y respuesta (la traducción se esconde hasta entonces). */
+  quiz?: { message: number; question: string; options: string[]; correct: number; explain: string; say: string };
   cta: { top: string; bottom: string; say: string };
   /** Título de la portada (la portada se monta sola con dos mensajes del chat). */
-  cover: { title: string; pill: string; emoji?: string };
+  cover?: { title: string; pill: string; emoji?: string };
   music?: string | false;
   voice?: { es?: string; them?: string; me?: string };
 };
 
-export type ReelSpec = ListaSpec | ErroresSpec | ChatSpec;
+/** Plantilla "flash": palabras a toda velocidad (falsos amigos y parecidos). */
+export type FlashItem = {
+  /** Palabra en neerlandés (enorme). */
+  nl: string;
+  /** Artículo (de / het), sale pequeño encima. */
+  art?: string;
+  /** Lo que crees que significa (se tacha), con emoji. */
+  trap: string;
+  /** Lo que significa de verdad, con emoji. */
+  means: string;
+  /** Cómo lo dice la voz (sin emoji). */
+  meansSay: string;
+};
+
+export type FlashSpec = {
+  id: string;
+  template: 'flash';
+  /** Cabecera pequeña arriba ("Falsos amigos 🇳🇱"). */
+  title: string;
+  hook: { say: string; show?: string; emoji?: string };
+  items: FlashItem[];
+  cta: { top: string; bottom: string; say: string };
+  cover?: CoverSpec;
+  music?: string | false;
+  voice?: { es?: string; nl?: string };
+};
+
+export type ReelSpec = ListaSpec | ErroresSpec | ChatSpec | FlashSpec;
 
 export type WordTime = { w: string; start: number; end: number };
 

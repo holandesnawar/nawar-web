@@ -60,6 +60,10 @@ for (const id of ids) {
   }
   console.log(`\n✔ ${file} (${(video.durationInFrames / video.fps).toFixed(1)} s)`);
 
+  if (!all.some((c) => c.id === `${id}-portada`)) {
+    console.log('  (sin portada todavía)');
+    continue;
+  }
   const still = await selectComposition({ serveUrl, id: `${id}-portada`, browserExecutable });
   const png = join(OUT, `${id}-portada.png`);
   await renderStill({ composition: still, serveUrl, output: png, browserExecutable, imageFormat: 'png' });

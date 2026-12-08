@@ -26,9 +26,9 @@ const YAIR = 'LP0ZBLgGaLqbDU1l9PDX';
 const HANNEKE = 'tfweP7lGJyLeNV9dH1Rm';
 // Eleven v3, el modelo más natural de ElevenLabs (en v3 la estabilidad solo admite 0, 0,5 o 1).
 const MODEL = 'eleven_v3';
-const SETTINGS = { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: true };
-// El neerlandés, un poco más despacio para que se entienda bien.
-const SETTINGS_NL = { ...SETTINGS, speed: 0.9 };
+const SETTINGS = { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: true, speed: 1.12 };
+// El español, con ritmo de reel (algo más rápido); el neerlandés, a velocidad normal.
+const SETTINGS_NL = { ...SETTINGS, speed: 0.95 };
 // Emojis que usan las plantillas aunque no estén en el JSON.
 const TEMPLATE_EMOJIS = ['👉🏻', '👆🏻', '❤️', '✅', '❌', '💡'];
 
@@ -162,12 +162,19 @@ async function prepare(file) {
   const es = spec.voice?.es ?? YAIR;
   const nl = spec.voice?.nl ?? es;
   const jobs = [['hook', spec.hook.say, es, 'es']];
-  if (spec.template === 'chat') {
+  if (spec.template === 'flash') {
+    // La palabra con voz holandesa nativa; el significado con Yair.
+    spec.items.forEach((it, i) => {
+      jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.nl}.`, spec.voice?.nl ?? HANNEKE, 'nl']);
+      jobs.push([`item-${i}-es`, `${it.meansSay}.`, es, 'es']);
+    });
+  } else if (spec.template === 'chat') {
     // La otra persona con una voz holandesa nativa; "tú" con Yair.
     const them = spec.voice?.them ?? HANNEKE;
     const me = spec.voice?.me ?? es;
     spec.messages.forEach((m, i) => jobs.push([`msg-${i}`, m.nl, m.from === 'them' ? them : me, 'nl']));
-    jobs.push(['reveal', spec.reveal.say, es, 'es']);
+    if (spec.reveal) jobs.push(['reveal', spec.reveal.say, es, 'es']);
+    if (spec.quiz) jobs.push(['quiz', spec.quiz.say, es, 'es']);
   } else if (spec.template === 'errores') {
     spec.items.forEach((it, i) => {
       jobs.push([`item-${i}-es`, it.esSay ?? it.es, es, 'es']);

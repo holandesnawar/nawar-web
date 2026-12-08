@@ -25,6 +25,7 @@ export type ChatTimeline = {
   chatIn: number;
   messages: MsgTiming[];
   reveal: { zoom: number; mark: number; card: number; voiceAt: number; out: number };
+  quiz: { in: number; options: number[]; ticks: number[]; answer: number; out: number };
   flashes: number[];
   outro: number;
   ctaIn: number;
@@ -34,9 +35,9 @@ export type ChatTimeline = {
   sfx: SfxCue[];
 };
 
-const HOOK_VOICE_AT = 0.05;
-const DOTS = 0.75; // "escribiendo…"
-const READ = 0.9; // tiempo para leer la traducción
+const HOOK_VOICE_AT = 0.03;
+const DOTS = 0.45; // "escribiendo…"
+const READ = 0.6; // tiempo para leer la traducción
 
 export const chatTimeline = (spec: ChatSpec, audio: AudioMap): ChatTimeline => {
   const speech = (key: string) => audio[key]?.speechEnd ?? 1;
@@ -46,32 +47,53 @@ export const chatTimeline = (spec: ChatSpec, audio: AudioMap): ChatTimeline => {
   const messages: MsgTiming[] = [];
   const say = (key: string, at: number) => voices.push({ key, at, end: at + speech(key) });
 
-  sfx.push({ name: 'bass-impact', at: 0, volume: VOL.bass });
+  sfx.push({ name: 'bass-impact', at: 0, volume: VOL.bass * 0.7 });
   say('hook', HOOK_VOICE_AT);
-  const hookOut = HOOK_VOICE_AT + speech('hook') + 0.2;
+  const hookOut = HOOK_VOICE_AT + speech('hook') + 0.12;
   sfx.push({ name: 'swish-whoosh', at: hookOut - 0.05, volume: VOL.whoosh });
   const chatIn = hookOut;
 
-  let t = chatIn + 0.45;
+  let t = chatIn + 0.3;
   let reveal = { zoom: 0, mark: 0, card: 0, voiceAt: 0, out: 0 };
+  let quiz = { in: 0, options: [] as number[], ticks: [] as number[], answer: 0, out: 0 };
   spec.messages.forEach((m, i) => {
     const typing = t;
     let appear: number;
     if (m.from === 'them') {
       appear = typing + DOTS;
     } else {
-      const dur = Math.min(1.3, Math.max(0.5, m.nl.length * 0.028));
+      const dur = Math.min(0.9, Math.max(0.4, m.nl.length * 0.02));
       sfx.push({ name: 'keyboard-typing', at: typing, volume: VOL.typing, maxDuration: dur });
-      appear = typing + dur + 0.15;
+      appear = typing + dur + 0.1;
     }
     sfx.push({ name: 'pop', at: appear, volume: VOL.pop * 1.4 });
-    const voiceAt = appear + 0.12;
+    const voiceAt = appear + 0.08;
     say(`msg-${i}`, voiceAt);
-    const trans = voiceAt + speech(`msg-${i}`) * 0.55;
-    messages.push({ typing, appear, voiceAt, trans });
-    t = Math.max(voiceAt + speech(`msg-${i}`) + 0.25, trans + READ);
+    let trans = voiceAt + 0.1;
+    t = Math.max(voiceAt + speech(`msg-${i}`) + 0.2, trans + READ);
 
-    if (i === spec.reveal.message) {
+    if (spec.quiz && i === spec.quiz.message) {
+      // Quiz: opciones, cuenta atrás 3-2-1 con subida metálica y respuesta.
+      const qIn = voiceAt + speech(`msg-${i}`) + 0.15;
+      sfx.push({ name: 'swish-whoosh', at: qIn, volume: VOL.whoosh });
+      const options = spec.quiz.options.map((_, k) => qIn + 0.2 + k * 0.12);
+      options.forEach((o) => sfx.push({ name: 'pop', at: o, volume: VOL.pop }));
+      const cd = options[options.length - 1] + 0.3;
+      const ticks = [cd, cd + 0.55, cd + 1.1];
+      ticks.forEach((k) => sfx.push({ name: 'pop', at: k, volume: VOL.pop * 1.3 }));
+      sfx.push({ name: 'metallic-riser', at: cd, volume: VOL.riser, maxDuration: 1.65 });
+      const answer = cd + 1.65;
+      sfx.push({ name: 'camera-flash', at: answer - 0.04, volume: VOL.flash * 0.7 });
+      say('quiz', answer + 0.15);
+      const out = answer + 0.15 + speech('quiz') + 0.6;
+      sfx.push({ name: 'swish-whoosh', at: out, volume: VOL.whoosh });
+      quiz = { in: qIn, options, ticks, answer, out };
+      trans = answer; // la traducción no se ve hasta la respuesta
+      t = out + 0.3;
+    }
+    messages.push({ typing, appear, voiceAt, trans });
+
+    if (spec.reveal && i === spec.reveal.message) {
       const zoom = t + 0.1;
       sfx.push({ name: 'swish-whoosh', at: zoom, volume: VOL.whoosh });
       const mark = zoom + 0.35;
@@ -80,14 +102,14 @@ export const chatTimeline = (spec: ChatSpec, audio: AudioMap): ChatTimeline => {
       sfx.push({ name: 'camera-flash', at: card - 0.04, volume: VOL.flash * 0.7 });
       const voiceAt2 = card + 0.2;
       say('reveal', voiceAt2);
-      const out = voiceAt2 + speech('reveal') + 1.3;
+      const out = voiceAt2 + speech('reveal') + 1.0;
       sfx.push({ name: 'swish-whoosh', at: out, volume: VOL.whoosh });
       reveal = { zoom, mark, card, voiceAt: voiceAt2, out };
-      t = out + 0.45;
+      t = out + 0.3;
     }
   });
 
-  const outro = t + 0.5;
+  const outro = t + 0.3;
   flashes.push(outro);
   sfx.push({ name: 'camera-flash', at: outro - 0.05, volume: VOL.flash });
   const ctaIn = outro + 0.25;
@@ -100,5 +122,5 @@ export const chatTimeline = (spec: ChatSpec, audio: AudioMap): ChatTimeline => {
   sfx.push({ name: 'bell-ding', at: tap, volume: VOL.bell });
   const duration = Math.max(tap + 1.8, ctaVoice + speech('cta') + 0.8);
 
-  return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, chatIn, messages, reveal, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
+  return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, chatIn, messages, reveal, quiz, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
 };

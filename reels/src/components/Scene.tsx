@@ -19,10 +19,14 @@ import { Emoji } from './Text';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
 /**
- * Fondo con los dibujos de la marca: zoom lento, una luz que se mueve detrás
- * y viñeta en los bordes, para que tenga profundidad y no se vea plano.
+ * Fondo de la marca: azul limpio con una luz que se mueve detrás y viñeta en los bordes.
+ * Con `doodles` salen los dibujos de los reels antiguos (dan aspecto de plantilla).
  */
-export const Background: React.FC<{ theme: Theme; punchAt?: number[] }> = ({ theme, punchAt = [0] }) => {
+export const Background: React.FC<{ theme: Theme; punchAt?: number[]; doodles?: boolean }> = ({
+  theme,
+  punchAt = [0],
+  doodles = false,
+}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
@@ -35,17 +39,36 @@ export const Background: React.FC<{ theme: Theme; punchAt?: number[] }> = ({ the
   const gy = 38 + Math.cos(t * 0.33) * 14;
   const azul = theme === 'azul';
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: azul ? C.azul : C.crema }}>
-      <Img
-        src={staticFile(`brand/bg-${theme}.jpg`)}
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          transform: `scale(${drift * punch}) translateY(${Math.sin(t * 0.25) * 10}px)`,
-          opacity: azul ? 0.9 : 1,
-        }}
-      />
+    <AbsoluteFill
+      style={{
+        overflow: 'hidden',
+        background: azul
+          ? `linear-gradient(165deg, #1559C8 0%, ${C.azul} 45%, #0B2F86 100%)`
+          : C.crema,
+      }}
+    >
+      {doodles ? (
+        <Img
+          src={staticFile(`brand/bg-${theme}.jpg`)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transform: `scale(${drift * punch}) translateY(${Math.sin(t * 0.25) * 10}px)`,
+            opacity: azul ? 0.9 : 1,
+          }}
+        />
+      ) : (
+        // Sin dibujos: un brillo grande que respira con los golpes
+        <AbsoluteFill
+          style={{
+            transform: `scale(${drift * punch})`,
+            background: azul
+              ? 'radial-gradient(ellipse 60% 40% at 50% 42%, rgba(80,150,255,.45), rgba(0,0,0,0) 75%)'
+              : 'radial-gradient(ellipse 60% 40% at 50% 42%, rgba(255,255,255,.7), rgba(0,0,0,0) 75%)',
+          }}
+        />
+      )}
       <AbsoluteFill
         style={{
           background: azul

@@ -8,7 +8,7 @@
 //  4. Cierre de la marca con la tarjeta del perfil.
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { KineticHook } from '../components/Hook';
+import { TitleHook } from '../components/Hook';
 import { Background, Flash, Outro, SoundTrack } from '../components/Scene';
 import { Emoji, Rich } from '../components/Text';
 import { C, FONT } from '../lib/brand';
@@ -321,6 +321,144 @@ const InputBar: React.FC<{ text: string; caret: boolean }> = ({ text, caret }) =
   </div>
 );
 
+
+// ───────────────────────────── Quiz ─────────────────────────────
+
+const VERDE = '#34C759';
+
+const Quiz: React.FC<{ quiz: NonNullable<ChatSpec['quiz']>; tm: ChatTimeline['quiz'] }> = ({ quiz, tm }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const f = (s: number) => frame - s * fps;
+  const inP = interpolate(f(tm.in), [0, 6], [0, 1], clamp);
+  const outP = interpolate(f(tm.out), [0, 7], [0, 1], clamp);
+  const v = Math.min(inP, 1 - outP);
+  const q = spring({ frame: f(tm.in), fps, config: { damping: 13, stiffness: 220 } });
+  const answered = t >= tm.answer;
+  const ans = spring({ frame: f(tm.answer), fps, config: { damping: 10, stiffness: 240 } });
+  const tick = tm.ticks.filter((k) => t >= k).length; // 1, 2, 3
+  const tickPop = tick ? spring({ frame: f(tm.ticks[tick - 1]), fps, config: { damping: 9, stiffness: 300 } }) : 0;
+  const explain = spring({ frame: f(tm.answer + 0.15), fps, config: { damping: 14, stiffness: 180 } });
+
+  return (
+    <AbsoluteFill style={{ background: `rgba(0,10,40,${0.62 * v})`, fontFamily: FONT, opacity: v }}>
+      <div
+        style={{
+          position: 'absolute',
+          top: 400,
+          left: 60,
+          right: 60,
+          textAlign: 'center',
+          color: '#fff',
+          fontSize: 72,
+          fontWeight: 900,
+          letterSpacing: -1.5,
+          lineHeight: 1.08,
+          transform: `scale(${0.7 + 0.3 * q})`,
+        }}
+      >
+        <Rich text={quiz.question} />
+      </div>
+      {/* Cuenta atrás */}
+      {!answered && tick > 0 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 540,
+            left: (1080 - 150) / 2,
+            width: 150,
+            height: 150,
+            borderRadius: '50%',
+            background: C.celeste,
+            color: C.marino,
+            fontSize: 96,
+            fontWeight: 900,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transform: `scale(${0.6 + 0.4 * tickPop})`,
+            boxShadow: '0 0 0 12px rgba(154,216,255,.25)',
+          }}
+        >
+          {4 - tick}
+        </div>
+      )}
+      {quiz.options.map((o, k) => {
+        const s = spring({ frame: f(tm.options[k]), fps, config: { damping: 13, stiffness: 260 } });
+        const ok = k === quiz.correct;
+        const bg = answered && ok ? VERDE : '#fff';
+        return (
+          <div
+            key={k}
+            style={{
+              position: 'absolute',
+              top: 730 + k * 165,
+              left: 90,
+              width: 900,
+              height: 140,
+              borderRadius: 36,
+              background: bg,
+              boxShadow: '0 18px 40px rgba(0,0,0,.3)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 28,
+              padding: '0 34px',
+              boxSizing: 'border-box',
+              transform: `translateX(${(1 - s) * (k % 2 ? 700 : -700)}px) scale(${answered && ok ? 1 + 0.06 * ans : 1})`,
+              opacity: answered && !ok ? 0.38 : 1,
+            }}
+          >
+            <div
+              style={{
+                width: 84,
+                height: 84,
+                borderRadius: '50%',
+                background: answered && ok ? '#fff' : C.marino,
+                color: answered && ok ? VERDE : '#fff',
+                fontSize: 48,
+                fontWeight: 900,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              {'ABC'[k]}
+            </div>
+            <div style={{ flex: 1, fontSize: 50, fontWeight: 800, letterSpacing: -0.8, color: answered && ok ? '#fff' : C.marino }}>{o}</div>
+            {answered && (
+              <Emoji char={ok ? '✅' : '❌'} size={70} style={{ verticalAlign: 'middle', transform: `scale(${ans})` }} />
+            )}
+          </div>
+        );
+      })}
+      {answered && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 1240,
+            left: 90,
+            width: 900,
+            borderRadius: 34,
+            background: C.marino,
+            color: '#fff',
+            padding: '28px 36px 32px',
+            boxSizing: 'border-box',
+            fontSize: 42,
+            fontWeight: 600,
+            lineHeight: 1.28,
+            transform: `translateY(${(1 - explain) * 60}px)`,
+            opacity: explain,
+          }}
+        >
+          <Rich text={`💡 ${quiz.explain}`} />
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
 // ───────────────────────────── Composición ─────────────────────────────
 
 export const Chat: React.FC<{ spec: ChatSpec; audio: AudioMap; timeline: ChatTimeline }> = ({ spec, audio, timeline }) => {
@@ -357,7 +495,7 @@ export const Chat: React.FC<{ spec: ChatSpec; audio: AudioMap; timeline: ChatTim
   return (
     <AbsoluteFill style={{ backgroundColor: C.azul }}>
       <Background theme="azul" punchAt={[0, rv.card, ...timeline.flashes]} />
-      <KineticHook
+      <TitleHook
         show={spec.hook.show ?? spec.hook.say}
         words={audio.hook?.words}
         voiceAt={timeline.hookVoiceAt}
@@ -401,8 +539,8 @@ export const Chat: React.FC<{ spec: ChatSpec; audio: AudioMap; timeline: ChatTim
                     msg={m}
                     appear={timeline.messages[i].appear}
                     trans={timeline.messages[i].trans}
-                    mark={i === spec.reveal.message ? spec.reveal.mark : undefined}
-                    markP={i === spec.reveal.message ? markP : 0}
+                    mark={spec.reveal && i === spec.reveal.message ? spec.reveal.mark : undefined}
+                    markP={spec.reveal && i === spec.reveal.message ? markP : 0}
                   />
                 ) : null,
               )}
@@ -426,7 +564,7 @@ export const Chat: React.FC<{ spec: ChatSpec; audio: AudioMap; timeline: ChatTim
             </div>
           </AbsoluteFill>
           {/* Explicación del giro */}
-          {cardV > 0.001 && (
+          {spec.reveal && cardV > 0.001 && (
             <AbsoluteFill style={{ background: `rgba(0,10,40,${0.45 * cardV})` }}>
               <div
                 style={{
@@ -454,15 +592,18 @@ export const Chat: React.FC<{ spec: ChatSpec; audio: AudioMap; timeline: ChatTim
                   </div>
                 </div>
                 <div style={{ marginTop: 22, fontSize: 82, fontWeight: 900, letterSpacing: -2, lineHeight: 1.05 }}>
-                  <Rich text={spec.reveal.title} />
+                  <Rich text={spec.reveal!.title} />
                 </div>
                 <div style={{ marginTop: 18, fontSize: 42, fontWeight: 600, lineHeight: 1.3, color: 'rgba(255,255,255,.92)' }}>
-                  {spec.reveal.text}
+                  {spec.reveal!.text}
                 </div>
               </div>
             </AbsoluteFill>
           )}
         </AbsoluteFill>
+      )}
+      {spec.quiz && t >= timeline.quiz.in && t < timeline.quiz.out + 0.3 && !inOutro && (
+        <Quiz quiz={spec.quiz} tm={timeline.quiz} />
       )}
       {inOutro && (
         <Outro
@@ -485,7 +626,9 @@ export const Chat: React.FC<{ spec: ChatSpec; audio: AudioMap; timeline: ChatTim
 
 /** Portada: fondo de la marca, título y un trozo del chat con el giro marcado. */
 export const ChatPortada: React.FC<{ spec: ChatSpec }> = ({ spec }) => {
-  const i = spec.reveal.message;
+  if (!spec.cover) return null;
+  const cover = spec.cover;
+  const i = spec.reveal?.message ?? spec.quiz?.message ?? 1;
   const pair = [spec.messages[i - 1], spec.messages[i]].filter(Boolean);
   return (
     <AbsoluteFill style={{ backgroundColor: C.azul, fontFamily: FONT }}>
@@ -508,10 +651,10 @@ export const ChatPortada: React.FC<{ spec: ChatSpec }> = ({ spec }) => {
       />
       <div style={{ position: 'absolute', top: 540, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
         <div style={{ color: '#fff', fontSize: 80, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.1, textAlign: 'center' }}>
-          <Rich text={spec.cover.title} />
+          <Rich text={cover.title} />
         </div>
         <div style={{ background: C.celeste, color: C.marino, fontSize: 62, fontWeight: 800, padding: '6px 28px 12px', borderRadius: 20 }}>
-          {spec.cover.pill}
+          {cover.pill}
         </div>
       </div>
       <div
@@ -544,15 +687,15 @@ export const ChatPortada: React.FC<{ spec: ChatSpec }> = ({ spec }) => {
                   borderBottomLeftRadius: sent ? 44 : 14,
                 }}
               >
-                <Marked text={m.nl} mark={k === pair.length - 1 ? spec.reveal.mark : undefined} p={1} sent={sent} />
+                <Marked text={m.nl} mark={k === pair.length - 1 ? spec.reveal?.mark : undefined} p={1} sent={sent} />
               </div>
             </div>
           );
         })}
       </div>
-      {spec.cover.emoji && (
+      {cover.emoji && (
         <div style={{ position: 'absolute', left: 860, top: 820, transform: 'rotate(10deg)' }}>
-          <Emoji char={spec.cover.emoji} size={150} sticker style={{ verticalAlign: 'top' }} />
+          <Emoji char={cover.emoji} size={150} sticker style={{ verticalAlign: 'top' }} />
         </div>
       )}
       <div style={{ position: 'absolute', top: 1500, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
