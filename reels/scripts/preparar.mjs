@@ -36,12 +36,10 @@ const apiKey = process.env.ELEVENLABS_API_KEY ?? process.env.XI_API_KEY;
 
 const sha = (s) => createHash('sha1').update(s).digest('hex').slice(0, 16);
 
-async function tts({ text, voiceId, lang }) {
+async function tts({ text, voiceId, lang, speed }) {
   // El neerlandés forzando el idioma "nl" para que no lo pronuncie con acento español.
-  const body =
-    lang === 'nl'
-      ? { text, model_id: MODEL, language_code: 'nl', voice_settings: SETTINGS_NL }
-      : { text, model_id: MODEL, language_code: 'es', voice_settings: SETTINGS };
+  const settings = { ...(lang === 'nl' ? SETTINGS_NL : SETTINGS), ...(speed ? { speed } : {}) };
+  const body = { text, model_id: MODEL, language_code: lang === 'nl' ? 'nl' : 'es', voice_settings: settings };
   const key = sha(JSON.stringify({ voiceId, ...body }));
   const mp3 = join(VOICE_DIR, `${key}.mp3`);
   const meta = join(VOICE_DIR, `${key}.json`);
@@ -152,6 +150,52 @@ function voiceGain(mp3) {
   return Math.round(Math.min(1, 10 ** ((VOICE_TARGET_DB - db) / 20)) * 1000) / 1000;
 }
 
+const clean = (raw) =>
+  raw.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+
+// Varias frases en UNA sola toma de voz (mismo tono y ritmo de principio a fin) y luego se
+// corta en trozos con los tiempos por letra. Cada trozo se coloca por separado en el vídeo.
+// Velocidad normal: el cuerpo del vídeo va con calma; solo el gancho va rápido.
+const TAKE_SPEED = 1.0;
+async function take(parts, voiceId) {
+  const texts = parts.map(([, raw]) => clean(raw));
+  const text = texts.join(' ');
+  const r = await tts({ text, voiceId, lang: 'es', speed: TAKE_SPEED });
+  const al = JSON.parse(readFileSync(join(VOICE_DIR, `${r.key}.json`), 'utf8')).alignment;
+  if (al.characters.length !== text.length) throw new Error('La alineación de la toma no cuadra con el texto');
+  const st = al.character_start_times_seconds;
+  const en = al.character_end_times_seconds;
+  const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
+  // Inicio/fin de habla de cada trozo (sin espacios ni puntuación de los bordes).
+  let pos = 0;
+  const spans = texts.map((t) => {
+    let a = pos;
+    let b = pos + t.length - 1;
+    pos += t.length + 1;
+    while (a < b && /[\s.,!?¿¡«»"…:]/.test(text[a])) a++;
+    while (b > a && /[\s.,!?¿¡«»"…:]/.test(text[b])) b--;
+    return { a: st[a], b: en[b] };
+  });
+  const out = {};
+  spans.forEach((sp, i) => {
+    // Corte a mitad del silencio con el trozo anterior/siguiente.
+    const from = i === 0 ? 0 : Math.max(0, sp.a - Math.min(0.12, (sp.a - spans[i - 1].b) / 2));
+    const to = i === spans.length - 1 ? r.duration : Math.min(sp.b + 0.25, (sp.b + spans[i + 1].a) / 2);
+    const words = r.words
+      .filter((w) => w.end > from && w.start < to)
+      .map((w) => ({ w: w.w, start: +Math.max(0, w.start - from).toFixed(3), end: +(w.end - from).toFixed(3) }));
+    out[parts[i][0]] = {
+      src: `voice/${r.key}.mp3`,
+      gain,
+      from: +from.toFixed(3),
+      speechEnd: +(sp.b - from).toFixed(3),
+      duration: +(to - from).toFixed(3),
+      words,
+    };
+  });
+  return out;
+}
+
 async function prepare(file) {
   const spec = JSON.parse(readFileSync(join(REELS, file), 'utf8'));
   console.log(`▶ ${spec.id}`);
@@ -162,12 +206,11 @@ async function prepare(file) {
   const es = spec.voice?.es ?? YAIR;
   const nl = spec.voice?.nl ?? es;
   const jobs = [['hook', spec.hook.say, es, 'es']];
+  let takeOut = {};
   if (spec.template === 'flash') {
-    // La palabra con voz holandesa nativa; el significado con Yair.
-    spec.items.forEach((it, i) => {
-      jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.nl}.`, spec.voice?.nl ?? HANNEKE, 'nl']);
-      jobs.push([`item-${i}-es`, `${it.meansSay}.`, es, 'es']);
-    });
+    // Notas de voz con voz holandesa nativa; la explicación de Yair y el cierre, en una sola toma.
+    spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, it.note, spec.voice?.nl ?? HANNEKE, 'nl']));
+    takeOut = await take([...spec.items.map((it, i) => [`item-${i}-es`, it.say]), ['cta', spec.cta.say]], es);
   } else if (spec.template === 'chat') {
     // La otra persona con una voz holandesa nativa; "tú" con Yair.
     const them = spec.voice?.them ?? HANNEKE;
@@ -184,18 +227,18 @@ async function prepare(file) {
   } else {
     spec.items?.forEach((it, i) => jobs.push([`item-${i}`, it.say ?? it.nl, nl, 'nl']));
   }
-  jobs.push(['cta', spec.cta.say, es, 'es']);
+  if (!takeOut.cta) jobs.push(['cta', spec.cta.say, es, 'es']);
 
-  const out = {};
+  const out = { ...takeOut };
   for (const [name, raw, voiceId, lang] of jobs) {
     // La voz no lee los emojis.
-    const text = raw.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+    const text = clean(raw);
     const r = await tts({ text, voiceId, lang });
     const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
     out[name] = { src: `voice/${r.key}.mp3`, gain, speechEnd: r.speechEnd, duration: r.duration, words: r.words };
   }
   writeFileSync(join(GENERATED, `${spec.id}.audio.json`), JSON.stringify(out, null, 2) + '\n');
-  console.log(`✔ ${spec.id}: ${jobs.length} audios`);
+  console.log(`✔ ${spec.id}: ${Object.keys(out).length} audios`);
 }
 
 const wanted = process.argv.slice(2);

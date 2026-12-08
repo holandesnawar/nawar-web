@@ -135,14 +135,21 @@ export type ChatSpec = {
 export type FlashItem = {
   /** Palabra en neerlandés (enorme). */
   nl: string;
-  /** Artículo (de / het), sale pequeño encima. */
+  /** Artículo (de / het), sale pequeño delante. */
   art?: string;
+  /** Frase real en la que la dice un holandés (nota de voz, voz nativa). */
+  note: string;
+  /** Traducción de la frase; sale después de revelar el significado. */
+  noteEs: string;
   /** Lo que crees que significa (se tacha), con emoji. */
   trap: string;
   /** Lo que significa de verdad, con emoji. */
   means: string;
-  /** Cómo lo dice la voz (sin emoji). */
-  meansSay: string;
+  /** Lo que explica Yair (todas las frases van en una sola toma de voz). */
+  say: string;
+  /** Palabra de `say` con la que sale lo que crees (se tacha) y con la que se revela. */
+  trapWord: string;
+  revealWord: string;
 };
 
 export type FlashSpec = {
@@ -169,8 +176,10 @@ export type VoiceClip = {
   gain?: number;
   /** Segundos hasta que termina de hablar. */
   speechEnd: number;
-  /** Segundos que dura el archivo. */
+  /** Segundos que dura el archivo (o el trozo). */
   duration: number;
+  /** Si la frase es un trozo de una toma más larga: segundo de la toma donde empieza. */
+  from?: number;
   /** Cuándo se dice cada palabra (para los subtítulos y el karaoke). */
   words?: WordTime[];
 };

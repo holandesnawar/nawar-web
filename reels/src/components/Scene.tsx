@@ -124,8 +124,18 @@ export const SoundTrack: React.FC<{ voices: VoiceCue[]; sfx: SfxCue[]; audio: Au
       {music && <Audio src={staticFile(music)} volume={musicVolume} />}
       {voices.map((v) =>
         audio[v.key] ? (
-          <Sequence key={`v-${v.key}`} from={Math.round(v.at * fps)} layout="none">
-            <Audio src={staticFile(audio[v.key].src)} volume={audio[v.key].gain ?? 1} />
+          <Sequence
+            key={`v-${v.key}`}
+            from={Math.round(v.at * fps)}
+            // Trozo de una toma larga: solo su parte.
+            durationInFrames={audio[v.key].from !== undefined ? Math.max(1, Math.round(audio[v.key].duration * fps)) : undefined}
+            layout="none"
+          >
+            <Audio
+              src={staticFile(audio[v.key].src)}
+              volume={audio[v.key].gain ?? 1}
+              trimBefore={audio[v.key].from ? Math.round(audio[v.key].from! * fps) : undefined}
+            />
           </Sequence>
         ) : null,
       )}
