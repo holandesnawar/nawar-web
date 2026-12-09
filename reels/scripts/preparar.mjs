@@ -36,7 +36,41 @@ const apiKey = process.env.ELEVENLABS_API_KEY ?? process.env.XI_API_KEY;
 
 const sha = (s) => createHash('sha1').update(s).digest('hex').slice(0, 16);
 
-async function tts({ text, voiceId, lang, speed }) {
+// Eleven v3 ignora el ajuste de velocidad: el audio se acelera después (sin cambiar el tono)
+// con el filtro atempo de ffmpeg y los tiempos por letra se escalan igual.
+function withTempo(r, tempo) {
+  if (!tempo || tempo === 1) return r;
+  const key = `${r.key}-x${tempo}`;
+  const mp3 = join(VOICE_DIR, `${key}.mp3`);
+  if (!existsSync(mp3)) {
+    const res = spawnSync(
+      'npx',
+      ['remotion', 'ffmpeg', '-v', 'error', '-y', '-i', join(VOICE_DIR, `${r.key}.mp3`), '-filter:a', `atempo=${tempo}`, '-b:a', '128k', mp3],
+      { cwd: ROOT, shell: process.platform === 'win32' },
+    );
+    if (res.status !== 0) throw new Error(`atempo: ${res.stderr}`);
+  }
+  const sc = (x) => +(x / tempo).toFixed(3);
+  const al = r.alignment && {
+    ...r.alignment,
+    character_start_times_seconds: r.alignment.character_start_times_seconds.map(sc),
+    character_end_times_seconds: r.alignment.character_end_times_seconds.map(sc),
+  };
+  return {
+    ...r,
+    key,
+    speechEnd: sc(r.speechEnd),
+    duration: sc(r.duration),
+    alignment: al,
+    words: r.words.map((w) => ({ w: w.w, start: sc(w.start), end: sc(w.end) })),
+  };
+}
+
+async function tts({ text, voiceId, lang, speed, tempo }) {
+  return withTempo(await ttsRaw({ text, voiceId, lang, speed }), tempo);
+}
+
+async function ttsRaw({ text, voiceId, lang, speed }) {
   // El neerlandés forzando el idioma "nl" para que no lo pronuncie con acento español.
   const settings = { ...(lang === 'nl' ? SETTINGS_NL : SETTINGS), ...(speed ? { speed } : {}) };
   const body = { text, model_id: MODEL, language_code: lang === 'nl' ? 'nl' : 'es', voice_settings: settings };
@@ -65,7 +99,7 @@ async function tts({ text, voiceId, lang, speed }) {
   writeFileSync(mp3, audio);
   writeFileSync(meta, JSON.stringify({ ...info, alignment: al }, null, 1));
   console.log(`  voz ${lang} ${info.speechEnd.toFixed(2)}s  «${text}»`);
-  return { key, ...info, words: words(al) };
+  return { key, ...info, alignment: al, words: words(al) };
 }
 
 function emojisOf(text) {
@@ -156,12 +190,14 @@ const clean = (raw) =>
 // Varias frases en UNA sola toma de voz (mismo tono y ritmo de principio a fin) y luego se
 // corta en trozos con los tiempos por letra. Cada trozo se coloca por separado en el vídeo.
 // Velocidad normal: el cuerpo del vídeo va con calma; solo el gancho va rápido.
-const TAKE_SPEED = 1.0;
+// Ritmo de Yair (v3 no acelera solo): el gancho más rápido; el resto, ágil pero claro.
+const HOOK_TEMPO = 1.25;
+const TAKE_TEMPO = 1.18;
 async function take(parts, voiceId) {
   const texts = parts.map(([, raw]) => clean(raw));
   const text = texts.join(' ');
-  const r = await tts({ text, voiceId, lang: 'es', speed: TAKE_SPEED });
-  const al = JSON.parse(readFileSync(join(VOICE_DIR, `${r.key}.json`), 'utf8')).alignment;
+  const r = await tts({ text, voiceId, lang: 'es', tempo: TAKE_TEMPO });
+  const al = r.alignment;
   if (al.characters.length !== text.length) throw new Error('La alineación de la toma no cuadra con el texto');
   const st = al.character_start_times_seconds;
   const en = al.character_end_times_seconds;
@@ -233,7 +269,7 @@ async function prepare(file) {
   for (const [name, raw, voiceId, lang] of jobs) {
     // La voz no lee los emojis.
     const text = clean(raw);
-    const r = await tts({ text, voiceId, lang });
+    const r = await tts({ text, voiceId, lang, tempo: name === 'hook' ? HOOK_TEMPO : lang === 'es' ? TAKE_TEMPO : 1 });
     const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
     out[name] = { src: `voice/${r.key}.mp3`, gain, speechEnd: r.speechEnd, duration: r.duration, words: r.words };
   }

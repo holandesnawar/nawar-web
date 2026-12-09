@@ -19,74 +19,15 @@ import { Emoji } from './Text';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
 /**
- * Fondo de la marca: azul limpio con una luz que se mueve detrás y viñeta en los bordes.
- * Con `doodles` salen los dibujos de los reels antiguos (dan aspecto de plantilla).
+ * Fondo de los reels de Instagram de Holandés Nawar: el mismo de los vídeos publicados
+ * (azul con iconos de clase en línea fina, o crema), tal cual y quieto. Sin brillos, viñetas
+ * ni movimiento: eso es lo que lo hacía parecer generado.
  */
-export const Background: React.FC<{ theme: Theme; punchAt?: number[]; doodles?: boolean }> = ({
-  theme,
-  punchAt = [0],
-  doodles = false,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const t = frame / fps;
-  const drift = interpolate(frame, [0, durationInFrames], [1.02, 1.1]);
-  const punch = punchAt.reduce(
-    (acc, p) => acc * (frame >= p * fps ? interpolate(frame - p * fps, [0, 10], [1.06, 1], clamp) : 1),
-    1,
-  );
-  const gx = 50 + Math.sin(t * 0.45) * 22;
-  const gy = 38 + Math.cos(t * 0.33) * 14;
-  const azul = theme === 'azul';
-  return (
-    <AbsoluteFill
-      style={{
-        overflow: 'hidden',
-        background: azul
-          ? `linear-gradient(165deg, #1559C8 0%, ${C.azul} 45%, #0B2F86 100%)`
-          : C.crema,
-      }}
-    >
-      {doodles ? (
-        <Img
-          src={staticFile(`brand/bg-${theme}.jpg`)}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform: `scale(${drift * punch}) translateY(${Math.sin(t * 0.25) * 10}px)`,
-            opacity: azul ? 0.9 : 1,
-          }}
-        />
-      ) : (
-        // Sin dibujos: un brillo grande que respira con los golpes
-        <AbsoluteFill
-          style={{
-            transform: `scale(${drift * punch})`,
-            background: azul
-              ? 'radial-gradient(ellipse 60% 40% at 50% 42%, rgba(80,150,255,.45), rgba(0,0,0,0) 75%)'
-              : 'radial-gradient(ellipse 60% 40% at 50% 42%, rgba(255,255,255,.7), rgba(0,0,0,0) 75%)',
-          }}
-        />
-      )}
-      <AbsoluteFill
-        style={{
-          background: azul
-            ? `radial-gradient(900px 900px at ${gx}% ${gy}%, rgba(120,190,255,.38), rgba(60,120,255,0) 70%)`
-            : `radial-gradient(900px 900px at ${gx}% ${gy}%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%)`,
-          mixBlendMode: 'screen',
-        }}
-      />
-      <AbsoluteFill
-        style={{
-          background: azul
-            ? 'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(4,14,60,.55) 100%)'
-            : 'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(120,100,40,.18) 100%)',
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
+export const Background: React.FC<{ theme: Theme; punchAt?: number[] }> = ({ theme }) => (
+  <AbsoluteFill style={{ backgroundColor: theme === 'azul' ? C.azul : C.crema }}>
+    <Img src={staticFile(`brand/bg-${theme}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+  </AbsoluteFill>
+);
 
 /** Destello blanco de las transiciones (suena el flash de cámara). */
 export const Flash: React.FC<{ at: number[] }> = ({ at }) => {
