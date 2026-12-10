@@ -4,8 +4,8 @@ body:has(.bz-pagina) { background: #fff; }
   .bz-smal { max-width: 800px; }
   .bz-midden { text-align: center; }
   .bz-vul { position: absolute; inset: 0; pointer-events: none; }
-  .bz-pagina p { margin: 0; }
-  .bz-pagina svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:where(.bz-pagina) p { margin: 0; }
+:where(.bz-pagina) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Botones, los de la home (hero-cta-main / hero-cta-alt) */
   .bz-main, .bz-alt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 24px; border-radius: 8px;
@@ -175,7 +175,7 @@ body:has(.bz-pagina) { background: #fff; }
     .bz-tegel { padding: 18px 20px; }
     .bz-calc-noot { font-size: 13px; }
     .bz-uitkomst, .bz-grid3 { grid-template-columns: 1fr; }
-    .bz-groot { width: 100%; padding: 17px 16px; font-size: 15.5px; white-space: normal; }
+    .bz-groot { width: 100%; padding: 17px 16px; font-size: 15.5px; }
     .bz-sec { padding: 72px 0; }
     .bz-licht { margin-top: 48px; }
     .bz-kaart { padding: 22px 20px; }
@@ -193,3 +193,16 @@ body:has(.bz-pagina) { background: #fff; }
 .bz-subs-meer .bz-link { margin-top: 32px; }
 @media (max-width: 960px) { .bz-subs { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .bz-subs { grid-template-columns: 1fr; } }
+
+/* 10/12/2026: el degradado blanco de los titulares, en cada renglón (antes
+   la segunda línea caía entera en el extremo apagado y se leía gris). */
+.bz-pagina .text-gradient-white {
+  background-image: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.78) 100%);
+  background-repeat: repeat-y;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.bz-pagina h2.text-gradient-white { background-size: 100% 1lh; }
+.bz-pagina span.text-gradient-white { background-size: 100% 100%; }
+/* Las etiquetas, en una línea. */
+.bz-pagina .badge-dark, .bz-pagina .badge-light { white-space: nowrap; }
