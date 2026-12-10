@@ -1,0 +1,219 @@
+---
+/**
+ * /bedrijven/subsidies — las regulaciones para pagar (en parte) la formación
+ * de neerlandés de los empleados (10/12/2026). Datos en REGELINGEN
+ * (lib/bedrijven.ts), resumidos con nuestras palabras de la información
+ * pública. ⚠️ No prometer que valgan para Nawar: la página dice que depende
+ * de cada fondo, y que algunos solo pagan a opleiders de su lista.
+ */
+import Layout from '../../layouts/Layout.astro'
+import FooterNuevo from '../../components/FooterNuevo.astro'
+import BalkBedrijven from '../../components/bedrijven/BalkBedrijven.astro'
+import '../../styles/nawar-sections.css'
+import '../../styles/bedrijven.css'
+import { ALTIJD, ICONO, REGELINGEN } from '../../lib/bedrijven'
+
+const HULP = [
+  { nr: '01', t: 'Samen uitzoeken', d: 'Je vertelt ons je branche, je cao of sectorfonds en hoeveel medewerkers het betreft. We kijken welke regelingen in aanmerking komen.' },
+  { nr: '02', t: 'Trainingsvoorstel', d: 'Je krijgt een voorstel met leerdoelen, opzet en doorlooptijd: de onderbouwing die een aanvraag meestal vraagt.' },
+  { nr: '03', t: 'Bewijs van deelname', d: 'Na afloop krijg je een overzicht van deelname en voortgang per medewerker, plus het certificaat. Handig voor de verantwoording.' },
+]
+
+const VRAGEN = [
+  { v: 'Geldt een regeling ook voor jullie opleiding?', a: 'Dat hangt af van de voorwaarden van het fonds. Sommige fondsen vergoeden alleen opleiders die erkend zijn of op hun eigen lijst staan. Vraag het ons vóórdat je iets aanvraagt, dan zoeken we het samen uit.' },
+  { v: 'Kan ik regelingen combineren?', a: 'Soms wel, soms niet. Dat hangt af van de voorwaarden van elke regeling. Dezelfde kosten twee keer laten vergoeden mag nooit.' },
+  { v: 'Moet de training onder werktijd?', a: 'Dat bepaal je zelf: de opleiding is online. Sommige regelingen stellen wel eisen aan de urenverantwoording.' },
+  { v: 'Wat als het budget op is?', a: 'Bij landelijke regelingen is het budget beperkt: wie eerder aanvraagt, heeft meer kans. Er is vaak nog een route via het sectorfonds of de regio.' },
+]
+---
+
+<Layout
+  lang="nl"
+  consentimiento={true}
+  title="Subsidie voor Nederlandse les van je medewerkers | Holandés Nawar"
+  description="Alle regelingen voor taaltraining van medewerkers op een rij: SLIM, Doorzaam, RAS, Colland en meer. Met bedragen, voorwaarden en aanvraagperiodes."
+  noindex={true}
+>
+  <div class="bz-pagina">
+    <section class="bz-hero sb-hero">
+      <div class="hero-glow1" aria-hidden="true"></div>
+      <div class="hero-glow2" aria-hidden="true"></div>
+      <div class="dots-dark bz-vul" aria-hidden="true"></div>
+      <BalkBedrijven actief="subsidies" />
+      <div class="bz-wrap sb-kop">
+        <span class="badge-dark">Subsidies</span>
+        <h1 class="bz-h1"><span class="text-gradient-white">Subsidie voor de Nederlandse les</span><br /><span class="bz-accent">van je medewerkers</span></h1>
+        <p class="bz-lead">
+          Vaak betaal je niet het volle bedrag. Voor veel branches bestaat een regeling die taaltraining op het werk
+          (deels) vergoedt. Hieronder staan ze op een rij, met bedragen, voorwaarden en aanvraagperiodes.
+        </p>
+        <div class="bz-ctas">
+          <a href="/bedrijven/contact?onderwerp=subsidie#formulier" class="bz-main">Laat ons meekijken
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.pijl} /></svg>
+          </a>
+          <a href="#regelingen" class="bz-alt">Bekijk de regelingen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ¿Cuál me toca? -->
+    <section class="bz-sec">
+      <div class="bz-wrap">
+        <div class="bz-midden">
+          <span class="badge-light">Snel overzicht</span>
+          <h2 class="bz-h2 bz-navy">Welke regeling past bij jou?</h2>
+          <p class="bz-tekst bz-tekst-midden">Zoek de situatie die het meest op die van jouw organisatie lijkt.</p>
+        </div>
+        <div class="sb-tabel" role="table">
+          <div class="sb-rij sb-rij-kop" role="row">
+            <span role="columnheader">Jouw situatie</span><span role="columnheader">Regeling</span><span role="columnheader">Hoogte</span>
+          </div>
+          {REGELINGEN.map((r) => (
+            <a href={`#${r.id}`} class="sb-rij" role="row">
+              <span role="cell">{r.situatie}</span>
+              <span role="cell" class="sb-naam">{r.naam}</span>
+              <span role="cell" class="sb-hoogte">{r.hoogte}</span>
+            </a>
+          ))}
+          <div class="sb-rij" role="row">
+            <span role="cell">Je branche staat er niet bij</span>
+            <span role="cell" class="sb-naam">Sectorfonds of regio</span>
+            <span role="cell" class="sb-hoogte">Wisselend</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Todas -->
+    <section class="bz-sec bz-sec-licht" id="regelingen">
+      <div class="bz-wrap">
+        <div class="bz-midden">
+          <span class="badge-light">Alle regelingen</span>
+          <h2 class="bz-h2 bz-navy">De regelingen op een rij</h2>
+        </div>
+        <div class="sb-lijst">
+          {REGELINGEN.map((r) => (
+            <article class="sb-kaart" id={r.id}>
+              <h3 class="sb-titel">{r.naam}</h3>
+              <p class="sb-voor">{r.voor}</p>
+              <dl class="sb-feiten">
+                <div><dt>Hoogte</dt><dd>{r.hoogte}</dd></div>
+                <div><dt>Aanvragen</dt><dd>{r.periode}</dd></div>
+                <div><dt>Voor</dt><dd>{r.gebruik}</dd></div>
+              </dl>
+              <p class="sb-letop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.info} /></svg>{r.let_op}</p>
+            </article>
+          ))}
+        </div>
+        <div class="sb-altijd">
+          {ALTIJD.map((a) => (
+            <div class="bz-kaart bz-kaart-kol">
+              <h3 class="bz-h3">{a.naam}</h3>
+              <p>{a.tekst}</p>
+            </div>
+          ))}
+        </div>
+        <p class="sb-noot">
+          Bedragen, percentages en aanvraagperiodes zijn die van 2026 en kunnen elk jaar veranderen. Controleer de exacte
+          voorwaarden altijd bij het fonds of de instantie die de regeling uitvoert.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cómo ayudamos -->
+    <section class="bz-omhulsel sb-hulp">
+      <div class="bz-blok">
+        <div class="bz-blok-glow1" aria-hidden="true"></div>
+        <div class="bz-blok-glow2" aria-hidden="true"></div>
+        <div class="dots-dark bz-vul" aria-hidden="true"></div>
+        <div class="bz-wrap">
+          <div class="bz-midden">
+            <span class="badge-dark">Zo helpen we</span>
+            <h2 class="bz-h2 text-gradient-white">Wat wij voor je aanvraag doen</h2>
+            <p class="bz-sub">De aanvraag zelf doe je bij het fonds. Wij leveren wat je daarvoor nodig hebt.</p>
+          </div>
+          <div class="bz-stappen">
+            {HULP.map((h) => (
+              <div class="bz-glas bz-stap"><span class="bz-nr">{h.nr}</span><h3>{h.t}</h3><p>{h.d}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="bz-sec">
+      <div class="bz-wrap bz-smal">
+        <div class="bz-midden">
+          <span class="badge-light">Veelgestelde vragen</span>
+          <h2 class="bz-h2 bz-navy">Goed om te weten</h2>
+        </div>
+        <div class="bz-faq">
+          {VRAGEN.map((q) => (
+            <details>
+              <summary>{q.v}</summary>
+              <p>{q.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bz-slot">
+      <div class="hero-glow1" aria-hidden="true"></div>
+      <div class="dots-dark bz-vul" aria-hidden="true"></div>
+      <div class="bz-wrap">
+        <div class="bz-glas bz-slotkaart">
+          <h2 class="bz-slot-titel">Benieuwd wat er voor jouw team mogelijk is?</h2>
+          <p class="sb-slot-tekst">Vertel ons je branche en het aantal medewerkers. We kijken met je mee, kosteloos en zonder verplichting.</p>
+          <a href="/bedrijven/contact?onderwerp=subsidie#formulier" class="bz-main bz-groot">
+            Laat ons meekijken
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.pijl} /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <FooterNuevo sinTarjeta lang="nl" />
+</Layout>
+
+<style>
+  .sb-hero { padding-bottom: 104px; }
+  .sb-kop { display: flex; flex-direction: column; align-items: flex-start; padding-top: 48px; max-width: 900px; margin-left: auto; margin-right: auto; }
+  .sb-kop .bz-lead { max-width: 640px; }
+  .sb-tabel { margin: 44px auto 0; max-width: 960px; border: 1px solid #DDE6F5; border-radius: 20px; overflow: hidden; }
+  .sb-rij { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px; padding: 17px 24px; border-top: 1px solid #DDE6F5; text-decoration: none; color: #171a2e; font: 400 15.5px/1.45 Inter, system-ui, sans-serif; transition: background .2s; }
+  a.sb-rij:hover .sb-naam { color: #025dc7; }
+  .sb-rij-kop { border-top: none; background: #F0F5FF; font: 700 12.5px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #1D0084; }
+  .sb-naam { font-weight: 600; color: #1D0084; transition: color .2s; }
+  .sb-hoogte { color: #171a2e; }
+  .sb-lijst { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 44px; }
+  .sb-kaart { background: #fff; border: 1px solid #DDE6F5; border-radius: 20px; padding: 28px 28px 24px; scroll-margin-top: 24px; display: flex; flex-direction: column; }
+  .sb-kaart:target { border-color: #4da3ff; box-shadow: 0 0 0 3px rgba(77,163,255,.25); }
+  .sb-titel { font: 600 20px/1.3 Poppins, system-ui, sans-serif; color: #1D0084; margin: 0 0 8px; }
+  .sb-voor { font: 400 15px/1.55 Inter, system-ui, sans-serif; color: #171a2e; }
+  .sb-feiten { margin: 18px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .sb-feiten div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+  .sb-feiten dt { font: 700 12px/1.5 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #025dc7; padding-top: 2px; }
+  .sb-feiten dd { margin: 0; font: 400 15px/1.55 Inter, system-ui, sans-serif; color: #0b0d1a; }
+  .sb-feiten div:first-child dd { font-weight: 600; color: #1D0084; }
+  .sb-letop { display: flex; gap: 10px; margin-top: auto !important; padding-top: 18px; font: 400 14px/1.55 Inter, system-ui, sans-serif; color: #3b4057; }
+  .sb-letop svg { width: 17px; height: 17px; flex: none; color: #025dc7; margin-top: 2px; }
+  .sb-altijd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .sb-altijd .bz-kaart { background: #fff; }
+  .sb-noot { max-width: 760px; margin: 32px auto 0 !important; text-align: center; font: 400 14px/1.6 Inter, system-ui, sans-serif; color: #3b4057; }
+  .sb-hulp { padding-top: 104px; }
+  .sb-slot-tekst { font: 400 16.5px/1.6 Inter, system-ui, sans-serif; color: rgba(255,255,255,.92); max-width: 520px; margin: -12px auto 28px !important; }
+  @media (max-width: 960px) {
+    .sb-lijst, .sb-altijd { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sb-hero { padding-bottom: 64px; }
+    .sb-kop { padding-top: 36px; }
+    .sb-rij { grid-template-columns: 1fr; gap: 4px; padding: 16px 18px; }
+    .sb-rij-kop { display: none; }
+    .sb-kaart { padding: 22px 20px 20px; }
+    .sb-feiten div { grid-template-columns: 1fr; gap: 2px; }
+    .sb-hulp { padding-top: 64px; }
+  }
+</style>
