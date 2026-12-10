@@ -1,0 +1,187 @@
+---
+/**
+ * /bedrijven/contact — el formulario para empresas (10/12/2026), al estilo
+ * del de TopTaal que pasó el usuario: texto a la izquierda, formulario a la
+ * derecha. Manda a /api/bedrijven (correo a info@ + systeme.io).
+ * `?onderwerp=dossier|subsidie|voorstel` deja elegido el asunto.
+ */
+import Layout from '../../layouts/Layout.astro'
+import FooterNuevo from '../../components/FooterNuevo.astro'
+import BalkBedrijven from '../../components/bedrijven/BalkBedrijven.astro'
+import '../../styles/nawar-sections.css'
+import '../../styles/bedrijven.css'
+import { ICONO, MAIL, WHATSAPP_LEESBAAR, waLink } from '../../lib/bedrijven'
+
+const WA = waLink('Hallo! Ik wil graag meer weten over Nederlands voor mijn Spaanstalige medewerkers.')
+const AANTALLEN = ['1 tot 5', '6 tot 15', '16 tot 50', 'Meer dan 50']
+const ONDERWERPEN = [
+  { v: 'voorstel', t: 'Een voorstel op maat' },
+  { v: 'dossier', t: 'Het dossier ontvangen' },
+  { v: 'subsidie', t: 'Subsidie uitzoeken' },
+  { v: 'anders', t: 'Iets anders' },
+]
+---
+
+<Layout
+  lang="nl"
+  consentimiento={true}
+  title="Contact voor bedrijven | Holandés Nawar"
+  description="Vraag een voorstel op maat aan voor de Nederlandse les van je Spaanstalige medewerkers."
+  noindex={true}
+>
+  <div class="bz-pagina">
+    <section class="bz-hero ct">
+      <div class="hero-glow1" aria-hidden="true"></div>
+      <div class="hero-glow2" aria-hidden="true"></div>
+      <div class="dots-dark bz-vul" aria-hidden="true"></div>
+      <BalkBedrijven actief="contact" />
+
+      <div class="bz-wrap ct-in">
+        <div class="ct-links">
+          <span class="ct-label">Contact</span>
+          <h1 class="bz-h1"><span class="text-gradient-white">Informatie<br />voor bedrijven</span></h1>
+          <p class="ct-tekst">
+            Wil je je Spaanstalige medewerkers Nederlands laten leren, of heb je een vraag over de opleiding of
+            subsidie? Vul het formulier in, dan nemen we zo snel mogelijk contact met je op.
+          </p>
+
+          <a href={WA} class="ct-wa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.wa} /></svg>
+            <span><strong>{WHATSAPP_LEESBAAR}</strong><small>Liever direct? Stuur ons een WhatsApp</small></span>
+          </a>
+
+          <div class="ct-blok">
+            <h2>E-mail</h2>
+            <a href={`mailto:${MAIL}`}>{MAIL}</a>
+          </div>
+          <div class="ct-blok">
+            <h2>Meer weten?</h2>
+            <p><a href="/bedrijven">De opleiding</a> · <a href="/bedrijven/subsidies">Subsidies</a> · <a href="/bedrijven#dossier">Het dossier</a></p>
+          </div>
+        </div>
+
+        <div class="bz-glas ct-kaart" id="formulier">
+          <form class="ct-form" novalidate>
+            <input type="text" name="website" class="ct-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="ct-heel"><span>Organisatienaam <em>*</em></span><input name="organisatie" autocomplete="organization" required /></label>
+            <label class="ct-heel"><span>Voor- en achternaam <em>*</em></span><input name="naam" autocomplete="name" required /></label>
+            <label><span>E-mailadres <em>*</em></span><input name="email" type="email" autocomplete="email" required /></label>
+            <label><span>Telefoonnummer <em>*</em></span><input name="telefoon" type="tel" autocomplete="tel" required /></label>
+            <label><span>Vestigingsplaats <em>*</em></span><input name="plaats" autocomplete="address-level2" required /></label>
+            <label>Aantal Spaanstalige medewerkers
+              <select name="aantal">
+                <option value="">Kies…</option>
+                {AANTALLEN.map((a) => <option>{a}</option>)}
+              </select>
+            </label>
+            <label>Sector<input name="sector" placeholder="Bijv. schoonmaak, logistiek, horeca" /></label>
+            <label>Waar gaat het over?
+              <select name="onderwerp">
+                {ONDERWERPEN.map((o) => <option value={o.v}>{o.t}</option>)}
+              </select>
+            </label>
+            <label class="ct-heel">Je vraag of toelichting<textarea name="vraag" rows="5"></textarea></label>
+            <button type="submit" class="bz-main ct-knop ct-heel">Verstuur aanvraag</button>
+            <p class="ct-fout ct-heel" role="alert" hidden></p>
+            <p class="ct-klein ct-heel">We gebruiken je gegevens alleen om contact met je op te nemen. Lees onze <a href="/politica-de-privacidad">privacyverklaring</a>.</p>
+          </form>
+          <div class="ct-klaar" hidden>
+            <span class="bz-check ct-klaar-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.check} /></svg></span>
+            <strong>Bedankt voor je aanvraag!</strong>
+            <p>We nemen zo snel mogelijk contact met je op. Liever niet wachten? Stuur ons een <a href={WA} target="_blank" rel="noopener">WhatsApp</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <FooterNuevo sinTarjeta lang="nl" />
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.ct-form')
+  const klaar = document.querySelector<HTMLElement>('.ct-klaar')
+  if (form && klaar) {
+    const o = new URLSearchParams(location.search).get('onderwerp')
+    const sel = form.querySelector<HTMLSelectElement>('select[name="onderwerp"]')!
+    if (o && [...sel.options].some((x) => x.value === o)) sel.value = o
+    const fout = form.querySelector<HTMLElement>('.ct-fout')!
+    const knop = form.querySelector<HTMLButtonElement>('button')!
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>
+      const ontbreekt = ['organisatie', 'naam', 'email', 'telefoon', 'plaats'].filter((k) => !String(d[k] || '').trim())
+      fout.hidden = true
+      form.querySelectorAll('.fout').forEach((el) => el.classList.remove('fout'))
+      if (ontbreekt.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) {
+        ontbreekt.forEach((k) => form.querySelector(`[name="${k}"]`)?.classList.add('fout'))
+        fout.textContent = ontbreekt.length ? 'Vul de verplichte velden in (met *).' : 'Vul een geldig e-mailadres in.'
+        fout.hidden = false
+        return
+      }
+      knop.disabled = true
+      knop.textContent = 'Versturen…'
+      try {
+        const r = await fetch('/api/bedrijven', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        if (!r.ok) throw new Error(String(r.status))
+        form.hidden = true
+        klaar.hidden = false
+        klaar.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      } catch {
+        fout.textContent = 'Er ging iets mis. Probeer het opnieuw of mail naar info@holandesnawar.com.'
+        fout.hidden = false
+      } finally {
+        knop.disabled = false
+        knop.textContent = 'Verstuur aanvraag'
+      }
+    })
+  }
+</script>
+
+<style>
+  .ct { padding-bottom: 104px; }
+  .ct-in { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; padding-top: 48px; }
+  .ct-label { font: 700 13px/1 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #4da3ff; display: block; margin-bottom: 18px; }
+  .ct-tekst { font: 400 17px/1.7 Inter, system-ui, sans-serif; color: rgba(255,255,255,.92); max-width: 480px; }
+  .ct-wa { display: inline-flex; align-items: center; gap: 14px; margin-top: 36px; color: #fff; text-decoration: none; }
+  .ct-wa svg { width: 34px; height: 34px; color: #4da3ff; flex: none; }
+  .ct-wa strong { display: block; font: 700 clamp(24px, 2.6vw, 32px)/1.1 Poppins, system-ui, sans-serif; letter-spacing: -.01em; color: #4da3ff; }
+  .ct-wa small { display: block; margin-top: 6px; font: 400 15px/1.3 Inter, system-ui, sans-serif; color: rgba(255,255,255,.85); }
+  .ct-blok { margin-top: 34px; }
+  .ct-blok h2 { font: 700 16px/1.2 Inter, system-ui, sans-serif; color: #fff; margin: 0 0 8px; }
+  .ct-blok a, .ct-blok p { font: 400 16px/1.6 Inter, system-ui, sans-serif; color: rgba(255,255,255,.85); }
+  .ct-blok a:hover { color: #fff; }
+  .ct-kaart { border-radius: 24px; padding: 36px 36px 28px; }
+  .ct-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+  .ct-heel { grid-column: 1 / -1; }
+  .ct-form label { display: flex; flex-direction: column; gap: 9px; font: 600 15px/1.2 Inter, system-ui, sans-serif; color: #fff; min-width: 0; }
+  .ct-form em { font-style: normal; color: #4da3ff; }
+  .ct-form input, .ct-form select, .ct-form textarea { font: 400 16px/1.35 Inter, system-ui, sans-serif; color: #fff; background: rgba(10,22,86,.55); border: 1px solid rgba(255,255,255,.26); border-radius: 10px; padding: 14px 14px; outline: none; width: 100%; box-sizing: border-box; }
+  .ct-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+  .ct-form select option { color: #0a1656; }
+  .ct-form input::placeholder { color: rgba(255,255,255,.45); }
+  .ct-form textarea { resize: vertical; min-height: 120px; }
+  .ct-form input:focus, .ct-form select:focus, .ct-form textarea:focus { border-color: #4da3ff; box-shadow: 0 0 0 3px rgba(77,163,255,.25); }
+  .ct-form .fout { border-color: #ff8a8a; }
+  .ct-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .ct-knop { width: 100%; padding: 18px 24px; font-size: 16px; margin-top: 4px; }
+  .ct-knop:disabled { opacity: .6; }
+  .ct-fout { font: 500 14px/1.5 Inter, system-ui, sans-serif; color: #ffb4b4; }
+  .ct-klein { font: 400 13px/1.55 Inter, system-ui, sans-serif; color: rgba(255,255,255,.72); text-align: center; }
+  .ct-klein a { color: #fff; }
+  .ct-klaar { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 40px 8px; }
+  .ct-klaar[hidden] { display: none; }
+  .ct-klaar-ico { width: 52px; height: 52px; }
+  .ct-klaar-ico svg { width: 24px; height: 24px; }
+  .ct-klaar strong { font: 700 26px/1.2 Poppins, system-ui, sans-serif; }
+  .ct-klaar p { font: 400 16px/1.6 Inter, system-ui, sans-serif; color: rgba(255,255,255,.9); max-width: 380px; }
+  .ct-klaar a { color: #4da3ff; }
+  @media (max-width: 960px) {
+    .ct-in { grid-template-columns: 1fr; gap: 44px; }
+  }
+  @media (max-width: 640px) {
+    .ct { padding-bottom: 64px; }
+    .ct-in { padding-top: 36px; }
+    .ct-kaart { padding: 26px 18px 22px; border-radius: 20px; }
+    .ct-form { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>

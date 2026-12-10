@@ -1,0 +1,159 @@
+---
+/**
+ * El bloque del dossier de /bedrijven (10/12/2026): «descarga el dossier con
+ * lo que puedes esperar de la formación». Pide nombre, empresa y correo (va a
+ * /api/bedrijven con onderwerp «dossier»: correo a info@ y etiqueta en
+ * systeme.io). Con DOSSIER_URL puesto, tras enviar sale el botón de descarga;
+ * sin él, «te lo mandamos por correo» y el equipo lo manda a mano.
+ */
+import { DOSSIER_URL, ICONO, LOGO } from '../../lib/bedrijven'
+
+const INHOUD = [
+  'Wat je medewerkers leren, module voor module',
+  'Hoe een week eruitziet: lessen, live les en conversatie',
+  'Hoe je de voortgang van je team volgt',
+  'Wat je na 16 weken mag verwachten',
+]
+---
+
+<section class="dz" id="dossier">
+  <div class="dz-blok">
+    <div class="bz-blok-glow1" aria-hidden="true"></div>
+    <div class="dots-dark bz-vul" aria-hidden="true"></div>
+    <div class="bz-wrap dz-in">
+      <div class="dz-tekst">
+        <span class="badge-dark">Dossier</span>
+        <h2 class="bz-h2 text-gradient-white">Download het dossier voor werkgevers</h2>
+        <p class="dz-lead">Alles wat je van de opleiding mag verwachten, op een rij. Handig om intern te delen.</p>
+        <ul class="dz-lijst">
+          {INHOUD.map((t) => (
+            <li><span class="bz-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.check} /></svg></span>{t}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="dz-rechts">
+        <div class="dz-papier" aria-hidden="true">
+          <img src={LOGO} alt="" width="96" height="27" />
+          <span class="dz-papier-label">Dossier voor werkgevers</span>
+          <strong>Nederlands voor je Spaanstalige medewerkers</strong>
+          <i></i><i></i><i class="kort"></i>
+        </div>
+
+        <form class="bz-glas dz-form" data-dossier={DOSSIER_URL} novalidate>
+          <input type="text" name="website" class="dz-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Voor- en achternaam<input name="naam" autocomplete="name" required /></label>
+          <label>Organisatie<input name="organisatie" autocomplete="organization" required /></label>
+          <label>Zakelijk e-mailadres<input name="email" type="email" autocomplete="email" required /></label>
+          <button type="submit" class="bz-main dz-knop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.download} /></svg>
+            <span>Download het dossier</span>
+          </button>
+          <p class="dz-fout" role="alert" hidden></p>
+          <p class="dz-klein">We gebruiken je gegevens alleen om contact met je op te nemen.</p>
+        </form>
+
+        <div class="bz-glas dz-klaar" hidden>
+          <strong>Bedankt!</strong>
+          <p class="dz-klaar-tekst"></p>
+          <a class="bz-main dz-knop" hidden target="_blank" rel="noopener" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.download} /></svg>
+            Open het dossier
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.dz-form')
+  const klaar = document.querySelector<HTMLElement>('.dz-klaar')
+  if (form && klaar) {
+    const fout = form.querySelector<HTMLElement>('.dz-fout')!
+    const knop = form.querySelector<HTMLButtonElement>('button')!
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const d = new FormData(form)
+      const naam = String(d.get('naam') || '').trim()
+      const organisatie = String(d.get('organisatie') || '').trim()
+      const email = String(d.get('email') || '').trim()
+      fout.hidden = true
+      if (!naam || !organisatie || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fout.textContent = 'Vul je naam, organisatie en een geldig e-mailadres in.'
+        fout.hidden = false
+        return
+      }
+      knop.disabled = true
+      try {
+        const r = await fetch('/api/bedrijven', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ onderwerp: 'dossier', naam, organisatie, email, website: d.get('website') || '' }),
+        })
+        if (!r.ok) throw new Error(String(r.status))
+        const url = form.dataset.dossier || ''
+        const tekst = klaar.querySelector<HTMLElement>('.dz-klaar-tekst')!
+        const link = klaar.querySelector<HTMLAnchorElement>('a')!
+        if (url) {
+          tekst.textContent = 'Hier is het dossier. We sturen je ook een bericht om te kijken wat bij je team past.'
+          link.href = url
+          link.hidden = false
+          window.open(url, '_blank', 'noopener')
+        } else {
+          tekst.textContent = `We sturen het dossier naar ${email}. Je hoort binnenkort van ons.`
+        }
+        form.hidden = true
+        klaar.hidden = false
+      } catch {
+        fout.textContent = 'Er ging iets mis. Probeer het opnieuw of mail naar info@holandesnawar.com.'
+        fout.hidden = false
+      } finally {
+        knop.disabled = false
+      }
+    })
+  }
+</script>
+
+<style>
+  .dz { background: #fff; padding: 104px 48px 0; }
+  .dz-blok { position: relative; overflow: hidden; max-width: 1280px; margin: 0 auto; border-radius: 32px; background: #1D0084; padding: 80px 0; color: #fff; }
+  .dz-in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .dz-tekst { display: flex; flex-direction: column; align-items: flex-start; }
+  .dz-tekst .bz-h2 { max-width: 480px; }
+  .dz-lead { font: 400 17px/1.65 Inter, system-ui, sans-serif; color: #fff; max-width: 460px; margin-bottom: 26px !important; }
+  .dz-lijst { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 13px; }
+  .dz-lijst li { display: flex; align-items: center; gap: 12px; font: 500 16px/1.45 Inter, system-ui, sans-serif; color: rgba(255,255,255,.95); }
+  .dz-rechts { position: relative; }
+  .dz-papier { position: absolute; z-index: 0; top: -44px; right: -18px; width: 190px; transform: rotate(6deg); background: #fff; color: #1D0084; border-radius: 12px; padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 18px 40px rgba(3,9,33,.45); }
+  .dz-papier img { height: 20px; width: auto; }
+  .dz-papier-label { font: 700 9.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #025dc7; margin-top: 6px; }
+  .dz-papier strong { font: 700 14px/1.25 Poppins, system-ui, sans-serif; }
+  .dz-papier i { display: block; height: 5px; border-radius: 3px; background: #DDE6F5; }
+  .dz-papier i.kort { width: 60%; }
+  .dz-form, .dz-klaar { position: relative; z-index: 1; border-radius: 24px; padding: 30px 28px 24px; display: flex; flex-direction: column; gap: 14px; max-width: 440px; }
+  .dz-form label { display: flex; flex-direction: column; gap: 7px; font: 600 14px/1.2 Inter, system-ui, sans-serif; color: #fff; }
+  .dz-form input { font: 400 16px/1.3 Inter, system-ui, sans-serif; color: #fff; background: rgba(10,22,86,.55); border: 1px solid rgba(255,255,255,.28); border-radius: 10px; padding: 13px 14px; outline: none; }
+  .dz-form input:focus { border-color: #4da3ff; box-shadow: 0 0 0 3px rgba(77,163,255,.25); }
+  .dz-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .dz-knop { margin-top: 6px; width: 100%; }
+  .dz-knop svg { width: 17px; height: 17px; }
+  .dz-knop:disabled { opacity: .6; }
+  .dz-fout { font: 500 14px/1.5 Inter, system-ui, sans-serif; color: #ffb4b4; }
+  .dz-klein { font: 400 12.5px/1.5 Inter, system-ui, sans-serif; color: rgba(255,255,255,.72); text-align: center; }
+  .dz-klaar strong { font: 700 24px/1.2 Poppins, system-ui, sans-serif; }
+  .dz-klaar-tekst { font: 400 16px/1.6 Inter, system-ui, sans-serif; color: rgba(255,255,255,.92); }
+  @media (max-width: 960px) {
+    .dz { padding: 72px 20px 0; }
+    .dz-in { grid-template-columns: 1fr; gap: 48px; }
+    .dz-form, .dz-klaar { max-width: none; }
+  }
+  @media (max-width: 640px) {
+    .dz { padding: 56px 12px 0; }
+    .dz-blok { border-radius: 24px; padding: 56px 0 28px; }
+    .dz-blok .bz-wrap { padding: 0 20px; }
+    .dz-papier { width: 140px; top: -40px; right: -6px; padding: 12px 12px 16px; }
+    .dz-papier strong { font-size: 11px; }
+    .dz-form, .dz-klaar { padding: 26px 18px 20px; border-radius: 20px; }
+  }
+</style>
