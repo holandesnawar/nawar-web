@@ -500,11 +500,13 @@ def main():
                                                                       #   starts 828.36: the middle of that 0.1 s
         20: change(e("rellenar", 829.74), f("la", 830.82)),           # «donde tienes que rellenar» → «la preposición
                                                                       #   correcta» (exercise 4)
-        18: change(e("correcta", 831.64), f("y", 833.10)),            # «…la preposición correcta» → «y luego en la página
-                                                                      #   después…» (the answers)
-        19: piece_start(round(voice_start(f("en", 835.60)) - 0.30, 3)),   # «y luego | en la página después»: on the jump
-        21: change(e("después", 836.24), f("puedes", 840.22)),        # «…en la página después,» → «puedes encontrar las
-                                                                      #   respuestas.» (before the jump)
+        18: change(e("después", 836.24), f("puedes", 840.22)),        # «…en la página después,» → «puedes encontrar las
+                                                                      #   respuestas.» (before the jump). Render QA: she
+                                                                      #   never corrects exercises 3 and 4, so only ONE
+                                                                      #   answers page (the first, Nakijken 3) is shown,
+                                                                      #   while she says where the answers are; Ejercicio 4
+                                                                      #   stays up through «y luego en la página después».
+                                                                      #   Slides 19 and 21 are not shown in the video.
         22: change(e("respuestas", 841.70), f("entonces", 844.28)),   # «…las respuestas.» → «entonces, esta fue la
                                                                       #   lección.» (before the jump)
         23: change(e("ayudado", 848.00), f("no", 850.04)),            # «…que te haya ayudado.» → «No olvides hacer esos

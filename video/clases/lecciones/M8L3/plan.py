@@ -244,10 +244,11 @@ def main():
         #   slide 8 → 9: the first take «Por ejemplo, si usas el imperativo, eh...» (the «eh...» drawn out to ~362.6;
         #   merges with the 4.9 s after it); 0.5 s kept after «estructuras.» (its /s/ runs to ~356.34). Slide 9 comes
         #   with the jump, 0.30 s before the clean take «Por ejemplo, si usas el imperativo, se pierde el sujeto.»
-        (round(voice_end(e("hij", 373.9, 374.0)) + 0.6, 2), 379.36),
+        (round(voice_end(e("hij", 373.9, 374.0)) + 0.6, 2), 379.60),
         #   slide 9: the filler «Eh,» alone (0.8 s at 40 dB, silence around it) + the false start «pero el--» → «…ese ik o
         #   jij o hij. | Entonces el verbo viene primero, el verbo básico…» («el--» fades to 23 dB at 379.36, the frame
-        #   379.367, before «entonces»)
+        #   379.367, before «entonces»). A second «eh» follows at 379.38–379.60 (48–56 dB; Scribe hears it in the render),
+        #   so the cut ends at 379.60, the frame of the 23–34 dB dip right before «entonces» (379.63) — render QA
         (387.00, 387.70),
         #   slide 9: the filler «Eh,» at the start of «Eh, por ejemplo: Kom op tijd aan.» (the breathy 21–27 dB tail of
         #   «final.» runs to ~386.96, so the cut starts at 387.00, 7 dB; 12 dB at 387.70 before «por»)
@@ -278,9 +279,10 @@ def main():
               after=0.55)[0], 576.06),
         #   slide 15: false start «Para hac--» (merges with the 6.9 s before it; «hac--» trails on at 36–48 dB to
         #   ~576.00, so the cut ends by hand on the frame 576.067, 10–15 dB, just before «para»); 0.55 s kept after the voice of «…uitstappen?» so slide 15 comes 0.30 s before the jump, ~0.34 s before she speaks
-        (580.40, 580.83),
+        (580.40, 581.167),
         #   slide 15: repetition «en esta, en esta lección» → «hasta ahora | en esta lección» (9 dB at 580.40 after
-        #   «ahora», 11 dB at 580.83 after the first «esta,»)
+        #   «ahora»; the first «esta,» drags on at 40–45 dB to 581.10, so the cut ends on the 16–22 dB dip at 581.167,
+        #   just before the second «en» at 581.21 — render QA)
         (621.16, mcut(e("juntos", 620.3, 620.4), f("aquí", 621.2, 621.3), e("entonces", 627.8, 627.9),
                       f("un", 634.3, 634.4))[1]),
         #   slide 16 → 17: «Aquí son todas frases con un verbo modal y el verbo separable no se separa, entonces.» (wrong:

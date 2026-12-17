@@ -325,6 +325,10 @@ def main():
         #   «con,» in «¿Ves la diferencia entre fff y luego con, con la voz, vvv?» (repetition, 0.75 s of silence between
         #   the two «con»): from the one-frame dip after «luego» (36/8 dB) to the last quiet frame before the second
         #   «con» (33/11 dB) → «y luego | con la voz, vvv?» (check by ear)
+        (448.333, 449.867),
+        #   «la... que» in «lo que puede pasar también es que la... que suene demasiado como una doble uve inglesa» (false
+        #   start, render QA): from the 27 dB dip between «es» and «que» to the 16 dB frame before the second «que» →
+        #   «…también es | que suene demasiado…»
         mcut(w("inmediatamente", 325.82), w("em", 327.82), w("em", 327.82), w("para", 328.92)),
         #   «em,» alone in «El labio se separa casi inmediatamente, em, para pasar a la siguiente vocal.» (1.07 s of
         #   silence, «em», 0.40 s of silence: clean on both sides) → ~0.65 s
