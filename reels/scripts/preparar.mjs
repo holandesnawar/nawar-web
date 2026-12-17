@@ -24,7 +24,12 @@ const EMOJI_DIR = join(ROOT, 'public/emoji');
 const YAIR = 'LP0ZBLgGaLqbDU1l9PDX';
 // Voz holandesa nativa de la biblioteca de ElevenLabs.
 const HANNEKE = 'tfweP7lGJyLeNV9dH1Rm';
-// Eleven v3, el modelo más natural de ElevenLabs (en v3 la estabilidad solo admite 0, 0,5 o 1).
+// Yair es una voz profesional entrenada para multilingual v2 (no para v3): con ese modelo y
+// sus propios ajustes guardados suena como cuando se genera desde ElevenLabs. v2 sí respeta
+// la velocidad, así que no hace falta acelerar el audio después.
+const YAIR_MODEL = 'eleven_multilingual_v2';
+const YAIR_SETTINGS = { stability: 0.9, similarity_boost: 0.91, style: 0.07, use_speaker_boost: false };
+// El resto de voces (la holandesa nativa) con Eleven v3 (estabilidad solo 0, 0,5 o 1).
 const MODEL = 'eleven_v3';
 const SETTINGS = { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: true, speed: 1.12 };
 // El español, con ritmo de reel (algo más rápido); el neerlandés, a velocidad normal.
@@ -36,7 +41,7 @@ const apiKey = process.env.ELEVENLABS_API_KEY ?? process.env.XI_API_KEY;
 
 const sha = (s) => createHash('sha1').update(s).digest('hex').slice(0, 16);
 
-// Eleven v3 ignora el ajuste de velocidad: el audio se acelera después (sin cambiar el tono)
+// Por si una voz no respeta la velocidad (Eleven v3): el audio se acelera después (sin cambiar el tono)
 // con el filtro atempo de ffmpeg y los tiempos por letra se escalan igual.
 function withTempo(r, tempo) {
   if (!tempo || tempo === 1) return r;
@@ -72,8 +77,15 @@ async function tts({ text, voiceId, lang, speed, tempo }) {
 
 async function ttsRaw({ text, voiceId, lang, speed }) {
   // El neerlandés forzando el idioma "nl" para que no lo pronuncie con acento español.
-  const settings = { ...(lang === 'nl' ? SETTINGS_NL : SETTINGS), ...(speed ? { speed } : {}) };
-  const body = { text, model_id: MODEL, language_code: lang === 'nl' ? 'nl' : 'es', voice_settings: settings };
+  const body =
+    voiceId === YAIR
+      ? { text, model_id: YAIR_MODEL, voice_settings: { ...YAIR_SETTINGS, speed: speed ?? BODY_SPEED } }
+      : {
+          text,
+          model_id: MODEL,
+          language_code: lang === 'nl' ? 'nl' : 'es',
+          voice_settings: { ...(lang === 'nl' ? SETTINGS_NL : SETTINGS), ...(speed ? { speed } : {}) },
+        };
   const key = sha(JSON.stringify({ voiceId, ...body }));
   const mp3 = join(VOICE_DIR, `${key}.mp3`);
   const meta = join(VOICE_DIR, `${key}.json`);
@@ -190,13 +202,13 @@ const clean = (raw) =>
 // Varias frases en UNA sola toma de voz (mismo tono y ritmo de principio a fin) y luego se
 // corta en trozos con los tiempos por letra. Cada trozo se coloca por separado en el vídeo.
 // Velocidad normal: el cuerpo del vídeo va con calma; solo el gancho va rápido.
-// Ritmo de Yair (v3 no acelera solo): el gancho más rápido; el resto, ágil pero claro.
-const HOOK_TEMPO = 1.25;
-const TAKE_TEMPO = 1.18;
+// Ritmo de Yair: el gancho más rápido; el resto, ágil pero claro (como en la muestra aprobada).
+const HOOK_SPEED = 1.15;
+const BODY_SPEED = 1.1;
 async function take(parts, voiceId) {
   const texts = parts.map(([, raw]) => clean(raw));
   const text = texts.join(' ');
-  const r = await tts({ text, voiceId, lang: 'es', tempo: TAKE_TEMPO });
+  const r = await tts({ text, voiceId, lang: 'es', speed: BODY_SPEED });
   const al = r.alignment;
   if (al.characters.length !== text.length) throw new Error('La alineación de la toma no cuadra con el texto');
   const st = al.character_start_times_seconds;
@@ -269,7 +281,7 @@ async function prepare(file) {
   for (const [name, raw, voiceId, lang] of jobs) {
     // La voz no lee los emojis.
     const text = clean(raw);
-    const r = await tts({ text, voiceId, lang, tempo: name === 'hook' ? HOOK_TEMPO : lang === 'es' ? TAKE_TEMPO : 1 });
+    const r = await tts({ text, voiceId, lang, speed: voiceId === YAIR ? (name === 'hook' ? HOOK_SPEED : BODY_SPEED) : undefined });
     const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
     out[name] = { src: `voice/${r.key}.mp3`, gain, speechEnd: r.speechEnd, duration: r.duration, words: r.words };
   }
