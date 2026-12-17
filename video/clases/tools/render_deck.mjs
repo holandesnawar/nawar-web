@@ -8,6 +8,8 @@
 //   --highlights: also render one extra PNG per [data-hl="key"] element of each slide, with that element
 //         highlighted (ring + slight lift) and the slide's other [data-hl] elements dimmed:
 //         OUTDIR/slide-NN--key.png. Used by the lesson video to follow the word the teacher is reading.
+//         An element with data-reveal="key1 key2" (e.g. the answer card) is hidden in every render except
+//         the highlight renders of those keys.
 //   --fallback-root: extra folder(s) searched (same relative path) when a file is missing next to
 //   the deck, e.g. images recovered from the teacher PPTX into DIR/assets/m6/l3_x.png.
 //
@@ -91,6 +93,7 @@ ${webfonts ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
     font: 13px/1.3 system-ui, -apple-system, sans-serif; }
   image-slot > .rd-frame { position: absolute; inset: 0; overflow: hidden; background: rgba(127,127,127,.08); }
   image-slot > .rd-frame > img { position: absolute; max-width: none; transform: translate(-50%,-50%); }
+  .rd-slide [data-reveal]:not(.rd-revealed) { visibility: hidden; }
   image-slot > .rd-ring { position: absolute; inset: 0; pointer-events: none; border: 1.5px dashed currentColor; opacity: .35; }
   image-slot > .rd-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     text-align: center; padding: 12px; box-sizing: border-box; }
@@ -275,12 +278,14 @@ try {
               e.style.transform = e.offsetWidth > 800 ? 'scale(1.006)' : 'scale(1.015)'; e.style.zIndex = '5'; if (!e.style.position) e.style.position = 'relative';
             } else e.style.opacity = '0.42';
           }
+          for (const e of sl.querySelectorAll('[data-reveal]')) e.classList.toggle('rd-revealed', e.dataset.reveal.split(/\s+/).includes(key));
         }, { n: info.n, key });
         await page.waitForTimeout(20);
         await page.screenshot({ path: path.join(outDir, `slide-${String(info.n).padStart(2, '0')}--${key}.png`), clip: { x: 0, y: 0, width: W, height: H } });
         await page.evaluate((n) => {
           const sl = document.querySelector(`.rd-slide[data-rd-index="${n}"]`);
           for (const e of sl.querySelectorAll('[data-hl]')) { e.setAttribute('style', e.dataset.rdSaved); delete e.dataset.rdSaved; }
+          for (const e of sl.querySelectorAll('[data-reveal]')) e.classList.remove('rd-revealed');
         }, info.n);
       }
     }
