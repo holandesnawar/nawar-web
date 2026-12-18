@@ -333,7 +333,7 @@ export const POST: APIRoute = async (ctx) => {
   const nombre = encodeURIComponent(`${firstName} ${lastName}`.trim())
   const agendaUrl = agenda
     ? `${agenda}${agenda.includes('?') ? '&' : '?'}name=${nombre}&email=${encodeURIComponent(email)}`
-    : `https://wa.me/31616084212?text=${encodeURIComponent(`Hola, soy ${firstName}. Quiero agendar la llamada sobre la formación.`)}`
+    : `https://wa.me/31645607264?text=${encodeURIComponent(`Hola, soy ${firstName}. Quiero agendar la llamada sobre la formación.`)}`
 
   return json({ ok: true, apto: resultado.apto, puntuacion: resultado.puntuacion, agenda_url: agendaUrl })
 }
