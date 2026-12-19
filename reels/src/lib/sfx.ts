@@ -10,4 +10,6 @@ export const VOL = {
   riser: 0.06,
   flash: 0.098,
   bell: 0.11,
+  // Clic de "Holandés por piezas" (pico -25 dB → -34): el sonido de marca, algo más presente.
+  snap: 0.34,
 };

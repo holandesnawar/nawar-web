@@ -35,7 +35,7 @@ const SETTINGS = { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: tru
 // El español, con ritmo de reel (algo más rápido); el neerlandés, a velocidad normal.
 const SETTINGS_NL = { ...SETTINGS, speed: 0.95 };
 // Emojis que usan las plantillas aunque no estén en el JSON.
-const TEMPLATE_EMOJIS = ['👉🏻', '👆🏻', '❤️', '✅', '❌', '💡'];
+const TEMPLATE_EMOJIS = ['👉🏻', '👆🏻', '❤️', '✅', '❌', '💡', '🔊', '⭐'];
 
 const apiKey = process.env.ELEVENLABS_API_KEY ?? process.env.XI_API_KEY;
 
@@ -203,7 +203,7 @@ const clean = (raw) =>
 // corta en trozos con los tiempos por letra. Cada trozo se coloca por separado en el vídeo.
 // Velocidad normal: el cuerpo del vídeo va con calma; solo el gancho va rápido.
 // Ritmo de Yair: el gancho más rápido; el resto, ágil pero claro (como en la muestra aprobada).
-const HOOK_SPEED = 1.15;
+const HOOK_SPEED = 1.2;
 const BODY_SPEED = 1.1;
 async function take(parts, voiceId) {
   const texts = parts.map(([, raw]) => clean(raw));
@@ -230,7 +230,7 @@ async function take(parts, voiceId) {
     const from = i === 0 ? 0 : Math.max(0, sp.a - Math.min(0.12, (sp.a - spans[i - 1].b) / 2));
     const to = i === spans.length - 1 ? r.duration : Math.min(sp.b + 0.25, (sp.b + spans[i + 1].a) / 2);
     const words = r.words
-      .filter((w) => w.end > from && w.start < to)
+      .filter((w) => (w.start + w.end) / 2 >= from && (w.start + w.end) / 2 <= to)
       .map((w) => ({ w: w.w, start: +Math.max(0, w.start - from).toFixed(3), end: +(w.end - from).toFixed(3) }));
     out[parts[i][0]] = {
       src: `voice/${r.key}.mp3`,
@@ -259,6 +259,16 @@ async function prepare(file) {
     // Notas de voz con voz holandesa nativa; la explicación de Yair y el cierre, en una sola toma.
     spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, it.note, spec.voice?.nl ?? HANNEKE, 'nl']));
     takeOut = await take([...spec.items.map((it, i) => [`item-${i}-es`, it.say]), ['cta', spec.cta.say]], es);
+  } else if (spec.template === 'piezas') {
+    // La palabra montada con voz holandesa nativa; Yair (una sola toma) dice la traducción
+    // literal, lo que significa y el cierre.
+    spec.items.forEach((it, i) =>
+      jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.word}.`, spec.voice?.nl ?? HANNEKE, 'nl']),
+    );
+    takeOut = await take(
+      [...spec.items.flatMap((it, i) => [[`item-${i}-a`, it.literal], [`item-${i}-b`, it.meansSay]]), ['cta', spec.cta.say]],
+      es,
+    );
   } else if (spec.template === 'chat') {
     // La otra persona con una voz holandesa nativa; "tú" con Yair.
     const them = spec.voice?.them ?? HANNEKE;

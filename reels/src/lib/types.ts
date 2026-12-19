@@ -165,7 +165,35 @@ export type FlashSpec = {
   voice?: { es?: string; nl?: string };
 };
 
-export type ReelSpec = ListaSpec | ErroresSpec | ChatSpec | FlashSpec;
+/** Una pieza de una palabra compuesta: "paard" = caballo 🐴. */
+export type Pieza = { nl: string; es: string; emoji: string };
+
+export type PiezasItem = {
+  pieces: Pieza[];
+  /** La palabra montada, sin artículo ("nijlpaard"). */
+  word: string;
+  art?: string;
+  /** Traducción literal de las piezas, que dice Yair ("Caballo del Nilo…"). */
+  literal: string;
+  /** Lo que significa de verdad, con emoji ("🦛 hipopótamo"). */
+  means: string;
+  /** Cómo lo dice Yair al revelarlo ("¡El hipopótamo!"). */
+  meansSay: string;
+};
+
+export type PiezasSpec = {
+  id: string;
+  template: 'piezas';
+  title: string;
+  hook: { say: string; show?: string; emoji?: string };
+  items: PiezasItem[];
+  cta: { top: string; bottom: string; say: string };
+  cover?: CoverSpec;
+  music?: string | false;
+  voice?: { es?: string; nl?: string };
+};
+
+export type ReelSpec = ListaSpec | ErroresSpec | ChatSpec | FlashSpec | PiezasSpec;
 
 export type WordTime = { w: string; start: number; end: number };
 

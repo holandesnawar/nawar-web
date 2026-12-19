@@ -1,0 +1,388 @@
+// "Holandés por piezas": palabras compuestas que se montan como piezas.
+// Caen las piezas con su emoji → Yair dice la traducción literal → encajan con un clic y la
+// voz nativa dice la palabra → se revela qué es → el emoji vuela a su hueco del álbum.
+import React from 'react';
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { TitleHook } from '../components/Hook';
+import { Background, Flash, Outro, SoundTrack } from '../components/Scene';
+import { Emoji, Rich } from '../components/Text';
+import { C, FONT } from '../lib/brand';
+import { splitEmoji } from '../lib/emoji';
+import { loadFonts } from '../lib/fonts';
+import type { PiezasTimeline, PiezasTiming } from '../lib/piezasTimeline';
+import type { AudioMap, PiezasItem, PiezasSpec } from '../lib/types';
+
+loadFonts();
+
+const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+/** Color de cada pieza dentro de la palabra montada. */
+const INK = [C.marino, C.azul, '#2E7BE6'];
+
+const split = (s: string) => {
+  const parts = splitEmoji(s);
+  return {
+    emoji: parts.find((p) => p.type === 'emoji')?.value,
+    text: parts
+      .filter((p) => p.type === 'text')
+      .map((p) => p.value)
+      .join('')
+      .trim(),
+  };
+};
+
+/** "Y mi favorito: bichito del buen Dios…" → "bichito del buen Dios". */
+const literalText = (s: string) => {
+  const t = s.replace(/^.*?:\s*/, '').replace(/[….]+$/, '').trim();
+  return t.charAt(0).toLowerCase() + t.slice(1);
+};
+
+// Álbum: un hueco por palabra, abajo.
+const SLOT = 96;
+const GAP = 14;
+const slotX = (i: number, n: number) => (1080 - (n * SLOT + (n - 1) * GAP)) / 2 + i * (SLOT + GAP);
+const SLOT_TOP = 1310;
+const BIG_TOP = 830;
+const BIG = 250;
+
+const Album: React.FC<{ items: PiezasItem[]; tms: PiezasTiming[] }> = ({ items, tms }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  return (
+    <>
+      {items.map((it, i) => {
+        const tm = tms[i];
+        const landed = t >= tm.collect + 0.3;
+        const pop = spring({ frame: frame - (tm.collect + 0.3) * fps, fps, config: { damping: 9, stiffness: 260 } });
+        return (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              top: SLOT_TOP,
+              left: slotX(i, items.length),
+              width: SLOT,
+              height: SLOT,
+              borderRadius: 28,
+              background: landed ? '#fff' : 'rgba(255,255,255,.12)',
+              border: landed ? 'none' : '3px dashed rgba(255,255,255,.4)',
+              boxSizing: 'border-box',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: landed ? '0 10px 24px rgba(0,8,50,.3)' : undefined,
+              transform: landed ? `scale(${0.85 + 0.15 * pop})` : undefined,
+              color: 'rgba(255,255,255,.55)',
+              fontFamily: FONT,
+              fontWeight: 900,
+              fontSize: 44,
+            }}
+          >
+            {landed ? <Emoji char={split(it.means).emoji ?? '⭐'} size={66} style={{ verticalAlign: 'middle' }} /> : '?'}
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+const Tile: React.FC<{ p: { nl: string; es: string; emoji: string }; at: number; x: number; merge: number; dir: number }> = ({
+  p,
+  at,
+  x,
+  merge,
+  dir,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const drop = spring({ frame: frame - at * fps, fps, config: { damping: 11, stiffness: 190, mass: 0.7 } });
+  if (frame < at * fps) return null;
+  const fs = Math.min(72, Math.floor(330 / (p.nl.length * 0.6)));
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 470,
+        left: x,
+        width: 420,
+        height: 350,
+        borderRadius: 44,
+        background: '#fff',
+        boxShadow: '0 24px 50px rgba(0,8,50,.35)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontFamily: FONT,
+        transform: `translate(${dir * 150 * merge}px, ${-760 * (1 - drop)}px) rotate(${dir * -6 * (1 - drop)}deg) scale(${1 - 0.25 * merge})`,
+        opacity: 1 - merge,
+      }}
+    >
+      <Emoji char={p.emoji} size={150} style={{ verticalAlign: 'top' }} />
+      <div style={{ color: C.marino, fontSize: fs, fontWeight: 900, letterSpacing: -1.5, marginTop: 6 }}>{p.nl}</div>
+      <div style={{ color: '#5B6B8C', fontSize: 38, fontWeight: 600, marginTop: 2 }}>{p.es}</div>
+    </div>
+  );
+};
+
+const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; title: string; n: number; total: number; nlEnd: number }> = ({
+  item,
+  tm,
+  title,
+  n,
+  total,
+  nlEnd,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const f = (s: number) => frame - s * fps;
+  const snapped = t >= tm.snap;
+  const merge = interpolate(f(tm.snap), [0, 5], [0, 1], clamp);
+  const word = spring({ frame: f(tm.snap), fps, config: { damping: 10, stiffness: 260, mass: 0.6 } });
+  const shake = snapped ? interpolate(f(tm.snap), [0, 8], [1, 0], clamp) : 0;
+  const lit = spring({ frame: f(tm.literal), fps, config: { damping: 16, stiffness: 200 } });
+  const revealed = t >= tm.reveal;
+  const reveal = spring({ frame: f(tm.reveal), fps, config: { damping: 10, stiffness: 220, mass: 0.6 } });
+  const exit = interpolate(t, [tm.collect, tm.collect + 0.25], [0, 1], clamp);
+  const me = split(item.means);
+  const head = spring({ frame: f(tm.start), fps, config: { damping: 16, stiffness: 220 } });
+
+  // Palabra montada: cada pieza con su color.
+  let pos = 0;
+  const chunks = item.pieces.map((p, k) => {
+    const len = p.nl.length;
+    const text = k === item.pieces.length - 1 ? item.word.slice(pos) : item.word.slice(pos, pos + len);
+    pos += len;
+    return { text, color: INK[k % INK.length] };
+  });
+  const wfs = Math.min(150, Math.floor(880 / (item.word.length * 0.58)));
+  const playing = t >= tm.snap + 0.1 && t < nlEnd;
+
+  // El emoji grande vuela a su hueco del álbum.
+  const fly = interpolate(t, [tm.collect, tm.collect + 0.3], [0, 1], { ...clamp, easing: (x) => 1 - (1 - x) ** 3 });
+  const fromX = 540 - BIG / 2;
+  const toX = slotX(n - 1, total) + (SLOT - BIG) / 2;
+  const toY = SLOT_TOP + (SLOT - BIG) / 2;
+
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      {/* Cabecera, como las tarjetas de título de los reels */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 250,
+          left: 0,
+          right: 0,
+          display: 'flex',
+          justifyContent: 'center',
+          gap: 16,
+          transform: `translateY(${-20 * (1 - head)}px)`,
+        }}
+      >
+        <div style={{ background: C.crema, color: C.marino, fontWeight: 900, fontSize: 46, padding: '12px 28px 14px', borderRadius: 18, boxShadow: '0 10px 24px rgba(0,8,50,.25)' }}>
+          <Rich text={title} />
+        </div>
+        <div style={{ background: C.celeste, color: C.marino, fontWeight: 900, fontSize: 46, padding: '12px 22px 14px', borderRadius: 18 }}>
+          {n}/{total}
+        </div>
+      </div>
+
+      <AbsoluteFill style={{ opacity: 1 - exit, transform: `translate(${Math.sin(frame * 2.6) * 10 * shake}px, ${Math.cos(frame * 3.2) * 8 * shake}px)` }}>
+        {/* Piezas */}
+        {item.pieces.length === 2 && (
+          <>
+            <Tile p={item.pieces[0]} at={tm.drops[0]} x={70} merge={merge} dir={1} />
+            <Tile p={item.pieces[1]} at={tm.drops[1]} x={590} merge={merge} dir={-1} />
+            {!snapped && t >= tm.drops[1] && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 605,
+                  left: 500,
+                  width: 80,
+                  height: 80,
+                  borderRadius: 40,
+                  background: C.celeste,
+                  color: C.marino,
+                  fontSize: 64,
+                  fontWeight: 900,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  lineHeight: 1,
+                  boxShadow: '0 10px 24px rgba(0,8,50,.3)',
+                }}
+              >
+                +
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Palabra montada */}
+        {snapped && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 480,
+              left: 50,
+              right: 50,
+              height: 250,
+              borderRadius: 48,
+              background: '#fff',
+              boxShadow: '0 24px 50px rgba(0,8,50,.35)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transform: `scale(${0.7 + 0.3 * word})`,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, color: '#5B6B8C', fontSize: 40, fontWeight: 700 }}>
+              {item.art}
+              <span style={{ opacity: playing ? 1 : 0.35 }}>
+                <Emoji char="🔊" size={42} style={{ verticalAlign: 'middle' }} />
+              </span>
+            </div>
+            <div style={{ fontSize: wfs, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05 }}>
+              {chunks.map((c, k) => (
+                <span key={k} style={{ color: c.color }}>
+                  {c.text}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Traducción literal */}
+        {t >= tm.literal && (
+          <div
+            style={{
+              position: 'absolute',
+              top: snapped ? 760 : 850,
+              left: 40,
+              right: 40,
+              textAlign: 'center',
+              color: C.celeste,
+              fontSize: snapped ? 50 : 62,
+              fontWeight: 800,
+              opacity: lit,
+              transform: `translateY(${20 * (1 - lit)}px)`,
+              textShadow: '0 6px 20px rgba(0,10,60,.4)',
+            }}
+          >
+            «{literalText(item.literal)}»
+          </div>
+        )}
+
+        {/* Qué es */}
+        {revealed && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 1120,
+              left: 0,
+              right: 0,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: 18,
+              color: '#fff',
+              fontSize: 100,
+              fontWeight: 900,
+              letterSpacing: -3,
+              transform: `scale(${0.6 + 0.4 * reveal})`,
+              opacity: Math.min(1, reveal * 2),
+              textShadow: '0 10px 30px rgba(0,10,60,.45)',
+            }}
+          >
+            {me.text}
+            <Emoji char="✅" size={74} style={{ verticalAlign: 'middle' }} />
+          </div>
+        )}
+      </AbsoluteFill>
+
+      {revealed && me.emoji && (
+        <div
+          style={{
+            position: 'absolute',
+            left: interpolate(fly, [0, 1], [fromX, toX]),
+            top: interpolate(fly, [0, 1], [BIG_TOP, toY]),
+            width: BIG,
+            height: BIG,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transform: `scale(${(0.4 + 0.6 * reveal) * interpolate(fly, [0, 1], [1, 66 / BIG])}) rotate(${(1 - reveal) * -15}deg)`,
+            opacity: t >= tm.collect + 0.3 ? 0 : 1,
+            filter: 'drop-shadow(0 18px 30px rgba(0,8,50,.35))',
+          }}
+        >
+          <Emoji char={me.emoji} size={BIG} style={{ verticalAlign: 'top' }} />
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+export const Piezas: React.FC<{ spec: PiezasSpec; audio: AudioMap; timeline: PiezasTimeline }> = ({ spec, audio, timeline }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const inOutro = t >= timeline.outro;
+  const items = timeline.items;
+  const idx = items.findIndex((it, i) => t >= it.start && (i === items.length - 1 || t < items[i + 1].start));
+  const albumIn = spring({ frame: frame - timeline.hookOut * fps, fps, config: { damping: 16, stiffness: 200 } });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.azul }}>
+      <Background theme="azul" />
+      <TitleHook
+        show={spec.hook.show ?? spec.hook.say}
+        words={audio.hook?.words}
+        voiceAt={timeline.hookVoiceAt}
+        out={timeline.hookOut}
+        speech={audio.hook?.speechEnd ?? 3}
+        emoji={spec.hook.emoji}
+      />
+      {!inOutro && t >= timeline.hookOut && (
+        <>
+          {idx >= 0 && (
+            <Card
+              key={idx}
+              item={spec.items[idx]}
+              tm={items[idx]}
+              title={spec.title}
+              n={idx + 1}
+              total={spec.items.length}
+              nlEnd={items[idx].snap + 0.1 + (audio[`item-${idx}-nl`]?.speechEnd ?? 0.8)}
+            />
+          )}
+          <AbsoluteFill style={{ opacity: albumIn, transform: `translateY(${40 * (1 - albumIn)}px)` }}>
+            <Album items={spec.items} tms={items} />
+          </AbsoluteFill>
+          <div
+            style={{
+              position: 'absolute',
+              top: 1500,
+              width: '100%',
+              textAlign: 'center',
+              fontFamily: FONT,
+              fontWeight: 600,
+              fontSize: 32,
+              color: 'rgba(255,255,255,.6)',
+            }}
+          >
+            @holandes.nawar
+          </div>
+        </>
+      )}
+      {inOutro && (
+        <Outro at={timeline.outro} ctaIn={timeline.ctaIn} cardIn={timeline.cardIn} tap={timeline.tap} top={spec.cta.top} bottom={spec.cta.bottom} theme="azul" />
+      )}
+      <Flash at={timeline.flashes} />
+      <SoundTrack voices={timeline.voices} sfx={timeline.sfx} audio={audio} music={spec.music} />
+    </AbsoluteFill>
+  );
+};

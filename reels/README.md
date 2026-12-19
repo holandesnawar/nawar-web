@@ -146,6 +146,30 @@ metálica, el corte a fondo celeste con lo que significa de verdad (`means`, Yai
 - Fondo liso en degradado azul, sin dibujos. Las portadas se hacen al final, cuando el reel
   está aprobado: sin `cover` en el JSON, `render.mjs` no saca portada.
 
+## Plantilla `piezas` (Holandés por piezas: palabras compuestas)
+
+Ejemplo: `src/reels/animales-por-piezas.json`. Caen las piezas con su emoji, Yair dice la
+traducción literal, las piezas encajan con el clic de la serie (`sfx/snap.mp3`) y la voz nativa
+dice la palabra; se revela qué es y el emoji vuela a su hueco del álbum de abajo.
+
+```jsonc
+{
+  "template": "piezas",
+  "title": "Holandés por piezas 🧩",
+  "items": [{
+    "pieces": [{ "nl": "Nijl", "es": "Nilo", "emoji": "🏞️" }, { "nl": "paard", "es": "caballo", "emoji": "🐴" }],
+    "word": "nijlpaard", "art": "het",
+    "literal": "Caballo del Nilo…", "means": "🦛 hipopótamo", "meansSay": "¡El hipopótamo!"
+  }]
+}
+```
+
+## Voz
+
+Yair es una voz profesional entrenada para `eleven_multilingual_v2`: se genera con ese modelo y
+sus ajustes guardados (estabilidad 0,9, parecido 0,91, estilo 0,07), gancho a velocidad 1,2 y el
+resto a 1,1. Las frases de Yair de un reel se graban en una sola toma y se cortan en trozos.
+
 ## Colores y volumen
 
 - Paleta de los reels actuales: azul, azul marino, celeste, blanco y crema. Sin naranja.

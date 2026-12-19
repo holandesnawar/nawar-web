@@ -10,7 +10,8 @@ export type Sfx =
   | 'camera-flash'
   | 'pop'
   | 'metallic-riser'
-  | 'bell-ding';
+  | 'bell-ding'
+  | 'snap';
 
 export type SfxCue = { name: Sfx; at: number; volume: number; maxDuration?: number };
 export type VoiceCue = { key: string; at: number; end: number };
