@@ -1,98 +1,105 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import NavbarLanding from '../../components/NavbarLanding'
-import FooterNuevo from '../../components/FooterNuevo.astro'
 import PixelArte from '../../components/home-v2/PixelArte.astro'
 import { CTA_PRINCIPAL } from '../../lib/cta'
 import { ESCUELA_URL } from '../../lib/escuela'
 import { EQUIPO } from '../../lib/equipo'
-import '../../styles/nawar-sections.css'
 import '../../styles/home-v2.css'
 
 export const prerender = true
 
-// PRUEBA INTERNA (20/12/2026): la home nueva, para ir mirándola antes de
-// cambiar la de verdad. Sin indexar y fuera del mapa del sitio (regla /zz-).
+// PRUEBA INTERNA: la home nueva, para mirarla antes de cambiar la de verdad.
+// Sin indexar y fuera del mapa del sitio (regla /zz-).
+// 21/12/2026: rehecha copiando la estructura de udia.es sección a sección
+// (cabecera con caras, bloque oscuro + tres tarjetas, programas con trama de
+// cuadraditos, lista numerada + tarjeta, mosaico, certificado, preguntas con
+// panel, llamada y pie oscuro con el logo en contorno). Sin sonidos.
 // Solo datos reales: nada de opiniones ni cifras inventadas.
 
-const TTS = `${ESCUELA_URL}/api/tts?text=`
+const ACCESO = `${ESCUELA_URL}/login`
+const LOGO = '/img/black-friday/logo-nawar.webp'
 
-const i = {
-  flecha: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
-  altavoz: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
-  check: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="m8 12.4 2.7 2.6L16 9.6"/></svg>',
-  checkAzul: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="m8 12.4 2.7 2.6L16 9.6"/></svg>',
-  cruz: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9aa3b5" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',
-  escudo: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d0084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg>',
-  mas: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
-  bombilla: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d0084" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
+const ic = {
+  flecha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  diag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  izq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  der: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  directo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',
+  gente: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.2.2 3.6 1.8 4 4.2"/></svg>',
+  campana: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  habla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H9l-5 4z"/></svg>',
+  semilla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8"/><path d="M12 12C12 7.5 8.5 5 4.5 5 4.5 9.5 8 12 12 12zM12 14c0-3.5 3-6 7-6 0 3.5-3 6-7 6z"/></svg>',
+  casa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-9l8-6 8 6v9"/><path d="M9.5 20v-5.5h5V20"/></svg>',
+  maleta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/></svg>',
+  vuelta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 13a8 8 0 0 0 14.5 4.5"/><path d="M4 4v3.5h3.5M20 20v-3.5h-3.5"/></svg>',
+  movil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>',
+  medalla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>',
+  globo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5S14.4 18 12 20.5C9.6 18 8.5 15.2 8.5 12S9.6 6 12 3.5z"/></svg>',
+  menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8z"/></svg>',
+  correo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
 }
 
-const SIT_ICO = {
-  medico: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="1.6"/><path d="M5 3h2M15 3h2"/></svg>',
-  colegio: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 5l9 5-9 5-9-5z"/><path d="M7 12.2V16c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-3.8"/></svg>',
-  super: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.2l2-7.5H6.3"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
-  trabajo: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>',
-  vecinos: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-9l8-6 8 6v9"/><path d="M9.5 20v-5.5h5V20"/></svg>',
-  cita: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 14.5 1.8 1.8 3.4-3.4"/></svg>',
-}
+const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
 
-// Frases de verdad, de la formación (revisadas: neerlandés natural).
+// La cabecera: las caras del equipo en cuatro columnas, como las de los
+// alumnos en UDIA (allí también se repiten caras). Solo el nombre en algunas.
+type Ficha = { foto?: string; nombre?: string; rol?: string; pantalla?: string }
+const p = (n: string): Ficha => { const x = persona(n); return { foto: x.foto, nombre: x.nombre, rol: x.rol } }
+const CLASE: Ficha = { foto: '/img/formacion-v2/profe-clase.jpg', nombre: 'Clase en directo', rol: 'Cada semana' }
+const sin = (f: Ficha): Ficha => ({ foto: f.foto })
+const COLUMNAS: Ficha[][] = [
+  [sin(p('Luna')), p('Rida'), sin(p('Bas'))],
+  [p('Paul'), sin(p('Diego')), p('Luna')],
+  [sin(p('Rida')), p('Bas'), CLASE],
+  [p('Diego'), sin(p('Paul')), sin(p('Rida'))],
+]
+
 const SITUACIONES = [
-  { ico: SIT_ICO.medico,  titulo: 'En el médico',          nl: 'Ik heb pijn in mijn rug.',         es: 'Me duele la espalda.' },
-  { ico: SIT_ICO.colegio, titulo: 'Con el colegio',        nl: 'Mijn dochter is vandaag ziek.',    es: 'Mi hija está enferma hoy.' },
-  { ico: SIT_ICO.super,   titulo: 'En el supermercado',    nl: 'Mag ik een tasje?',                es: '¿Me da una bolsa?' },
-  { ico: SIT_ICO.trabajo, titulo: 'En el trabajo',         nl: 'Ik werk hier sinds maart.',        es: 'Trabajo aquí desde marzo.' },
-  { ico: SIT_ICO.vecinos, titulo: 'Con tus vecinos',       nl: 'Goedemorgen! Hoe gaat het?',       es: '¡Buenos días! ¿Qué tal?' },
-  { ico: SIT_ICO.cita,    titulo: 'En la gemeente',        nl: 'Ik heb om tien uur een afspraak.', es: 'Tengo una cita a las diez.' },
+  { t: 'En el médico', d: 'Explicar qué te pasa y desde cuándo, y entender lo que te dice el médico.', mod: 'Módulo 7 · Gezondheid', nl: 'Ik heb al drie dagen pijn in mijn rug.', es: 'Me duele la espalda desde hace tres días.', c: '#1f5cff' },
+  { t: 'Con el colegio de tus hijos', d: 'Avisar de que tu hijo está enfermo, hablar con otros padres y presentar a tu familia.', mod: 'Módulo 2 · Familie & vrienden', nl: 'Mijn zoon is vandaag ziek.', es: 'Mi hijo está enfermo hoy.', c: '#3b4dff' },
+  { t: 'En el trabajo', d: 'Decir a qué te dedicas, contar tu horario y presentarte a tus compañeros.', mod: 'Módulo 4 · Het werk', nl: 'Ik werk vier dagen per week.', es: 'Trabajo cuatro días a la semana.', c: '#5a3bd6' },
+  { t: 'En casa y con el casero', d: 'Hablar de tu casa y explicar qué no funciona cuando algo se rompe.', mod: 'Módulo 6 · Thuis & wonen', nl: 'De verwarming doet het niet.', es: 'La calefacción no funciona.', c: '#2b6bff' },
+  { t: 'En la ciudad y la gemeente', d: 'Pedir una cita, preguntar por una dirección y moverte por la ciudad.', mod: 'Módulo 9 · De stad & afspraken', nl: 'Ik heb om tien uur een afspraak.', es: 'Tengo una cita a las diez.', c: '#1d3bd6' },
 ]
 
-const PASOS = [
-  { titulo: 'Lecciones explicadas en español', texto: 'Cada lección empieza con un vídeo corto: la regla contada desde el español, con ejemplos de tu día a día.', vista: 'leccion' },
-  { titulo: 'Practicas con audio, a tu ritmo', texto: 'Ejercicios con voz nativa: escuchas, eliges, ordenas y escribes. Ves al momento qué has fallado y por qué.', vista: 'ejercicios' },
-  { titulo: 'Hablas en directo cada semana', texto: 'Una masterclass y dos grupos de conversación a la semana, con profesores. Si no puedes ir a la masterclass, queda grabada.', vista: 'directo' },
-  { titulo: 'Un profesor te contesta tus dudas', texto: 'Dejas tu duda por escrito en Consultas y te la responde un profesor de la escuela, en español.', vista: 'consultas' },
-  { titulo: 'Terminas con tu certificado A1', texto: 'Al acabar los 10 módulos, tu certificado de la escuela con el nivel A1 de neerlandés.', vista: 'certificado' },
-]
-
-const FASES = [
-  { n: 'Fase 1', titulo: 'Las bases', c: '#4da3ff', mods: [['1', 'Over jou', 'Hablar de ti'], ['2', 'Familie & vrienden', 'Familia y amigos'], ['3', 'Eten en drinken', 'Comer y beber']] },
-  { n: 'Fase 2', titulo: 'Tu vida aquí', c: '#2f6bff', mods: [['4', 'Het werk', 'El trabajo'], ['5', "Hobby's & vrije tijd", 'Tiempo libre'], ['6', 'Thuis & wonen', 'Tu casa']] },
-  { n: 'Fase 3', titulo: 'Valerte por ti', c: '#5a3bd6', mods: [['7', 'Gezondheid', 'La salud'], ['8', 'Vervoer & reizen', 'Moverte y viajar'], ['9', 'De stad & afspraken', 'La ciudad y las citas']] },
-  { n: 'Fase 4', titulo: 'Tu día a día', c: '#1d0084', mods: [['10', 'Dagelijks leven', 'La vida diaria'], ['+', 'Repaso final', 'Todo junto'], ['A1', 'Certificado', 'Tu nivel, por escrito']] },
+const QUIEN = [
+  { ico: ic.semilla, t: 'Empiezas de cero', d: 'Nunca has estudiado holandés y quieres empezar bien desde la primera palabra.' },
+  { ico: ic.casa, t: 'Ya vives aquí', d: 'Llevas tiempo en Países Bajos o Bélgica y quieres dejar de depender de otros.' },
+  { ico: ic.maleta, t: 'Te vas a mudar', d: 'Quieres llegar sabiendo presentarte y moverte en lo básico del día a día.' },
+  { ico: ic.vuelta, t: 'Ya lo intentaste', d: 'Probaste con apps o cursos en inglés y no te quedó casi nada.' },
 ]
 
 const DUDAS = [
-  { q: '¿Holandés o neerlandés?', a: 'Es el mismo idioma. En Países Bajos y en Flandes (Bélgica) se habla neerlandés, y en español casi todo el mundo lo llama holandés. Aquí aprendes el neerlandés estándar: el que vas a usar en el trabajo, en el médico o con el colegio de tus hijos.' },
-  { q: '¿Necesito saber algo antes?', a: 'No. La formación empieza desde cero y está pensada para hispanohablantes: cada regla se explica en español y se compara con lo que ya sabes, aunque nunca hayas estudiado otro idioma.' },
-  { q: '¿Cuánto se tarda en aprender holandés desde cero?', a: 'La Formación A0-A1 te lleva de cero al nivel A1 en 16 semanas, en 10 módulos. Con 20 o 30 minutos al día y las clases en directo de cada semana, avanzas sin agobios y ves tu progreso en todo momento.' },
-  { q: '¿Hay horarios fijos?', a: 'Las lecciones las haces cuando te viene bien, a cualquier hora y desde el móvil o el ordenador. Lo único con horario son las clases en directo: una masterclass a la semana y dos grupos de conversación. La masterclass queda grabada.' },
-  { q: '¿Me sirve para el inburgering?', a: 'Te da la base: entender, presentarte y moverte en las situaciones del día a día con nivel A1. No es un curso de examen, pero es el primer paso del camino hacia el nivel que pide el inburgering.' },
-  { q: '¿Quién me resuelve las dudas?', a: 'Los profesores de la escuela. Dejas tu duda en Consultas y te la responden en español. Además, tienes la comunidad de alumnos y las clases en directo para preguntar en el momento.' },
-  { q: '¿Y si no es para mí?', a: 'Tienes 15 días de garantía. Si en ese tiempo ves que la formación no es para ti, te devolvemos el dinero.' },
+  { q: '¿Cómo es la matrícula?', a: 'Dejas tus datos, ves cómo es la formación por dentro y hablamos contigo en una llamada de 30 minutos: de dónde partes, qué quieres conseguir y si la formación encaja contigo.', chips: ['Tu punto de partida', 'Tu objetivo', 'Cómo es la formación', 'Las condiciones'] },
+  { q: '¿Cuánto tiempo tengo que dedicarle?', a: 'Con 20 o 30 minutos al día avanzas bien. Las lecciones las haces cuando te viene mejor; lo único con horario son las clases en directo de cada semana.', chips: ['20-30 minutos al día', 'Clases en directo cada semana', 'A tu ritmo', 'Desde el móvil'] },
+  { q: '¿Puedo hacerlo mientras trabajo?', a: 'Sí. Está pensada para gente que trabaja y tiene familia: lecciones cortas desde el móvil o el ordenador, y si no llegas a la masterclass, queda grabada.', chips: [] },
+  { q: '¿Holandés o neerlandés?', a: 'Es el mismo idioma. En Países Bajos y en Flandes se habla neerlandés, y en español casi todo el mundo lo llama holandés. Aquí aprendes el neerlandés estándar: el del trabajo, el médico y el colegio.', chips: [] },
+  { q: '¿Me sirve para el inburgering?', a: 'Te da la base: entender, presentarte y moverte en las situaciones del día a día con nivel A1. No es un curso de examen, pero es el primer paso del camino hacia el nivel que pide el inburgering.', chips: [] },
+  { q: '¿Y si no es para mí?', a: 'Tienes 15 días de garantía. Si en ese tiempo ves que la formación no es para ti, te devolvemos el dinero.', chips: [] },
 ]
 
-const BLOG = [
-  ['que-es-el-inburgering-guia-completa', 'Qué es el inburgering: guía completa'],
-  ['el-alfabeto-neerlandes-y-como-pronunciar-cada-letra-correctamente', 'El alfabeto holandés y cómo se pronuncia'],
-  ['errores-comunes-al-aprender-neerlandes-y-como-evitarlos', 'Errores comunes al aprender holandés'],
+// Las caras que flotan alrededor del logo del pie (posición en %).
+const CARAS = [
+  { n: 'Rida', x: -6, y: 10, r: 0 },
+  { n: 'Paul', x: 30, y: -24, r: 1.2 },
+  { n: 'Luna', x: 78, y: -16, r: 2.4 },
+  { n: 'Bas', x: 102, y: 38, r: 0.6 },
+  { n: 'Diego', x: 18, y: 92, r: 1.8 },
 ]
-
-const sinNegrita = (t: string) => t.replace(/\*\*/g, '')
-const rida = EQUIPO.find((p) => p.nombre.startsWith('Rida'))
 
 const jsonld = [
   {
     '@context': 'https://schema.org',
     '@type': 'Course',
     name: 'Holandés para hispanohablantes: Formación Nawar A0-A1',
-    description: 'Curso online de holandés (neerlandés) para hispanohablantes, desde cero hasta el nivel A1 en 16 semanas, explicado en español: 10 módulos con ejercicios y audio, una masterclass y dos grupos de conversación en directo cada semana, consultas con profesores y certificado.',
-    provider: { '@type': 'EducationalOrganization', name: 'Holandés Nawar', url: 'https://www.holandesnawar.com' },
+    description: 'Aprende holandés desde cero, explicado en español: 10 módulos, clases en directo cada semana y profesores que resuelven tus dudas. De A0 a A1 en 16 semanas.',
     inLanguage: 'es',
-    teaches: 'Holandés (neerlandés)',
-    educationalLevel: 'Principiante (A0-A1)',
-    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: 'es', courseWorkload: 'P16W' },
+    provider: { '@type': 'Organization', name: 'Holandés Nawar', url: 'https://www.holandesnawar.com' },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'P16W' },
   },
   {
     '@context': 'https://schema.org',
@@ -106,411 +113,456 @@ const jsonld = [
   noindex={true}
   consentimiento={true}
   title="Holandés para hispanohablantes | Escuela online · Holandés Nawar"
-  description="Aprende holandés desde cero, explicado en español. Lecciones con audio, clases en directo cada semana y profesores que resuelven tus dudas. De A0 a A1 en 16 semanas."
+  description="La escuela de holandés para hispanohablantes. Aprende desde cero, explicado en español: lecciones, clases en directo cada semana y profesores que resuelven tus dudas. De A0 a A1 en 16 semanas."
   keywords="holandés para hispanohablantes, aprender holandés, curso de holandés online, clases de holandés en español, holandés desde cero, neerlandés para hispanohablantes, holandés A1, inburgering"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)} />
-  <NavbarLanding client:load barraBF="home" />
 
-  <main class="hv2">
+  <div class="u">
+    <!-- Barra de arriba -->
+    <header class="u-nav" id="u-nav">
+      <div class="u-in u-nav-in">
+        <a href="/" class="u-logo" aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="94" height="34" /></a>
+        <nav class="u-menu" aria-label="Principal">
+          <a href={CTA_PRINCIPAL}>Formación</a>
+          <a href="#equipo">Equipo</a>
+          <a href="/nuestra-vision">Nuestra visión</a>
+          <a href="/blog">Blog</a>
+          <a href="/contacto">Contacto</a>
+        </nav>
+        <div class="u-nav-der">
+          <a href={ACCESO} class="acceso">Acceso alumnos <Fragment set:html={ic.diag} /></a>
+          <a href={CTA_PRINCIPAL} class="u-btn chico">Matricularme</a>
+        </div>
+        <button class="u-hamb" id="u-hamb" aria-label="Abrir el menú" aria-expanded="false" set:html={ic.menu} />
+      </div>
+      <div class="u-hoja" id="u-hoja">
+        <a href={CTA_PRINCIPAL}>Formación</a>
+        <a href="#equipo">Equipo</a>
+        <a href="/nuestra-vision">Nuestra visión</a>
+        <a href="/blog">Blog</a>
+        <a href={ACCESO}>Acceso alumnos</a>
+        <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
+      </div>
+    </header>
 
-    <!-- HERO -->
-    <section class="hv2-hero" data-navbar="dark">
-      <div class="hv2-in">
-        <div class="hv2-hero-grid">
-          <div>
-            <div class="hv2-eti rv">Escuela online de holandés</div>
-            <h1 class="hv2-h1 rv" style="--rd:.05s">Holandés para hispanohablantes. <span>Explicado en español.</span></h1>
-            <p class="hv2-hero-sub rv" style="--rd:.12s">Desde cero, para quien vive en Países Bajos o Bélgica (o va a vivir) y quiere dejar de depender de otros. Lecciones propias, clases en directo cada semana y profesores que te contestan en español.</p>
-            <div class="hv2-hero-ctas rv" style="--rd:.18s">
-              <a class="hv2-btn" href={CTA_PRINCIPAL}>Matricularme <Fragment set:html={i.flecha} /></a>
-              <a class="hv2-btn fantasma" href="#prueba">Prueba una mini clase</a>
+    <main>
+      <!-- Cabecera -->
+      <section class="u-in">
+        <div class="u-hero">
+          <div class="u-hero-txt">
+            <h1 class="u-h1">La escuela de <span class="b">holandés</span> para hispanohablantes.</h1>
+            <p class="u-lead">Aprende holandés desde cero, explicado en español. No es otra app de frases sueltas: <strong>es una formación con profesores, clases en directo y un camino claro hasta el A1.</strong></p>
+            <div class="u-hero-btns">
+              <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
+              <a href="#formaciones" class="u-btn-texto">Ver la formación <Fragment set:html={ic.flecha} /></a>
             </div>
-            <p class="hv2-nota rv" style="--rd:.22s">Online · De A0 a A1 en 16 semanas · 15 días de garantía</p>
-            <div class="hv2-caras rv" style="--rd:.28s">
-              <div class="hv2-caras-fotos">
-                {EQUIPO.map((p) => <img src={p.foto} alt={p.nombre} width="44" height="44" loading="eager" />)}
+          </div>
+
+          <div class="u-mosaico">
+            <div class="u-mosaico-cols" aria-hidden="true">
+              {COLUMNAS.map((col) => (
+                <div class="u-col">
+                  {col.map((f) => (
+                    f.pantalla
+                      ? <div class="u-ficha pantalla"><img src={f.pantalla} alt="" loading="eager" /></div>
+                      : <div class="u-ficha"><img src={f.foto} alt="" loading="eager" />{f.nombre && <div class="nom">{f.nombre}<span>{f.rol}</span></div>}</div>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <a href="#formaciones" class="u-pildora">
+              <b>+360</b>
+              <small>lecciones explicadas<br /><strong>en español, de cero al A1</strong></small>
+              <i set:html={ic.flecha} />
+            </a>
+          </div>
+        </div>
+
+        <div class="u-franja">
+          <span>Así es la escuela</span>
+          <ul>
+            <li><Fragment set:html={ic.globo} />Explicado en español</li>
+            <li><Fragment set:html={ic.gente} />Profesores nativos</li>
+            <li><Fragment set:html={ic.directo} />Clases en directo</li>
+            <li><Fragment set:html={ic.movil} />Desde el móvil</li>
+            <li><Fragment set:html={ic.medalla} />Certificado A1</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Bloque oscuro + tres tarjetas -->
+      <section class="u-sec u-in">
+        <div class="u-dos">
+          <div class="u-negra rv">
+            <p class="u-eti">Explicado en español</p>
+            <h2 class="u-h2">El holandés no se te da mal. <span class="g">Te lo enseñaban en inglés.</span></h2>
+            <p>Casi todos los cursos están pensados para quien habla inglés. Aquí cada regla se explica desde el español y se compara con lo que ya sabes. <strong>Lo entiendes a la primera, y se te queda.</strong></p>
+            <a href="#escuela" class="u-btn">Conoce la escuela <Fragment set:html={ic.flecha} /></a>
+          </div>
+          <div class="u-tarjetas">
+            <article class="u-tarj rv">
+              <span class="u-ico" set:html={ic.directo} />
+              <div>
+                <h3>Clases en directo cada semana</h3>
+                <p>Una masterclass y dos grupos de conversación con profesores. Si no llegas a la masterclass, queda grabada.</p>
               </div>
-              <p><strong>Rida, Paul, Bas, Luna y Diego.</strong><br />El equipo que te acompaña.</p>
+            </article>
+            <article class="u-tarj rv">
+              <span class="u-ico" set:html={ic.chat} />
+              <div>
+                <h3>Tus dudas, respondidas</h3>
+                <p>Dejas tu duda en Consultas y un profesor te la responde en español en menos de 24 horas.</p>
+              </div>
+            </article>
+            <article class="u-tarj rv">
+              <span class="u-ico" set:html={ic.gente} />
+              <div>
+                <h3>Una comunidad que habla tu idioma</h3>
+                <p>Hispanohablantes que viven lo mismo que tú: el médico, el colegio, el trabajo, la gemeente.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formaciones -->
+      <section class="u-sec u-in" id="formaciones">
+        <div class="u-cab">
+          <div>
+            <h2 class="u-h2">Nuestras formaciones. <br /><span class="g">De cero a valerte solo.</span></h2>
+            <p class="u-lead">16 semanas de acompañamiento, clases en directo cada semana y 6 meses de acceso. <strong>Al terminar, tu certificado de la escuela.</strong></p>
+          </div>
+        </div>
+        <div class="u-progs">
+          <article class="u-prog rv">
+            <a href={CTA_PRINCIPAL} class="u-prog-cab">
+              <PixelArte color="#1f5cff" oscuro="#050a2b" semilla={3} />
+              <span class="num">01</span>
+              <span class="ir" set:html={ic.diag} />
+              <span class="txt"><small>Formación Nawar</small><h3>Holandés A0-A1, desde cero</h3></span>
+            </a>
+            <div class="u-prog-cuerpo">
+              <p>De cero al nivel A1: presentarte, entender y moverte en tu día a día. 10 módulos explicados en español.</p>
+              <div class="u-datos">
+                <div>Duración<b>16 semanas</b></div>
+                <div>En directo<b>Cada semana</b></div>
+              </div>
+              <a href={CTA_PRINCIPAL} class="u-btn">Ver la formación <Fragment set:html={ic.flecha} /></a>
             </div>
-          </div>
-          <div class="hv2-hero-vis rv" style="--rd:.15s">
-            <img class="escuela" src="/img/black-friday/escuela-todo.webp" alt="La escuela Holandés Nawar en el ordenador, la tableta y el móvil: lecciones, ejercicios, consultas y comunidad" width="1400" height="861" fetchpriority="high" />
-            <div class="hv2-flota f2"><span class="hv2-punto-vivo"></span><div><b>Clase en directo</b><small>Masterclass de esta semana</small></div></div>
-            <div class="hv2-flota f1"><Fragment set:html={i.check} /><div><b>Goedemorgen!</b><small>¡Buenos días! · Lección 1</small></div></div>
-          </div>
-        </div>
+          </article>
 
-        <div class="hv2-cifras">
-          <div class="hv2-cifra rv"><b data-cuenta="10">10</b><span>módulos, de cero al A1</span></div>
-          <div class="hv2-cifra rv" style="--rd:.06s"><b>+<em class="n" data-cuenta="360">360</em></b><span>lecciones con audio y ejercicios</span></div>
-          <div class="hv2-cifra rv" style="--rd:.12s"><b data-cuenta="3">3</b><span>clases en directo cada semana</span></div>
-          <div class="hv2-cifra rv" style="--rd:.18s"><b data-cuenta="16">16</b><span>semanas para llegar al A1</span></div>
-        </div>
-      </div>
-    </section>
+          <article class="u-prog rv">
+            <div class="u-prog-cab">
+              <PixelArte color="#6a3cff" oscuro="#0c0626" semilla={11} />
+              <span class="num">02</span>
+              <span class="txt"><small>Próxima formación</small><h3>Holandés A1-A2, el siguiente paso</h3></span>
+            </div>
+            <div class="u-prog-cuerpo">
+              <p>La continuación de la A0-A1, para seguir subiendo hasta el nivel A2.</p>
+              <div class="u-aviso"><i set:html={ic.campana} /><div>Todavía sin fecha de apertura<b>Pregúntanos en tu llamada</b></div></div>
+              <a href={CTA_PRINCIPAL} class="u-btn negro">Quiero saber más <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </article>
 
-    <!-- CON / SIN -->
-    <section class="hv2-sec claro" data-navbar="light">
-      <div class="hv2-in">
-        <div class="hv2-cab rv">
-          <div class="hv2-eti">Por qué Nawar</div>
-          <h2 class="hv2-h2">El holandés no se te da mal. <span>Te lo enseñaban en inglés.</span></h2>
-          <p class="hv2-lead">Casi todos los cursos están pensados para angloparlantes. Aquí todo nace desde el español: las explicaciones, los ejemplos y quien te responde.</p>
+          <article class="u-prog claro rv">
+            <h3>¿Ya sabes algo de holandés?</h3>
+            <p>No pasa nada. En la llamada vemos tu nivel y te decimos por dónde empezar.</p>
+            <a href={CTA_PRINCIPAL} class="u-link">Hablar con la escuela <Fragment set:html={ic.flecha} /></a>
+          </article>
         </div>
-        <div class="hv2-vs">
-          <div class="hv2-tarjeta rv">
-            <h3>Por tu cuenta</h3>
-            <p class="sub">Apps, vídeos sueltos y cursos genéricos</p>
-            <ul class="hv2-lista">
-              <li><Fragment set:html={i.cruz} />Explicaciones pensadas para quien habla inglés.</li>
-              <li><Fragment set:html={i.cruz} />Listas de palabras que se olvidan a la semana.</li>
-              <li><Fragment set:html={i.cruz} />Nadie te corrige ni te resuelve las dudas.</li>
-              <li><Fragment set:html={i.cruz} />Sin un orden claro: no sabes qué toca después.</li>
-              <li><Fragment set:html={i.cruz} />Lo dejas a mitad, porque vas solo.</li>
-            </ul>
-          </div>
-          <div class="hv2-tarjeta oscura rv" style="--rd:.08s">
-            <h3>Con Nawar</h3>
-            <p class="sub">Una escuela, con un camino y un equipo</p>
-            <ul class="hv2-lista">
-              <li><Fragment set:html={i.checkAzul} />Cada regla explicada desde el español.</li>
-              <li><Fragment set:html={i.checkAzul} />Situaciones de tu vida aquí: médico, trabajo, colegio, gemeente.</li>
-              <li><Fragment set:html={i.checkAzul} />Profesores que te contestan, y clases en directo cada semana.</li>
-              <li><Fragment set:html={i.checkAzul} />Un camino de 16 semanas, módulo a módulo, con tu progreso a la vista.</li>
-              <li><Fragment set:html={i.checkAzul} />Una comunidad de hispanohablantes que avanza contigo.</li>
-            </ul>
+      </section>
+
+      <!-- Situaciones -->
+      <section class="u-sec u-in">
+        <div class="u-cab">
+          <div>
+            <h2 class="u-h2">Para qué te va a servir. <br /><span class="b">En tu vida de aquí.</span></h2>
+            <p class="u-lead">Cada módulo trabaja situaciones reales. <strong>Lo que aprendes el lunes lo usas el martes.</strong></p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- MINI CLASE -->
-    <section class="hv2-sec" id="prueba" data-navbar="light">
-      <div class="hv2-in hv2-prueba">
-        <div class="rv">
-          <div class="hv2-eti">Pruébalo ahora</div>
-          <h2 class="hv2-h2">Una mini clase. <span>En un minuto.</span></h2>
-          <p class="hv2-lead">Tres preguntas de la lección 1, con el audio y la explicación tal como salen en la escuela. Sin registrarte.</p>
-          <p class="hv2-lead" style="margin-top:14px;font-size:15.5px">Sube el volumen: lo vas a escuchar en voz nativa.</p>
-        </div>
-        <div class="hv2-juego rv" style="--rd:.08s" id="juego">
-          <div class="hv2-juego-top">
-            <div class="hv2-pasos"><i class="ahora"></i><i></i><i></i></div>
-            <small id="juego-n">Pregunta 1 de 3</small>
-          </div>
-          <div id="juego-cuerpo"></div>
-          <div class="hv2-confeti" id="confeti"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MÉTODO -->
-    <section class="hv2-sec claro" data-navbar="light">
-      <div class="hv2-in">
-        <div class="hv2-cab rv">
-          <div class="hv2-eti">El método</div>
-          <h2 class="hv2-h2">Así aprendes. <span>Paso a paso.</span></h2>
-        </div>
-        <div class="hv2-metodo">
-          <ol class="hv2-pasos-m" id="metodo">
-            {PASOS.map((p, k) => (
-              <li class={`hv2-paso ${k === 0 ? 'activo' : ''}`} data-vista={p.vista}>
-                <button type="button">
-                  <span class="n">0{k + 1}</span>
-                  <div><h3>{p.titulo}</h3><p>{p.texto}</p></div>
-                  <span class="barra"><i></i></span>
+        <div class="u-sit">
+          <ul class="u-sit-lista" id="u-sit">
+            {SITUACIONES.map((s, i) => (
+              <li class={i === 0 ? 'activo' : ''}>
+                <button type="button" data-i={i}>
+                  <span class="n">0{i + 1}</span>
+                  <span class="t">{s.t}</span>
+                  <span class="f" set:html={ic.flecha} />
+                  <span class="d">{s.d}</span>
                 </button>
+                <span class="barra" />
               </li>
             ))}
-          </ol>
-          <div class="hv2-pantalla rv" id="pantalla">
-            <div class="vista activo" data-vista="leccion"><img src="/img/formacion-v2/leccion.webp" alt="Una lección de la escuela con su vídeo" loading="lazy" width="1200" height="675" /></div>
-            <div class="vista" data-vista="ejercicios"><img src="/img/formacion-v2/ejercicios.webp" alt="Ejercicio de escucha en el móvil" loading="lazy" width="1113" height="1071" /></div>
-            <div class="vista" data-vista="directo">
-              <div class="hv2-llamada">
-                <div class="hv2-llamada-top"><span class="vivo"><span class="hv2-punto-vivo"></span>En directo</span><span>Masterclass · 19:00</span></div>
-                <div class="hv2-llamada-main">
-                  <div class="hv2-diapo"><small>MÓDULO 5</small><b>Wat doe jij in je vrije tijd?</b><span>Ik <em>speel</em> graag voetbal.<br />Ik <em>lees</em> graag boeken.</span></div>
-                  <img src="/img/formacion-v2/profe-clase.jpg" alt="Profesor en la clase en directo" loading="lazy" />
+          </ul>
+          <div>
+            <div class="u-sit-tarj" id="u-sit-tarj">
+              {SITUACIONES.map((s, i) => (
+                <div class={`cara ${i === 0 ? 'activa' : ''}`}>
+                  <PixelArte color={s.c} oscuro="#050a2b" semilla={21 + i * 7} alto={0.5} />
+                  <span class="chip">{s.mod}</span>
+                  <div class="abajo">
+                    <small>Lo que vas a poder decir</small>
+                    <p lang="nl">{s.nl}</p>
+                    <em>{s.es}</em>
+                  </div>
                 </div>
-                <div class="hv2-llamada-gente">
-                  <i style="background:#2f6bff">M</i><i style="background:#5a3bd6">C</i><i style="background:#0b8f6a">L</i><i style="background:#c2410c">J</i><i style="background:#334155">A</i>
-                </div>
+              ))}
+            </div>
+            <p class="u-sit-pie"><a href={CTA_PRINCIPAL} class="u-link">Ver la Formación A0-A1 <Fragment set:html={ic.flecha} /></a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La escuela por dentro -->
+      <section class="u-sec u-in" id="escuela">
+        <div class="u-cab">
+          <div>
+            <h2 class="u-h2">Una escuela de verdad. <br /><span class="g">No vídeos sueltos.</span></h2>
+            <p class="u-lead">Tus lecciones, tus ejercicios, tus clases y tus dudas, en un mismo sitio. <strong>Cada día ves por dónde vas.</strong></p>
+          </div>
+          <a href={CTA_PRINCIPAL} class="u-link">Ver la formación <Fragment set:html={ic.flecha} /></a>
+        </div>
+        <div class="u-galeria">
+          <div class="u-g grande rv">
+            <img src="/img/formacion-v2/leccion.webp" alt="Una lección de la escuela por dentro" loading="lazy" />
+            <div class="pie"><small>Lecciones</small><b>Cada regla, explicada en español</b></div>
+          </div>
+          <div class="u-g ancha rv">
+            <img src="/img/formacion-v2/profe-clase.jpg" alt="Un profesor en una clase en directo" loading="lazy" />
+            <div class="pie"><small>Cada semana</small><b>Clases en directo con profesores</b></div>
+          </div>
+          <div class="u-g peq rv">
+            <img src="/img/formacion-v2/ejercicios.webp" alt="Ejercicios de la escuela" loading="lazy" />
+            <div class="pie"><small>Práctica</small><b>Ejercicios con audio</b></div>
+          </div>
+          <div class="u-g peq rv">
+            <img src="/img/formacion-v2/consultas.webp" alt="Consultas resueltas por un profesor" loading="lazy" />
+            <div class="pie"><small>Consultas</small><b>Un profesor te responde</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificado -->
+      <section class="u-sec u-in">
+        <div class="u-cert">
+          <div class="rv">
+            <h2 class="u-h2">Un certificado al terminar. <br /><span class="g">Con tu nivel A1.</span></h2>
+            <p class="u-lead">Al completar la formación recibes el certificado de Holandés Nawar. <strong>Pone por escrito lo que ya sabes hacer.</strong></p>
+            <div class="u-tabla">
+              <div>Nivel<b>A1 de neerlandés</b></div>
+              <div>Formación<b>Holandés A0-A1</b></div>
+              <div>Expide<b>Holandés Nawar</b></div>
+            </div>
+          </div>
+          <div class="u-diploma rv" aria-label="Así es el certificado">
+            <div class="arriba"><img src={LOGO} alt="" /><span>Certificado</span></div>
+            <div class="nivel">A1</div>
+            <div class="para">Se otorga a</div>
+            <div class="nombre">Tu nombre</div>
+            <div class="por">por completar con éxito la</div>
+            <div class="curso">Formación Nawar A0-A1 de neerlandés para hispanohablantes</div>
+            <div class="firma"><span>Holandés Nawar<br />Escuela de holandés online</span><span>16 semanas · 10 módulos</span></div>
+          </div>
+        </div>
+        <div class="u-barra-cta rv">
+          <div>
+            <h3>Da el primer paso hacia tu A1.</h3>
+            <p>Te explicamos cómo es la formación y las condiciones, sin compromiso.</p>
+          </div>
+          <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
+        </div>
+      </section>
+
+      <!-- Equipo -->
+      <section class="u-sec u-in" id="equipo">
+        <div class="u-cab">
+          <div>
+            <h2 class="u-h2">Quién te enseña. <br /><span class="b">Con nombre y apellidos.</span></h2>
+            <p class="u-lead">Un equipo pequeño, de aquí y de allí. <strong>Profesores nativos y un fundador que pasó por lo mismo que tú.</strong></p>
+          </div>
+        </div>
+        <div class="u-equipo">
+          {EQUIPO.map((x) => (
+            <figure class="u-persona rv" style="margin:0">
+              <img src={x.foto} alt={x.nombre} loading="lazy" />
+              <div><b>{x.nombre}</b><span>{x.rol}</span></div>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <!-- Para quién es -->
+      <section class="u-sec u-in">
+        <div class="u-cab">
+          <div>
+            <h2 class="u-h2">Partas de donde partas, <span class="g">te sirve.</span></h2>
+          </div>
+        </div>
+        <div class="u-quien">
+          {QUIEN.map((q) => (
+            <article class="rv">
+              <span class="u-ico" set:html={q.ico} />
+              <h3>{q.t}</h3>
+              <p>{q.d}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Preguntas -->
+      <section class="u-sec u-in">
+        <div class="u-faq">
+          <div>
+            <h2 class="u-h2">Lo que nos preguntan <span class="b">antes de empezar.</span></h2>
+            <ul class="u-faq-lista" id="u-faq">
+              {DUDAS.map((d, i) => (
+                <li><button type="button" class={i === 0 ? 'activa' : ''} data-i={i}><span>{i + 1}</span>{d.q}</button></li>
+              ))}
+            </ul>
+            <div class="u-otra">
+              <div><b>¿Otra duda?</b><small>Te responde la escuela.</small></div>
+              <a href="/contacto" class="u-btn chico">Escríbenos <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </div>
+          <div class="u-panel" id="u-panel">
+            <div class="u-panel-nav">
+              <span><b id="u-faq-n">1</b> / {DUDAS.length}</span>
+              <div>
+                <button type="button" id="u-faq-ant" aria-label="Anterior" set:html={ic.izq} />
+                <button type="button" id="u-faq-sig" aria-label="Siguiente" set:html={ic.der} />
               </div>
             </div>
-            <div class="vista" data-vista="consultas"><img src="/img/formacion-v2/consultas.webp" alt="Una consulta respondida por un profesor" loading="lazy" width="1200" height="675" /></div>
-            <div class="vista" data-vista="certificado"><img src="/img/formacion-v2/certificado.webp" alt="El certificado de la formación" loading="lazy" width="1200" height="675" /></div>
+            {DUDAS.map((d, i) => (
+              <div class="u-resp" data-i={i} hidden={i !== 0}>
+                <h3>{d.q}</h3>
+                <p>{d.a}</p>
+                {d.chips.length > 0 && (
+                  <div class="u-chips">{d.chips.map((c) => <span><Fragment set:html={ic.check} />{c}</span>)}</div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SITUACIONES -->
-    <section class="hv2-sec" data-navbar="light">
-      <div class="hv2-in">
-        <div class="hv2-cab rv">
-          <div class="hv2-eti">Para qué te sirve</div>
-          <h2 class="hv2-h2">Lo que vas a poder decir. <span>Sin pedir ayuda.</span></h2>
-          <p class="hv2-lead">Frases de la formación, para tu vida de verdad. Toca para escucharlas.</p>
+      <!-- La llamada -->
+      <section class="u-sec u-in">
+        <div class="u-plan rv">
+          <div>
+            <h2 class="u-h2">Antes de empezar, <span class="g">hablamos contigo.</span></h2>
+            <p class="u-lead">Nos cuentas de dónde partes y a dónde quieres llegar. En una llamada de 30 minutos vemos si la formación encaja contigo y por dónde empezar.</p>
+            <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
+          </div>
+          <ol>
+            <li><i>1</i><div><b>Dejas tus datos</b><span>Tu nombre, tu correo y tu WhatsApp.</span></div></li>
+            <li><i>2</i><div><b>Hablamos 30 minutos</b><span>Tu punto de partida, tu objetivo y tus dudas.</span></div></li>
+            <li><i>3</i><div><b>Empiezas acompañado</b><span>Entras a la escuela y a las clases en directo.</span></div></li>
+          </ol>
         </div>
-        <div class="hv2-sit">
-          {SITUACIONES.map((s, k) => (
-            <div class="hv2-sit-t rv" style={`--rd:${(k % 3) * 0.06}s`}>
-              <span class="ico" set:html={s.ico} />
-              <h3>{s.titulo}</h3>
-              <button type="button" class="hv2-frase" data-oir={s.nl}>
-                <span class="bola" set:html={i.altavoz} />
-                <span><b lang="nl">{s.nl}</b><small>{s.es}</small></span>
-              </button>
-            </div>
+      </section>
+    </main>
+
+    <!-- Pie -->
+    <footer class="u-pie">
+      <div class="u-pie-arriba">
+        <small>Da igual desde dónde empieces.</small>
+        <h2>Aquí aprendes holandés de verdad.</h2>
+        <div class="u-marca" aria-hidden="true">
+          <img src="/img/home-v2/nawar-contorno.svg" alt="" />
+          {CARAS.map((c) => (
+            <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={persona(c.n).foto} alt="" loading="lazy" /></span>
           ))}
         </div>
+        <p>Escuela de holandés para hispanohablantes</p>
       </div>
-    </section>
-
-    <!-- EQUIPO -->
-    <section class="hv2-sec claro" data-navbar="light">
-      <div class="hv2-in">
-        <div class="hv2-cab rv">
-          <div class="hv2-eti">El equipo</div>
-          <h2 class="hv2-h2">Personas reales. <span>Detrás de cada lección.</span></h2>
-          <p class="hv2-lead">Profesores nativos y un equipo que habla tu idioma. Sabes quién te enseña y a quién preguntar.</p>
-        </div>
-        <div class="hv2-equipo">
-          {EQUIPO.map((p, k) => (
-            <div class="hv2-persona rv" style={`--rd:${k * 0.05}s`}>
-              <img src={p.foto} alt={p.nombre} loading="lazy" width="600" height="800" />
-              <div class="pie"><b>{p.nombre}</b><span>{p.rol}</span></div>
-            </div>
-          ))}
-        </div>
-        {rida && (
-          <div class="hv2-cita rv">
-            <img src={rida.foto} alt={rida.nombre} loading="lazy" />
-            <div>
-              <p>«Yo también llegué sin hablar holandés y con explicaciones que no estaban hechas para mí. Nawar es la escuela que me habría gustado encontrar.»</p>
-              <small>{rida.nombre} · {sinNegrita(rida.rol)}</small>
+      <div class="u-in">
+        <div class="u-pie-cols">
+          <div class="marca">
+            <img src={LOGO} alt="Holandés Nawar" />
+            <p>Escuela de holandés para hispanohablantes.</p>
+            <div class="u-redes">
+              <a href="https://www.instagram.com/holandes.nawar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" set:html={ic.ig} />
+              <a href="https://www.facebook.com/holandes.nawar/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" set:html={ic.fb} />
+              <a href="mailto:info@holandesnawar.com" aria-label="Correo" set:html={ic.correo} />
             </div>
           </div>
-        )}
-      </div>
-    </section>
-
-    <!-- PROGRAMA -->
-    <section class="hv2-sec" data-navbar="light">
-      <div class="hv2-in">
-        <div class="hv2-cab centro rv">
-          <div class="hv2-eti">El programa</div>
-          <h2 class="hv2-h2">De cero al A1. <span>En 16 semanas.</span></h2>
-          <p class="hv2-lead">Diez módulos, cada uno sobre una parte de tu vida aquí. Se abren a medida que avanzas.</p>
-        </div>
-        <div class="hv2-fases">
-          {FASES.map((f, k) => (
-            <div class="hv2-fase rv" style={`--c:${f.c};--rd:${k * 0.06}s`}>
-              <span class="linea"></span>
-              <span class="num">{f.n}</span>
-              <h3>{f.titulo}</h3>
-              <ul>
-                {f.mods.map(([n, nl, es]) => (
-                  <li><i>{n}</i><span><b lang="nl">{nl}</b><small>{es}</small></span></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div class="hv2-incluye rv">
-          <span set:html={`${i.check} Acceso a la escuela 6 meses`} />
-          <span set:html={`${i.check} Comunidad de alumnos`} />
-          <span set:html={`${i.check} En el móvil y el ordenador`} />
-          <span set:html={`${i.check} Certificado al terminar`} />
-        </div>
-      </div>
-    </section>
-
-    <!-- DUDAS -->
-    <section class="hv2-sec claro" data-navbar="light">
-      <div class="hv2-in hv2-dudas">
-        <div class="rv">
-          <div class="hv2-eti">Preguntas frecuentes</div>
-          <h2 class="hv2-h2">Lo que te estás preguntando. <span>Resuelto.</span></h2>
-          <div class="hv2-garantia" style="background:#fff">
-            <span set:html={i.escudo} />
-            <div><b>15 días de garantía</b><p>Si en los primeros 15 días ves que no es para ti, te devolvemos el dinero.</p></div>
+          <div>
+            <h4>Escuela</h4>
+            <ul><li><a href="/nuestra-vision">Nuestra visión</a></li><li><a href="/blog">Blog</a></li><li><a href="/contacto">Contacto</a></li></ul>
           </div>
-          <div class="hv2-blog">
-            <h3>Aprende gratis en el blog</h3>
-            {BLOG.map(([slug, t]) => <a href={`/blog/${slug}`}>{t}<Fragment set:html={i.flecha} /></a>)}
+          <div>
+            <h4>Formación</h4>
+            <ul><li><a href={CTA_PRINCIPAL}>Holandés A0-A1</a></li><li><a href={ACCESO}>Acceso alumnos</a></li></ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul><li><a href="/condiciones-de-contratacion">Condiciones de contratación</a></li><li><a href="/terminos-y-condiciones">Términos y condiciones</a></li><li><a href="/politica-de-privacidad">Política de privacidad</a></li><li><a href="/cookies">Cookies</a></li></ul>
           </div>
         </div>
-        <div class="hv2-faq rv" style="--rd:.06s">
-          {DUDAS.map((d, k) => (
-            <details open={k === 0}>
-              <summary>{d.q}<span class="mas" set:html={i.mas} /></summary>
-              <p>{d.a}</p>
-            </details>
-          ))}
-        </div>
+        <div class="u-pie-abajo"><span>© 2026 Holandés Nawar</span><a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a></div>
       </div>
-    </section>
-
-    <!-- CIERRE -->
-    <section class="hv2-sec" id="empezar" data-navbar="light">
-      <div class="hv2-in">
-        <div class="hv2-cierre-caja oscuro rv">
-          <PixelArte lado="der" semilla={11} />
-          <div class="hv2-eti">Empieza hoy</div>
-          <h2 class="hv2-h2">Tu holandés empieza aquí. <span>Y no lo haces solo.</span></h2>
-          <div class="hv2-cierre-pasos">
-            <div><b>01</b><span>Dejas tus datos: nombre, correo y WhatsApp.</span></div>
-            <div><b>02</b><span>Ves cómo funciona y hablamos en una llamada corta.</span></div>
-            <div><b>03</b><span>Entras a la escuela y empiezas tu primera lección.</span></div>
-          </div>
-          <a class="hv2-btn" href={CTA_PRINCIPAL}>Matricularme <Fragment set:html={i.flecha} /></a>
-          <p class="hv2-nota" style="color:rgba(255,255,255,.65)">Online · Desde cero · 15 días de garantía</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="hv2-fija" id="fija">
-      <div><small>Holandés para hispanohablantes</small><b>De A0 a A1 en 16 semanas</b></div>
-      <a class="hv2-btn" href={CTA_PRINCIPAL}>Matricularme <Fragment set:html={i.flecha} /></a>
-    </div>
-  </main>
-
-  <FooterNuevo sinTarjeta={true} />
+    </footer>
+  </div>
 </Layout>
 
-<script define:vars={{ TTS, iconos: i }}>
-  // ── Audio (la voz de la escuela; cada frase se genera una vez y se guarda)
-  let actual = null, botonActual = null
-  function oir(texto, boton) {
-    try { if (actual) { actual.pause(); actual = null } } catch (e) {}
-    if (botonActual) botonActual.classList.remove('suena')
-    const a = new Audio(TTS + encodeURIComponent(texto))
-    actual = a; botonActual = boton || null
-    if (boton) boton.classList.add('suena')
-    const fin = () => { if (boton) boton.classList.remove('suena') }
-    a.onended = fin; a.onerror = () => { fin(); hablarNavegador(texto) }
-    a.play().catch(() => { fin(); hablarNavegador(texto) })
-  }
-  function hablarNavegador(t) {
-    try { const u = new SpeechSynthesisUtterance(t); u.lang = 'nl-NL'; u.rate = 0.9; speechSynthesis.speak(u) } catch (e) {}
-  }
-  document.querySelectorAll('[data-oir]').forEach((b) => b.addEventListener('click', () => oir(b.dataset.oir, b)))
+<script is:inline>
+  (function () {
+    // La barra de arriba se pega con fondo al bajar.
+    var nav = document.getElementById('u-nav')
+    var alBajar = function () { nav.classList.toggle('pegada', window.scrollY > 8) }
+    window.addEventListener('scroll', alBajar, { passive: true }); alBajar()
 
-  // ── Aparecer al bajar
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('si'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
-  document.querySelectorAll('.hv2 .rv').forEach((el) => io.observe(el))
+    // Menú del móvil.
+    var hamb = document.getElementById('u-hamb'), hoja = document.getElementById('u-hoja')
+    hamb.addEventListener('click', function () {
+      var abierta = hoja.classList.toggle('abierta'); hamb.setAttribute('aria-expanded', abierta)
+    })
+    hoja.addEventListener('click', function (e) { if (e.target.closest('a')) hoja.classList.remove('abierta') })
 
-  // ── Cifras que cuentan
-  const io2 = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return
-    io2.unobserve(e.target)
-    const el = e.target, fin = +el.dataset.cuenta, t0 = performance.now(), dur = 1100
-    const paso = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = String(Math.round(fin * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(paso) }
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(paso)
-  }), { threshold: 0.6 })
-  document.querySelectorAll('[data-cuenta]').forEach((el) => io2.observe(el))
+    // Aparecer al bajar.
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target) } })
+    }, { rootMargin: '0px 0px -8% 0px' })
+    document.querySelectorAll('.u .rv').forEach(function (el) { io.observe(el) })
 
-  // ── El método: pasa solo cada 6 s hasta que se toca
-  const pasos = [...document.querySelectorAll('#metodo .hv2-paso')]
-  const vistas = [...document.querySelectorAll('#pantalla .vista')]
-  let idx = 0, auto = true, reloj = null
-  function elegir(k) {
-    idx = k
-    pasos.forEach((p, j) => { p.classList.toggle('activo', j === k); p.classList.remove('corre') })
-    vistas.forEach((v) => v.classList.toggle('activo', v.dataset.vista === pasos[k].dataset.vista))
-    if (auto) { void pasos[k].offsetWidth; pasos[k].classList.add('corre') }
-  }
-  function arrancar() { clearInterval(reloj); reloj = setInterval(() => { if (auto) elegir((idx + 1) % pasos.length) }, 6000); elegir(idx) }
-  pasos.forEach((p, k) => p.querySelector('button').addEventListener('click', () => { auto = false; clearInterval(reloj); elegir(k) }))
-  const ioM = new IntersectionObserver((es) => { if (es[0].isIntersecting) { arrancar(); ioM.disconnect() } }, { threshold: 0.4 })
-  if (pasos.length) ioM.observe(document.getElementById('metodo'))
-
-  // ── La mini clase
-  const PREGUNTAS = [
-    { tipo: 'oir', q: '¿Qué has oído?', audio: 'Goedemorgen!', ops: ['¡Buenos días!', '¡Buenas noches!', '¡Hasta luego!'], ok: 0,
-      tip: '<b>Goede</b> = buena y <b>morgen</b> = mañana. La <b>g</b> holandesa suena parecida a nuestra <b>j</b>, pero más suave: «juede-mórjen».' },
-    { tipo: 'elegir', q: '¿Cómo dices «Me llamo Ana»?', audio: 'Ik heet Ana.', ops: ['Ik heb Ana.', 'Ik heet Ana.', 'Mijn Ana.'], ok: 1,
-      tip: '<b>Heten</b> = llamarse. <b>Ik heet…</b> es lo primero que dirás en cualquier sitio. Ojo: <b>ik heb</b> significa «yo tengo».' },
-    { tipo: 'ordenar', q: 'Ordena la frase: «Soy de España»', audio: 'Ik kom uit Spanje.', fichas: ['uit', 'Ik', 'Spanje', 'kom'], bien: ['Ik', 'kom', 'uit', 'Spanje'],
-      tip: 'Literalmente: «yo vengo de España». <b>Uit</b> = de (de dónde vienes): Ik kom uit Mexico, uit Colombia, uit Venezuela…' },
-  ]
-  const cuerpo = document.getElementById('juego-cuerpo'), nTxt = document.getElementById('juego-n'), barras = document.querySelectorAll('#juego .hv2-pasos i')
-  let p = 0, aciertos = 0
-  const btnOir = (t) => `<button type="button" class="hv2-oir" data-a="${t}"><span class="bola">${iconos.altavoz}</span>Escuchar</button>`
-  function tipHtml(bien, q) {
-    return `<div class="hv2-tip si"><div class="cabeza">${iconos.bombilla}${bien ? '¡Muy bien!' : 'Casi. La buena era:'} ${bien ? '' : '<span lang="nl">' + q.audio + '</span>'}</div>${q.tip}</div>
-      <button type="button" class="hv2-btn hv2-siguiente si" id="sig">${p < PREGUNTAS.length - 1 ? 'Siguiente pregunta' : 'Ver mi resultado'} ${iconos.flecha}</button>`
-  }
-  function pintar() {
-    const q = PREGUNTAS[p]
-    nTxt.textContent = `Pregunta ${p + 1} de ${PREGUNTAS.length}`
-    barras.forEach((b, j) => { b.className = j < p ? 'hecho' : j === p ? 'ahora' : '' })
-    let h = `<p class="hv2-q">${q.q}</p>`
-    if (q.tipo === 'oir') h += btnOir(q.audio)
-    if (q.tipo === 'ordenar') {
-      h += `<div class="hv2-fichas dest" id="dest"></div><div class="hv2-fichas orig" id="orig">${q.fichas.map((f) => `<button type="button" class="hv2-ficha" lang="nl">${f}</button>`).join('')}</div>`
-    } else {
-      h += `<div class="hv2-ops">${q.ops.map((o, k) => `<button type="button" class="hv2-op" data-k="${k}" ${q.tipo === 'elegir' ? 'lang="nl"' : ''}>${o}</button>`).join('')}</div>`
+    // Situaciones: pasa sola cada 6 s, como en UDIA, hasta que se toca una.
+    var lista = document.getElementById('u-sit')
+    var items = lista.querySelectorAll('li')
+    var caras = document.querySelectorAll('#u-sit-tarj .cara')
+    var actual = 0, reloj = null
+    var poner = function (i) {
+      actual = i
+      items.forEach(function (li, j) { li.classList.toggle('activo', j === i) })
+      caras.forEach(function (c, j) { c.classList.toggle('activa', j === i) })
     }
-    h += '<div id="despues"></div>'
-    cuerpo.innerHTML = h
-    cuerpo.querySelectorAll('.hv2-oir').forEach((b) => b.addEventListener('click', () => oir(b.dataset.a, b)))
-    if (q.tipo === 'oir') setTimeout(() => { const b = cuerpo.querySelector('.hv2-oir'); if (b && document.getElementById('juego').getBoundingClientRect().top < innerHeight) oir(q.audio, b) }, 350)
-    if (q.tipo === 'ordenar') {
-      const dest = document.getElementById('dest'), orig = document.getElementById('orig')
-      orig.querySelectorAll('.hv2-ficha').forEach((f) => f.addEventListener('click', () => {
-        (f.parentElement === orig ? dest : orig).appendChild(f)
-        if (dest.children.length === q.fichas.length) {
-          const bien = [...dest.children].map((x) => x.textContent).join(' ') === q.bien.join(' ')
-          if (bien) aciertos++
-          dest.style.borderColor = bien ? '#16a34a' : '#dc2626'; dest.style.background = bien ? '#f0fdf4' : '#fef2f2'
-          dest.style.borderStyle = 'solid'
-          cuerpo.querySelectorAll('.hv2-ficha').forEach((x) => x.disabled = true)
-          oir(q.audio)
-          despues(bien)
-        }
-      }))
-    } else {
-      cuerpo.querySelectorAll('.hv2-op').forEach((b) => b.addEventListener('click', () => {
-        const k = +b.dataset.k, bien = k === q.ok
-        if (bien) aciertos++
-        cuerpo.querySelectorAll('.hv2-op').forEach((x, j) => { x.disabled = true; if (j === q.ok) x.classList.add('bien') })
-        if (!bien) b.classList.add('mal')
-        if (q.tipo === 'elegir') oir(q.audio)
-        despues(bien)
-      }))
-    }
-  }
-  function despues(bien) {
-    const q = PREGUNTAS[p]
-    document.getElementById('despues').innerHTML = tipHtml(bien, q)
-    document.getElementById('sig').addEventListener('click', () => { p++; p < PREGUNTAS.length ? pintar() : fin() })
-  }
-  function fin() {
-    barras.forEach((b) => b.className = 'hecho')
-    nTxt.textContent = '¡Terminado!'
-    const todo = aciertos === PREGUNTAS.length
-    cuerpo.innerHTML = `<div class="hv2-fin"><div class="gran">${aciertos}/${PREGUNTAS.length}</div>
-      <h3>${todo ? '¡Perfecto! Ya sabes saludar y presentarte.' : '¡Bien! Así se aprende: fallando y entendiendo por qué.'}</h3>
-      <p>Así es cada lección de la escuela: escuchas, practicas y entiendes la regla en español. Son más de 360.</p>
-      <a class="hv2-btn" href="/formacion">Matricularme ${iconos.flecha}</a>
-      <p style="margin:14px 0 0"><button type="button" id="otra" style="background:none;border:0;color:#5b6478;font:inherit;text-decoration:underline;cursor:pointer">Repetir la mini clase</button></p></div>`
-    document.getElementById('otra').addEventListener('click', () => { p = 0; aciertos = 0; pintar() })
-    if (todo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const c = document.getElementById('confeti'), col = ['#4da3ff', '#1d0084', '#16a34a', '#2f6bff', '#a78bfa']
-      c.innerHTML = Array.from({ length: 40 }, (_, j) => `<i style="left:${Math.random() * 100}%;background:${col[j % col.length]};animation-delay:${Math.random() * .4}s"></i>`).join('')
-      setTimeout(() => c.innerHTML = '', 2400)
-    }
-  }
-  if (cuerpo) pintar()
+    var arrancar = function () { reloj = setInterval(function () { poner((actual + 1) % items.length) }, 6000) }
+    var visible = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !reloj && !lista.classList.contains('quieta')) { poner(actual); arrancar() }
+        if (!e.isIntersecting && reloj) { clearInterval(reloj); reloj = null }
+      })
+    })
+    visible.observe(lista)
+    lista.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return
+      clearInterval(reloj); reloj = null; lista.classList.add('quieta'); poner(+b.dataset.i)
+    })
 
-  // ── Botón fijo del móvil: sale tras la cabecera, se va en el cierre
-  const fija = document.getElementById('fija'), hero = document.querySelector('.hv2-hero'), cierre = document.getElementById('empezar')
-  let pasado = false, enCierre = false
-  const pon = () => fija.classList.toggle('si', pasado && !enCierre)
-  new IntersectionObserver(([e]) => { pasado = !e.isIntersecting; pon() }).observe(hero)
-  new IntersectionObserver(([e]) => { enCierre = e.isIntersecting; pon() }, { rootMargin: '0px 0px 200px 0px' }).observe(cierre)
+    // Preguntas: la lista de la izquierda manda en el panel de la derecha.
+    var botones = document.querySelectorAll('#u-faq button')
+    var resps = document.querySelectorAll('#u-panel .u-resp')
+    var num = document.getElementById('u-faq-n')
+    var faq = 0
+    var verFaq = function (i) {
+      faq = (i + resps.length) % resps.length
+      botones.forEach(function (b, j) { b.classList.toggle('activa', j === faq) })
+      resps.forEach(function (r, j) { r.hidden = j !== faq })
+      num.textContent = faq + 1
+    }
+    botones.forEach(function (b) { b.addEventListener('click', function () { verFaq(+b.dataset.i) }) })
+    document.getElementById('u-faq-ant').addEventListener('click', function () { verFaq(faq - 1) })
+    document.getElementById('u-faq-sig').addEventListener('click', function () { verFaq(faq + 1) })
+    verFaq(0)
+  })()
 </script>
