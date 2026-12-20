@@ -1,38 +1,62 @@
 ---
-/**
- * Trama de cuadraditos azules que se deshace (como la de udia.es, con
- * nuestros azules). Se dibuja aquí, sin imágenes: un SVG con cuadrados que
- * son más densos en una esquina y se van apagando hacia la otra.
- * `lado`: de qué esquina sale («der» = abajo a la derecha, «izq» = abajo a
- * la izquierda). `semilla` cambia el dibujo sin que cambie entre visitas.
- */
-interface Props { lado?: 'der' | 'izq'; semilla?: number; cols?: number; filas?: number; clase?: string }
-const { lado = 'der', semilla = 7, cols = 22, filas = 12, clase = '' } = Astro.props
+// Trama de cuadraditos al estilo de las cabeceras de los programas de UDIA:
+// una banda arriba llena de cuadrados en tonos del color, que se deshace hacia
+// abajo en un degradado oscuro. Dibujada aquí (SVG), sin imágenes.
+// Con semilla: la misma página pinta siempre la misma trama.
+interface Props {
+  color?: string      // el color vivo de arriba
+  oscuro?: string     // el fondo de abajo
+  semilla?: number
+  cols?: number
+  filas?: number
+  alto?: number       // hasta qué fila (0-1) llegan los cuadrados
+  clase?: string
+}
+const { color = '#1f5cff', oscuro = '#060a26', semilla = 7, cols = 84, filas = 42, alto = 0.62, clase = '' } = Astro.props
+
 let s = semilla * 9301 + 49297
 const azar = () => { s = (s * 9301 + 49297) % 233280; return s / 233280 }
-const TAM = 14, HUECO = 4
-const colores = ['#4da3ff', '#2f7bff', '#7fbcff', '#ffffff']
-const cuadros: { x: number; y: number; c: string; o: number; d: number }[] = []
-for (let f = 0; f < filas; f++) {
-  for (let c = 0; c < cols; c++) {
-    const hx = lado === 'der' ? c / (cols - 1) : 1 - c / (cols - 1)
-    const hy = f / (filas - 1)
-    const p = Math.pow(hx, 1.6) * 0.7 + Math.pow(hy, 1.4) * 0.45 - 0.18
-    if (azar() < p) {
-      const r = azar()
-      cuadros.push({
-        x: c * (TAM + HUECO), y: f * (TAM + HUECO),
-        c: colores[r < 0.55 ? 0 : r < 0.8 ? 1 : r < 0.95 ? 2 : 3],
-        o: Math.min(1, 0.25 + p * 0.9 + azar() * 0.2),
-        d: Math.round(azar() * 40) / 10,
-      })
+
+// Manchas: zonas donde la trama se aclara o se oscurece, como en UDIA.
+const manchas = Array.from({ length: 6 }, () => ({ x: azar() * cols, y: azar() * filas * alto, r: 4 + azar() * 9, claro: azar() > 0.5 }))
+const tonos = { negro: '#020414', oscuro: 'rgba(2,4,20,0.55)', claro: 'rgba(255,255,255,0.55)', blanco: 'rgba(255,255,255,0.85)' }
+
+const celdas: { x: number; y: number; c: string }[] = []
+for (let y = 0; y < filas; y++) {
+  const fin = y / (filas * alto)
+  if (fin > 1.15) break
+  for (let x = 0; x < cols; x++) {
+    let p = 0.62 - fin * 0.55
+    let claro = false
+    for (const m of manchas) {
+      const d = Math.hypot(x - m.x, y - m.y)
+      if (d < m.r) { p += 0.25 * (1 - d / m.r); if (m.claro) claro = true }
     }
+    if (azar() > p) continue
+    const t = azar()
+    const c = claro ? (t > 0.45 ? tonos.claro : t > 0.25 ? tonos.blanco : tonos.negro) : (t > 0.4 ? tonos.negro : t > 0.15 ? tonos.oscuro : tonos.claro)
+    celdas.push({ x, y, c })
   }
 }
-const W = cols * (TAM + HUECO), H = filas * (TAM + HUECO)
+const lado = 8
+const hueco = 2
+const w = cols * (lado + hueco)
+const h = filas * (lado + hueco)
 ---
-<svg class={`hv2-pixel ${clase}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
-  {cuadros.map((q) => (
-    <rect x={q.x} y={q.y} width={TAM} height={TAM} rx="2" fill={q.c} style={`--o:${q.o.toFixed(2)};--d:${q.d}s`} />
-  ))}
-</svg>
+<div class={`pixel ${clase}`} style={`--pc:${color};--po:${oscuro}`} aria-hidden="true">
+  <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMin slice" width="100%" height="100%">
+    {celdas.map((c) => <rect x={c.x * (lado + hueco)} y={c.y * (lado + hueco)} width={lado} height={lado} fill={c.c} />)}
+  </svg>
+</div>
+
+<style>
+  .pixel {
+    position: absolute; inset: 0; overflow: hidden;
+    background: linear-gradient(180deg, var(--pc) 0%, var(--pc) 34%, color-mix(in srgb, var(--pc) 35%, var(--po)) 62%, var(--po) 100%);
+  }
+  .pixel svg { position: absolute; inset: 0; display: block; }
+  .pixel::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, var(--po) 100%);
+  }
+</style>
