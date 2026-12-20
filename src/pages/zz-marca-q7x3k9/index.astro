@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import landing from '../../data/landing.json'
+
+import NavbarLanding from '../../components/NavbarLanding'
+import HeroNuevo from '../../components/HeroNuevo.astro'
+// PainPointsSection eliminada temporalmente — para restaurar: import PainPointsSection from '../../components/PainPointsSection.astro'
+import StickyComparisonSection from '../../components/StickyComparisonSection'
+// TestimonialsSection («Resultados reales») oculta hasta nuevo aviso (05/12/2026) — para restaurar: import TestimonialsSection from '../../components/TestimonialsSection.astro'
+import PorQueNawar from '../../components/PorQueNawar.astro'
+// BenefitsSection oculta temporalmente hasta que la formación esté lista — para restaurar: import BenefitsSection from '../../components/BenefitsSection.astro'
+import ProcesoSection from '../../components/ProcesoSection.astro'
+import ParaQuienSection from '../../components/ParaQuienSection.astro'
+import ValorNuevo from '../../components/ValorNuevo.astro'
+import BlogNuevo from '../../components/BlogNuevo.astro'
+import FAQNuevo from '../../components/FAQNuevo.astro'
+import FooterNuevo from '../../components/FooterNuevo.astro'
+import '../../styles/nawar-sections.css'
+
+export const prerender = true
+
+// PRUEBA INTERNA (20/12/2026): la home tal cual con los logos nuevos, para ver
+// cómo quedan. Sin indexar y fuera del mapa del sitio. Se borra al decidir.
+const M = '/img/marca-nueva'
+
+const hero         = (landing as any).hero         ?? null
+const comparison   = (landing as any).comparison   ?? []
+const testimonials = (landing as any).testimonials ?? []
+const porQueNawar  = (landing as any).porQueNawar  ?? null
+const proceso      = (landing as any).proceso      ?? null
+const valor        = (landing as any).valor        ?? null
+const paraQuien    = (landing as any).paraQuien    ?? null
+const faq          = (landing as any).faq          ?? null
+---
+
+<Layout
+  noindex={true}
+  favicon={{ svg: `${M}/favicon.svg`, png: `${M}/favicon.png`, apple: `${M}/apple-touch-icon.png` }}
+  consentimiento={true}
+  title="Curso de neerlandés online para hispanohablantes | Holandés Nawar"
+  description="Aprende neerlandés desde cero y en español: módulos interactivos, clases de conversación en vivo, consultas con profesores y comunidad de hispanohablantes."
+  keywords="curso de neerlandés online, curso de holandés online, aprender neerlandés desde cero, clases de neerlandés en español, neerlandés para hispanohablantes, neerlandés A1, inburgering"
+>
+  <NavbarLanding client:load barraBF="home" logo={{ src: `${M}/logo-n-blanco.svg`, className: "h-11 lg:h-12 w-auto object-contain" }} />
+
+  <HeroNuevo data={hero} />
+  <PorQueNawar data={porQueNawar} />
+  {/* <BenefitsSection data={benefits} /> — oculta hasta que la formación esté lista */}
+  <ProcesoSection data={proceso} />
+  <ValorNuevo data={valor} />
+  <StickyComparisonSection items={comparison} client:load />
+  <ParaQuienSection data={paraQuien} />
+  {/* <PainPointsSection painPoints={painPoints} /> — eliminada temporalmente */}
+  <BlogNuevo />
+  <FAQNuevo data={faq} />
+  {/* <TestimonialsSection testimonials={testimonials} /> — «Resultados reales», oculta hasta nuevo aviso (05/12/2026) */}
+  <FooterNuevo logoSrc={`${M}/holandes-nawar-blanco.svg`} />
+</Layout>

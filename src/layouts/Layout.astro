@@ -20,6 +20,8 @@ interface Props {
   /** Aviso de cookies: Google Analytics y el píxel de Meta solo se cargan si
    *  la persona los acepta (components/AvisoCookies.astro). */
   consentimiento?: boolean
+  /** Otro icono de pestaña (20/12/2026, la página de pruebas de la marca nueva). */
+  favicon?: { svg?: string; png: string; apple: string }
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   fuentesLocales = false,
   lang = 'es',
   consentimiento = false,
+  favicon,
 } = Astro.props
 
 const siteURL = 'https://www.holandesnawar.com'
@@ -93,8 +96,18 @@ const META_PIXEL_NOSCRIPT = `<img height="1" width="1" style="display:none" alt=
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {favicon ? (
+      <>
+        {favicon.svg && <link rel="icon" type="image/svg+xml" href={favicon.svg} />}
+        <link rel="icon" type="image/png" href={favicon.png} />
+        <link rel="apple-touch-icon" href={favicon.apple} />
+      </>
+    ) : (
+      <>
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      </>
+    )}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

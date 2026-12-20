@@ -46,6 +46,8 @@ export default defineConfig({
         !page.includes('/proceso-de-admision') &&
         !page.includes('/proceso-agendar') &&
         !page.includes('/v4/') &&
+        // Páginas de pruebas internas (las que empiezan por /zz-, 20/12/2026).
+        !page.includes('/zz-') &&
         // El embudo de Black Friday (29/10): ebook, landing y formulario,
         // solo por enlace y con noindex.
         !page.includes('/black-friday') &&

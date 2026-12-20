@@ -42,7 +42,9 @@ const enlaceBarraBF = (desde: string) =>
  *  `barraBF`: enseña la barra de Black Friday encima del menú; el valor dice
  *  qué página es (va en `utm_content`). Sin él, no sale (guías, legales,
  *  /formacion: ahí distraería). */
-export default function NavbarLanding({ ctaHref = CTA_PRINCIPAL, barraBF = '' }: { ctaHref?: string; barraBF?: string } = {}) {
+/** `logo`: otro logo en la barra (20/12/2026, la página de pruebas de la
+ *  marca nueva). Sin él, el de siempre. */
+export default function NavbarLanding({ ctaHref = CTA_PRINCIPAL, barraBF = '', logo }: { ctaHref?: string; barraBF?: string; logo?: { src: string; className?: string } } = {}) {
   const [menuOpen,    setMenuOpen]    = useState(false)
   const [menuClosing, setMenuClosing] = useState(false)
   const [conBarra,    setConBarra]    = useState(() => !!barraBF && !bfTerminado())
@@ -165,9 +167,9 @@ export default function NavbarLanding({ ctaHref = CTA_PRINCIPAL, barraBF = '' }:
             {/* Logo */}
             <a href="/" className="shrink-0">
               <img
-                src="https://d1yei2z3i6k35z.cloudfront.net/9533860/671a9c9265e23_Logo_Nawar_2.png"
+                src={logo?.src ?? 'https://d1yei2z3i6k35z.cloudfront.net/9533860/671a9c9265e23_Logo_Nawar_2.png'}
                 alt="Nawar"
-                className="h-12 lg:h-11 w-auto object-contain"
+                className={logo?.className ?? 'h-12 lg:h-11 w-auto object-contain'}
               />
             </a>
 
