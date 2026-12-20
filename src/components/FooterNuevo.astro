@@ -5,7 +5,8 @@ import { CTA_PRINCIPAL } from '../lib/cta'
 // sinTarjeta: sin la tarjeta «Aprende como el 1%» (en /formacion, que ya
 // tiene su propio cierre; 09/10).
 // lang: 'nl' pone los textos del pie en neerlandés (/bedrijven, 10/11/2026).
-const { ctaHref = CTA_PRINCIPAL, sinTarjeta = false, lang = 'es' } = Astro.props as { ctaHref?: string; sinTarjeta?: boolean; lang?: 'es' | 'nl' }
+// logoSrc: otro logo en el pie (20/12/2026, la página de pruebas de la marca nueva).
+const { ctaHref = CTA_PRINCIPAL, sinTarjeta = false, lang = 'es', logoSrc = '' } = Astro.props as { ctaHref?: string; sinTarjeta?: boolean; lang?: 'es' | 'nl'; logoSrc?: string }
 const T = lang === 'nl' ? {
   tagline: 'Online school voor Nederlands, speciaal voor Spaanstaligen. Echt leren, met een methode en een community.',
   nav: 'Navigatie', inicio: 'Home', vision: 'Onze visie', contacto: 'Contact', contactoT: 'Contact', legal: 'Juridisch',
@@ -63,7 +64,7 @@ const T = lang === 'nl' ? {
   <div class="footer-main">
     <div class="footer-grid">
       <div>
-        <img src="https://d1yei2z3i6k35z.cloudfront.net/9533860/671a9c9265e23_Logo_Nawar_2.png" alt="Holandés Nawar" class="footer-logo" style="font-size: 55px; line-height: 30px;">
+        <img src={logoSrc || 'https://d1yei2z3i6k35z.cloudfront.net/9533860/671a9c9265e23_Logo_Nawar_2.png'} alt="Holandés Nawar" class="footer-logo" style="font-size: 55px; line-height: 30px;">
         <p class="footer-tagline">{T.tagline}</p>
         <div class="footer-socials">
           <!-- Instagram -->
