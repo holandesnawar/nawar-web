@@ -1,0 +1,38 @@
+---
+/**
+ * Trama de cuadraditos azules que se deshace (como la de udia.es, con
+ * nuestros azules). Se dibuja aquí, sin imágenes: un SVG con cuadrados que
+ * son más densos en una esquina y se van apagando hacia la otra.
+ * `lado`: de qué esquina sale («der» = abajo a la derecha, «izq» = abajo a
+ * la izquierda). `semilla` cambia el dibujo sin que cambie entre visitas.
+ */
+interface Props { lado?: 'der' | 'izq'; semilla?: number; cols?: number; filas?: number; clase?: string }
+const { lado = 'der', semilla = 7, cols = 22, filas = 12, clase = '' } = Astro.props
+let s = semilla * 9301 + 49297
+const azar = () => { s = (s * 9301 + 49297) % 233280; return s / 233280 }
+const TAM = 14, HUECO = 4
+const colores = ['#4da3ff', '#2f7bff', '#7fbcff', '#ffffff']
+const cuadros: { x: number; y: number; c: string; o: number; d: number }[] = []
+for (let f = 0; f < filas; f++) {
+  for (let c = 0; c < cols; c++) {
+    const hx = lado === 'der' ? c / (cols - 1) : 1 - c / (cols - 1)
+    const hy = f / (filas - 1)
+    const p = Math.pow(hx, 1.6) * 0.7 + Math.pow(hy, 1.4) * 0.45 - 0.18
+    if (azar() < p) {
+      const r = azar()
+      cuadros.push({
+        x: c * (TAM + HUECO), y: f * (TAM + HUECO),
+        c: colores[r < 0.55 ? 0 : r < 0.8 ? 1 : r < 0.95 ? 2 : 3],
+        o: Math.min(1, 0.25 + p * 0.9 + azar() * 0.2),
+        d: Math.round(azar() * 40) / 10,
+      })
+    }
+  }
+}
+const W = cols * (TAM + HUECO), H = filas * (TAM + HUECO)
+---
+<svg class={`hv2-pixel ${clase}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+  {cuadros.map((q) => (
+    <rect x={q.x} y={q.y} width={TAM} height={TAM} rx="2" fill={q.c} style={`--o:${q.o.toFixed(2)};--d:${q.d}s`} />
+  ))}
+</svg>
