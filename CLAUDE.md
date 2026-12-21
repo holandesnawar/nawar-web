@@ -1,0 +1,203 @@
+# CLAUDE.md — nawar-web (la web de Holandés Nawar)
+
+> Memoria del repo de la web para que cualquier sesión nueva arranque con el
+> contexto. Escrito el 21/12/2026, al separar en dos chats: **este repo es la
+> web** (www.holandesnawar.com); la escuela (la plataforma de los alumnos,
+> app.holandesnawar.com) es el repo `holandesnawar/learnhouse`, con su propio
+> CLAUDE.md larguísimo. Si hace falta saber algo de la escuela, se lee allí;
+> no se toca la escuela desde el chat de webs salvo que el usuario lo pida.
+
+## Lo básico
+
+- **Astro 5** + Tailwind 4, desplegado en **Vercel desde `main`** (cada mezcla a
+  `main` publica). El usuario habla español, no es técnico: explicar claro y
+  corto.
+- Rama de trabajo: la que diga la sesión. Siempre empezar con
+  `git fetch origin main && git checkout -B <rama> origin/main` (los PR se
+  mezclan con squash y una rama vieja da conflictos).
+- GitHub: **solo `gh api` REST** (GraphQL está bloqueado: `gh pr create` no
+  funciona). Crear PR:
+  `gh api repos/holandesnawar/nawar-web/pulls -f title=… -f head=<rama> -f base=main -F body=@archivo --jq .number`;
+  mezclar: `gh api -X PUT repos/holandesnawar/nawar-web/pulls/N/merge -f merge_method=squash`.
+  Un 405 «Base branch was modified» se arregla esperando y repitiendo.
+- **El trabajo no está entregado hasta que está mezclado en `main`.**
+- Nunca poner identificadores de modelo en commits ni PR.
+
+## Reglas fijadas con el usuario (no romperlas)
+
+1. **La home actual NO se toca** (`src/pages/index.astro` y sus componentes),
+   ni las guías de siempre (`/guia/...`). Todo lo nuevo de diseño va a la
+   **web de pruebas** (abajo) hasta que el usuario diga explícitamente que se
+   pasa a la de verdad.
+2. **Nada de sonidos ni audio en la web** (ni frases que suenan, ni juegos). Se
+   probó y no gustó: «se nota muy IA».
+3. **Nada inventado**: ni opiniones, ni testimonios, ni cifras sin fuente. Los
+   testimonios entran cuando haya reales, con permiso.
+4. **Fotos reales**, nunca de banco «de sonrisas». Las de las situaciones las
+   pasó el usuario (ver abajo); antes de pasarlas a la home de verdad hay que
+   confirmar que se pueden usar.
+5. **Iconos sin fondo detrás** (nada de baldosas de colores ni emojis).
+6. **Gris sobre blanco, no**: el texto de lectura va en casi negro / azul
+   marino de la marca.
+7. **Móvil: 24 px de margen a los lados.** Y **nada de `position: sticky` en
+   móvil** (la web lleva `body { overflow-x: hidden }` y Safari hace temblar lo
+   pegajoso): fijo + IntersectionObserver.
+8. **Vocabulario**: es «la escuela», nunca «academia». El idioma se llama
+   «holandés» en titulares y SEO («holandés para hispanohablantes»);
+   «neerlandés» se usa en textos.
+9. **Precios** (si salen): web 435 € pago único o Klarna; la garantía son
+   **15 días** (el desistimiento legal son 14, es otra cosa). Los enlaces de
+   pago del panel de la escuela cobran 597 €: no mezclar.
+10. **Lead magnets y recursos se entregan desde systeme.io**, no desde el
+    correo de la escuela (mucha gente no los recibía).
+11. **Probar en local NO es un entorno aislado**: `ESCUELA_URL`
+    (`src/lib/escuela.ts`) apunta a producción. Al probar formularios con
+    Playwright, **interceptar** `/api/solicitud`, `/api/waitlist`,
+    `/api/cualificacion` y similares, o se crean leads de verdad.
+12. Contar los botones y enlaces en el **HTML servido** (`astro build` y mirar
+    `.vercel/output/static`), no en el código.
+
+## La web nueva en pruebas: `/zz-marca-q7x3k9`
+
+www.holandesnawar.com/zz-marca-q7x3k9 — `noindex`, fuera del mapa del sitio
+(regla `/zz-`). Es la home nueva, hecha mirando udia.es sección a sección y con
+nuestra marca. Archivos:
+
+- `src/pages/zz-marca-q7x3k9/index.astro` — la página (datos arriba:
+  `ANILLO`, `SITUACIONES`, `MODULOS`, `PROFES`, `ACOMPANAN`, `QUIEN`,
+  `COMPARA`, `DUDAS`).
+- `src/pages/zz-marca-q7x3k9/recursos/index.astro` y `[slug].astro` — Recursos
+  (las dos guías, estilo recursos de UDIA), datos en `src/lib/recursosV2.ts`.
+- `src/styles/home-v2.css` — todo bajo `.u`.
+- `src/components/home-v2/`: `BarraV2` (menú), `PieV2` (pie con el neón),
+  `NeonNawar`, `FondoNawar`, `SalidaPopup`, `SemanaEscuela`,
+  `CertificadoActual`, `PixelArte`.
+- `src/lib/homeV2.ts` — `BASE_V2`, `ACCESO`, logos e iconos (`ic`).
+
+### Orden de secciones (aprobado: «Montar este orden»)
+1. Cabecera: «La escuela de holandés para hispanohablantes.» + 3 columnas de
+   fotos del equipo (las 7 personas) que suben sin repetir cara a la vez; solo
+   fotos, sin nombres. La pastilla «+360 lecciones…» va **debajo** de las
+   caras (en el móvil, justo debajo de las fotos), para no tapar a nadie.
+   Debajo, la franja «Así es la escuela».
+2. «Por qué existe Nawar» (bloque oscuro) + 3 tarjetas con fondo animado.
+3. «En tu día a día» — situaciones con foto, en **orden de módulo**: colegio
+   (M2), supermercado (M3), trabajo (M4), casa (M6), médico (M7).
+4. La diferencia (la comparativa de la home actual).
+5. «Así es una semana» (la sección de /formacion, en banda blanca).
+6. El camino: formación A0-A1 + A1-A2 «próxima» + los 10 módulos + el
+   certificado real.
+7. Equipo: 4 profes grandes (Rida, Paul, Bas, Luna) + Diego, Belén
+   (admisiones) y Miguel (operaciones).
+8. Para quién es (los 4 perfiles de la home).
+9. «Vamos a crear un plan personalizado para ti.» (la sección de UDIA que le
+   gusta).
+10. Preguntas frecuentes: título arriba; debajo, lista a la izquierda y panel
+    de la respuesta a la derecha **empezando a la altura de la primera
+    pregunta**, del tamaño de la respuesta (sin hueco vacío) y pegado al bajar.
+11. Pie.
+
+### Colores y estilo (del logo nuevo)
+- Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
+  `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
+  `--noche #160e70`.
+- Paleta del logo: azul marino #1D0084, azul fondo #160E70, azul acción
+  #2474E5, celeste #4DA3FF / #8CC4FF, blanco #F7FAFF.
+- **Palabras clave de los títulos en `#2a10a8`** (el azul oscuro del logo; el
+  azul medio no gustó).
+- **Botones** en el degradado de la palabra «nawar» (`--boton`: #2a10a8 →
+  #160070); los blancos llevan letra marino.
+- **Etiquetas encima de los títulos = la pastilla de la home actual**
+  (`.badge-light` de `nawar-sections.css`: degradado celeste #d6effc → #9fd5f5,
+  letra #1D0084, 11 px, mayúsculas, check). Sobre fondo oscuro, la versión
+  `.badge-dark` (#025dc7, letra #e0f2ff). Implementado en `.u-eti`.
+- Bloques oscuros y pie en azul noche, no en negro.
+- Logos nuevos (del zip del usuario): `public/img/home-v2/logo-claro.svg`,
+  `logo-oscuro.svg`, `logo-corto-oscuro.svg`.
+
+### El neón del pie (`NeonNawar.astro` + script de `PieV2.astro`)
+Las dos animaciones del usuario (`nawar-neon_1.html` y
+`nawar-neon-solo-encendido.html`):
+- **Primera vez en ese navegador**: la animación entera (el contorno se dibuja
+  letra a letra y el logo se enciende con halo y respira). Al terminar se
+  guarda `nawar.neon.visto` en localStorage.
+- **Después**: en reposo se ve el contorno; se **enciende en 0,2 s** cuando el
+  ratón está a **24 px o menos** del logo y se **apaga fundiéndose en 0,9 s**
+  al alejarse más de 60 px (clase `.apagando`). En el móvil, al llegar el logo
+  a la franja central de la pantalla.
+- Frases del pie: «Aunque empieces desde cero,» (negrita, celeste) / «aquí
+  aprendes holandés de verdad.» (grande, 600) / «Escuela de holandés para
+  hispanohablantes» (celeste, 600). Las 7 caras repartidas alrededor del logo.
+- Redes del pie: iconos sin fondo, 24 px.
+
+### Fondos animados de la marca (`FondoNawar.astro`)
+El script de Rida tal cual en `public/js/nawar-fondos.js` (se carga una vez por
+página). Temas: `grachten` (casas del canal), `tulpen` (tulipanes), `molen`
+(molino), `woorden` (palabras NL ↔ ES). Puestos: miniaturas de las tarjetas de
+«Por qué existe Nawar» (clases → molino, dudas → canal, comunidad →
+tulipanes); portadas del camino (A0-A1 → palabras, A1-A2 → canal). En una
+miniatura pequeña las palabras no se leen: van solo en portadas grandes.
+
+### Fotos de las situaciones
+`public/img/home-v2/situaciones/{colegio,super,trabajo,casa,medico}.webp`
+(las pasó el usuario; webp, 1400 px). Degradado azul abajo para leer la frase.
+⚠️ La del súper lleva el logo de Albert Heijn y la del médico parece de banco:
+confirmar los derechos antes de pasarlas a la home de verdad. Desde este
+entorno **Unsplash y Wikimedia no dejan descargar** (bot-check y límites):
+las fotos las pasa el usuario.
+
+### Popup «Antes de irte, ¿hablamos?» (`SalidaPopup.astro`)
+420 px, tres pasos: nombre + teléfono (prefijo por zona horaria) → correo →
+hecho. Envía igual que `/matricula-a0-a1`: `/api/solicitud` (sale en
+Matrículas de la escuela) y `/api/waitlist` (systeme.io, etiqueta
+«Matrícula»). Sale en ordenador al ir a cerrar la pestaña (tras 8 s); en
+móvil al subir deprisa tras bajar media página (tras 15 s). Una vez cada 7
+días, nunca a quien ya dejó datos. `?salida=1` lo fuerza.
+
+### Recursos
+`/zz-marca-q7x3k9/recursos` (lista) y `/recursos/bases-neerlandes`,
+`/recursos/hebben-zijn`. El formulario envía lo mismo que las guías de
+siempre: «Guía Bases» + «Nuevo Bases» y salto a
+`/guia/bases-neerlandes/gracias`; «Hebben / Zijn» con «¡Listo!» en la página.
+Sin casilla de privacidad (preferencia del usuario).
+
+## La web de verdad (lo que hay en producción)
+
+- **Botones principales** salen de `src/lib/cta.ts` (`CTA_PRINCIPAL`, hoy el
+  proceso de admisión). Cambiar el destino ahí, no componente a componente.
+- **Embudos**: `/proceso-de-admision` (vídeo + preguntas + Calendly),
+  `/formacion-nawar-fb` (anuncios de Meta) y su copia `/formacion`,
+  landings con precio (`/formacion-nawar`, `/formacion-a0-a1`) y sin precio,
+  guías (`/guia/...`), Black Friday (subdominio blackfriday.holandesnawar.com,
+  terminado el 30/11; sus páginas siguen).
+- **Medición**: píxel de Meta 1410831147818099 (+ API de conversiones en
+  `src/lib/metaCapi.ts`, mismo `event_id`); UTM y recorrido del lead
+  (`utm.ts`, `recorrido.ts`) que viajan a la escuela; visitas anónimas de toda
+  la web (`visitas.ts` → escuela `/api/v1/contactos/visita`); pasos del embudo
+  (`pasosEmbudo.ts`).
+- **La escuela**: `ESCUELA_URL` (`src/lib/escuela.ts`). Las APIs de la web
+  (`src/pages/api/*`) llaman a la escuela y a systeme.io.
+- Copias sueltas en la raíz del repo (`bienvenido.astro`, etc.) **no se
+  sirven**: las de verdad están en `src/pages/`.
+
+## Probar en local
+
+```
+npx astro build                      # borra .vercel/output
+cd .vercel/output/static && python3 -m http.server 4417   # reiniciarlo tras cada build
+```
+Capturas con Playwright (Chromium ya instalado; `require('playwright')`),
+abortando analítica (google, facebook, tiktok, hotjar, clarity, metricool) y
+quitando el aviso de cookies (`.nc`). Para fotos, ImageMagick (`convert`).
+Desde este entorno el proxy **no deja abrir www.holandesnawar.com ni
+app.holandesnawar.com**; la API de la escuela se alcanza por
+`https://academia.holandesnawar.nl`.
+
+## Pendiente (web)
+
+- El **cambio de logo en toda la web** (y luego en la escuela): el usuario lo
+  quiere; ir por partes y sin tocar la home actual hasta que lo diga.
+- Testimonios reales entre Equipo y «Para quién es», cuando los haya.
+- Pasar la web de pruebas a la home de verdad: solo con su visto bueno.
+- Si la portada de la guía hebben/zijn (en cloudfront) no carga, subirla a la
+  web como la de las bases.
