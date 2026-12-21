@@ -60,12 +60,37 @@ const COLUMNAS: Ficha[][] = [
 ]
 
 const SITUACIONES = [
-  { t: 'En el médico', d: 'Explicar qué te pasa y desde cuándo, y entender lo que te dice el médico.', mod: 'Módulo 7 · Gezondheid', nl: 'Ik heb al drie dagen pijn in mijn rug.', es: 'Me duele la espalda desde hace tres días.', c: '#1f5cff' },
-  { t: 'Con el colegio de tus hijos', d: 'Avisar de que tu hijo está enfermo, hablar con otros padres y presentar a tu familia.', mod: 'Módulo 2 · Familie & vrienden', nl: 'Mijn zoon is vandaag ziek.', es: 'Mi hijo está enfermo hoy.', c: '#3b4dff' },
-  { t: 'En el trabajo', d: 'Decir a qué te dedicas, contar tu horario y presentarte a tus compañeros.', mod: 'Módulo 4 · Het werk', nl: 'Ik werk vier dagen per week.', es: 'Trabajo cuatro días a la semana.', c: '#5a3bd6' },
-  { t: 'En casa y con el casero', d: 'Hablar de tu casa y explicar qué no funciona cuando algo se rompe.', mod: 'Módulo 6 · Thuis & wonen', nl: 'De verwarming doet het niet.', es: 'La calefacción no funciona.', c: '#2b6bff' },
-  { t: 'En la ciudad y la gemeente', d: 'Pedir una cita, preguntar por una dirección y moverte por la ciudad.', mod: 'Módulo 9 · De stad & afspraken', nl: 'Ik heb om tien uur een afspraak.', es: 'Tengo una cita a las diez.', c: '#1d3bd6' },
+  { t: 'En el médico', d: 'Explicar qué te pasa y desde cuándo, y entender lo que te dice el médico.', mod: 'Módulo 7 · Gezondheid', nl: 'Ik heb al drie dagen pijn in mijn rug.', es: 'Me duele la espalda desde hace tres días.', c: '#2474e5' },
+  { t: 'Con el colegio de tus hijos', d: 'Avisar de que tu hijo está enfermo, hablar con otros padres y presentar a tu familia.', mod: 'Módulo 2 · Familie & vrienden', nl: 'Mijn zoon is vandaag ziek.', es: 'Mi hijo está enfermo hoy.', c: '#4da3ff' },
+  { t: 'En el trabajo', d: 'Decir a qué te dedicas, contar tu horario y presentarte a tus compañeros.', mod: 'Módulo 4 · Het werk', nl: 'Ik werk vier dagen per week.', es: 'Trabajo cuatro días a la semana.', c: '#2a10a8' },
+  { t: 'En casa y con el casero', d: 'Hablar de tu casa y explicar qué no funciona cuando algo se rompe.', mod: 'Módulo 6 · Thuis & wonen', nl: 'De verwarming doet het niet.', es: 'La calefacción no funciona.', c: '#1f7bf2' },
+  { t: 'En la ciudad y la gemeente', d: 'Pedir una cita, preguntar por una dirección y moverte por la ciudad.', mod: 'Módulo 9 · De stad & afspraken', nl: 'Ik heb om tien uur een afspraak.', es: 'Tengo una cita a las diez.', c: '#3418c4' },
 ]
+
+// El plan de estudios: los 10 módulos de verdad (nombres del curso).
+const MODULOS = [
+  ['Over jou', 'Sobre ti'],
+  ['Familie & vrienden', 'Familia y amigos'],
+  ['Eten en drinken', 'Comer y beber'],
+  ['Het werk', 'El trabajo'],
+  ["Hobby's & vrije tijd", 'Tu tiempo libre'],
+  ['Thuis & wonen', 'Tu casa'],
+  ['Gezondheid', 'La salud'],
+  ['Vervoer & reizen', 'Transporte y viajes'],
+  ['De stad & afspraken', 'La ciudad y las citas'],
+  ['Dagelijks leven', 'El día a día'],
+]
+
+// Los profesores, con su foto (lib/equipo.ts), y quien te acompaña fuera de
+// las clases. Belén y Miguel aún sin foto: salen sus iniciales hasta tenerla
+// (poner la ruta en `foto`, vertical o cuadrada).
+const PROFES = ['Rida', 'Paul', 'Bas', 'Luna'].map(persona)
+const ACOMPANAN = [
+  { nombre: 'Diego Sosa', rol: 'Equipo de admisiones', foto: persona('Diego').foto, d: 'Te atiende en tu llamada de admisión y resuelve tus dudas antes de empezar.' },
+  { nombre: 'Belén', rol: 'Equipo de admisiones', foto: '', d: 'Te atiende en tu llamada de admisión y te ayuda a elegir por dónde empezar.' },
+  { nombre: 'Miguel', rol: 'Equipo de operaciones', foto: '', d: 'Se ocupa de que todo vaya sobre ruedas y de tu seguimiento durante la formación.' },
+]
+const iniciales = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('')
 
 const QUIEN = [
   { ico: ic.semilla, t: 'Empiezas de cero', d: 'Nunca has estudiado holandés y quieres empezar bien desde la primera palabra.' },
@@ -199,7 +224,7 @@ const jsonld = [
             <p class="u-eti">Explicado en español</p>
             <h2 class="u-h2">El holandés no se te da mal. <span class="g">Te lo enseñaban en inglés.</span></h2>
             <p>Casi todos los cursos están pensados para quien habla inglés. Aquí cada regla se explica desde el español y se compara con lo que ya sabes. <strong>Lo entiendes a la primera, y se te queda.</strong></p>
-            <a href="#escuela" class="u-btn">Conoce la escuela <Fragment set:html={ic.flecha} /></a>
+            <a href="#escuela" class="u-btn hoja">Conoce la escuela <Fragment set:html={ic.flecha} /></a>
           </div>
           <div class="u-tarjetas">
             <article class="u-tarj rv">
@@ -231,6 +256,7 @@ const jsonld = [
       <section class="u-sec u-in" id="formaciones">
         <div class="u-cab">
           <div>
+            <p class="u-eti">La formación</p>
             <h2 class="u-h2">Nuestras formaciones. <br /><span class="g">De cero a valerte solo.</span></h2>
             <p class="u-lead">16 semanas de acompañamiento, clases en directo cada semana y 6 meses de acceso. <strong>Al terminar, tu certificado de la escuela.</strong></p>
           </div>
@@ -238,7 +264,7 @@ const jsonld = [
         <div class="u-progs">
           <article class="u-prog rv">
             <a href={CTA_PRINCIPAL} class="u-prog-cab">
-              <PixelArte color="#1f5cff" oscuro="#050a2b" semilla={3} />
+              <PixelArte color="#2474e5" oscuro="#160e70" semilla={3} />
               <span class="num">01</span>
               <span class="ir" set:html={ic.diag} />
               <span class="txt"><small>Formación Nawar</small><h3>Holandés A0-A1, desde cero</h3></span>
@@ -255,7 +281,7 @@ const jsonld = [
 
           <article class="u-prog rv">
             <div class="u-prog-cab">
-              <PixelArte color="#6a3cff" oscuro="#0c0626" semilla={11} />
+              <PixelArte color="#4da3ff" oscuro="#1d0084" semilla={11} />
               <span class="num">02</span>
               <span class="txt"><small>Próxima formación</small><h3>Holandés A1-A2, el siguiente paso</h3></span>
             </div>
@@ -278,6 +304,7 @@ const jsonld = [
       <section class="u-sec u-in">
         <div class="u-cab">
           <div>
+            <p class="u-eti">En tu día a día</p>
             <h2 class="u-h2">Para qué te va a servir. <br /><span class="b">En tu vida de aquí.</span></h2>
             <p class="u-lead">Cada módulo trabaja situaciones reales. <strong>Lo que aprendes el lunes lo usas el martes.</strong></p>
           </div>
@@ -300,7 +327,7 @@ const jsonld = [
             <div class="u-sit-tarj" id="u-sit-tarj">
               {SITUACIONES.map((s, i) => (
                 <div class={`cara ${i === 0 ? 'activa' : ''}`}>
-                  <PixelArte color={s.c} oscuro="#050a2b" semilla={21 + i * 7} alto={0.5} />
+                  <PixelArte color={s.c} oscuro="#160e70" semilla={21 + i * 7} alto={0.5} />
                   <span class="chip">{s.mod}</span>
                   <div class="abajo">
                     <small>Lo que vas a poder decir</small>
@@ -315,10 +342,33 @@ const jsonld = [
         </div>
       </section>
 
+      <!-- Plan de estudios -->
+      <section class="u-sec u-in" id="plan">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">El plan de estudios</p>
+            <h2 class="u-h2">10 módulos. <br /><span class="g">De cero al A1, paso a paso.</span></h2>
+            <p class="u-lead">Cada módulo es un tema de tu vida en Países Bajos, con sus lecciones, sus ejercicios y su práctica. <strong>Se abren a tu ritmo, a medida que avanzas.</strong></p>
+          </div>
+          <a href={CTA_PRINCIPAL} class="u-link">Ver la formación <Fragment set:html={ic.flecha} /></a>
+        </div>
+        <ol class="u-modulos">
+          {MODULOS.map(([nl, es], i) => (
+            <li class="rv"><span class="num">{String(i + 1).padStart(2, '0')}</span><b lang="nl">{nl}</b><small>{es}</small></li>
+          ))}
+        </ol>
+        <div class="u-plan-pie">
+          <span><Fragment set:html={ic.directo} />Clases en directo cada semana</span>
+          <span><Fragment set:html={ic.chat} />Consultas con profesores</span>
+          <span><Fragment set:html={ic.medalla} />Certificado A1 al terminar</span>
+        </div>
+      </section>
+
       <!-- La escuela por dentro -->
       <section class="u-sec u-in" id="escuela">
         <div class="u-cab">
           <div>
+            <p class="u-eti">La escuela por dentro</p>
             <h2 class="u-h2">Una escuela de verdad. <br /><span class="g">No vídeos sueltos.</span></h2>
             <p class="u-lead">Tus lecciones, tus ejercicios, tus clases y tus dudas, en un mismo sitio. <strong>Cada día ves por dónde vas.</strong></p>
           </div>
@@ -348,6 +398,7 @@ const jsonld = [
       <section class="u-sec u-in">
         <div class="u-cert">
           <div class="rv">
+            <p class="u-eti">Al terminar</p>
             <h2 class="u-h2">Un certificado al terminar. <br /><span class="g">Con tu nivel A1.</span></h2>
             <p class="u-lead">Al completar la formación recibes el certificado de Holandés Nawar. <strong>Pone por escrito lo que ya sabes hacer.</strong></p>
             <div class="u-tabla">
@@ -379,16 +430,25 @@ const jsonld = [
       <section class="u-sec u-in" id="equipo">
         <div class="u-cab">
           <div>
-            <h2 class="u-h2">Quién te enseña. <br /><span class="b">Con nombre y apellidos.</span></h2>
+            <p class="u-eti">El equipo</p>
+            <h2 class="u-h2">Quién te acompaña. <br /><span class="g">De la primera llamada al A1.</span></h2>
             <p class="u-lead">Un equipo pequeño, de aquí y de allí. <strong>Profesores nativos y un fundador que pasó por lo mismo que tú.</strong></p>
           </div>
         </div>
         <div class="u-equipo">
-          {EQUIPO.map((x) => (
+          {PROFES.map((x) => (
             <figure class="u-persona rv" style="margin:0">
               <img src={x.foto} alt={x.nombre} loading="lazy" />
               <div><b>{x.nombre}</b><span>{x.rol}</span></div>
             </figure>
+          ))}
+        </div>
+        <div class="u-acomp">
+          {ACOMPANAN.map((x) => (
+            <article class="rv">
+              {x.foto ? <img src={x.foto} alt={x.nombre} loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(x.nombre)}</span>}
+              <div><b>{x.nombre}</b><small>{x.rol}</small><p>{x.d}</p></div>
+            </article>
           ))}
         </div>
       </section>
@@ -397,6 +457,7 @@ const jsonld = [
       <section class="u-sec u-in">
         <div class="u-cab">
           <div>
+            <p class="u-eti">Para quién es</p>
             <h2 class="u-h2">Partas de donde partas, <span class="g">te sirve.</span></h2>
           </div>
         </div>
@@ -415,6 +476,7 @@ const jsonld = [
       <section class="u-sec u-in">
         <div class="u-faq">
           <div>
+            <p class="u-eti">Preguntas frecuentes</p>
             <h2 class="u-h2">Lo que nos preguntan <span class="b">antes de empezar.</span></h2>
             <ul class="u-faq-lista" id="u-faq">
               {DUDAS.map((d, i) => (
@@ -451,6 +513,7 @@ const jsonld = [
       <section class="u-sec u-in">
         <div class="u-plan rv">
           <div>
+            <p class="u-eti">Tu matrícula</p>
             <h2 class="u-h2">Antes de empezar, <span class="g">hablamos contigo.</span></h2>
             <p class="u-lead">Nos cuentas de dónde partes y a dónde quieres llegar. En una llamada de 30 minutos vemos si la formación encaja contigo y por dónde empezar.</p>
             <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
@@ -470,7 +533,7 @@ const jsonld = [
         <small>Da igual desde dónde empieces.</small>
         <h2>Aquí aprendes holandés de verdad.</h2>
         <div class="u-marca" aria-hidden="true">
-          <img src="/img/home-v2/nawar-contorno.svg" alt="" />
+          <img src="/img/home-v2/logo-corto-oscuro.svg" alt="" />
           {CARAS.map((c) => (
             <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={persona(c.n).foto} alt="" loading="lazy" /></span>
           ))}
