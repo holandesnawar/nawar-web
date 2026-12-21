@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import PixelArte from '../../components/home-v2/PixelArte.astro'
+import SemanaEscuela from '../../components/home-v2/SemanaEscuela.astro'
+import CertificadoActual from '../../components/home-v2/CertificadoActual.astro'
+import LogoNeon from '../../components/home-v2/LogoNeon.astro'
 import { CTA_PRINCIPAL } from '../../lib/cta'
 import { ESCUELA_URL } from '../../lib/escuela'
 import { EQUIPO } from '../../lib/equipo'
@@ -46,17 +49,22 @@ const ic = {
 
 const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
 
-// La cabecera: las caras del equipo en cuatro columnas, como las de los
-// alumnos en UDIA (allí también se repiten caras). Solo el nombre en algunas.
-type Ficha = { foto?: string; nombre?: string; rol?: string; pantalla?: string }
+// La cabecera: las 7 personas del equipo y la clase en directo, en tres
+// columnas que suben sin parar (21/12). Las tres recorren la MISMA lista,
+// cada una un tercio por delante: como en cada columna se ven menos de tres
+// tarjetas y entre una columna y la siguiente hay 8/3, nunca sale la misma
+// cara dos veces a la vez.
+type Ficha = { foto: string; nombre: string; rol: string }
 const p = (n: string): Ficha => { const x = persona(n); return { foto: x.foto, nombre: x.nombre, rol: x.rol } }
-const CLASE: Ficha = { foto: '/img/formacion-v2/profe-clase.jpg', nombre: 'Clase en directo', rol: 'Cada semana' }
-const sin = (f: Ficha): Ficha => ({ foto: f.foto })
-const COLUMNAS: Ficha[][] = [
-  [sin(p('Luna')), p('Rida'), sin(p('Bas'))],
-  [p('Paul'), sin(p('Diego')), p('Luna')],
-  [sin(p('Rida')), p('Bas'), CLASE],
-  [p('Diego'), sin(p('Paul')), sin(p('Rida'))],
+const ANILLO: Ficha[] = [
+  p('Rida'),
+  p('Luna'),
+  { foto: '/img/equipo/miguel.webp', nombre: 'Miguel', rol: 'Equipo de operaciones' },
+  p('Paul'),
+  p('Diego'),
+  { foto: '/img/formacion-v2/profe-clase.jpg', nombre: 'Clase en directo', rol: 'Cada semana' },
+  p('Bas'),
+  { foto: '/img/equipo/belen.webp', nombre: 'Belén', rol: 'Equipo de admisiones' },
 ]
 
 const SITUACIONES = [
@@ -82,12 +90,12 @@ const MODULOS = [
 ]
 
 // Los profesores, con su foto (lib/equipo.ts), y quien te acompaña fuera de
-// las clases. Belén aún sin foto: salen sus iniciales hasta tenerla
+// las clases. Sin foto, salen sus iniciales hasta tenerla
 // (poner la ruta en `foto`, vertical o cuadrada).
 const PROFES = ['Rida', 'Paul', 'Bas', 'Luna'].map(persona)
 const ACOMPANAN = [
   { nombre: 'Diego Sosa', rol: 'Equipo de admisiones', foto: persona('Diego').foto, d: 'Te atiende en tu llamada de admisión y resuelve tus dudas antes de empezar.' },
-  { nombre: 'Belén', rol: 'Equipo de admisiones', foto: '', d: 'Te atiende en tu llamada de admisión y te ayuda a elegir por dónde empezar.' },
+  { nombre: 'Belén', rol: 'Equipo de admisiones', foto: '/img/equipo/belen.webp', d: 'Te atiende en tu llamada de admisión y te ayuda a elegir por dónde empezar.' },
   { nombre: 'Miguel', rol: 'Equipo de operaciones', foto: '/img/equipo/miguel.webp', d: 'Se ocupa de que todo vaya sobre ruedas y de tu seguimiento durante la formación.' },
 ]
 const iniciales = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('')
@@ -116,6 +124,7 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
   { n: 'Bas', x: 102, y: 38, r: 0.6 },
   { n: 'Diego', x: 18, y: 92, r: 1.8 },
   { n: 'Miguel', x: 66, y: 98, r: 3, f: '/img/equipo/miguel.webp' },
+  { n: 'Belén', x: 92, y: -10, r: 4.2, f: '/img/equipo/belen.webp' },
 ]
 
 const jsonld = [
@@ -188,13 +197,13 @@ const jsonld = [
 
           <div class="u-mosaico">
             <div class="u-mosaico-cols" aria-hidden="true">
-              {COLUMNAS.map((col) => (
-                <div class="u-col">
-                  {col.map((f) => (
-                    f.pantalla
-                      ? <div class="u-ficha pantalla"><img src={f.pantalla} alt="" loading="eager" /></div>
-                      : <div class="u-ficha"><img src={f.foto} alt="" loading="eager" />{f.nombre && <div class="nom">{f.nombre}<span>{f.rol}</span></div>}</div>
-                  ))}
+              {[0, 1, 2].map((k) => (
+                <div class="u-col" style={`--k:${k}`}>
+                  <div class="u-pista">
+                    {[...ANILLO, ...ANILLO].map((f) => (
+                      <div class="u-ficha"><img src={f.foto} alt="" loading="eager" /><div class="nom">{f.nombre}<span>{f.rol}</span></div></div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -225,7 +234,7 @@ const jsonld = [
             <p class="u-eti">Explicado en español</p>
             <h2 class="u-h2">El holandés no se te da mal. <span class="g">Te lo enseñaban en inglés.</span></h2>
             <p>Casi todos los cursos están pensados para quien habla inglés. Aquí cada regla se explica desde el español y se compara con lo que ya sabes. <strong>Lo entiendes a la primera, y se te queda.</strong></p>
-            <a href="#escuela" class="u-btn hoja">Conoce la escuela <Fragment set:html={ic.flecha} /></a>
+            <a href="#escuela" class="u-btn blanco">Conoce la escuela <Fragment set:html={ic.flecha} /></a>
           </div>
           <div class="u-tarjetas">
             <article class="u-tarj rv">
@@ -365,33 +374,14 @@ const jsonld = [
         </div>
       </section>
 
-      <!-- La escuela por dentro -->
-      <section class="u-sec u-in" id="escuela">
-        <div class="u-cab">
-          <div>
-            <p class="u-eti">La escuela por dentro</p>
-            <h2 class="u-h2">Una escuela de verdad. <br /><span class="g">No vídeos sueltos.</span></h2>
-            <p class="u-lead">Tus lecciones, tus ejercicios, tus clases y tus dudas, en un mismo sitio. <strong>Cada día ves por dónde vas.</strong></p>
-          </div>
-          <a href={CTA_PRINCIPAL} class="u-link">Ver la formación <Fragment set:html={ic.flecha} /></a>
-        </div>
-        <div class="u-galeria">
-          <div class="u-g grande rv">
-            <img src="/img/formacion-v2/leccion.webp" alt="Una lección de la escuela por dentro" loading="lazy" />
-            <div class="pie"><small>Lecciones</small><b>Cada regla, explicada en español</b></div>
-          </div>
-          <div class="u-g ancha rv">
-            <img src="/img/formacion-v2/profe-clase.jpg" alt="Un profesor en una clase en directo" loading="lazy" />
-            <div class="pie"><small>Cada semana</small><b>Clases en directo con profesores</b></div>
-          </div>
-          <div class="u-g peq rv">
-            <img src="/img/formacion-v2/ejercicios.webp" alt="Ejercicios de la escuela" loading="lazy" />
-            <div class="pie"><small>Práctica</small><b>Ejercicios con audio</b></div>
-          </div>
-          <div class="u-g peq rv">
-            <img src="/img/formacion-v2/consultas.webp" alt="Consultas resueltas por un profesor" loading="lazy" />
-            <div class="pie"><small>Consultas</small><b>Un profesor te responde</b></div>
-          </div>
+      <!-- La escuela por dentro: la sección «Así es una semana» de /formacion -->
+      <section class="u-banda-blanca" id="escuela">
+        <div class="u-in">
+        <SemanaEscuela>
+          <p class="u-eti">La escuela por dentro</p>
+          <h2 class="u-h2">Así es una semana <span class="g">en Nawar.</span></h2>
+          <p class="u-lead">No se trata solo de ver vídeos. Cada semana tiene cuatro partes claras, <strong>y en ninguna estás solo.</strong></p>
+        </SemanaEscuela>
         </div>
       </section>
 
@@ -408,15 +398,7 @@ const jsonld = [
               <div>Expide<b>Holandés Nawar</b></div>
             </div>
           </div>
-          <div class="u-diploma rv" aria-label="Así es el certificado">
-            <div class="arriba"><img src={LOGO_OSCURO} alt="" /><span>Certificado</span></div>
-            <div class="nivel">A1</div>
-            <div class="para">Se otorga a</div>
-            <div class="nombre">Tu nombre</div>
-            <div class="por">por completar con éxito la</div>
-            <div class="curso">Formación Nawar A0-A1 de neerlandés para hispanohablantes</div>
-            <div class="firma"><span>Holandés Nawar<br />Escuela de holandés online</span><span>16 semanas · 10 módulos</span></div>
-          </div>
+          <div class="rv"><CertificadoActual /></div>
         </div>
         <div class="u-barra-cta rv">
           <div>
@@ -533,8 +515,8 @@ const jsonld = [
       <div class="u-pie-arriba">
         <small>Da igual desde dónde empieces.</small>
         <h2>Aquí aprendes holandés de verdad.</h2>
-        <div class="u-marca" aria-hidden="true">
-          <img src="/img/home-v2/logo-corto-oscuro.svg" alt="" />
+        <div class="u-marca" id="u-marca" aria-hidden="true">
+          <LogoNeon />
           {CARAS.map((c) => (
             <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={c.f || persona(c.n).foto} alt="" loading="lazy" /></span>
           ))}
@@ -630,4 +612,17 @@ const jsonld = [
     document.getElementById('u-faq-sig').addEventListener('click', function () { verFaq(faq + 1) })
     verFaq(0)
   })()
+
+  // El logo del pie se enciende como un neón: con el ratón encima del pie,
+  // y en el móvil (sin ratón) al llegar a él.
+  const pieArriba = document.querySelector('.u-pie-arriba')
+  const marca = document.getElementById('u-marca')
+  if (pieArriba && marca) {
+    if (window.matchMedia('(hover: hover)').matches) {
+      pieArriba.addEventListener('mouseenter', () => marca.classList.add('encendido'))
+      pieArriba.addEventListener('mouseleave', () => marca.classList.remove('encendido'))
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => marca.classList.toggle('encendido', en.isIntersecting), { threshold: 0.6 }).observe(marca)
+    }
+  }
 </script>

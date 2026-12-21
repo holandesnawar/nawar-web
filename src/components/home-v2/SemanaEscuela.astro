@@ -1,0 +1,218 @@
+---
+// «La escuela por dentro» de la home en pruebas (/zz-marca-q7x3k9), 21/12/2026:
+// es la sección «Así es una semana» de /formacion tal cual (las capturas de
+// verdad y la videollamada dibujada), para que la home nueva conserve piezas
+// de la web de siempre. Si se cambia allí, mirar si traerlo aquí.
+const IMG = {
+  clases: '/img/formacion-v2/leccion.webp',
+  ejercicios: '/img/formacion-v2/ejercicios.webp',
+  soporte: '/img/formacion-v2/consultas.webp',
+  profe: '/img/formacion-v2/profe-clase.jpg',
+}
+const ICONOS: Record<string, string> = {
+  micro: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+  video: '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+}
+const icono = (n: string, tam = 22, trazo = 1.8) =>
+  `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}" fill="none" stroke="currentColor" stroke-width="${trazo}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n]}</svg>`
+const EN_CLASE = [
+  { l: 'A', c: '#025dc7' },
+  { l: 'M', c: '#5a6bd8' },
+  { l: 'J', c: '#0f8f86' },
+  { l: 'L', c: '#8a5ad8' },
+]
+const SEMANA = [
+  { img: IMG.clases, t: 'Sigues las lecciones de la semana', d: 'Cada semana se abre el contenido que toca: un vídeo corto explicado en español, vocabulario con audio, lectura y escucha. Con 20-30 minutos al día mantienes el ritmo y siempre sabes cuál es el siguiente paso.' },
+  { img: IMG.ejercicios, t: 'Practicas hasta dominarlo', d: 'Ejercicios que se corrigen al momento: escuchar, leer, escribir y hablar. Si fallas, ves la respuesta correcta y por qué, y repasas justo lo que más te cuesta.' },
+  { img: IMG.soporte, t: 'Resuelves tus dudas con el equipo', d: 'El equipo responde tus preguntas en español, para que nunca te quedes bloqueado en una lección.' },
+  { img: '', t: 'Lo pones en práctica en directo', d: 'Cada semana, una masterclass con un profesor sobre un tema concreto y dos grupos de conversación para hablar con otros alumnos. Entras desde la escuela, sin instalar nada.' },
+]
+---
+
+<div class="fv-sem" id="semana">
+  <div class="fv-sem-cab"><slot /></div>
+
+  <ol class="fv-sem-pasos">
+    {SEMANA.map((s, k) => (
+      <li>
+        <button type="button" class={`fv-sem-paso${k === 0 ? ' activo' : ''}`} data-paso={k} aria-expanded={k === 0 ? 'true' : 'false'}>
+          <span class="fv-sem-n">{`0${k + 1}`}</span>
+          <span class="fv-sem-txt">
+            <b>{s.t}</b>
+            <span class="fv-sem-d">{s.d}</span>
+          </span>
+          <span class="fv-sem-barra" aria-hidden="true"><i></i></span>
+        </button>
+      </li>
+    ))}
+  </ol>
+
+  <div class="fv-escena">
+    {SEMANA.map((x, k) => (
+      <figure class={`fv-mock${k === 0 ? ' activo' : ''}`} data-paso={k} aria-hidden={k === 0 ? 'false' : 'true'}>
+        {x.img ? (
+          <img src={x.img} alt={x.t} width="1920" height="1080" loading="lazy" decoding="async" />
+        ) : (
+          <div class="vc" role="img" aria-label="Una clase en directo de la formación: el profesor comparte la lección y los alumnos hablan">
+            <span class="vc-bloque vc-b1" aria-hidden="true"></span>
+            <span class="vc-bloque vc-b2" aria-hidden="true"></span>
+            <div class="vc-portatil">
+              <div class="vc-pantalla">
+                <div class="vc-top">
+                  <span class="vc-vivo"><i></i>En directo</span>
+                  <span class="vc-tit">Grupo de conversación · Módulo 1</span>
+                  <span class="vc-hora">32:14</span>
+                </div>
+                <div class="vc-cuerpo">
+                  <div class="vc-slide">
+                    <p class="vc-slide-et">Kennismaken in het café</p>
+                    <p class="vc-slide-t">¡Ahora a hablar!</p>
+                    <p class="vc-l"><b>Anna</b>Waar kom je vandaan?</p>
+                    <p class="vc-l"><b>David</b>Ik kom uit Argentinië.</p>
+                    <p class="vc-turno"><span set:html={icono('micro', 12, 2.2)} />Tu turno: ¿de dónde eres?</p>
+                  </div>
+                  <div class="vc-profe">
+                    <img src={IMG.profe} alt="" loading="lazy" />
+                    <span class="vc-nombre"><i set:html={icono('micro', 9, 2.4)} />Profesor</span>
+                  </div>
+                </div>
+                <div class="vc-barra">
+                  <div class="vc-grupo" aria-hidden="true">
+                    {EN_CLASE.map((a) => <span class="vc-ini" style={`--c:${a.c}`}>{a.l}</span>)}
+                    <span class="vc-ini vc-tu">Tú</span>
+                    <i class="vc-mano">✋</i>
+                  </div>
+                  <div class="vc-botones">
+                    <span set:html={icono('micro', 11, 2.2)} />
+                    <span set:html={icono('video', 11, 2.2)} />
+                    <span class="vc-salir">Salir</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="vc-base" aria-hidden="true"></div>
+          </div>
+        )}
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Pasa sola cada 6 s mientras se ve, hasta que la persona toca un paso.
+  const semana = document.getElementById('semana') as HTMLElement | null
+  if (semana) {
+    const pasos = Array.from(semana.querySelectorAll<HTMLButtonElement>('.fv-sem-paso'))
+    const mocks = Array.from(semana.querySelectorAll<HTMLElement>('.fv-mock'))
+    let activo = 0
+    const ver = (k: number) => {
+      activo = k
+      pasos.forEach((p, j) => { p.classList.toggle('activo', j === k); p.setAttribute('aria-expanded', j === k ? 'true' : 'false') })
+      mocks.forEach((m, j) => { m.classList.toggle('activo', j === k); m.setAttribute('aria-hidden', j === k ? 'false' : 'true') })
+    }
+    let reloj: number | undefined
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const parar = () => { window.clearInterval(reloj); reloj = undefined; semana.classList.remove('auto') }
+    const arrancar = () => {
+      if (quieto || reloj !== undefined || semana.dataset.tocado) return
+      semana.classList.add('auto')
+      reloj = window.setInterval(() => ver((activo + 1) % pasos.length), 6000)
+    }
+    pasos.forEach((p, k) => p.addEventListener('click', () => { semana.dataset.tocado = '1'; parar(); ver(k) }))
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => (en.isIntersecting ? arrancar() : parar()), { threshold: 0.35 }).observe(semana)
+    }
+  }
+</script>
+
+<style>
+  .fv-sem { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); grid-template-areas: "cab escena" "pasos escena"; column-gap: 40px; align-items: start; }
+  .fv-sem-cab { grid-area: cab; }
+    .fv-sem-pasos { grid-area: pasos; list-style: none; margin: 0; padding: 0; border-top: 1px solid #E3EAF6; }
+  .fv-sem-pasos li { border-bottom: 1px solid #E3EAF6; }
+  .fv-sem-paso { position: relative; width: 100%; display: flex; gap: 14px; align-items: baseline; padding: 22px 4px; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .fv-sem-n { flex-shrink: 0; width: 24px; font-family: 'Poppins', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: #120a4d; font-variant-numeric: tabular-nums; transition: color .2s; }
+  .fv-sem-txt b { display: block; font-family: 'Poppins', system-ui, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.012em; color: #120a4d; transition: color .2s; }
+  .fv-sem-d { display: block; max-height: 0; opacity: 0; overflow: hidden; font-size: 15px; line-height: 1.62; color: #120a4d; transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
+  .fv-sem-paso.activo .fv-sem-d { max-height: 200px; opacity: 1; margin-top: 8px; }
+  .fv-sem-paso.activo .fv-sem-n { color: #025dc7; }
+  .fv-sem-paso.activo b { color: #1D0084; }
+  .fv-sem-paso:hover b { color: #1D0084; }
+  /* La raya que se llena mientras pasa sola. */
+  .fv-sem-barra { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+  .fv-sem-barra i { display: block; height: 100%; width: 100%; background: #4da3ff; transform: scaleX(0); transform-origin: left; }
+  .fv-sem-paso.activo .fv-sem-barra i { transform: scaleX(1); }
+  .fv-sem:global(.auto) .fv-sem-paso.activo .fv-sem-barra i { animation: fv-llenar 6s linear; }
+  @keyframes fv-llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* La escena: la captura real de cada paso, sobre blanco y sin marco (las
+     ilustraciones traen su propio fondo y sus bloques de color). Las cuatro
+     apiladas en la misma celda de la rejilla, y se cruzan al cambiar. */
+  .fv-escena { grid-area: escena; position: relative; display: grid; align-items: center; align-self: center; margin-right: -40px; }
+  .fv-mock { grid-area: 1 / 1; margin: 0; position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(12px) scale(0.985); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+  .fv-mock.activo { opacity: 1; transform: none; pointer-events: auto; }
+  /* Las ilustraciones traen mucho blanco alrededor: se agrandan un poco para
+     que el dispositivo llene la columna (el blanco sobrante no se ve). */
+  .fv-mock > img { width: 100%; height: 100%; object-fit: contain; display: block; transform: scale(1.14); }
+  .fv-mock-plan-b { display: none; color: #025dc7; }
+  .fv-mock.sin-foto { background: linear-gradient(135deg, #F5F8FF, #EAF2FF); border-radius: 24px; }
+  .fv-mock.sin-foto .fv-mock-plan-b { display: inline-flex; }
+  @media (prefers-reduced-motion: reduce) { .fv-mock { transition: none; } }
+
+  /* ── La videollamada dibujada (paso 4) ──────────────────────────────
+     Mismo lenguaje que las ilustraciones de las landings: un portátil sobre
+     dos bloques de color (azul oscuro arriba a la izquierda, azul claro abajo
+     a la derecha), con aire a los lados como la tableta de las consultas.
+     Pocas piezas y grandes: la diapositiva a todo lo ancho, la cámara del
+     profe en una esquina y los alumnos en una fila de letras abajo (07/10:
+     con la rejilla de seis cuadros "quedó muy apretado"). Todo en cqw (el
+     ancho de la figura): en el móvil es la misma imagen, más pequeña. */
+  .fv-mock { container-type: inline-size; }
+  .vc { position: absolute; inset: 0; }
+  .vc-bloque { position: absolute; border-radius: 2.2cqw; }
+  .vc-b1 { left: 8%; top: 9%; width: 32%; height: 40%; background: radial-gradient(circle at 30% 30%, #1d3fd8, #1D0084 75%); }
+  .vc-b2 { right: 8%; bottom: 9%; width: 34%; height: 44%; background: #9fd5ff; }
+  .vc-portatil { position: absolute; left: 18%; right: 18%; top: 13%; bottom: 19%; background: #111827; border-radius: 1.8cqw 1.8cqw 0.6cqw 0.6cqw; padding: 1cqw; box-shadow: 0 3cqw 5cqw -2.5cqw rgba(10,22,86,0.45); }
+  .vc-base { position: absolute; left: 14%; right: 14%; bottom: 16%; height: 3.2%; background: linear-gradient(#e5e7eb, #b9bec8); border-radius: 0 0 2cqw 2cqw; }
+  .vc-pantalla { width: 100%; height: 100%; border-radius: 0.8cqw; overflow: hidden; background: #0f1530; display: flex; flex-direction: column; font-family: 'Inter', system-ui, sans-serif; }
+  .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: 0.8cqw 1.3cqw; font-size: 1.05cqw; color: rgba(255,255,255,0.7); }
+  .vc-vivo { display: inline-flex; align-items: center; gap: 0.6cqw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; font-size: 0.95cqw; }
+  .vc-vivo i { width: 0.8cqw; height: 0.8cqw; border-radius: 9999px; background: #ef4444; box-shadow: 0 0 0 0.4cqw rgba(239,68,68,0.25); }
+  .vc-tit { font-weight: 600; color: #fff; }
+  .vc-hora { font-variant-numeric: tabular-nums; }
+  .vc-cuerpo { position: relative; flex: 1; min-height: 0; padding: 0 1cqw; display: flex; }
+  /* La diapositiva compartida: la de la lección, en blanco y azul. El texto
+     va a la izquierda; la cámara del profe ocupa la esquina de arriba. */
+  .vc-slide { flex: 1; background: linear-gradient(160deg, #ffffff, #EEF4FF); border-radius: 0.8cqw; padding: 2.2cqw 2.6cqw; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .vc-slide-et { margin: 0; font-size: 1.05cqw; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #025dc7; }
+  .vc-slide-t { margin: 0.5cqw 0 1.4cqw; font-family: 'Poppins', system-ui, sans-serif; font-size: 3.1cqw; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #1D0084; }
+  .vc-l { margin: 0 0 0.8cqw; max-width: 64%; display: grid; grid-template-columns: 6cqw minmax(0, 1fr); font-size: 1.55cqw; line-height: 1.35; color: #0a1656; }
+  .vc-l b { font-size: 1.25cqw; font-weight: 600; color: #025dc7; padding-top: 0.15cqw; }
+  .vc-turno { margin: 1cqw 0 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.7cqw; padding: 0.8cqw 1.4cqw; border-radius: 9999px; background: #4da3ff; color: #0a1656; font-size: 1.3cqw; font-weight: 700; }
+  .vc-turno :global(svg) { width: 1.4cqw; height: 1.4cqw; }
+  /* La cámara del profe, hablando (el filo azul), encima de la diapositiva. */
+  .vc-profe { position: absolute; top: 1.2cqw; right: 2.2cqw; width: 30%; aspect-ratio: 4 / 3; border-radius: 0.8cqw; overflow: hidden; background: #2a3458; box-shadow: 0 0 0 0.25cqw #4da3ff, 0 1.5cqw 3cqw -1.5cqw rgba(10,22,86,0.5); }
+  .vc-profe img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vc-nombre { position: absolute; left: 0.5cqw; bottom: 0.5cqw; display: inline-flex; align-items: center; gap: 0.35cqw; padding: 0.25cqw 0.6cqw; border-radius: 0.4cqw; background: rgba(10,15,40,0.7); color: #fff; font-size: 0.95cqw; font-weight: 600; }
+  .vc-nombre i { display: inline-flex; color: #4da3ff; }
+  .vc-nombre :global(svg) { width: 0.95cqw; height: 0.95cqw; }
+  /* Abajo: los alumnos (solo la letra, como sin foto de perfil) y los botones. */
+  .vc-barra { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: 0.9cqw 1.3cqw; }
+  .vc-grupo { position: relative; display: flex; align-items: center; }
+  .vc-ini { width: 2.6cqw; height: 2.6cqw; margin-left: -0.6cqw; border-radius: 9999px; background: var(--c, #4da3ff); box-shadow: 0 0 0 0.25cqw #0f1530; color: #fff; font-size: 1.15cqw; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+  .vc-ini:first-child { margin-left: 0; }
+  .vc-tu { background: #4da3ff; color: #0a1656; font-size: 1cqw; font-weight: 700; }
+  .vc-mano { margin-left: 0.5cqw; font-style: normal; font-size: 1.3cqw; }
+  .vc-botones { display: flex; align-items: center; gap: 0.8cqw; }
+  .vc-botones > span { width: 2.6cqw; height: 2.6cqw; border-radius: 9999px; background: #263055; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  .vc-botones :global(svg) { width: 1.2cqw; height: 1.2cqw; }
+  .vc-botones > .vc-salir { width: auto; padding: 0 1.3cqw; border-radius: 9999px; background: #dc2626; font-weight: 600; font-size: 1.05cqw; }
+  .fv-sem-cab :global(.u-lead) { margin-bottom: 32px; }
+  @media (max-width: 1000px) {
+    .fv-sem { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cab" "escena" "pasos"; }
+    .fv-escena { margin: 0 0 20px; }
+    .fv-mock > img { transform: scale(0.92); }
+  }
+  @media (max-width: 760px) { .fv-sem-txt b { font-size: 17px; } }
+</style>

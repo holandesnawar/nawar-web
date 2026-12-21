@@ -17,6 +17,7 @@
   --azul-hover: #1c63cf;
   --azul-suave: #e4eeff;
   --marino: #1d0084;
+  --clave: #1c4fc4;
   --noche: #160e70;
   --boton: linear-gradient(180deg, #2a10a8 0%, #160070 100%);
   --boton-hover: linear-gradient(180deg, #3418c4 0%, #1d0084 100%);
@@ -40,8 +41,7 @@
 /* ── Tipografía ─────────────────────────────────────────────── */
 .u-h1 { font-size: 68px; line-height: 1.03; font-weight: 600; letter-spacing: -0.041em; margin: 0; color: var(--tinta); }
 .u-h2 { font-size: 56px; line-height: 1.07; font-weight: 600; letter-spacing: -0.036em; margin: 0; color: var(--tinta); }
-.u-h2 .g, .u-h1 .g { color: var(--azul); }
-.u-h2 .b, .u-h1 .b { color: var(--azul); }
+.u-h2 .g, .u-h1 .g, .u-h2 .b, .u-h1 .b { color: var(--clave); }
 .u-lead { font-size: 18px; line-height: 28px; color: var(--tinta-2); margin: 22px 0 0; max-width: 500px; }
 .u-lead strong { color: var(--tinta); font-weight: 600; }
 .u-eti { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--azul); margin: 0 0 16px; }
@@ -65,10 +65,10 @@
 .u-btn svg { width: 16px; height: 16px; transition: transform 0.2s; }
 .u-btn:hover svg { transform: translateX(2px); }
 .u-btn.chico { height: 44px; padding: 0 20px; font-size: 15px; }
-.u-btn.blanco { background: #fff; color: var(--tinta) !important; }
+.u-btn.blanco { background: #fff; color: var(--marino) !important; }
 .u-btn.blanco:hover { background: #eef3ff; }
-.u-btn.negro { background: var(--azul); }
-.u-btn.negro:hover { background: var(--azul-hover); }
+.u-btn.negro { background: var(--boton); }
+.u-btn.negro:hover { background: var(--boton-hover); }
 /* Sobre azul oscuro, el botón lleva el degradado de la hoja del logo. */
 .u-btn.hoja { background: var(--hoja); }
 .u-btn.hoja:hover { background: linear-gradient(180deg, #5fb0ff 0%, #2a86f7 100%); }
@@ -104,12 +104,16 @@
 .u-hero-txt { padding-bottom: 20px; }
 .u-hero-btns { display: flex; align-items: center; gap: 8px; margin-top: 36px; }
 .u-mosaico { position: relative; height: 560px; }
-.u-mosaico-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 85%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 13%, #000 85%, transparent 100%); overflow: hidden; }
-.u-col { display: flex; flex-direction: column; gap: 12px; }
-.u-col:nth-child(1) { margin-top: -46px; }
-.u-col:nth-child(2) { margin-top: 6px; }
-.u-col:nth-child(3) { margin-top: -86px; }
-.u-col:nth-child(4) { margin-top: -18px; }
+.u-mosaico-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%); overflow: hidden; }
+/* 21/12: las tres columnas recorren la misma lista (dos veces seguida) y
+   suben sin parar; cada una va un tercio por delante (--k), así nunca se ve la
+   misma cara dos veces a la vez. Se paran con el ratón encima. */
+.u-col { position: relative; overflow: hidden; }
+.u-pista { display: flex; flex-direction: column; animation: u-sube 48s linear infinite; animation-delay: calc(var(--k) * -16s); }
+.u-mosaico:hover .u-pista { animation-play-state: paused; }
+.u-pista .u-ficha { margin-bottom: 12px; }
+@keyframes u-sube { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .u-pista { animation: none; } }
 .u-ficha { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 4; background: #dfe5f2; flex: none; }
 .u-ficha > img { width: 100%; height: 100%; object-fit: cover; }
 .u-ficha.pantalla { background: linear-gradient(160deg, #2b6bff, #1d0084); }
@@ -389,7 +393,7 @@
 .u-pie-arriba small { position: relative; font-size: 17px; color: #8cc4ff; }
 .u-pie-arriba h2 { position: relative; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; margin: 6px 0 44px; }
 .u-marca { position: relative; width: min(560px, 70vw); margin: 0 auto; }
-.u-marca > img { width: 100%; opacity: 0.22; }
+.u-marca { padding-top: 12px; }
 .u-marca .cara { position: absolute; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(140, 196, 255, 0.6); box-shadow: 0 10px 20px rgba(8, 4, 50, 0.5); animation: u-flota 6s ease-in-out infinite; }
 .u-marca .cara img { width: 100%; height: 100%; object-fit: cover; }
 @keyframes u-flota { 50% { transform: translateY(-8px); } }
@@ -398,8 +402,10 @@
 .u-pie-cols .marca img { height: 40px; width: auto; }
 .u-pie-cols .marca p { font-size: 14px; color: rgba(255, 255, 255, 0.72); margin: 14px 0 18px; }
 .u-redes { display: flex; gap: 8px; }
-.u-redes a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
-.u-redes svg { width: 15px; height: 15px; }
+.u-redes { gap: 18px; }
+.u-redes a { display: grid; place-items: center; color: rgba(255, 255, 255, 0.85); transition: color 0.2s; }
+.u-redes a:hover { color: #8cc4ff; }
+.u-redes svg { width: 24px; height: 24px; }
 .u-pie-cols h4 { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8cc4ff; margin: 4px 0 16px; }
 .u-pie-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
 .u-pie-cols a:hover { color: #fff; }
@@ -445,3 +451,8 @@
 .u-acomp small { display: block; font-size: 13px; font-weight: 600; color: var(--azul); margin-top: 2px; }
 .u-acomp p { font-size: 14px; line-height: 21px; color: var(--tinta-2); margin: 8px 0 0; }
 @media (max-width: 1000px) { .u-acomp { grid-template-columns: 1fr; } }
+
+/* «La escuela por dentro» va sobre blanco, como en /formacion: las capturas
+   traen su propio fondo blanco. */
+.u-banda-blanca { margin-top: 120px; padding: 96px 0; background: #fff; }
+@media (max-width: 760px) { .u-banda-blanca { margin-top: 84px; padding: 64px 0; } }
