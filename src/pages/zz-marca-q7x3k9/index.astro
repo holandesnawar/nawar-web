@@ -42,6 +42,9 @@ const ic = {
   movil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg>',
   medalla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>',
   globo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5S14.4 18 12 20.5C9.6 18 8.5 15.2 8.5 12S9.6 6 12 3.5z"/></svg>',
+  cruz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+  avion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 21 6l-4.5 14-4.2-5.3L3 13.5z"/><path d="m12.3 14.7 4.2-6.7"/></svg>',
+  birrete: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11"/><path d="M21.5 9v5"/></svg>',
   menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
   fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8z"/></svg>',
@@ -101,18 +104,32 @@ const ACOMPANAN = [
 const iniciales = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('')
 
 const QUIEN = [
-  { ico: ic.semilla, t: 'Empiezas de cero', d: 'Nunca has estudiado holandés y quieres empezar bien desde la primera palabra.' },
-  { ico: ic.casa, t: 'Ya vives aquí', d: 'Llevas tiempo en Países Bajos o Bélgica y quieres dejar de depender de otros.' },
-  { ico: ic.maleta, t: 'Te vas a mudar', d: 'Quieres llegar sabiendo presentarte y moverte en lo básico del día a día.' },
-  { ico: ic.vuelta, t: 'Ya lo intentaste', d: 'Probaste con apps o cursos en inglés y no te quedó casi nada.' },
+  { ico: ic.casa, t: 'Residentes', d: 'Aprender el idioma abre la puerta a la vida cotidiana y a un verdadero sentido de pertenencia en los Países Bajos.' },
+  { ico: ic.avion, t: 'Nueva vida', d: 'Aprender antes de llegar te da la confianza para empezar tu nueva etapa con seguridad desde el primer día.' },
+  { ico: ic.maleta, t: 'Profesionales', d: 'Mejora tu comunicación con colegas, gana reconocimiento laboral y accede a mejores oportunidades.' },
+  { ico: ic.birrete, t: 'Estudios', d: 'Domina el idioma para acceder a universidades neerlandesas, programas y becas de estudio.' },
 ]
 
+// La comparativa de la home actual (landing.json → comparison).
+const COMPARA = [
+  { ico: ic.globo, t: 'Punto de partida', nawar: 'Todo explicado desde el español. Cada regla tiene un paralelo con tu idioma materno.', otros: 'Diseñado para angloparlantes. Si partes del español, muchas explicaciones no tienen sentido.' },
+  { ico: ic.habla, t: 'Práctica oral', nawar: 'Hablas desde la primera clase en un entorno seguro con otros hispanohablantes.', otros: 'La mayoría de cursos dejan la conversación para niveles avanzados: primero «estudias», luego practicas.' },
+  { ico: ic.chat, t: 'Feedback real', nawar: 'Un profesor real corrige tus errores y te explica el porqué, no solo el qué.', otros: 'Repites frases sin que nadie te escuche: nadie te corrige el acento ni te dice qué falla.' },
+  { ico: ic.gente, t: 'Comunidad', nawar: 'Aprendes con personas que comparten tu idioma, tu cultura y tus referencias.', otros: 'Estudias solo. No hay con quién practicar ni compartir avances.' },
+]
+
+// Las de la home actual (landing.json → faq) y las de esta página.
 const DUDAS = [
+  { q: '¿Qué es Nawar?', a: 'Nawar es nuestra escuela de neerlandés para hispanohablantes. En árabe «Nawar» significa «flor»: crecimiento, constancia y progreso real. Todo el material lo creamos nosotros desde el español: módulos interactivos en nuestra propia plataforma, ejercicios con audio y tu progreso siempre a la vista, clases en directo con profesores, un sistema de consultas para tus dudas y una comunidad de hispanohablantes que avanzan contigo.', chips: [] },
+  { q: '¿Necesito conocimientos previos?', a: 'No. La formación está pensada para hispanohablantes desde nivel 0. Usamos estructuras claras y comparaciones con el español, incluso si nunca has estudiado otro idioma.', chips: [] },
   { q: '¿Cómo es la matrícula?', a: 'Dejas tus datos, ves cómo es la formación por dentro y hablamos contigo en una llamada de 30 minutos: de dónde partes, qué quieres conseguir y si la formación encaja contigo.', chips: ['Tu punto de partida', 'Tu objetivo', 'Cómo es la formación', 'Las condiciones'] },
   { q: '¿Cuánto tiempo tengo que dedicarle?', a: 'Con 20 o 30 minutos al día avanzas bien. Las lecciones las haces cuando te viene mejor; lo único con horario son las clases en directo de cada semana.', chips: ['20-30 minutos al día', 'Clases en directo cada semana', 'A tu ritmo', 'Desde el móvil'] },
-  { q: '¿Puedo hacerlo mientras trabajo?', a: 'Sí. Está pensada para gente que trabaja y tiene familia: lecciones cortas desde el móvil o el ordenador, y si no llegas a la masterclass, queda grabada.', chips: [] },
-  { q: '¿Holandés o neerlandés?', a: 'Es el mismo idioma. En Países Bajos y en Flandes se habla neerlandés, y en español casi todo el mundo lo llama holandés. Aquí aprendes el neerlandés estándar: el del trabajo, el médico y el colegio.', chips: [] },
-  { q: '¿Me sirve para el inburgering?', a: 'Te da la base: entender, presentarte y moverte en las situaciones del día a día con nivel A1. No es un curso de examen, pero es el primer paso del camino hacia el nivel que pide el inburgering.', chips: [] },
+  { q: '¿Cómo son las clases en directo? ¿Y si no puedo ir?', a: 'Cada semana hay una masterclass en directo con un profesor, sobre un tema concreto que pones en práctica esa misma semana, y dos grupos de conversación para hablar en neerlandés con otros alumnos desde el principio. Si un día no puedes ir a la masterclass, queda grabada y la ves después.', chips: [] },
+  { q: '¿Qué soporte tengo si me surgen dudas?', a: 'Tienes el sistema de consultas de la escuela: dejas tu duda por escrito y te la responde un profesor. Además, asistencia directa por correo y WhatsApp, y la comunidad de alumnos para resolver dudas y practicar con otros hispanohablantes.', chips: [] },
+  { q: '¿Es difícil el neerlandés para un hispanohablante?', a: 'Tiene sonidos nuevos (la g, la ui, la ij) y un orden de las palabras distinto al del español, pero mucho vocabulario se parece al español o al inglés. Lo que lo hace difícil suele ser aprenderlo con explicaciones pensadas para angloparlantes. Explicado desde el español, cada regla se apoya en lo que ya sabes.', chips: [] },
+  { q: '¿Por qué aprender neerlandés si ya hablo inglés?', a: 'Hablar neerlandés es clave para acceder a empleos de calidad, estudios universitarios y beneficios migratorios. El inglés ayuda a defenderse, pero quien de verdad destaca es quien domina el neerlandés.', chips: [] },
+  { q: '¿Qué nivel necesito para el inburgering?', a: 'Depende de cuándo recibiste tu permiso de residencia: antes del 1 de enero de 2022, el nivel A2; desde esa fecha, el B1. En los dos casos se empieza por la base, el A1, que es justo lo que cubre la Formación A0-A1.', chips: [] },
+  { q: '¿Holandés o neerlandés?', a: 'Es el mismo idioma. «Neerlandés» es su nombre oficial (Nederlands) y «holandés» es como se le suele llamar en español, por la región de Holanda. Se habla en los Países Bajos y en Flandes, en Bélgica.', chips: [] },
   { q: '¿Y si no es para mí?', a: 'Tienes 15 días de garantía. Si en ese tiempo ves que la formación no es para ti, te devolvemos el dinero.', chips: [] },
 ]
 
@@ -227,13 +244,13 @@ const jsonld = [
         </div>
       </section>
 
-      <!-- Bloque oscuro + tres tarjetas -->
+      <!-- Por qué Nawar (texto de la home actual) -->
       <section class="u-sec u-in">
         <div class="u-dos">
           <div class="u-negra rv">
-            <p class="u-eti">Explicado en español</p>
+            <p class="u-eti">Por qué existe Nawar</p>
             <h2 class="u-h2">El holandés no se te da mal. <span class="g">Te lo enseñaban en inglés.</span></h2>
-            <p>Casi todos los cursos están pensados para quien habla inglés. Aquí cada regla se explica desde el español y se compara con lo que ya sabes. <strong>Lo entiendes a la primera, y se te queda.</strong></p>
+            <p>Los cursos tradicionales no están pensados para ti. Nawar nació para cambiar eso: <strong>neerlandés desde el español, con método real y una comunidad que te acompaña.</strong></p>
             <a href="#escuela" class="u-btn blanco">Conoce la escuela <Fragment set:html={ic.flecha} /></a>
           </div>
           <div class="u-tarjetas">
@@ -259,54 +276,6 @@ const jsonld = [
               </div>
             </article>
           </div>
-        </div>
-      </section>
-
-      <!-- Formaciones -->
-      <section class="u-sec u-in" id="formaciones">
-        <div class="u-cab">
-          <div>
-            <p class="u-eti">La formación</p>
-            <h2 class="u-h2">Nuestras formaciones. <br /><span class="g">De cero a valerte solo.</span></h2>
-            <p class="u-lead">16 semanas de acompañamiento, clases en directo cada semana y 6 meses de acceso. <strong>Al terminar, tu certificado de la escuela.</strong></p>
-          </div>
-        </div>
-        <div class="u-progs">
-          <article class="u-prog rv">
-            <a href={CTA_PRINCIPAL} class="u-prog-cab">
-              <PixelArte color="#2474e5" oscuro="#160e70" semilla={3} />
-              <span class="num">01</span>
-              <span class="ir" set:html={ic.diag} />
-              <span class="txt"><small>Formación Nawar</small><h3>Holandés A0-A1, desde cero</h3></span>
-            </a>
-            <div class="u-prog-cuerpo">
-              <p>De cero al nivel A1: presentarte, entender y moverte en tu día a día. 10 módulos explicados en español.</p>
-              <div class="u-datos">
-                <div>Duración<b>16 semanas</b></div>
-                <div>En directo<b>Cada semana</b></div>
-              </div>
-              <a href={CTA_PRINCIPAL} class="u-btn">Ver la formación <Fragment set:html={ic.flecha} /></a>
-            </div>
-          </article>
-
-          <article class="u-prog rv">
-            <div class="u-prog-cab">
-              <PixelArte color="#4da3ff" oscuro="#1d0084" semilla={11} />
-              <span class="num">02</span>
-              <span class="txt"><small>Próxima formación</small><h3>Holandés A1-A2, el siguiente paso</h3></span>
-            </div>
-            <div class="u-prog-cuerpo">
-              <p>La continuación de la A0-A1, para seguir subiendo hasta el nivel A2.</p>
-              <div class="u-aviso"><i set:html={ic.campana} /><div>Todavía sin fecha de apertura<b>Pregúntanos en tu llamada</b></div></div>
-              <a href={CTA_PRINCIPAL} class="u-btn negro">Quiero saber más <Fragment set:html={ic.flecha} /></a>
-            </div>
-          </article>
-
-          <article class="u-prog claro rv">
-            <h3>¿Ya sabes algo de holandés?</h3>
-            <p>No pasa nada. En la llamada vemos tu nivel y te decimos por dónde empezar.</p>
-            <a href={CTA_PRINCIPAL} class="u-link">Hablar con la escuela <Fragment set:html={ic.flecha} /></a>
-          </article>
         </div>
       </section>
 
@@ -352,25 +321,24 @@ const jsonld = [
         </div>
       </section>
 
-      <!-- Plan de estudios -->
-      <section class="u-sec u-in" id="plan">
+      <!-- Nawar frente a los cursos de siempre (la comparativa de la home actual) -->
+      <section class="u-sec u-in" id="diferencia">
         <div class="u-cab">
           <div>
-            <p class="u-eti">El plan de estudios</p>
-            <h2 class="u-h2">10 módulos. <br /><span class="g">De cero al A1, paso a paso.</span></h2>
-            <p class="u-lead">Cada módulo es un tema de tu vida en Países Bajos, con sus lecciones, sus ejercicios y su práctica. <strong>Se abren a tu ritmo, a medida que avanzas.</strong></p>
+            <p class="u-eti">La diferencia</p>
+            <h2 class="u-h2">El método que nadie <span class="g">te había ofrecido.</span></h2>
+            <p class="u-lead">Lo que cambia cuando aprendes neerlandés <strong>desde el español y acompañado.</strong></p>
           </div>
-          <a href={CTA_PRINCIPAL} class="u-link">Ver la formación <Fragment set:html={ic.flecha} /></a>
         </div>
-        <ol class="u-modulos">
-          {MODULOS.map(([nl, es], i) => (
-            <li class="rv"><span class="num">{String(i + 1).padStart(2, '0')}</span><b lang="nl">{nl}</b><small>{es}</small></li>
+        <div class="u-comp rv">
+          <div class="u-comp-cab"><span></span><b>Holandés Nawar</b><b>Los cursos de siempre</b></div>
+          {COMPARA.map((c) => (
+            <div class="u-comp-fila">
+              <h3><Fragment set:html={c.ico} />{c.t}</h3>
+              <p class="si"><i set:html={ic.check} /><span><small>Holandés Nawar</small>{c.nawar}</span></p>
+              <p class="no"><i set:html={ic.cruz} /><span><small>Los cursos de siempre</small>{c.otros}</span></p>
+            </div>
           ))}
-        </ol>
-        <div class="u-plan-pie">
-          <span><Fragment set:html={ic.directo} />Clases en directo cada semana</span>
-          <span><Fragment set:html={ic.chat} />Consultas con profesores</span>
-          <span><Fragment set:html={ic.medalla} />Certificado A1 al terminar</span>
         </div>
       </section>
 
@@ -385,12 +353,70 @@ const jsonld = [
         </div>
       </section>
 
-      <!-- Certificado -->
-      <section class="u-sec u-in">
+      <!-- El camino: la formación, los 10 módulos y el certificado -->
+      <section class="u-sec u-in" id="formaciones">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">La formación</p>
+            <h2 class="u-h2">El camino. <br /><span class="g">De cero al A1 en 16 semanas.</span></h2>
+            <p class="u-lead">16 semanas de acompañamiento, clases en directo cada semana y 6 meses de acceso. <strong>Al terminar, tu certificado de la escuela.</strong></p>
+          </div>
+        </div>
+        <div class="u-progs">
+          <article class="u-prog rv">
+            <a href={CTA_PRINCIPAL} class="u-prog-cab">
+              <PixelArte color="#2474e5" oscuro="#160e70" semilla={3} />
+              <span class="num">01</span>
+              <span class="ir" set:html={ic.diag} />
+              <span class="txt"><small>Formación Nawar</small><h3>Holandés A0-A1, desde cero</h3></span>
+            </a>
+            <div class="u-prog-cuerpo">
+              <p>De cero al nivel A1: presentarte, entender y moverte en tu día a día. 10 módulos explicados en español.</p>
+              <div class="u-datos">
+                <div>Duración<b>16 semanas</b></div>
+                <div>En directo<b>Cada semana</b></div>
+              </div>
+              <a href={CTA_PRINCIPAL} class="u-btn">Ver la formación <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </article>
+
+          <article class="u-prog rv">
+            <div class="u-prog-cab">
+              <PixelArte color="#4da3ff" oscuro="#1d0084" semilla={11} />
+              <span class="num">02</span>
+              <span class="txt"><small>Próxima formación</small><h3>Holandés A1-A2, el siguiente paso</h3></span>
+            </div>
+            <div class="u-prog-cuerpo">
+              <p>La continuación de la A0-A1, para seguir subiendo hasta el nivel A2.</p>
+              <div class="u-aviso"><i set:html={ic.campana} /><div>Todavía sin fecha de apertura<b>Pregúntanos en tu llamada</b></div></div>
+              <a href={CTA_PRINCIPAL} class="u-btn negro">Quiero saber más <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </article>
+
+          <article class="u-prog claro rv">
+            <h3>¿Ya sabes algo de holandés?</h3>
+            <p>No pasa nada. En la llamada vemos tu nivel y te decimos por dónde empezar.</p>
+            <a href={CTA_PRINCIPAL} class="u-link">Hablar con la escuela <Fragment set:html={ic.flecha} /></a>
+          </article>
+        </div>
+        <div class="u-bloque" id="plan">
+          <h3 class="u-h3">Los 10 módulos. <span class="g">Cada uno, un tema de tu vida aquí.</span></h3>
+          <p class="u-lead">Con sus lecciones, sus ejercicios y su práctica. <strong>Se abren a tu ritmo, a medida que avanzas.</strong></p>
+        <ol class="u-modulos">
+            {MODULOS.map(([nl, es], i) => (
+              <li class="rv"><span class="num">{String(i + 1).padStart(2, '0')}</span><b lang="nl">{nl}</b><small>{es}</small></li>
+            ))}
+          </ol>
+          <div class="u-plan-pie">
+            <span><Fragment set:html={ic.directo} />Clases en directo cada semana</span>
+            <span><Fragment set:html={ic.chat} />Consultas con profesores</span>
+            <span><Fragment set:html={ic.medalla} />Certificado A1 al terminar</span>
+          </div>
+        </div>
+        <div class="u-bloque">
         <div class="u-cert">
           <div class="rv">
-            <p class="u-eti">Al terminar</p>
-            <h2 class="u-h2">Un certificado al terminar. <br /><span class="g">Con tu nivel A1.</span></h2>
+                        <h3 class="u-h3">Un certificado al terminar. <span class="g">Con tu nivel A1.</span></h3>
             <p class="u-lead">Al completar la formación recibes el certificado de Holandés Nawar. <strong>Pone por escrito lo que ya sabes hacer.</strong></p>
             <div class="u-tabla">
               <div>Nivel<b>A1 de neerlandés</b></div>
@@ -406,6 +432,7 @@ const jsonld = [
             <p>Te explicamos cómo es la formación y las condiciones, sin compromiso.</p>
           </div>
           <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
+        </div>
         </div>
       </section>
 
@@ -441,7 +468,8 @@ const jsonld = [
         <div class="u-cab">
           <div>
             <p class="u-eti">Para quién es</p>
-            <h2 class="u-h2">Partas de donde partas, <span class="g">te sirve.</span></h2>
+            <h2 class="u-h2">El neerlandés te abre puertas <span class="g">que el inglés no puede.</span></h2>
+            <p class="u-lead">Tanto si llegas a Países Bajos como si ya vives aquí.</p>
           </div>
         </div>
         <div class="u-quien">
@@ -455,6 +483,22 @@ const jsonld = [
         </div>
       </section>
 
+      <!-- Tu plan personalizado (la sección de UDIA, con lo nuestro) -->
+      <section class="u-sec u-in">
+        <div class="u-plan rv">
+          <div>
+            <p class="u-eti">Tu matrícula</p>
+            <h2 class="u-h2">Vamos a crear un plan <span class="g">personalizado para ti.</span></h2>
+            <p class="u-lead">Cuéntanos de dónde partes y a dónde quieres llegar. En una llamada de 30 minutos vemos contigo tu plan: por dónde empiezas, a qué ritmo y cómo encaja la formación en tu semana.</p>
+            <a href={CTA_PRINCIPAL} class="u-btn">Quiero mi plan personalizado <Fragment set:html={ic.flecha} /></a>
+          </div>
+          <ol>
+            <li><i>1</i><div><b>Nos cuentas tu situación</b><span>Tu nivel, el tiempo que tienes y para qué lo necesitas.</span></div></li>
+            <li><i>2</i><div><b>Vemos tu plan</b><span>Por dónde empiezas, cuántos días a la semana y tus clases en directo.</span></div></li>
+            <li><i>3</i><div><b>Empiezas acompañado</b><span>Entras a la escuela y a las clases en directo, con un equipo detrás.</span></div></li>
+          </ol>
+        </div>
+      </section>
       <!-- Preguntas -->
       <section class="u-sec u-in">
         <div class="u-faq">
@@ -492,22 +536,6 @@ const jsonld = [
         </div>
       </section>
 
-      <!-- Tu plan personalizado (la sección de UDIA, con lo nuestro) -->
-      <section class="u-sec u-in">
-        <div class="u-plan rv">
-          <div>
-            <p class="u-eti">Tu matrícula</p>
-            <h2 class="u-h2">Vamos a crear un plan <span class="g">personalizado para ti.</span></h2>
-            <p class="u-lead">Cuéntanos de dónde partes y a dónde quieres llegar. En una llamada de 30 minutos vemos contigo tu plan: por dónde empiezas, a qué ritmo y cómo encaja la formación en tu semana.</p>
-            <a href={CTA_PRINCIPAL} class="u-btn">Quiero mi plan personalizado <Fragment set:html={ic.flecha} /></a>
-          </div>
-          <ol>
-            <li><i>1</i><div><b>Nos cuentas tu situación</b><span>Tu nivel, el tiempo que tienes y para qué lo necesitas.</span></div></li>
-            <li><i>2</i><div><b>Vemos tu plan</b><span>Por dónde empiezas, cuántos días a la semana y tus clases en directo.</span></div></li>
-            <li><i>3</i><div><b>Empiezas acompañado</b><span>Entras a la escuela y a las clases en directo, con un equipo detrás.</span></div></li>
-          </ol>
-        </div>
-      </section>
     </main>
 
     <SalidaPopup />
