@@ -43,12 +43,13 @@ const ANILLO: Ficha[] = [
 ]
 
 // Fotos de cada situación (las pasó Rida, 21/12/2026), en public/img/home-v2/situaciones.
+// En el orden de los módulos de la formación (2, 3, 4, 6, 7).
 const SITUACIONES = [
-  { t: 'En el médico', d: 'Explicar qué te pasa y desde cuándo, y entender lo que te dice el médico.', mod: 'Módulo 7 · Gezondheid', nl: 'Ik heb al drie dagen pijn in mijn rug.', es: 'Me duele la espalda desde hace tres días.', foto: 'medico', pos: '40% 50%' },
   { t: 'Con el colegio de tus hijos', d: 'Avisar de que tu hijo está enfermo, hablar con otros padres y presentar a tu familia.', mod: 'Módulo 2 · Familie & vrienden', nl: 'Mijn zoon is vandaag ziek.', es: 'Mi hijo está enfermo hoy.', foto: 'colegio', pos: '50% 50%' },
+  { t: 'En el supermercado', d: 'Preguntar dónde está algo, pedir en el mostrador y entender lo que te dicen en la caja.', mod: 'Módulo 3 · Eten en drinken', nl: 'Waar vind ik de kaas?', es: '¿Dónde encuentro el queso?', foto: 'super', pos: '45% 50%' },
   { t: 'En el trabajo', d: 'Decir a qué te dedicas, contar tu horario y presentarte a tus compañeros.', mod: 'Módulo 4 · Het werk', nl: 'Ik werk vier dagen per week.', es: 'Trabajo cuatro días a la semana.', foto: 'trabajo', pos: '38% 50%' },
   { t: 'En casa y con el casero', d: 'Hablar de tu casa y explicar qué no funciona cuando algo se rompe.', mod: 'Módulo 6 · Thuis & wonen', nl: 'De verwarming doet het niet.', es: 'La calefacción no funciona.', foto: 'casa', pos: '66% 50%' },
-  { t: 'En el supermercado', d: 'Preguntar dónde está algo, pedir en el mostrador y entender lo que te dicen en la caja.', mod: 'Módulo 3 · Eten en drinken', nl: 'Waar vind ik de kaas?', es: '¿Dónde encuentro el queso?', foto: 'super', pos: '45% 50%' },
+  { t: 'En el médico', d: 'Explicar qué te pasa y desde cuándo, y entender lo que te dice el médico.', mod: 'Módulo 7 · Gezondheid', nl: 'Ik heb al drie dagen pijn in mijn rug.', es: 'Me duele la espalda desde hace tres días.', foto: 'medico', pos: '40% 50%' },
 ]
 
 // El plan de estudios: los 10 módulos de verdad (nombres del curso).
@@ -439,10 +440,14 @@ const jsonld = [
       </section>
       <!-- Preguntas -->
       <section class="u-sec u-in">
-        <div class="u-faq">
+        <div class="u-cab">
           <div>
             <p class="u-eti">Preguntas frecuentes</p>
             <h2 class="u-h2">Lo que nos preguntan <span class="b">antes de empezar.</span></h2>
+          </div>
+        </div>
+        <div class="u-faq">
+          <div>
             <ul class="u-faq-lista" id="u-faq">
               {DUDAS.map((d, i) => (
                 <li><button type="button" class={i === 0 ? 'activa' : ''} data-i={i}><span>{i + 1}</span>{d.q}</button></li>
