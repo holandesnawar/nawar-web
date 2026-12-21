@@ -12,14 +12,14 @@ interface Props {
   alto?: number       // hasta qué fila (0-1) llegan los cuadrados
   clase?: string
 }
-const { color = '#1f5cff', oscuro = '#060a26', semilla = 7, cols = 84, filas = 42, alto = 0.62, clase = '' } = Astro.props
+const { color = '#1f5cff', oscuro = '#160e70', semilla = 7, cols = 84, filas = 42, alto = 0.62, clase = '' } = Astro.props
 
 let s = semilla * 9301 + 49297
 const azar = () => { s = (s * 9301 + 49297) % 233280; return s / 233280 }
 
 // Manchas: zonas donde la trama se aclara o se oscurece, como en UDIA.
 const manchas = Array.from({ length: 6 }, () => ({ x: azar() * cols, y: azar() * filas * alto, r: 4 + azar() * 9, claro: azar() > 0.5 }))
-const tonos = { negro: '#020414', oscuro: 'rgba(2,4,20,0.55)', claro: 'rgba(255,255,255,0.55)', blanco: 'rgba(255,255,255,0.85)' }
+const tonos = { negro: '#0e0756', oscuro: 'rgba(14,7,86,0.55)', claro: 'rgba(255,255,255,0.55)', blanco: 'rgba(255,255,255,0.85)' }
 
 const celdas: { x: number; y: number; c: string }[] = []
 for (let y = 0; y < filas; y++) {
