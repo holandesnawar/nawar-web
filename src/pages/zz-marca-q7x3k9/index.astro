@@ -4,6 +4,7 @@ import PixelArte from '../../components/home-v2/PixelArte.astro'
 import SemanaEscuela from '../../components/home-v2/SemanaEscuela.astro'
 import CertificadoActual from '../../components/home-v2/CertificadoActual.astro'
 import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
+import FondoNawar from '../../components/home-v2/FondoNawar.astro'
 import { CTA_PRINCIPAL } from '../../lib/cta'
 import { EQUIPO } from '../../lib/equipo'
 import '../../styles/home-v2.css'
@@ -192,21 +193,21 @@ const jsonld = [
           </div>
           <div class="u-tarjetas">
             <article class="u-tarj rv">
-              <span class="u-ico" set:html={ic.directo} />
+              <span class="u-mini"><FondoNawar tema="molen" velo={false} /></span>
               <div>
                 <h3>Clases en directo cada semana</h3>
                 <p>Una masterclass y dos grupos de conversación con profesores. Si no llegas a la masterclass, queda grabada.</p>
               </div>
             </article>
             <article class="u-tarj rv">
-              <span class="u-ico" set:html={ic.chat} />
+              <span class="u-mini"><FondoNawar tema="grachten" velo={false} /></span>
               <div>
                 <h3>Tus dudas, respondidas</h3>
                 <p>Dejas tu duda en Consultas y un profesor te la responde en español en menos de 24 horas.</p>
               </div>
             </article>
             <article class="u-tarj rv">
-              <span class="u-ico" set:html={ic.gente} />
+              <span class="u-mini"><FondoNawar tema="tulpen" velo={false} /></span>
               <div>
                 <h3>Una comunidad que habla tu idioma</h3>
                 <p>Hispanohablantes que viven lo mismo que tú: el médico, el colegio, el trabajo, la gemeente.</p>
@@ -302,7 +303,7 @@ const jsonld = [
         <div class="u-progs">
           <article class="u-prog rv">
             <a href={CTA_PRINCIPAL} class="u-prog-cab">
-              <PixelArte color="#2474e5" oscuro="#160e70" semilla={3} />
+              <FondoNawar tema="woorden" />
               <span class="num">01</span>
               <span class="ir" set:html={ic.diag} />
               <span class="txt"><small>Formación Nawar</small><h3>Holandés A0-A1, desde cero</h3></span>
@@ -319,7 +320,7 @@ const jsonld = [
 
           <article class="u-prog rv">
             <div class="u-prog-cab">
-              <PixelArte color="#4da3ff" oscuro="#1d0084" semilla={11} />
+              <FondoNawar tema="grachten" velocidad={0.8} />
               <span class="num">02</span>
               <span class="txt"><small>Próxima formación</small><h3>Holandés A1-A2, el siguiente paso</h3></span>
             </div>
@@ -476,6 +477,7 @@ const jsonld = [
     </main>
 
     <SalidaPopup />
+    <script is:inline src="/js/nawar-fondos.js" defer></script>
 
     <PieV2 />
   </div>

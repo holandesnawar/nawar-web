@@ -1,0 +1,24 @@
+---
+// Fondo animado de la marca (los de Rida, 21/12/2026): un <canvas> que pinta
+// public/js/nawar-fondos.js. Temas: grachten (casas del canal · formación),
+// tulpen (tulipanes · comunidad), molen (molino · clases en directo),
+// woorden (palabras NL ↔ ES). Se para fuera de la pantalla y se queda quieto
+// con «reducir movimiento». La página carga el script una sola vez.
+interface Props {
+  tema: 'grachten' | 'tulpen' | 'molen' | 'woorden'
+  velocidad?: number
+  desenfoque?: number
+  velo?: boolean // degradado oscuro abajo, para que se lea el texto de encima
+}
+const { tema, velocidad, desenfoque, velo = true } = Astro.props
+---
+
+<span class={`fondo-nawar ${velo ? 'con-velo' : ''}`} aria-hidden="true">
+  <canvas class="nawar-bg" data-theme={tema} data-speed={velocidad} data-blur={desenfoque}></canvas>
+</span>
+
+<style>
+  .fondo-nawar { position: absolute; inset: 0; display: block; overflow: hidden; background: #160e70; border-radius: inherit; }
+  .fondo-nawar canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .con-velo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 6, 64, 0) 30%, rgba(11, 6, 64, 0.72) 100%); pointer-events: none; }
+</style>
