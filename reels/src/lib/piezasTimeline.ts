@@ -21,6 +21,8 @@ export type PiezasTimeline = {
   hookVoiceAt: number;
   hookOut: number;
   items: PiezasTiming[];
+  /** Mensaje a la comunidad (si lo hay): entra y sale. */
+  message?: { in: number; out: number };
   flashes: number[];
   outro: number;
   ctaIn: number;
@@ -67,6 +69,16 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
     t = end;
   });
 
+  let message: PiezasTimeline['message'];
+  if (spec.message) {
+    const mIn = t + 0.15;
+    sfx.push({ name: 'metallic-riser', at: mIn - 0.4, volume: VOL.riser * 0.8 });
+    say('message', mIn + 0.35);
+    const out = mIn + 0.35 + speech('message') + 0.6;
+    message = { in: mIn, out };
+    t = out;
+  }
+
   const outro = t + 0.15;
   flashes.push(outro);
   sfx.push({ name: 'camera-flash', at: outro - 0.05, volume: VOL.flash });
@@ -80,5 +92,5 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
   sfx.push({ name: 'bell-ding', at: tap, volume: VOL.bell });
   const duration = Math.max(tap + 1.8, ctaVoice + speech('cta') + 0.8);
 
-  return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, items, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
+  return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, items, message, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
 };

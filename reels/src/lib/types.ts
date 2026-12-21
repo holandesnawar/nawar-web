@@ -166,7 +166,8 @@ export type FlashSpec = {
 };
 
 /** Una pieza de una palabra compuesta: "paard" = caballo 🐴. */
-export type Pieza = { nl: string; es: string; emoji: string };
+/** Una pieza; `art` (de/het) se muestra en la última para enseñar que manda ella. */
+export type Pieza = { nl: string; es: string; emoji: string; art?: string };
 
 export type PiezasItem = {
   pieces: Pieza[];
@@ -187,6 +188,8 @@ export type PiezasSpec = {
   title: string;
   hook: { say: string; show?: string; emoji?: string };
   items: PiezasItem[];
+  /** Mensaje corto a la comunidad antes del cierre (tarjeta + voz). */
+  message?: { title: string; text: string; say: string };
   cta: { top: string; bottom: string; say: string };
   cover?: CoverSpec;
   music?: string | false;

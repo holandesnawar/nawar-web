@@ -47,8 +47,8 @@ Open Sauce Sans (licencia OFL), que las tiene curvas como en los originales.
 | Cambio de página y cierre      | Destello blanco                                                | camera flash    |
 | Llamada a la acción            | Cintas + tarjeta del perfil; un dedo pulsa "Seguir"            | bell ding       |
 
-- **Voz:** Yair con Eleven v3 (`eleven_v3`), el modelo más natural de ElevenLabs, en los dos
-  idiomas; el neerlandés forzando el idioma `nl` y un poco más despacio. Después de cada frase
+- **Voz:** Yair con Eleven v4 (`eleven_v4`) en los dos idiomas (ver «Voz» más abajo); el
+  neerlandés forzando el idioma `nl` y un poco más despacio. Después de cada frase
   hay casi 2 s para leerla y repetirla. La sincronización usa
   los tiempos por palabra que devuelve ElevenLabs, así que no hay que ajustar nada a mano.
   Todas las frases se igualan de volumen (ElevenLabs las da a niveles distintos).
@@ -148,9 +148,16 @@ metálica, el corte a fondo celeste con lo que significa de verdad (`means`, Yai
 
 ## Plantilla `piezas` (Holandés por piezas: palabras compuestas)
 
-Ejemplo: `src/reels/animales-por-piezas.json`. Caen las piezas con su emoji, Yair dice la
-traducción literal, las piezas encajan con el clic de la serie (`sfx/snap.mp3`) y la voz nativa
-dice la palabra; se revela qué es y el emoji vuela a su hueco del álbum de abajo.
+Ejemplos: `src/reels/animales-por-piezas.json` y `src/reels/kerst-por-piezas.json`. Aparecen las
+piezas con su emoji, Yair dice la traducción literal, las piezas encajan con el clic de la serie
+(`sfx/snap.mp3`) y Yair dice la palabra en neerlandés; se revela qué es y el emoji vuela a su
+hueco del álbum de abajo. Movimiento tranquilo: entradas suaves, sin rebotes, giros ni temblores.
+La palabra montada va en una tarjeta marino, cada pieza en blanco / celeste.
+
+- `pieces[].art` (opcional): de/het en la última pieza, para enseñar que el artículo de la
+  palabra compuesta lo pone siempre la última pieza.
+- `message` (opcional): tarjeta crema con un mensaje a la comunidad antes del cierre
+  (`title`, `text` con `*resaltado*` y `\n`, `say`).
 
 ```jsonc
 {
@@ -166,9 +173,11 @@ dice la palabra; se revela qué es y el emoji vuela a su hueco del álbum de aba
 
 ## Voz
 
-Yair es una voz profesional entrenada para `eleven_multilingual_v2`: se genera con ese modelo y
-sus ajustes guardados (estabilidad 0,9, parecido 0,91, estilo 0,07), gancho a velocidad 1,2 y el
-resto a 1,1. Las frases de Yair de un reel se graban en una sola toma y se cortan en trozos.
+Siempre Yair con `eleven_v4` y sus ajustes guardados (estabilidad 0,9, parecido 0,91, estilo
+0,07), también para las palabras en neerlandés (`language_code: nl`). v4 no respeta la velocidad,
+así que el ritmo se ajusta con atempo: gancho ×1,15, resto ×1,08 y neerlandés ×0,9 (algo lento).
+Las frases en español de un reel se graban en una sola toma y se cortan en trozos; no meter
+palabras holandesas dentro de esa toma (las lee en inglés): van en su propio audio.
 
 ## Colores y volumen
 

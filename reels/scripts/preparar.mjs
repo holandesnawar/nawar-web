@@ -24,10 +24,10 @@ const EMOJI_DIR = join(ROOT, 'public/emoji');
 const YAIR = 'LP0ZBLgGaLqbDU1l9PDX';
 // Voz holandesa nativa de la biblioteca de ElevenLabs.
 const HANNEKE = 'tfweP7lGJyLeNV9dH1Rm';
-// Yair es una voz profesional entrenada para multilingual v2 (no para v3): con ese modelo y
-// sus propios ajustes guardados suena como cuando se genera desde ElevenLabs. v2 sí respeta
-// la velocidad, así que no hace falta acelerar el audio después.
-const YAIR_MODEL = 'eleven_multilingual_v2';
+// Yair es una voz profesional (no entrenada para v3). Siempre con Eleven v4 y sus propios
+// ajustes guardados, también para las palabras en neerlandés (misma voz en todo el vídeo).
+// v4 no respeta la velocidad: el ritmo se ajusta después con atempo (ver *_TEMPO más abajo).
+const YAIR_MODEL = 'eleven_v4';
 const YAIR_SETTINGS = { stability: 0.9, similarity_boost: 0.91, style: 0.07, use_speaker_boost: false };
 // El resto de voces (la holandesa nativa) con Eleven v3 (estabilidad solo 0, 0,5 o 1).
 const MODEL = 'eleven_v3';
@@ -79,7 +79,7 @@ async function ttsRaw({ text, voiceId, lang, speed }) {
   // El neerlandés forzando el idioma "nl" para que no lo pronuncie con acento español.
   const body =
     voiceId === YAIR
-      ? { text, model_id: YAIR_MODEL, voice_settings: { ...YAIR_SETTINGS, speed: speed ?? BODY_SPEED } }
+      ? { text, model_id: YAIR_MODEL, language_code: lang === 'nl' ? 'nl' : 'es', voice_settings: YAIR_SETTINGS }
       : {
           text,
           model_id: MODEL,
@@ -202,13 +202,17 @@ const clean = (raw) =>
 // Varias frases en UNA sola toma de voz (mismo tono y ritmo de principio a fin) y luego se
 // corta en trozos con los tiempos por letra. Cada trozo se coloca por separado en el vídeo.
 // Velocidad normal: el cuerpo del vídeo va con calma; solo el gancho va rápido.
-// Ritmo de Yair: el gancho más rápido; el resto, ágil pero claro (como en la muestra aprobada).
-const HOOK_SPEED = 1.2;
+// Ritmo de Yair (atempo sobre v4): el gancho más rápido; el resto, ágil pero claro; el
+// neerlandés, algo más lento para que se entienda bien.
+const HOOK_TEMPO = 1.15;
+const BODY_TEMPO = 1.08;
+const NL_TEMPO = 0.9;
+// Para las voces que sí respetan la velocidad (no Yair).
 const BODY_SPEED = 1.1;
 async function take(parts, voiceId) {
   const texts = parts.map(([, raw]) => clean(raw));
   const text = texts.join(' ');
-  const r = await tts({ text, voiceId, lang: 'es', speed: BODY_SPEED });
+  const r = await tts({ text, voiceId, lang: 'es', tempo: voiceId === YAIR ? BODY_TEMPO : undefined, speed: voiceId === YAIR ? undefined : BODY_SPEED });
   const al = r.alignment;
   if (al.characters.length !== text.length) throw new Error('La alineación de la toma no cuadra con el texto');
   const st = al.character_start_times_seconds;
@@ -256,17 +260,19 @@ async function prepare(file) {
   const jobs = [['hook', spec.hook.say, es, 'es']];
   let takeOut = {};
   if (spec.template === 'flash') {
-    // Notas de voz con voz holandesa nativa; la explicación de Yair y el cierre, en una sola toma.
-    spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, it.note, spec.voice?.nl ?? HANNEKE, 'nl']));
+    // Notas de voz (también Yair, en neerlandés); la explicación de Yair y el cierre, en una sola toma.
+    spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, it.note, nl, 'nl']));
     takeOut = await take([...spec.items.map((it, i) => [`item-${i}-es`, it.say]), ['cta', spec.cta.say]], es);
   } else if (spec.template === 'piezas') {
-    // La palabra montada con voz holandesa nativa; Yair (una sola toma) dice la traducción
-    // literal, lo que significa y el cierre.
-    spec.items.forEach((it, i) =>
-      jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.word}.`, spec.voice?.nl ?? HANNEKE, 'nl']),
-    );
+    // La palabra montada, también con Yair (en neerlandés, algo lento); en una sola toma, la
+    // traducción literal, lo que significa, el mensaje final y el cierre.
+    spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.word}.`, nl, 'nl']));
     takeOut = await take(
-      [...spec.items.flatMap((it, i) => [[`item-${i}-a`, it.literal], [`item-${i}-b`, it.meansSay]]), ['cta', spec.cta.say]],
+      [
+        ...spec.items.flatMap((it, i) => [[`item-${i}-a`, it.literal], [`item-${i}-b`, it.meansSay]]),
+        ...(spec.message ? [['message', spec.message.say]] : []),
+        ['cta', spec.cta.say],
+      ],
       es,
     );
   } else if (spec.template === 'chat') {
@@ -291,7 +297,9 @@ async function prepare(file) {
   for (const [name, raw, voiceId, lang] of jobs) {
     // La voz no lee los emojis.
     const text = clean(raw);
-    const r = await tts({ text, voiceId, lang, speed: voiceId === YAIR ? (name === 'hook' ? HOOK_SPEED : BODY_SPEED) : undefined });
+    const yair = voiceId === YAIR;
+    const tempo = yair ? (lang === 'nl' ? NL_TEMPO : name === 'hook' ? HOOK_TEMPO : BODY_TEMPO) : undefined;
+    const r = await tts({ text, voiceId, lang, tempo });
     const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
     out[name] = { src: `voice/${r.key}.mp3`, gain, speechEnd: r.speechEnd, duration: r.duration, words: r.words };
   }
