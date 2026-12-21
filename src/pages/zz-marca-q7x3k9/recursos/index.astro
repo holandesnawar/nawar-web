@@ -1,0 +1,60 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import PixelArte from '../../../components/home-v2/PixelArte.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import { ic, BASE_V2 } from '../../../lib/homeV2'
+import { RECURSOS } from '../../../lib/recursosV2'
+import '../../../styles/home-v2.css'
+
+export const prerender = true
+
+// PRUEBA INTERNA (22/12/2026): los recursos gratis de la web nueva, al estilo
+// de los de UDIA. Sin indexar. Cada tarjeta lleva a su guía.
+---
+
+<Layout
+  noindex={true}
+  consentimiento={true}
+  title="Recursos gratis para aprender holandés | Holandés Nawar"
+  description="Guías gratis en PDF para aprender holandés desde el español: las bases del neerlandés y hebben o zijn."
+>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class="r-cab">
+        <div class="u-in">
+          <p class="u-eti">Recursos</p>
+          <h1 class="u-h1">Recursos gratis <span class="g">para empezar bien.</span></h1>
+          <p class="u-lead">Guías en PDF para dar tus primeros pasos en holandés. <strong>Explicadas desde el español, y con lo que de verdad se usa.</strong></p>
+        </div>
+      </section>
+
+      <section class="u-in r-lista">
+        {RECURSOS.map((r) => (
+          <a href={`${BASE_V2}/recursos/${r.slug}`} class="r-tarj rv">
+            <div class="r-tarj-cab">
+              <PixelArte color={r.color} oscuro={r.oscuro} semilla={r.slug.length * 5} alto={0.9} />
+              <div class="r-doc" aria-hidden="true">
+                <div class="r-doc-arriba"><b>NAWAR</b><span>GUÍA</span></div>
+                <p>{r.corto}</p>
+                <i class="on"></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="r-tarj-cuerpo">
+              <div class="r-chips"><span class="lleno">PDF</span><span>{r.tema}</span></div>
+              <h2>{r.titulo}</h2>
+              <p>{r.descripcion}</p>
+              <dl>
+                <div><dt>Para quién:</dt> <dd>{r.paraQuien.split('.')[0]}.</dd></div>
+                <div><dt>Formato:</dt> <dd>{r.formatoLargo.split('.')[0]}.</dd></div>
+              </dl>
+              <span class="u-link">Descargar gratis <Fragment set:html={ic.flecha} /></span>
+            </div>
+          </a>
+        ))}
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>

@@ -1,0 +1,59 @@
+---
+// La barra de arriba de la web nueva en pruebas, compartida por la home
+// (/zz-marca-q7x3k9) y los recursos. Lleva también el aparecer al bajar
+// (.rv) de toda la página.
+import { CTA_PRINCIPAL } from '../../lib/cta'
+import { ic, ACCESO, LOGO, BASE_V2 } from '../../lib/homeV2'
+---
+
+<!-- Barra de arriba -->
+<header class="u-nav" id="u-nav">
+  <div class="u-in u-nav-in">
+    <a href={`${BASE_V2}/`} class="u-logo" aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" /></a>
+    <nav class="u-menu" aria-label="Principal">
+      <a href={CTA_PRINCIPAL}>Formación</a>
+      <a href={`${BASE_V2}/#equipo`}>Equipo</a>
+      <a href="/nuestra-vision">Nuestra visión</a>
+      <a href={`${BASE_V2}/recursos`}>Recursos</a>
+      <a href="/blog">Blog</a>
+      <a href="/contacto">Contacto</a>
+    </nav>
+    <div class="u-nav-der">
+      <a href={ACCESO} class="acceso">Acceso alumnos <Fragment set:html={ic.diag} /></a>
+      <a href={CTA_PRINCIPAL} class="u-btn chico">Matricularme</a>
+    </div>
+    <button class="u-hamb" id="u-hamb" aria-label="Abrir el menú" aria-expanded="false" set:html={ic.menu} />
+  </div>
+  <div class="u-hoja" id="u-hoja">
+    <a href={CTA_PRINCIPAL}>Formación</a>
+    <a href={`${BASE_V2}/#equipo`}>Equipo</a>
+    <a href="/nuestra-vision">Nuestra visión</a>
+    <a href={`${BASE_V2}/recursos`}>Recursos</a>
+    <a href="/blog">Blog</a>
+    <a href={ACCESO}>Acceso alumnos</a>
+    <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    // La barra de arriba se pega con fondo al bajar.
+    var nav = document.getElementById('u-nav')
+    var alBajar = function () { nav.classList.toggle('pegada', window.scrollY > 8) }
+    window.addEventListener('scroll', alBajar, { passive: true }); alBajar()
+
+    // Menú del móvil.
+    var hamb = document.getElementById('u-hamb'), hoja = document.getElementById('u-hoja')
+    hamb.addEventListener('click', function () {
+      var abierta = hoja.classList.toggle('abierta'); hamb.setAttribute('aria-expanded', abierta)
+    })
+    hoja.addEventListener('click', function (e) { if (e.target.closest('a')) hoja.classList.remove('abierta') })
+
+    // Aparecer al bajar.
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target) } })
+    }, { rootMargin: '0px 0px -8% 0px' })
+    var mirar = function () { document.querySelectorAll('.u .rv').forEach(function (el) { io.observe(el) }) }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mirar); else mirar()
+  })()
+</script>

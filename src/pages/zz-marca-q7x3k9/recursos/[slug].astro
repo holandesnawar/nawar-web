@@ -1,0 +1,138 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import { ic, BASE_V2 } from '../../../lib/homeV2'
+import { RECURSOS, type Recurso } from '../../../lib/recursosV2'
+import '../../../styles/home-v2.css'
+
+// PRUEBA INTERNA (22/12/2026): cada guía gratis con la página de recurso de
+// UDIA. El formulario manda lo mismo que la guía de siempre (lib/recursosV2.ts).
+export const prerender = true
+export function getStaticPaths() {
+  return RECURSOS.map((r) => ({ params: { slug: r.slug }, props: { r } }))
+}
+const { r } = Astro.props as { r: Recurso }
+---
+
+<Layout
+  noindex={true}
+  consentimiento={true}
+  title={`${r.corto}: guía gratis | Holandés Nawar`}
+  description={r.descripcion}
+>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class="r-cab">
+        <div class="u-in">
+          <nav class="r-migas" aria-label="Estás en">
+            <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} />
+            <a href={`${BASE_V2}/recursos`}>Recursos</a><Fragment set:html={ic.der} />
+            <span>{r.corto}</span>
+          </nav>
+          <div class="r-chips"><span class="lleno">{r.formato}</span><span>{r.tema}</span></div>
+          <h1 class="u-h1 r-titulo">{r.titulo}</h1>
+          <p class="u-lead r-entrada">{r.descripcion}</p>
+        </div>
+      </section>
+
+      <section class="u-in r-guia">
+        <div class="r-texto">
+          <h2 class="u-h3">Qué te llevas</h2>
+          <ul class="r-checks">
+            {r.llevas.map((t) => <li><i set:html={ic.check} />{t}</li>)}
+          </ul>
+
+          <h2 class="u-h3">Para quién es</h2>
+          <p class="r-parrafo">{r.paraQuien}</p>
+
+          <h2 class="u-h3">Por dentro</h2>
+          <p class="r-parrafo">{r.formatoLargo}</p>
+          <figure class="r-portada">
+            <img src={r.portada} alt={r.portadaAlt} loading="lazy" />
+          </figure>
+        </div>
+
+        <aside class="r-form-caja">
+          <form
+            class="r-form"
+            id="r-form"
+            novalidate
+            data-tag={r.envio.tag}
+            data-tag-nuevo={r.envio.tagNuevo ?? ''}
+            data-guia={r.envio.guia}
+            data-gracias={r.envio.gracias ?? ''}
+          >
+            <h2>Descarga la guía</h2>
+            <p>Gratis. Te llega al correo en unos minutos.</p>
+            <label for="r-nombre">Nombre</label>
+            <input id="r-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required />
+            <label for="r-correo">Correo electrónico</label>
+            <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
+            <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="r-error" id="r-error" hidden></p>
+            <button type="submit" class="u-btn">Descargar la guía <Fragment set:html={ic.flecha} /></button>
+            <p class="r-legal">Al hacer clic, confirmas que has leído y aceptas la <a href="/politica-de-privacidad" target="_blank">política de privacidad</a> y los <a href="/terminos-y-condiciones" target="_blank">términos y condiciones</a>.</p>
+          </form>
+          <div class="r-hecho" id="r-hecho" hidden>
+            <i set:html={ic.check} />
+            <h2>¡Listo!</h2>
+            <p>Revisa tu correo para ver tu guía. Si no la ves en unos minutos, mira en la carpeta de spam.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  import { contextoDelLead } from '../../../lib/recorrido'
+  import { leerUTM } from '../../../lib/utm'
+
+  const form = document.getElementById('r-form') as HTMLFormElement | null
+  const error = document.getElementById('r-error') as HTMLElement | null
+  const hecho = document.getElementById('r-hecho') as HTMLElement | null
+  const decir = (t: string) => { if (error) { error.textContent = t; error.hidden = !t } }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim()
+    const name = v('nombre')
+    const email = v('correo').toLowerCase()
+    if (name.length < 2) return decir('Escribe tu nombre.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
+    decir('')
+    const boton = form.querySelector('button') as HTMLButtonElement
+    boton.disabled = true
+    const d = form.dataset
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          tagName: d.tag,
+          ...(d.tagNuevo ? { tagNuevo: d.tagNuevo } : {}),
+          website: v('website'),
+          ...(d.guia === 'bases' ? leerUTM() : {}),
+          guia: d.guia,
+          ...contextoDelLead(),
+        }),
+      })
+      const data = await res.json().catch(() => null)
+      if (res.ok && data?.success) {
+        if (d.gracias) { window.location.href = d.gracias; return }
+        form.hidden = true
+        if (hecho) hecho.hidden = false
+        return
+      }
+      decir('No se pudo enviar. Vuelve a intentarlo en un momento.')
+    } catch {
+      decir('Hubo un problema de red. Revisa tu conexión y vuelve a intentarlo.')
+    }
+    boton.disabled = false
+  })
+</script>
