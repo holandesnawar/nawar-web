@@ -266,7 +266,14 @@ async function prepare(file) {
   } else if (spec.template === 'piezas') {
     // La palabra montada, también con Yair (en neerlandés, algo lento). En una sola toma, lo
     // que significa (la traducción literal solo sale en pantalla), el mensaje final y el cierre.
-    spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.word}.`, nl, 'nl']));
+    // Cada pieza al aparecer ("kerst." … "de boom.", con artículo en la última) y la palabra entera.
+    spec.items.forEach((it, i) => {
+      it.pieces.forEach((p, k) => {
+        const art = k === it.pieces.length - 1 && p.art ? `${p.art} ` : '';
+        jobs.push([`item-${i}-p${k}`, `${art}${p.nl.toLowerCase()}.`, nl, 'nl']);
+      });
+      jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.word}.`, nl, 'nl']);
+    });
     if (spec.message?.nl) jobs.push(['message-nl', spec.message.nl, nl, 'nl']);
     takeOut = await take(
       [
