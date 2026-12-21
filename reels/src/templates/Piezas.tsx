@@ -714,7 +714,7 @@ export const Piezas: React.FC<{
         voices={timeline.voices}
         sfx={timeline.sfx}
         audio={audio}
-        music={spec.music}
+        music={spec.music} musicLevel={spec.musicLevel}
       />
     </AbsoluteFill>
   );

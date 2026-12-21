@@ -37,7 +37,7 @@ export type PiezasTimeline = {
 
 const HOOK_VOICE_AT = 0.03;
 /** Pausa entre una pieza y la siguiente (cada una la dice Yair al aparecer). */
-const BETWEEN = 1.0;
+const BETWEEN = 0.35;
 /** Tiempo para leer la traducción literal y adivinar antes de que encajen las piezas. */
 const GUESS = 1.6;
 /** Pausa entre la palabra en neerlandés y lo que significa. */
@@ -106,7 +106,7 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
       say('message-end', m + 0.2);
       m += 0.2 + speech('message-end');
     }
-    const out = m + 1.0;
+    const out = m + 0.7;
     message = { in: mIn, out };
     t = out;
   }
@@ -120,9 +120,9 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
   const ctaVoice = outro + 0.3;
   say('cta', ctaVoice);
   const follow = audio.cta?.words?.find((w) => /^s[ií]gu/i.test(w.w));
-  const tap = Math.max(cardIn + 0.9, ctaVoice + (follow ? follow.start : speech('cta') * 0.7));
+  const tap = Math.max(cardIn + 0.6, ctaVoice + (follow ? follow.start : speech('cta') * 0.7));
   sfx.push({ name: 'bell-ding', at: tap, volume: VOL.bell });
-  const duration = Math.max(tap + 1.8, ctaVoice + speech('cta') + 0.8);
+  const duration = Math.max(tap + 1.3, ctaVoice + speech('cta') + 0.5);
 
   return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, hookSubAt, items, message, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
 };

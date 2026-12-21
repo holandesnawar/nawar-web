@@ -194,6 +194,8 @@ export type PiezasSpec = {
   cta: { top: string; bottom: string; say: string };
   cover?: CoverSpec;
   music?: string | false;
+  /** Multiplicador del volumen de la música (1 = el de siempre). */
+  musicLevel?: number;
   voice?: { es?: string; nl?: string };
 };
 

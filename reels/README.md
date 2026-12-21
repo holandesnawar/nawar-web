@@ -160,6 +160,8 @@ La palabra montada va en una tarjeta marino, cada pieza en blanco / celeste.
 - `message` (opcional): tarjeta crema con un mensaje a la comunidad antes del cierre
   (`title`, `text` con `*resaltado*` y `\n`, `sign`, `say`; `nl` se dice en neerlandés en su
   propio audio y luego `sayAfter`).
+- `music` / `musicLevel`: otra pista de `public/music/` y su volumen relativo (1 = el de siempre).
+  `music/navidad-nawar.mp3` sale del reel «Cómo se dice 17» del Drive, encadenada hasta 107 s.
 - Palabras que v4 lee en inglés dentro del español: escribirlas a la española en `meansSay`
   («jerséi»); en pantalla sale `means`.
 

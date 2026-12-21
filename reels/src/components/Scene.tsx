@@ -41,12 +41,14 @@ export const Flash: React.FC<{ at: number[] }> = ({ at }) => {
  * Voz, efectos en su segundo exacto y música muy baja que además se aparta
  * (baja todavía más) mientras habla la voz.
  */
-export const SoundTrack: React.FC<{ voices: VoiceCue[]; sfx: SfxCue[]; audio: AudioMap; music?: string | false }> = ({
-  voices,
-  sfx,
-  audio,
-  music = 'music/lofi-1.mp3',
-}) => {
+export const SoundTrack: React.FC<{
+  voices: VoiceCue[];
+  sfx: SfxCue[];
+  audio: AudioMap;
+  music?: string | false;
+  /** Multiplica el volumen de la música (1 = el de siempre). */
+  musicLevel?: number;
+}> = ({ voices, sfx, audio, music = 'music/lofi-1.mp3', musicLevel = 1 }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const MUSIC = 0.035; // sin voz: fondo, casi ni se nota
   const DUCKED = 0.014; // con voz: muy por debajo
@@ -58,7 +60,7 @@ export const SoundTrack: React.FC<{ voices: VoiceCue[]; sfx: SfxCue[]; audio: Au
       ...voices.map((v) => interpolate(s, [v.at - 0.15, v.at, v.end, v.end + 0.25], [0, 1, 1, 0], clamp)),
     );
     const fade = interpolate(f, [0, 10, durationInFrames - 30, durationInFrames], [0, 1, 1, 0], clamp);
-    return (MUSIC + (DUCKED - MUSIC) * duck) * fade;
+    return (MUSIC + (DUCKED - MUSIC) * duck) * fade * musicLevel;
   };
   return (
     <>
