@@ -8,6 +8,8 @@ export const LOGO = '/img/home-v2/logo-claro.svg'
 export const LOGO_OSCURO = '/img/home-v2/logo-oscuro.svg'
 // La página de la formación en pruebas (23/12/2026): lo que explica el método.
 export const FORMACION_V2 = `${BASE_V2}/formacion`
+// La lista de espera de la A1-A2 (23/12/2026): etiqueta «Lista de espera A1-A2» en systeme.io.
+export const LISTA_A1A2 = `${BASE_V2}/lista-de-espera-a1-a2`
 
 export const ic = {
   flecha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',

@@ -1,0 +1,59 @@
+---
+// El equipo de la web en pruebas (23/12/2026). El usuario: «algo moderno que
+// nos coja a todos igual por igual, ya que todos somos importantes». Las 7
+// personas, mismo tamaño y mismo trato:
+//  - ordenador: siete franjas de foto; la que se toca (o la que toca, que
+//    pasa sola cada pocos segundos) se abre y enseña su nombre, su papel y lo
+//    que hace. Ninguna es más grande que otra de entrada.
+//  - móvil: tarjetas iguales que se pasan con el dedo.
+// Bios de src/lib/equipo.ts (las dio el usuario) y, para Belén y Miguel, las
+// frases de la home en pruebas. No añadir datos que no haya dado él.
+import { EQUIPO } from '../../lib/equipo'
+
+const de = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
+const negrita = (t: string) => t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+const GENTE = [
+  ...['Rida', 'Paul', 'Bas', 'Luna'].map((n) => { const x = de(n); return { nombre: x.nombre, rol: x.rol, foto: x.foto, bio: negrita(x.bio) } }),
+  { nombre: 'Diego Sosa', rol: 'Equipo de admisiones', foto: de('Diego').foto, bio: 'Te atiende en tu <b>llamada de admisión</b> y resuelve tus dudas antes de empezar.' },
+  { nombre: 'Belén', rol: 'Equipo de admisiones', foto: '/img/equipo/belen.webp', bio: 'Te atiende en tu <b>llamada de admisión</b> y te ayuda a elegir por dónde empezar.' },
+  { nombre: 'Miguel', rol: 'Equipo de operaciones', foto: '/img/equipo/miguel.webp', bio: 'Se ocupa de que todo vaya sobre ruedas y de <b>tu seguimiento</b> durante la formación.' },
+]
+---
+
+<div class="e-acord" id="e-acord">
+  {GENTE.map((g, i) => (
+    <button type="button" class={`e-p${i === 0 ? ' activa' : ''}`} data-i={i} aria-label={`${g.nombre}, ${g.rol}`}>
+      <img src={g.foto} alt="" loading="lazy" decoding="async" />
+      <span class="e-nombre-corto">{g.nombre.split(' ')[0]}</span>
+      <span class="e-info">
+        <small>{g.rol}</small>
+        <b>{g.nombre}</b>
+        <span class="e-bio" set:html={g.bio} />
+      </span>
+    </button>
+  ))}
+</div>
+
+<script is:inline>
+  (function () {
+    var caja = document.getElementById('e-acord')
+    if (!caja) return
+    var ps = caja.querySelectorAll('.e-p')
+    var actual = 0, reloj = null, quieto = false
+    var poner = function (i) { actual = i; ps.forEach(function (p, j) { p.classList.toggle('activa', j === i) }) }
+    var esPc = function () { return window.matchMedia('(min-width: 1001px)').matches }
+    var arrancar = function () {
+      if (reloj || quieto || !esPc() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      reloj = setInterval(function () { poner((actual + 1) % ps.length) }, 4500)
+    }
+    var parar = function () { clearInterval(reloj); reloj = null }
+    ps.forEach(function (p) {
+      p.addEventListener('mouseenter', function () { if (esPc()) { parar(); poner(+p.dataset.i) } })
+      p.addEventListener('click', function () { quieto = true; parar(); poner(+p.dataset.i) })
+    })
+    caja.addEventListener('mouseleave', function () { if (!quieto) arrancar() })
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) arrancar(); else parar() })
+    }).observe(caja)
+  })()
+</script>

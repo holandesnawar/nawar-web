@@ -1,0 +1,106 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BarraV2 from '../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../components/home-v2/PieV2.astro'
+import { ic, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
+import '../../styles/home-v2.css'
+
+// PRUEBA INTERNA (23/12/2026): /contacto con la marca nueva. Envía lo mismo
+// que la de siempre: /api/contact con nombre, email, asunto, mensaje y la
+// trampa «website».
+export const prerender = true
+---
+
+<Layout
+  noindex={true}
+  consentimiento={true}
+  title="Contacto | Holandés Nawar"
+  description="¿Tienes dudas sobre la formación de neerlandés? Escríbenos y te respondemos en menos de 24 horas."
+>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class="r-cab">
+        <div class="u-in">
+          <nav class="r-migas" aria-label="Estás en">
+            <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} /><span>Contacto</span>
+          </nav>
+          <h1 class="u-h1 r-titulo">Escríbenos, <span class="b">te responde la escuela.</span></h1>
+          <p class="u-lead r-entrada">¿Dudas sobre la formación, tu nivel o cómo funciona la escuela? Cuéntanos y te respondemos en menos de 24 horas.</p>
+        </div>
+      </section>
+
+      <section class="u-in r-guia">
+        <div class="r-texto">
+          <h2 class="u-h3">Otras formas de hablar con nosotros</h2>
+          <ul class="k-vias">
+            <li><i set:html={ic.correo} /><div><b>Correo</b><a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a></div></li>
+            <li><i set:html={ic.ig} /><div><b>Instagram</b><a href="https://www.instagram.com/holandes.nawar" target="_blank" rel="noopener noreferrer">@holandes.nawar</a></div></li>
+            <li><i set:html={ic.fb} /><div><b>Facebook</b><a href="https://www.facebook.com/holandes.nawar/" target="_blank" rel="noopener noreferrer">holandes.nawar</a></div></li>
+          </ul>
+          <h2 class="u-h3">¿Quieres saber cómo es la formación?</h2>
+          <p class="r-parrafo">Antes de escribir, quizá te ayude ver el plan de estudios, cómo es una semana y las preguntas frecuentes.</p>
+          <p><a href={FORMACION_V2} class="u-btn-texto" style="padding-left:0">Ver la formación <Fragment set:html={ic.flecha} /></a></p>
+        </div>
+
+        <aside class="r-form-caja">
+          <form class="r-form" id="r-form" novalidate>
+            <h2>Envíanos un mensaje</h2>
+            <p>Te respondemos en menos de 24 horas.</p>
+            <label for="r-nombre">Nombre</label>
+            <input id="r-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required />
+            <label for="r-correo">Correo electrónico</label>
+            <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
+            <label for="r-asunto">Asunto</label>
+            <input id="r-asunto" name="asunto" placeholder="¿Sobre qué quieres hablar?" required />
+            <label for="r-mensaje">Mensaje</label>
+            <textarea id="r-mensaje" name="mensaje" rows="5" placeholder="Cuéntanos" required></textarea>
+            <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="r-error" id="r-error" hidden></p>
+            <button type="submit" class="u-btn">Enviar mensaje <Fragment set:html={ic.flecha} /></button>
+            <p class="r-legal">Al hacer clic, confirmas que has leído y aceptas la <a href="/politica-de-privacidad" target="_blank">política de privacidad</a>.</p>
+          </form>
+          <div class="r-hecho" id="r-hecho" hidden>
+            <i set:html={ic.check} />
+            <h2>¡Mensaje enviado!</h2>
+            <p>Te respondemos en menos de 24 horas.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('r-form') as HTMLFormElement | null
+  const error = document.getElementById('r-error') as HTMLElement | null
+  const hecho = document.getElementById('r-hecho') as HTMLElement | null
+  const decir = (t: string) => { if (error) { error.textContent = t; error.hidden = !t } }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim()
+    const nombre = v('nombre'), email = v('correo').toLowerCase(), asunto = v('asunto'), mensaje = v('mensaje')
+    if (nombre.length < 2) return decir('Escribe tu nombre.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
+    if (!asunto) return decir('Escribe el asunto.')
+    if (mensaje.length < 5) return decir('Escribe tu mensaje.')
+    decir('')
+    const boton = form.querySelector('button') as HTMLButtonElement
+    boton.disabled = true
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, email, asunto, mensaje, website: v('website') }),
+      })
+      if (!res.ok) throw new Error()
+      form.hidden = true
+      if (hecho) hecho.hidden = false
+    } catch {
+      boton.disabled = false
+      decir('No se ha podido enviar. Escríbenos a info@holandesnawar.com.')
+    }
+  })
+</script>

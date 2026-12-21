@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BarraV2 from '../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../components/home-v2/PieV2.astro'
+import { ic, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
+import '../../styles/home-v2.css'
+
+// PRUEBA INTERNA (23/12/2026): lista de espera de la formación A1-A2. Envía a
+// /api/waitlist (systeme.io) con la etiqueta «Lista de espera A1-A2». Solo
+// datos que sabemos: continúa la A0-A1 hasta el A2 y aún no tiene fecha.
+export const prerender = true
+---
+
+<Layout
+  noindex={true}
+  consentimiento={true}
+  title="Lista de espera · Formación A1-A2 | Holandés Nawar"
+  description="Apúntate a la lista de espera de la formación A1-A2 de Holandés Nawar y te avisamos en cuanto abra."
+>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class="r-cab">
+        <div class="u-in">
+          <nav class="r-migas" aria-label="Estás en">
+            <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} />
+            <a href={FORMACION_V2}>Formación</a><Fragment set:html={ic.der} />
+            <span>A1-A2</span>
+          </nav>
+          <div class="r-chips"><span class="lleno">Próximamente</span><span>Formación A1-A2</span></div>
+          <h1 class="u-h1 r-titulo">La formación A1-A2, <span class="b">la primera en saberlo.</span></h1>
+          <p class="u-lead r-entrada">La continuación de la A0-A1, para seguir subiendo hasta el nivel A2. Todavía no tiene fecha de apertura: apúntate y te avisamos por correo en cuanto abra.</p>
+        </div>
+      </section>
+
+      <section class="u-in r-guia">
+        <div class="r-texto">
+          <h2 class="u-h3">Qué es</h2>
+          <p class="r-parrafo">El siguiente paso después de la formación A0-A1: el mismo método, explicado en español, para pasar del A1 al A2.</p>
+
+          <h2 class="u-h3">Para quién es</h2>
+          <ul class="r-checks">
+            <li><i set:html={ic.check} />Quien termina la formación A0-A1 y quiere seguir.</li>
+            <li><i set:html={ic.check} />Quien ya tiene una base de neerlandés y quiere llegar al A2.</li>
+            <li><i set:html={ic.check} />Quien necesita el A2 para el inburgering (permisos de antes del 1 de enero de 2022).</li>
+          </ul>
+
+          <h2 class="u-h3">¿Empiezas de cero?</h2>
+          <p class="r-parrafo">No hace falta esperar: la formación A0-A1 está abierta y te lleva de cero al A1 en 16 semanas.</p>
+          <p><a href={FORMACION_V2} class="u-btn-texto" style="padding-left:0">Ver la formación A0-A1 <Fragment set:html={ic.flecha} /></a></p>
+        </div>
+
+        <aside class="r-form-caja">
+          <form class="r-form" id="r-form" novalidate>
+            <h2>Apúntate a la lista</h2>
+            <p>Gratis y sin compromiso. Solo te escribimos para avisarte.</p>
+            <label for="r-nombre">Nombre</label>
+            <input id="r-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required />
+            <label for="r-correo">Correo electrónico</label>
+            <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
+            <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="r-error" id="r-error" hidden></p>
+            <button type="submit" class="u-btn">Avisadme cuando abra <Fragment set:html={ic.flecha} /></button>
+            <p class="r-legal">Al hacer clic, confirmas que has leído y aceptas la <a href="/politica-de-privacidad" target="_blank">política de privacidad</a>.</p>
+          </form>
+          <div class="r-hecho" id="r-hecho" hidden>
+            <i set:html={ic.check} />
+            <h2>¡Estás en la lista!</h2>
+            <p>Te escribimos en cuanto abra la formación A1-A2. Si no ves nuestros correos, mira en la carpeta de spam.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  import { contextoDelLead } from '../../lib/recorrido'
+  import { leerUTM } from '../../lib/utm'
+
+  const form = document.getElementById('r-form') as HTMLFormElement | null
+  const error = document.getElementById('r-error') as HTMLElement | null
+  const hecho = document.getElementById('r-hecho') as HTMLElement | null
+  const decir = (t: string) => { if (error) { error.textContent = t; error.hidden = !t } }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim()
+    const name = v('nombre')
+    const email = v('correo').toLowerCase()
+    if (name.length < 2) return decir('Escribe tu nombre.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
+    decir('')
+    const boton = form.querySelector('button') as HTMLButtonElement
+    boton.disabled = true
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, tagName: 'Lista de espera A1-A2', website: v('website'), ...leerUTM(), ...contextoDelLead() }),
+      })
+      if (!res.ok) throw new Error()
+      form.hidden = true
+      if (hecho) hecho.hidden = false
+    } catch {
+      boton.disabled = false
+      decir('No se ha podido enviar. Inténtalo de nuevo en un momento.')
+    }
+  })
+</script>
