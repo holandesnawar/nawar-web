@@ -1,0 +1,243 @@
+---
+// «Antes de irte, ¿hablamos?» de la home en pruebas (/zz-marca-q7x3k9),
+// 22/12/2026, al estilo de la ventana de salida de UDIA. Tres pasos:
+// 1) nombre y teléfono (con su prefijo), 2) correo, 3) hecho.
+// Los datos van por el mismo camino que el formulario corto de la web
+// (/matricula-a0-a1): /api/solicitud (sale en Matrículas de la escuela) y
+// /api/waitlist (systeme.io, con la etiqueta «Matrícula»).
+// Cuándo sale: en el ordenador, cuando el ratón se va por arriba de la página
+// (a cerrar la pestaña o escribir otra dirección), pasados 8 s; en el móvil,
+// cuando alguien que ya ha bajado media página vuelve deprisa hacia arriba.
+// Como mucho una vez cada 7 días por navegador, y nunca a quien ya dejó sus
+// datos. Con ?salida=1 en la dirección sale al momento (para probarla).
+import { PREFIJOS } from '../../lib/admision'
+---
+
+<div class="sal" id="sal" hidden>
+  <div class="sal-fondo" data-cerrar></div>
+  <div class="sal-caja" role="dialog" aria-modal="true" aria-labelledby="sal-t1">
+    <div class="sal-arriba">
+      <div class="sal-pasos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <button type="button" class="sal-x" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <form class="sal-paso" data-paso="1" novalidate>
+      <h2 id="sal-t1">Antes de irte, ¿hablamos?</h2>
+      <p class="sal-txt">Si te vas con dudas, déjanos tu nombre y tu teléfono y alguien del equipo te las resuelve. Sin compromiso.</p>
+      <label class="sal-et" for="sal-nombre">Nombre</label>
+      <input class="sal-in" id="sal-nombre" name="nombre" autocomplete="given-name" required />
+      <p class="sal-err" data-err="nombre">Escribe tu nombre.</p>
+      <label class="sal-et" for="sal-tel">Teléfono</label>
+      <div class="sal-tel">
+        <label class="sal-pref">
+          <span class="sal-pref-ver" id="sal-pref-ver">🇳🇱 +31</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          <select id="sal-pref" aria-label="Prefijo del país">
+            {PREFIJOS.map((p) => <option value={p.prefijo} data-bandera={p.bandera}>{p.bandera} {p.pais} ({p.prefijo})</option>)}
+          </select>
+        </label>
+        <input class="sal-in" id="sal-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" required />
+      </div>
+      <p class="sal-err" data-err="tel">Escribe tu número de teléfono.</p>
+      <button type="submit" class="sal-btn">Continuar <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <p class="sal-legal">Al continuar aceptas nuestra <a href="/politica-de-privacidad" target="_blank">política de privacidad</a>. Usaremos tus datos solo para contactarte sobre tu solicitud.</p>
+    </form>
+
+    <form class="sal-paso" data-paso="2" novalidate hidden>
+      <h2>¿A qué correo te escribimos?</h2>
+      <p class="sal-txt">Para mandarte la información de la formación. Nada de spam.</p>
+      <label class="sal-et" for="sal-correo">Correo</label>
+      <input class="sal-in" id="sal-correo" name="correo" type="email" inputmode="email" autocomplete="email" required />
+      <input class="sal-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="sal-err" data-err="correo">Revisa el correo: parece que falta algo.</p>
+      <p class="sal-err" data-err="red">No se pudo enviar. Vuelve a intentarlo en un momento.</p>
+      <button type="submit" class="sal-btn">Enviar <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <button type="button" class="sal-atras" data-atras>Atrás</button>
+    </form>
+
+    <div class="sal-paso" data-paso="3" hidden>
+      <div class="sal-ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </div>
+      <h2 id="sal-hecho">¡Hecho!</h2>
+      <p class="sal-txt">Te escribimos por WhatsApp muy pronto para resolver tus dudas. Mientras, puedes seguir mirando la formación.</p>
+      <button type="button" class="sal-btn" data-cerrar>Seguir mirando</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { telefonoCompleto } from '../../lib/admision'
+  import { contextoDelLead } from '../../lib/recorrido'
+
+  const caja = document.getElementById('sal') as HTMLElement | null
+  if (caja) {
+    const VISTO = 'nawar.salida.visto'
+    const HECHO = 'nawar.salida.hecho'
+    const DIAS = 7
+    const leer = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
+    const poner = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch {} }
+    const forzar = /[?&]salida=1\b/.test(location.search)
+    const puede = () => forzar || (!leer(HECHO) && Date.now() - Number(leer(VISTO) || 0) > DIAS * 864e5)
+
+    const pasos = Array.from(caja.querySelectorAll<HTMLElement>('.sal-paso'))
+    const rayas = Array.from(caja.querySelectorAll<HTMLElement>('.sal-pasos i'))
+    const ver = (n: number) => {
+      pasos.forEach((p) => (p.hidden = p.dataset.paso !== String(n)))
+      rayas.forEach((r, i) => r.classList.toggle('on', i < n))
+      const campo = pasos[n - 1].querySelector<HTMLInputElement>('input:not(.sal-trampa)')
+      if (campo && window.matchMedia('(hover: hover)').matches) setTimeout(() => campo.focus(), 60)
+    }
+    let abierta = false
+    const abrir = () => {
+      if (abierta || !puede()) return
+      abierta = true
+      poner(VISTO, String(Date.now()))
+      caja.hidden = false
+      requestAnimationFrame(() => caja.classList.add('abierta'))
+      document.documentElement.style.overflow = 'hidden'
+      ver(1)
+    }
+    const cerrar = () => {
+      caja.classList.remove('abierta')
+      document.documentElement.style.overflow = ''
+      setTimeout(() => { caja.hidden = true }, 220)
+    }
+    caja.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', cerrar))
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !caja.hidden) cerrar() })
+
+    // El prefijo: el del país por la zona horaria; lo que se ve es bandera + número.
+    const pref = document.getElementById('sal-pref') as HTMLSelectElement
+    const prefVer = document.getElementById('sal-pref-ver') as HTMLElement
+    const pintarPref = () => {
+      const o = pref.selectedOptions[0]
+      prefVer.textContent = `${o?.dataset.bandera ?? ''} ${pref.value}`
+    }
+    try {
+      const zona = Intl.DateTimeFormat().resolvedOptions().timeZone
+      const porZona: Record<string, string> = { 'Europe/Brussels': '+32', 'Europe/Madrid': '+34', 'Atlantic/Canary': '+34' }
+      if (porZona[zona]) pref.value = porZona[zona]
+    } catch {}
+    pintarPref()
+    pref.addEventListener('change', pintarPref)
+
+    const err = (k: string, si: boolean) => caja.querySelector<HTMLElement>(`[data-err="${k}"]`)?.classList.toggle('si', si)
+    const valor = (id: string) => ((document.getElementById(id) as HTMLInputElement)?.value || '').trim()
+    let nombre = '', telefono = ''
+
+    pasos[0].addEventListener('submit', (e) => {
+      e.preventDefault()
+      nombre = valor('sal-nombre')
+      telefono = telefonoCompleto(pref.value, valor('sal-tel'))
+      const malN = nombre.length < 2, malT = (telefono.match(/\d/g) || []).length < 8
+      err('nombre', malN); err('tel', malT)
+      if (malN || malT) return
+      ver(2)
+    })
+    caja.querySelector('[data-atras]')?.addEventListener('click', () => ver(1))
+
+    pasos[1].addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const correo = valor('sal-correo').toLowerCase()
+      const mal = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)
+      err('correo', mal); err('red', false)
+      if (mal) return
+      const boton = pasos[1].querySelector<HTMLButtonElement>('.sal-btn')!
+      boton.disabled = true
+      const payload = {
+        firstName: nombre,
+        email: correo,
+        phone: telefono,
+        tagName: 'Matrícula',
+        website: (pasos[1].querySelector('.sal-trampa') as HTMLInputElement).value,
+      }
+      try {
+        const aviso = fetch('/api/solicitud', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, source: 'web', ...contextoDelLead() }),
+        }).catch(() => null)
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+        await aviso
+        const data = await res.json().catch(() => null)
+        if (!res.ok || !data?.success) throw new Error('no')
+        poner(HECHO, '1')
+        const t = document.getElementById('sal-hecho')
+        if (t) t.textContent = `¡Hecho, ${nombre.split(' ')[0]}!`
+        ver(3)
+      } catch {
+        err('red', true)
+      } finally {
+        boton.disabled = false
+      }
+    })
+
+    // Cuándo sale.
+    if (forzar) setTimeout(abrir, 400)
+    const inicio = Date.now()
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.addEventListener('mouseout', (e) => {
+        if (e.relatedTarget || e.clientY > 0 || Date.now() - inicio < 8000) return
+        abrir()
+      })
+    } else {
+      let maxY = 0, ultimoY = window.scrollY, ultimoT = Date.now()
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY, t = Date.now()
+        const alto = document.documentElement.scrollHeight - window.innerHeight
+        maxY = Math.max(maxY, y)
+        const velocidad = (ultimoY - y) / Math.max(1, t - ultimoT) // px/ms hacia arriba
+        if (maxY > alto * 0.5 && velocidad > 2.2 && t - inicio > 15000) abrir()
+        ultimoY = y; ultimoT = t
+      }, { passive: true })
+    }
+  }
+</script>
+
+<style>
+  .sal { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 16px; }
+  .sal[hidden] { display: none; }
+  .sal-fondo { position: absolute; inset: 0; background: rgba(13, 9, 60, 0.38); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.22s ease; }
+  .sal-caja { position: relative; width: 100%; max-width: 520px; max-height: calc(100dvh - 32px); overflow-y: auto; background: #fff; border-radius: 28px; padding: 30px 36px 32px; box-shadow: 0 40px 90px -30px rgba(13, 9, 60, 0.55); font-family: Inter, system-ui, sans-serif; color: #120a4d; opacity: 0; transform: translateY(14px) scale(0.98); transition: opacity 0.22s ease, transform 0.22s ease; }
+  .sal.abierta .sal-fondo, .sal.abierta .sal-caja { opacity: 1; transform: none; }
+  .sal-arriba { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .sal-pasos { display: flex; gap: 6px; }
+  .sal-pasos i { width: 14px; height: 4px; border-radius: 4px; background: #e4e8f3; transition: width 0.25s ease, background 0.25s ease; }
+  .sal-pasos i.on { width: 30px; background: #2474e5; }
+  .sal-x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #f1f3f8; color: #120a4d; cursor: pointer; }
+  .sal-x:hover { background: #e6eaf4; }
+  .sal-paso[hidden] { display: none; }
+  .sal h2 { font-size: 30px; line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; margin: 0; }
+  .sal-txt { font-size: 17px; line-height: 27px; color: #4b4a74; margin: 12px 0 26px; }
+  .sal-et { display: block; font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+  .sal-in { width: 100%; height: 58px; border: 1px solid #e4e8f3; border-radius: 14px; padding: 0 16px; font: inherit; font-size: 17px; color: #120a4d; background: #f6f8fc; outline: none; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
+  .sal-in:focus { background: #fff; border-color: #2474e5; box-shadow: 0 0 0 4px rgba(36, 116, 229, 0.14); }
+  .sal-tel { display: flex; gap: 10px; }
+  .sal-pref { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 58px; padding: 0 14px; border-radius: 14px; background: #f6f8fc; border: 1px solid #e4e8f3; font-size: 17px; font-weight: 500; cursor: pointer; }
+  .sal-pref svg { color: #8c8bb0; }
+  .sal-pref select { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+  .sal-err { display: none; margin: 8px 0 0; font-size: 13.5px; color: #c0392b; }
+  .sal-err.si { display: block; }
+  .sal-in + .sal-err, .sal-tel + .sal-err { margin-bottom: 4px; }
+  .sal-paso .sal-et:not(:first-of-type) { margin-top: 22px; }
+  .sal-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 60px; margin-top: 30px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #2a10a8 0%, #160070 100%); color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+  .sal-btn:hover { background: linear-gradient(180deg, #3418c4 0%, #1d0084 100%); }
+  .sal-btn:disabled { opacity: 0.6; cursor: wait; }
+  .sal-atras { display: block; margin: 14px auto 0; border: 0; background: none; color: #4b4a74; font: inherit; font-size: 15px; cursor: pointer; }
+  .sal-legal { margin: 18px 0 0; font-size: 13px; line-height: 20px; color: #8c8bb0; }
+  .sal-legal a { color: #4b4a74; text-decoration: underline; }
+  .sal-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .sal-ok { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #e4eeff; color: #2474e5; margin-bottom: 18px; }
+  @media (max-width: 560px) {
+    .sal-caja { padding: 22px 20px 24px; border-radius: 24px; }
+    .sal h2 { font-size: 26px; }
+    .sal-txt { font-size: 16px; line-height: 25px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sal-fondo, .sal-caja { transition: none; } }
+</style>
