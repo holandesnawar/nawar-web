@@ -1,0 +1,347 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BarraV2 from '../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../components/home-v2/PieV2.astro'
+import FondoNawar from '../../components/home-v2/FondoNawar.astro'
+import SemanaEscuela from '../../components/home-v2/SemanaEscuela.astro'
+import CertificadoActual from '../../components/home-v2/CertificadoActual.astro'
+import PreguntasV2 from '../../components/home-v2/PreguntasV2.astro'
+import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
+import { CTA_PRINCIPAL } from '../../lib/cta'
+import { ic } from '../../lib/homeV2'
+import {
+  DOLORES, CAMBIO, SITUACIONES, EN_DIRECTO, FASES, SABRAS, resaltar,
+  COMPARA, PERFILES, NO_ES, PASOS_ADMISION, DUDAS as TODAS,
+} from '../../lib/formacionV2'
+import '../../styles/home-v2.css'
+
+export const prerender = true
+
+// PRUEBA INTERNA (23/12/2026): la página de la formación con la marca nueva,
+// a la que lleva «Ver la formación» de la home en pruebas. Es la /formacion de
+// siempre contada con el diseño nuevo: el problema, lo que cambia, las
+// situaciones, la semana, el directo, el plan por etapas, el certificado, la
+// diferencia, para quién es y la admisión. Sin indexar (regla /zz-).
+//
+// ⚠️ El formulario de solicitud todavía NO está aquí: los botones llevan a
+// /formacion (CTA_PRINCIPAL), donde está el de verdad con todo su embudo
+// (vsl, proceso de admisión, píxel). Al pasar esta página a la de verdad, el
+// formulario (FormSolicitud + el script de /formacion) se trae aquí.
+
+// Las preguntas del método; las generales van en la home.
+const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
+---
+
+<Layout
+  noindex={true}
+  consentimiento={true}
+  title="Formación Nawar A0-A1 · Holandés desde cero para hispanohablantes"
+  description="Neerlandés de cero a A1 para hispanohablantes, en 16 semanas y explicado en español. Masterclass y grupos de conversación en directo cada semana, consultas con profesores y certificado."
+>
+  <div class="u">
+    <BarraV2 />
+
+    <main>
+      <!-- Cabecera -->
+      <section class="u-in">
+        <div class="f-hero">
+          <div class="f-hero-txt">
+            <p class="u-eti">Formación Nawar A0-A1</p>
+            <h1 class="u-h1">Aprende holandés desde cero <span class="b">y deja de depender de otros.</span></h1>
+            <p class="u-lead">Un programa de 16 semanas explicado en español, con una masterclass y grupos de conversación en directo cada semana, y un equipo que te acompaña hasta que vas al médico, haces tus gestiones y hablas con la gente <strong>sin depender de nadie.</strong></p>
+            <div class="u-hero-btns">
+              <a href={CTA_PRINCIPAL} class="u-btn">Solicitar información <Fragment set:html={ic.flecha} /></a>
+              <a href="#plan" class="u-btn-texto">Ver el plan de estudios <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </div>
+          <div class="f-portada">
+            <FondoNawar tema="woorden" />
+            <div class="f-portada-txt">
+              <small>Formación Nawar</small>
+              <b>Holandés A0-A1</b>
+              <ul>
+                <li><Fragment set:html={ic.reloj} />16 semanas</li>
+                <li><Fragment set:html={ic.libro} />10 módulos</li>
+                <li><Fragment set:html={ic.directo} />En directo cada semana</li>
+                <li><Fragment set:html={ic.medalla} />Certificado A1</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="u-franja">
+          <span>Así es la formación</span>
+          <ul>
+            <li><Fragment set:html={ic.globo} />Explicada en español</li>
+            <li><Fragment set:html={ic.directo} />Masterclass semanal</li>
+            <li><Fragment set:html={ic.charla} />Grupos de conversación</li>
+            <li><Fragment set:html={ic.chat} />Consultas con profesores</li>
+            <li><Fragment set:html={ic.movil} />Desde el móvil</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- El problema: los seis dolores de /formacion -->
+      <section class="u-sec u-in">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">¿Te suena?</p>
+            <h2 class="u-h2">Vives aquí, pero <span class="g">otros hablan por ti.</span></h2>
+            <p class="u-lead">Llevas tiempo en Países Bajos y para lo importante <strong>todavía necesitas a alguien al lado.</strong></p>
+          </div>
+        </div>
+        <div class="f-dolores">
+          {DOLORES.map((d) => (
+            <article class="rv">
+              <span class="f-ico" set:html={d.ico} />
+              <h3>{d.t}</h3>
+              <p>{d.d}</p>
+            </article>
+          ))}
+        </div>
+        <p class="f-giro rv">No es falta de capacidad. Es que nunca has tenido <strong>un método pensado para ti</strong>: en español, paso a paso y con alguien que te corrija. <span>Para eso existe la Formación Nawar A0-A1.</span></p>
+      </section>
+
+      <!-- Lo que cambia: el antes y después de /formacion -->
+      <section class="u-sec u-in">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">Lo que cambia</p>
+            <h2 class="u-h2">Lo que hoy hacen por ti, <br /><span class="g">en 16 semanas lo haces tú.</span></h2>
+          </div>
+        </div>
+        <div class="u-comp rv">
+          <div class="u-comp-cab"><span></span><b>Con la Formación Nawar</b><b>Hoy</b></div>
+          {CAMBIO.map((c) => (
+            <div class="u-comp-fila">
+              <h3><Fragment set:html={c.ico} />{c.t}</h3>
+              <p class="si"><i set:html={ic.check} /><span><small>Con la Formación Nawar</small>{c.con}</span></p>
+              <p class="no"><i set:html={ic.cruz} /><span><small>Hoy</small>{c.hoy}</span></p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Situaciones con foto, en el orden de los módulos -->
+      <section class="u-sec u-in">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">En tu día a día</p>
+            <h2 class="u-h2">Para qué te va a servir. <br /><span class="b">En tu vida de aquí.</span></h2>
+            <p class="u-lead">Cada módulo trabaja situaciones reales. <strong>Lo que aprendes el lunes lo usas el martes.</strong></p>
+          </div>
+        </div>
+        <div class="u-sit">
+          <ul class="u-sit-lista" id="u-sit">
+            {SITUACIONES.map((s, i) => (
+              <li class={i === 0 ? 'activo' : ''}>
+                <button type="button" data-i={i}>
+                  <span class="n">0{i + 1}</span>
+                  <span class="t">{s.t}</span>
+                  <span class="f" set:html={ic.flecha} />
+                  <span class="d">{s.d}</span>
+                </button>
+                <span class="barra" />
+              </li>
+            ))}
+          </ul>
+          <div class="u-sit-tarj" id="u-sit-tarj">
+            {SITUACIONES.map((s, i) => (
+              <div class={`cara ${i === 0 ? 'activa' : ''}`}>
+                <img src={`/img/home-v2/situaciones/${s.foto}.webp`} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={`object-position:${s.pos}`} />
+                <span class="chip">{s.mod}</span>
+                <div class="abajo">
+                  <small>Lo que vas a poder decir</small>
+                  <p lang="nl">{s.nl}</p>
+                  <em>{s.es}</em>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Así es una semana (la de /formacion) -->
+      <section class="u-banda-blanca" id="escuela">
+        <div class="u-in">
+          <SemanaEscuela>
+            <p class="u-eti">Cómo se aprende</p>
+            <h2 class="u-h2">Así es una semana <span class="g">en Nawar.</span></h2>
+            <p class="u-lead">No se trata solo de ver vídeos. Cada semana tiene cuatro partes claras, <strong>y en ninguna estás solo.</strong></p>
+          </SemanaEscuela>
+        </div>
+      </section>
+
+      <!-- En directo cada semana -->
+      <section class="u-sec u-in" id="en-directo">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">En directo, cada semana</p>
+            <h2 class="u-h2">Lo aprendes en la escuela <br /><span class="g">y lo pones en práctica hablando.</span></h2>
+            <p class="u-lead">Además de las lecciones, cada semana tienes dos citas en directo para usar lo que aprendes. <strong>Entras desde la escuela con un clic, sin instalar nada.</strong></p>
+          </div>
+        </div>
+        <div class="f-vivo">
+          {EN_DIRECTO.map((x, k) => (
+            <article class="rv">
+              <div class="f-vivo-cab">
+                <FondoNawar tema={k === 0 ? 'molen' : 'tulpen'} />
+                <span class="f-vivo-cuando">{x.cuando}</span>
+                <h3>{x.t}</h3>
+              </div>
+              <div class="f-vivo-cuerpo">
+                <p>{x.d}</p>
+                <ul>{x.puntos.map((pt) => <li><Fragment set:html={ic.check} />{pt}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- El plan de estudios por etapas (bloque oscuro) -->
+      <section class="u-sec u-in" id="plan">
+        <div class="f-plan">
+          <div class="f-plan-cab">
+            <p class="u-eti">4 etapas · 16 semanas · certificado</p>
+            <h2 class="u-h2">Plan de estudios: <span class="g">de cero a independiente.</span></h2>
+            <p>Metodología progresiva, <strong>entender → hablar → resolver → consolidar</strong>, con un hito concreto al final de cada etapa.</p>
+          </div>
+          <div class="f-fases">
+            {FASES.map((f) => (
+              <article class="f-fase rv">
+                <div class="f-fase-top">
+                  <span class="f-fase-n">{f.n}</span>
+                  <span class="f-fase-sem"><Fragment set:html={ic.reloj} />{f.semanas}</span>
+                </div>
+                <h3>{f.nombre}</h3>
+                <p class="f-fase-sub">{f.sub}</p>
+                <p class="f-fase-obj">{f.objetivo}</p>
+                <ul>{f.temas.map((t) => <li>{t}</li>)}</ul>
+                <div class="f-fase-hito"><Fragment set:html={ic.diana} /><p><b>Hito:</b> {f.hito}</p></div>
+                <p class="f-fase-mods">{f.modulos.map((m) => <span lang="nl">{m}</span>)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Al terminar: competencias y certificado -->
+      <section class="u-sec u-in">
+        <div class="u-cert">
+          <div class="rv">
+            <p class="u-eti">Al terminar</p>
+            <h2 class="u-h2">En 16 semanas, <span class="g">esto lo haces tú.</span></h2>
+            <p class="u-lead">El nivel A1: lo que necesitas para desenvolverte en el día a día <strong>por tu cuenta.</strong></p>
+            <ol class="f-sabras">
+              {SABRAS.map((x, k) => <li><span>{k + 1}</span><p set:html={resaltar(x)} /></li>)}
+            </ol>
+          </div>
+          <div class="rv">
+            <CertificadoActual />
+            <div class="u-tabla f-cert-tabla">
+              <div>Cómo se consigue<b>Completando la formación</b></div>
+              <div>Qué acredita<b>Tu nivel A1, con tu nombre</b></div>
+              <div>Y después<b>El siguiente paso, hacia el A2</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- La diferencia (la comparativa de la home actual) -->
+      <section class="u-sec u-in" id="diferencia">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">La diferencia</p>
+            <h2 class="u-h2">El método que nadie <span class="g">te había ofrecido.</span></h2>
+            <p class="u-lead">Lo que cambia cuando aprendes neerlandés <strong>desde el español y acompañado.</strong></p>
+          </div>
+        </div>
+        <div class="u-comp rv">
+          <div class="u-comp-cab"><span></span><b>Holandés Nawar</b><b>Los cursos de siempre</b></div>
+          {COMPARA.map((c) => (
+            <div class="u-comp-fila">
+              <h3><Fragment set:html={c.ico} />{c.t}</h3>
+              <p class="si"><i set:html={ic.check} /><span><small>Holandés Nawar</small>{c.nawar}</span></p>
+              <p class="no"><i set:html={ic.cruz} /><span><small>Los cursos de siempre</small>{c.otros}</span></p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ¿Te reconoces? -->
+      <section class="u-sec u-in">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">Para quién es</p>
+            <h2 class="u-h2">¿Te <span class="g">reconoces?</span></h2>
+            <p class="u-lead">Para estas personas está pensada la formación.</p>
+          </div>
+        </div>
+        <div class="f-perfiles">
+          {PERFILES.map((x) => (
+            <article class="rv">
+              <p class="q">«{x.q}»</p>
+              <p class="r"><Fragment set:html={ic.check} />{x.r}</p>
+            </article>
+          ))}
+        </div>
+        <div class="f-noes rv">
+          <b>No es para ti si…</b>
+          <ul>{NO_ES.map((t) => <li><Fragment set:html={ic.cruz} />{t}</li>)}</ul>
+        </div>
+      </section>
+
+      <!-- Cómo empezar: la admisión en tres pasos -->
+      <section class="u-sec u-in">
+        <div class="u-plan rv">
+          <div>
+            <p class="u-eti">Cómo empezar</p>
+            <h2 class="u-h2">Tu admisión empieza <span class="g">en 30 segundos.</span></h2>
+            <p class="u-lead">Te enseñamos la formación por dentro y hablamos contigo para ver si encaja. <strong>Sin compromiso.</strong></p>
+            <a href={CTA_PRINCIPAL} class="u-btn">Solicitar información <Fragment set:html={ic.flecha} /></a>
+          </div>
+          <ol>
+            {PASOS_ADMISION.map((x, k) => (
+              <li><i>{k + 1}</i><div><b>{x.t}</b><span>{x.d}</span></div></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- Preguntas -->
+      <PreguntasV2 dudas={DUDAS} />
+    </main>
+
+    <SalidaPopup />
+    <script is:inline src="/js/nawar-fondos.js" defer></script>
+
+    <PieV2 />
+  </div>
+</Layout>
+
+<script is:inline>
+  (function () {
+    // Situaciones: pasa sola cada 6 s hasta que se toca una.
+    var lista = document.getElementById('u-sit')
+    var items = lista.querySelectorAll('li')
+    var caras = document.querySelectorAll('#u-sit-tarj .cara')
+    var actual = 0, reloj = null
+    var poner = function (i) {
+      actual = i
+      items.forEach(function (li, j) { li.classList.toggle('activo', j === i) })
+      caras.forEach(function (c, j) { c.classList.toggle('activa', j === i) })
+    }
+    var arrancar = function () { reloj = setInterval(function () { poner((actual + 1) % items.length) }, 6000) }
+    var visible = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !reloj && !lista.classList.contains('quieta')) { poner(actual); arrancar() }
+        if (!e.isIntersecting && reloj) { clearInterval(reloj); reloj = null }
+      })
+    })
+    visible.observe(lista)
+    lista.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return
+      clearInterval(reloj); reloj = null; lista.classList.add('quieta'); poner(+b.dataset.i)
+    })
+  })()
+</script>
