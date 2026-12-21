@@ -1,0 +1,81 @@
+---
+// El pie de la web nueva en pruebas, compartido por la home
+// (/zz-marca-q7x3k9) y los recursos: el logo en neón con las caras del
+// equipo alrededor y las columnas de enlaces.
+import NeonNawar from './NeonNawar.astro'
+import { CTA_PRINCIPAL } from '../../lib/cta'
+import { EQUIPO } from '../../lib/equipo'
+import { ic, ACCESO, LOGO_OSCURO } from '../../lib/homeV2'
+
+const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
+// Las caras que flotan alrededor del logo del pie (posición en %).
+const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
+  { n: 'Rida', x: -6, y: 10, r: 0 },
+  { n: 'Paul', x: 30, y: -24, r: 1.2 },
+  { n: 'Luna', x: 78, y: -16, r: 2.4 },
+  { n: 'Bas', x: 102, y: 38, r: 0.6 },
+  { n: 'Diego', x: 18, y: 92, r: 1.8 },
+  { n: 'Miguel', x: 66, y: 98, r: 3, f: '/img/equipo/miguel.webp' },
+  { n: 'Belén', x: 92, y: -10, r: 4.2, f: '/img/equipo/belen.webp' },
+]
+---
+
+<!-- Pie -->
+<footer class="u-pie">
+  <div class="u-pie-arriba">
+    <small>Da igual desde dónde empieces.</small>
+    <h2>Aquí aprendes holandés de verdad.</h2>
+    <div class="u-marca" id="u-marca" aria-hidden="true">
+      <NeonNawar />
+      {CARAS.map((c) => (
+        <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={c.f || persona(c.n).foto} alt="" loading="lazy" /></span>
+      ))}
+    </div>
+    <p>Escuela de holandés para hispanohablantes</p>
+  </div>
+  <div class="u-in">
+    <div class="u-pie-cols">
+      <div class="marca">
+        <img src={LOGO_OSCURO} alt="Holandés Nawar" />
+        <p>Escuela de holandés para hispanohablantes.</p>
+        <div class="u-redes">
+          <a href="https://www.instagram.com/holandes.nawar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" set:html={ic.ig} />
+          <a href="https://www.facebook.com/holandes.nawar/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" set:html={ic.fb} />
+          <a href="mailto:info@holandesnawar.com" aria-label="Correo" set:html={ic.correo} />
+        </div>
+      </div>
+      <div>
+        <h4>Escuela</h4>
+        <ul><li><a href="/nuestra-vision">Nuestra visión</a></li><li><a href="/blog">Blog</a></li><li><a href="/contacto">Contacto</a></li></ul>
+      </div>
+      <div>
+        <h4>Formación</h4>
+        <ul><li><a href={CTA_PRINCIPAL}>Holandés A0-A1</a></li><li><a href={ACCESO}>Acceso alumnos</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="/condiciones-de-contratacion">Condiciones de contratación</a></li><li><a href="/terminos-y-condiciones">Términos y condiciones</a></li><li><a href="/politica-de-privacidad">Política de privacidad</a></li><li><a href="/cookies">Cookies</a></li></ul>
+      </div>
+    </div>
+    <div class="u-pie-abajo"><span>© 2026 Holandés Nawar</span><a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a></div>
+  </div>
+</footer>
+
+<script is:inline>
+  // El logo del pie se enciende (el neón de NeonNawar): en el ordenador al
+  // pasar el ratón por el pie, en el móvil al llegar a él al bajar. Al salir
+  // se apaga, y la próxima vez vuelve a empezar desde el dibujo.
+  ;(function () {
+    var marca = document.getElementById('u-marca')
+    var zona = document.querySelector('.u-pie-arriba')
+    if (!marca || !zona) return
+    function encender() { if (!marca.classList.contains('on')) { void marca.offsetWidth; marca.classList.add('on') } }
+    function apagar() { marca.classList.remove('on') }
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      zona.addEventListener('mouseenter', encender)
+      zona.addEventListener('mouseleave', apagar)
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es[0].isIntersecting ? encender() : apagar() }, { threshold: 0.6 }).observe(marca)
+    } else { encender() }
+  })()
+</script>
