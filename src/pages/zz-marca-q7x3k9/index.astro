@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import PixelArte from '../../components/home-v2/PixelArte.astro'
 import SemanaEscuela from '../../components/home-v2/SemanaEscuela.astro'
 import CertificadoActual from '../../components/home-v2/CertificadoActual.astro'
-import LogoNeon from '../../components/home-v2/LogoNeon.astro'
+import NeonNawar from '../../components/home-v2/NeonNawar.astro'
 import { CTA_PRINCIPAL } from '../../lib/cta'
 import { ESCUELA_URL } from '../../lib/escuela'
 import { EQUIPO } from '../../lib/equipo'
@@ -515,7 +515,7 @@ const jsonld = [
         <small>Da igual desde dónde empieces.</small>
         <h2>Aquí aprendes holandés de verdad.</h2>
         <div class="u-marca" id="u-marca" aria-hidden="true">
-          <LogoNeon />
+          <NeonNawar />
           {CARAS.map((c) => (
             <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={c.f || persona(c.n).foto} alt="" loading="lazy" /></span>
           ))}
@@ -612,49 +612,20 @@ const jsonld = [
     verFaq(0)
   })()
 
-  // El logo del pie se enciende como un neón poco a poco: en el ordenador,
-  // según lo cerca que esté el ratón; en el móvil, según lo cerca que esté
-  // del centro de la pantalla al bajar. Pone --luz (0 a 1) en .u-marca y la
-  // mueve con suavidad hacia su objetivo en cada fotograma.
+  // El logo del pie se enciende (el neón de NeonNawar): en el ordenador al
+  // pasar el ratón por el pie, en el móvil al llegar a él al bajar. Al salir
+  // se apaga, y la próxima vez vuelve a empezar desde el dibujo.
   ;(function () {
     var marca = document.getElementById('u-marca')
-    if (!marca) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      marca.style.setProperty('--luz', '0.85'); return
-    }
-    var conRaton = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    var luz = 0, objetivo = 0, mx = -1e4, my = -1e4, andando = false
-    function calcular() {
-      var r = marca.getBoundingClientRect()
-      if (conRaton) {
-        var cx = r.left + r.width / 2, cy = r.top + r.height / 2
-        // distancia al rectángulo del logo (0 dentro)
-        var dx = Math.max(Math.abs(mx - cx) - r.width / 2, 0)
-        var dy = Math.max(Math.abs(my - cy) - r.height / 2, 0)
-        var d = Math.sqrt(dx * dx + dy * dy)
-        objetivo = Math.max(0, Math.min(1, 1 - d / 420))
-      } else {
-        var vh = window.innerHeight, c = r.top + r.height / 2
-        objetivo = Math.max(0, Math.min(1, 1 - Math.abs(c - vh * 0.5) / (vh * 0.62)))
-      }
-      objetivo = objetivo * objetivo * (3 - 2 * objetivo)
-    }
-    function paso() {
-      calcular()
-      luz += (objetivo - luz) * 0.12
-      if (Math.abs(objetivo - luz) < 0.003) luz = objetivo
-      marca.style.setProperty('--luz', luz.toFixed(3))
-      if (luz !== objetivo) requestAnimationFrame(paso); else andando = false
-    }
-    function mover() { if (!andando) { andando = true; requestAnimationFrame(paso) } }
-    if (conRaton) {
-      window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; mover() }, { passive: true })
-      document.addEventListener('pointerleave', function () { mx = my = -1e4; mover() })
-      window.addEventListener('scroll', mover, { passive: true })
-    } else {
-      window.addEventListener('scroll', mover, { passive: true })
-      window.addEventListener('resize', mover)
-      mover()
-    }
+    var zona = document.querySelector('.u-pie-arriba')
+    if (!marca || !zona) return
+    function encender() { if (!marca.classList.contains('on')) { void marca.offsetWidth; marca.classList.add('on') } }
+    function apagar() { marca.classList.remove('on') }
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      zona.addEventListener('mouseenter', encender)
+      zona.addEventListener('mouseleave', apagar)
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es[0].isIntersecting ? encender() : apagar() }, { threshold: 0.6 }).observe(marca)
+    } else { encender() }
   })()
 </script>
