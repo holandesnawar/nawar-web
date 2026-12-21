@@ -20,6 +20,8 @@ export type PiezasTimeline = {
   duration: number;
   hookVoiceAt: number;
   hookOut: number;
+  /** Cuándo sale la frase del gancho bajo el título (tras la pausa). */
+  hookSubAt: number;
   items: PiezasTiming[];
   /** Mensaje a la comunidad (si lo hay): entra y sale. */
   message?: { in: number; out: number };
@@ -34,7 +36,11 @@ export type PiezasTimeline = {
 
 const HOOK_VOICE_AT = 0.03;
 /** Tiempo para adivinar antes de que encajen las piezas. */
-const GUESS = 0.35;
+const GUESS = 0.7;
+/** Con las dos piezas y el "+" en pantalla, un segundo antes de hablar. */
+const LOOK = 1.0;
+/** Tiempo mínimo con la traducción en pantalla para leerla. */
+const READ = 2.4;
 
 export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimeline => {
   const speech = (key: string) => audio[key]?.speechEnd ?? 1;
@@ -46,23 +52,27 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
 
   sfx.push({ name: 'bass-impact', at: 0, volume: VOL.bass });
   say('hook', HOOK_VOICE_AT);
-  const hookOut = HOOK_VOICE_AT + speech('hook') + 0.15;
+  const hookOut = HOOK_VOICE_AT + speech('hook') + 0.4;
+  // La frase sale cuando Yair la empieza, tras la pausa del título ("Kerst por piezas…").
+  const hw = audio.hook?.words ?? [];
+  const pauseAt = hw.findIndex((w, k) => k > 0 && w.start - hw[k - 1].end > 0.25);
+  const hookSubAt = HOOK_VOICE_AT + (pauseAt > 0 ? hw[pauseAt].start : 0.8);
   sfx.push({ name: 'swish-whoosh', at: hookOut - 0.08, volume: VOL.whoosh });
 
   let t = hookOut;
   spec.items.forEach((it, i) => {
     const start = t;
-    const drops = it.pieces.map((_, k) => start + 0.05 + k * 0.18);
+    const drops = it.pieces.map((_, k) => start + 0.1 + k * 0.25);
     drops.forEach((d) => sfx.push({ name: 'pop', at: d, volume: VOL.pop }));
-    const literal = drops[drops.length - 1] + 0.15;
+    const literal = drops[drops.length - 1] + LOOK;
     say(`item-${i}-a`, literal);
     const snap = literal + speech(`item-${i}-a`) + GUESS;
     sfx.push({ name: 'snap', at: snap, volume: VOL.snap });
     say(`item-${i}-nl`, snap + 0.1);
-    const reveal = snap + 0.1 + speech(`item-${i}-nl`) + 0.1;
+    const reveal = snap + 0.1 + speech(`item-${i}-nl`) + 0.35;
     sfx.push({ name: 'pop', at: reveal, volume: VOL.pop * 1.2 });
     say(`item-${i}-b`, reveal + 0.05);
-    const collect = reveal + Math.max(0.7, speech(`item-${i}-b`) + 0.15);
+    const collect = reveal + Math.max(READ, speech(`item-${i}-b`) + 1.2);
     sfx.push({ name: 'swish-whoosh', at: collect, volume: VOL.whoosh * 0.7 });
     const end = collect + 0.3;
     items.push({ start, drops, literal, snap, reveal, collect, end });
@@ -92,5 +102,5 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
   sfx.push({ name: 'bell-ding', at: tap, volume: VOL.bell });
   const duration = Math.max(tap + 1.8, ctaVoice + speech('cta') + 0.8);
 
-  return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, items, message, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
+  return { duration, hookVoiceAt: HOOK_VOICE_AT, hookOut, hookSubAt, items, message, flashes, outro, ctaIn, cardIn, tap, voices, sfx };
 };

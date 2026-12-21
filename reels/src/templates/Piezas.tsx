@@ -4,7 +4,6 @@
 // Movimiento tranquilo: entradas suaves sin rebote, nada tiembla ni gira.
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { TitleHook } from '../components/Hook';
 import { Background, Flash, Outro, SoundTrack } from '../components/Scene';
 import { Emoji, Rich } from '../components/Text';
 import { C, FONT } from '../lib/brand';
@@ -183,10 +182,9 @@ const Plus: React.FC<{ at: number }> = ({ at }) => {
   );
 };
 
-const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; title: string; n: number; total: number; nlEnd: number }> = ({
+const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; n: number; total: number; nlEnd: number }> = ({
   item,
   tm,
-  title,
   n,
   total,
   nlEnd,
@@ -202,7 +200,6 @@ const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; title: string; n: num
   const reveal = ease(frame, fps, tm.reveal, 0.35);
   const exit = interpolate(t, [tm.collect, tm.collect + 0.25], [0, 1], clamp);
   const me = split(item.means);
-  const head = ease(frame, fps, tm.start, 0.3);
 
   // Palabra montada: cada pieza con su color.
   let pos = 0;
@@ -223,27 +220,6 @@ const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; title: string; n: num
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      {/* Cabecera, como las tarjetas de título de los reels */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 250,
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'center',
-          gap: 16,
-          opacity: head,
-        }}
-      >
-        <div style={{ background: C.crema, color: C.marino, fontWeight: 900, fontSize: 46, padding: '12px 28px 14px', borderRadius: 18, boxShadow: '0 10px 24px rgba(0,8,50,.25)' }}>
-          <Rich text={title} />
-        </div>
-        <div style={{ background: C.celeste, color: C.marino, fontWeight: 900, fontSize: 46, padding: '12px 22px 14px', borderRadius: 18 }}>
-          {n}/{total}
-        </div>
-      </div>
-
       <AbsoluteFill style={{ opacity: 1 - exit }}>
         {/* Piezas */}
         {item.pieces.length === 2 && (
@@ -420,6 +396,80 @@ const Message: React.FC<{ m: NonNullable<PiezasSpec['message']>; at: number; out
   );
 };
 
+/** Intro sin portada: la primera pantalla ya es la del juego. El título sale grande con un
+ * mini zoom mientras Yair lo dice, debajo la frase del gancho; luego el título sube a su sitio
+ * de cabecera y aparece el contador. */
+const Header: React.FC<{ title: string; show: string; subAt: number; out: number; n: number; total: number }> = ({
+  title,
+  show,
+  subAt,
+  out,
+  n,
+  total,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const zoom = interpolate(frame, [0, 0.3 * fps], [1.15, 1], { ...clamp, easing: easeOut });
+  const appear = interpolate(frame, [0, 0.12 * fps], [0, 1], clamp);
+  const p = ease(frame, fps, out, 0.45);
+  const sub = ease(frame, fps, subAt, 0.3);
+  const subOut = interpolate(frame / fps, [out - 0.05, out + 0.2], [1, 0], clamp);
+  return (
+    <>
+      <div
+        style={{
+          position: 'absolute',
+          top: interpolate(p, [0, 1], [560, 250]),
+          left: 0,
+          right: 0,
+          display: 'flex',
+          justifyContent: 'center',
+          gap: 16,
+          fontFamily: FONT,
+          transform: `scale(${zoom * interpolate(p, [0, 1], [1.9, 1])})`,
+          transformOrigin: '50% 0',
+          opacity: appear,
+        }}
+      >
+        <div style={{ background: C.crema, color: C.marino, fontWeight: 900, fontSize: 46, padding: '12px 28px 14px', borderRadius: 18, boxShadow: '0 10px 24px rgba(0,8,50,.25)' }}>
+          <Rich text={title} />
+        </div>
+        {p > 0 && (
+          <div style={{ background: C.celeste, color: C.marino, fontWeight: 900, fontSize: 46, padding: '12px 22px 14px', borderRadius: 18, opacity: p }}>
+            {n}/{total}
+          </div>
+        )}
+      </div>
+      {subOut > 0 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 800,
+            left: 80,
+            right: 80,
+            textAlign: 'center',
+            fontFamily: FONT,
+            color: '#fff',
+            fontSize: 74,
+            fontWeight: 900,
+            letterSpacing: -2,
+            lineHeight: 1.12,
+            opacity: sub * subOut,
+            transform: `translateY(${20 * (1 - sub)}px)`,
+            textShadow: '0 10px 30px rgba(0,10,60,.45)',
+          }}
+        >
+          {show.split('*').map((seg, i) => (
+            <span key={i} style={{ color: i % 2 ? C.celeste : '#fff' }}>
+              <Rich text={seg} />
+            </span>
+          ))}
+        </div>
+      )}
+    </>
+  );
+};
+
 export const Piezas: React.FC<{ spec: PiezasSpec; audio: AudioMap; timeline: PiezasTimeline }> = ({ spec, audio, timeline }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -434,14 +484,16 @@ export const Piezas: React.FC<{ spec: PiezasSpec; audio: AudioMap; timeline: Pie
   return (
     <AbsoluteFill style={{ backgroundColor: C.azul }}>
       <Background theme="azul" />
-      <TitleHook
-        show={spec.hook.show ?? spec.hook.say}
-        words={audio.hook?.words}
-        voiceAt={timeline.hookVoiceAt}
-        out={timeline.hookOut}
-        speech={audio.hook?.speechEnd ?? 3}
-        emoji={spec.hook.emoji}
-      />
+      {!inOutro && !inMessage && (
+        <Header
+          title={spec.title}
+          show={spec.hook.show ?? spec.hook.say}
+          subAt={timeline.hookSubAt}
+          out={timeline.hookOut}
+          n={Math.max(0, idx) + 1}
+          total={spec.items.length}
+        />
+      )}
       {inMessage && spec.message && msg && <Message m={spec.message} at={msg.in} out={msg.out} />}
       {!inOutro && !inMessage && t >= timeline.hookOut && (
         <>
@@ -450,7 +502,6 @@ export const Piezas: React.FC<{ spec: PiezasSpec; audio: AudioMap; timeline: Pie
               key={idx}
               item={spec.items[idx]}
               tm={items[idx]}
-              title={spec.title}
               n={idx + 1}
               total={spec.items.length}
               nlEnd={items[idx].snap + 0.1 + (audio[`item-${idx}-nl`]?.speechEnd ?? 0.8)}
