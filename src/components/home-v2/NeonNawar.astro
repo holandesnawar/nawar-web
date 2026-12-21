@@ -6,6 +6,8 @@
 // padre (#u-marca) lleva la clase .on: la pone el script de la página al
 // pasar el ratón por el pie (ordenador) o al llegar a él al bajar (móvil), y
 // la quita al salir, así la próxima vez vuelve a empezar.
+// Dos animaciones: la entera (dibujo + encendido) la primera vez en ese
+// navegador, y después solo el encendido (clase .visto, que pone PieV2).
 ---
 
 <div class="neon-stage">
@@ -54,6 +56,14 @@
   :global(.on) .fill { animation: neonOn .18s ease-out 2s forwards, breathe 4s ease-in-out 3.2s infinite; }
   :global(.on) .halo { animation: haloOn .35s ease-out 2s forwards; }
 
+  /* Ya visto (nawar-neon-solo-encendido.html, 22/12/2026): quien ya vio la
+     animación entera en este navegador tiene el contorno a la vista y, al
+     pasar el ratón o llegar al pie, el logo solo se enciende. */
+  :global(.visto) .ln { opacity: 0.9; }
+  :global(.visto.on) .ln { stroke-dashoffset: 0; opacity: 0.9; animation: lineOut .9s ease-in-out .25s forwards; }
+  :global(.visto.on) .fill { animation: neonOn .9s ease-in-out .25s forwards, breathe 4s ease-in-out 1.65s infinite; }
+  :global(.visto.on) .halo { animation: haloOn 1.3s ease-in-out .25s forwards; }
+
   @keyframes draw { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: .9; } }
   @keyframes lineOut { to { opacity: 0; } }
   @keyframes neonOn { 0% { opacity: 0; } 100% { opacity: 1; } }
@@ -63,7 +73,7 @@
     50% { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .45)) drop-shadow(0 0 7px #2474e5) drop-shadow(0 0 20px #1d2bff) drop-shadow(0 0 44px #160e70); }
   }
   @media (prefers-reduced-motion: reduce) {
-    :global(.on) .ln { animation: none; opacity: 0; }
-    :global(.on) .fill, :global(.on) .halo { animation: none; opacity: 1; }
+    :global(.on) .ln, :global(.visto.on) .ln { animation: none; opacity: 0; }
+    :global(.on) .fill, :global(.on) .halo, :global(.visto.on) .fill, :global(.visto.on) .halo { animation: none; opacity: 1; }
   }
 </style>

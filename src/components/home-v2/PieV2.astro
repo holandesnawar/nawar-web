@@ -69,8 +69,25 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
     var marca = document.getElementById('u-marca')
     var zona = document.querySelector('.u-pie-arriba')
     if (!marca || !zona) return
-    function encender() { if (!marca.classList.contains('on')) { void marca.offsetWidth; marca.classList.add('on') } }
-    function apagar() { marca.classList.remove('on') }
+    // La primera vez en este navegador, la animación entera; después, solo
+    // el encendido (el contorno ya se ve y el logo se enciende).
+    var VISTO = 'nawar.neon.visto', tVisto = 0
+    function yaVisto() { try { return !!localStorage.getItem(VISTO) } catch (e) { return false } }
+    if (yaVisto()) marca.classList.add('visto')
+    function encender() {
+      if (marca.classList.contains('on')) return
+      void marca.offsetWidth
+      marca.classList.add('on')
+      if (!marca.classList.contains('visto')) {
+        tVisto = setTimeout(function () { try { localStorage.setItem(VISTO, '1') } catch (e) {} }, 2200)
+      }
+    }
+    function apagar() {
+      if (!marca.classList.contains('on')) return
+      clearTimeout(tVisto)
+      marca.classList.remove('on')
+      if (yaVisto()) marca.classList.add('visto')
+    }
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       zona.addEventListener('mouseenter', encender)
       zona.addEventListener('mouseleave', apagar)
