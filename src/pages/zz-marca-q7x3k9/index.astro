@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import PixelArte from '../../components/home-v2/PixelArte.astro'
 import SemanaEscuela from '../../components/home-v2/SemanaEscuela.astro'
 import CertificadoActual from '../../components/home-v2/CertificadoActual.astro'
 import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
@@ -43,12 +42,13 @@ const ANILLO: Ficha[] = [
   { foto: '/img/equipo/belen.webp', nombre: 'Belén', rol: 'Equipo de admisiones' },
 ]
 
+// Fotos de cada situación (las pasó Rida, 21/12/2026), en public/img/home-v2/situaciones.
 const SITUACIONES = [
-  { t: 'En el médico', d: 'Explicar qué te pasa y desde cuándo, y entender lo que te dice el médico.', mod: 'Módulo 7 · Gezondheid', nl: 'Ik heb al drie dagen pijn in mijn rug.', es: 'Me duele la espalda desde hace tres días.', c: '#2474e5' },
-  { t: 'Con el colegio de tus hijos', d: 'Avisar de que tu hijo está enfermo, hablar con otros padres y presentar a tu familia.', mod: 'Módulo 2 · Familie & vrienden', nl: 'Mijn zoon is vandaag ziek.', es: 'Mi hijo está enfermo hoy.', c: '#4da3ff' },
-  { t: 'En el trabajo', d: 'Decir a qué te dedicas, contar tu horario y presentarte a tus compañeros.', mod: 'Módulo 4 · Het werk', nl: 'Ik werk vier dagen per week.', es: 'Trabajo cuatro días a la semana.', c: '#2a10a8' },
-  { t: 'En casa y con el casero', d: 'Hablar de tu casa y explicar qué no funciona cuando algo se rompe.', mod: 'Módulo 6 · Thuis & wonen', nl: 'De verwarming doet het niet.', es: 'La calefacción no funciona.', c: '#1f7bf2' },
-  { t: 'En la ciudad y la gemeente', d: 'Pedir una cita, preguntar por una dirección y moverte por la ciudad.', mod: 'Módulo 9 · De stad & afspraken', nl: 'Ik heb om tien uur een afspraak.', es: 'Tengo una cita a las diez.', c: '#3418c4' },
+  { t: 'En el médico', d: 'Explicar qué te pasa y desde cuándo, y entender lo que te dice el médico.', mod: 'Módulo 7 · Gezondheid', nl: 'Ik heb al drie dagen pijn in mijn rug.', es: 'Me duele la espalda desde hace tres días.', foto: 'medico', pos: '40% 50%' },
+  { t: 'Con el colegio de tus hijos', d: 'Avisar de que tu hijo está enfermo, hablar con otros padres y presentar a tu familia.', mod: 'Módulo 2 · Familie & vrienden', nl: 'Mijn zoon is vandaag ziek.', es: 'Mi hijo está enfermo hoy.', foto: 'colegio', pos: '50% 50%' },
+  { t: 'En el trabajo', d: 'Decir a qué te dedicas, contar tu horario y presentarte a tus compañeros.', mod: 'Módulo 4 · Het werk', nl: 'Ik werk vier dagen per week.', es: 'Trabajo cuatro días a la semana.', foto: 'trabajo', pos: '38% 50%' },
+  { t: 'En casa y con el casero', d: 'Hablar de tu casa y explicar qué no funciona cuando algo se rompe.', mod: 'Módulo 6 · Thuis & wonen', nl: 'De verwarming doet het niet.', es: 'La calefacción no funciona.', foto: 'casa', pos: '66% 50%' },
+  { t: 'En el supermercado', d: 'Preguntar dónde está algo, pedir en el mostrador y entender lo que te dicen en la caja.', mod: 'Módulo 3 · Eten en drinken', nl: 'Waar vind ik de kaas?', es: '¿Dónde encuentro el queso?', foto: 'super', pos: '45% 50%' },
 ]
 
 // El plan de estudios: los 10 módulos de verdad (nombres del curso).
@@ -244,7 +244,7 @@ const jsonld = [
             <div class="u-sit-tarj" id="u-sit-tarj">
               {SITUACIONES.map((s, i) => (
                 <div class={`cara ${i === 0 ? 'activa' : ''}`}>
-                  <PixelArte color={s.c} oscuro="#160e70" semilla={21 + i * 7} alto={0.5} />
+                  <img src={`/img/home-v2/situaciones/${s.foto}.webp`} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={`object-position:${s.pos}`} />
                   <span class="chip">{s.mod}</span>
                   <div class="abajo">
                     <small>Lo que vas a poder decir</small>
