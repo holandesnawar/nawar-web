@@ -28,6 +28,7 @@ const HANNEKE = 'tfweP7lGJyLeNV9dH1Rm';
 // ajustes guardados, también para las palabras en neerlandés (misma voz en todo el vídeo).
 // v4 no respeta la velocidad: el ritmo se ajusta después con atempo (ver *_TEMPO más abajo).
 const YAIR_MODEL = 'eleven_v4';
+const NL_CONTEXT = 'Ik spreek Nederlands. Luister goed, dit woord is:';
 const YAIR_SETTINGS = { stability: 0.9, similarity_boost: 0.91, style: 0.07, use_speaker_boost: false };
 // El resto de voces (la holandesa nativa) con Eleven v3 (estabilidad solo 0, 0,5 o 1).
 const MODEL = 'eleven_v3';
@@ -79,7 +80,15 @@ async function ttsRaw({ text, voiceId, lang, speed }) {
   // El neerlandés forzando el idioma "nl" para que no lo pronuncie con acento español.
   const body =
     voiceId === YAIR
-      ? { text, model_id: YAIR_MODEL, language_code: lang === 'nl' ? 'nl' : 'es', voice_settings: YAIR_SETTINGS }
+      ? {
+          text,
+          model_id: YAIR_MODEL,
+          language_code: lang === 'nl' ? 'nl' : 'es',
+          // Contexto en neerlandés (no se oye): sin él, palabras cortas como "borrel" salen
+          // con fonética española.
+          ...(lang === 'nl' ? { previous_text: NL_CONTEXT } : {}),
+          voice_settings: YAIR_SETTINGS,
+        }
       : {
           text,
           model_id: MODEL,
