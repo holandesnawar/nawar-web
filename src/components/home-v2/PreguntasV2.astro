@@ -2,8 +2,9 @@
 // Preguntas frecuentes de la web nueva en pruebas (23/12/2026), compartidas
 // por la home y la página de la formación: título arriba; debajo, la lista a
 // la izquierda y el panel con la respuesta a la derecha. Antes vivía dentro de
-// la home.
-import { ic } from '../../lib/homeV2'
+// la home. En el móvil (23/12, «se quedaba lioso»): sin panel; la respuesta se
+// abre debajo de su pregunta, como en UDIA.
+import { ic, BASE_V2 } from '../../lib/homeV2'
 import type { Duda } from '../../lib/formacionV2'
 
 interface Props { dudas: Duda[] }
@@ -21,12 +22,20 @@ const { dudas } = Astro.props
     <div>
       <ul class="u-faq-lista" id="u-faq">
         {dudas.map((d, i) => (
-          <li><button type="button" class={i === 0 ? 'activa' : ''} data-i={i}><span>{i + 1}</span>{d.q}</button></li>
+          <li>
+            <button type="button" class={i === 0 ? 'activa' : ''} data-i={i} aria-expanded={i === 0 ? 'true' : 'false'}><span>{i + 1}</span>{d.q}</button>
+            <div class="u-faq-r">
+              <p>{d.a}</p>
+              {d.chips.length > 0 && (
+                <div class="u-chips">{d.chips.map((c) => <span><Fragment set:html={ic.check} />{c}</span>)}</div>
+              )}
+            </div>
+          </li>
         ))}
       </ul>
       <div class="u-otra">
         <div><b>¿Otra duda?</b><small>Te responde la escuela.</small></div>
-        <a href="/contacto" class="u-btn chico">Escríbenos <Fragment set:html={ic.flecha} /></a>
+        <a href={`${BASE_V2}/contacto`} class="u-btn chico">Escríbenos <Fragment set:html={ic.flecha} /></a>
       </div>
     </div>
     <div class="u-panel" id="u-panel">
@@ -59,11 +68,21 @@ const { dudas } = Astro.props
     var faq = 0
     var verFaq = function (i) {
       faq = (i + resps.length) % resps.length
-      botones.forEach(function (b, j) { b.classList.toggle('activa', j === faq) })
+      botones.forEach(function (b, j) { b.classList.toggle('activa', j === faq); b.setAttribute('aria-expanded', j === faq ? 'true' : 'false') })
       resps.forEach(function (r, j) { r.hidden = j !== faq })
       num.textContent = faq + 1
     }
-    botones.forEach(function (b) { b.addEventListener('click', function () { verFaq(+b.dataset.i) }) })
+    var movil = window.matchMedia('(max-width: 1000px)')
+    botones.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i
+        // En el móvil, tocar la pregunta abierta la cierra.
+        if (movil.matches && faq === i && b.classList.contains('activa')) {
+          b.classList.remove('activa'); b.setAttribute('aria-expanded', 'false'); return
+        }
+        verFaq(i)
+      })
+    })
     document.getElementById('u-faq-ant').addEventListener('click', function () { verFaq(faq - 1) })
     document.getElementById('u-faq-sig').addEventListener('click', function () { verFaq(faq + 1) })
   })()

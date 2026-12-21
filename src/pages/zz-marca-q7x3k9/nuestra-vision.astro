@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BarraV2 from '../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../components/home-v2/PieV2.astro'
+import EquipoV2 from '../../components/home-v2/EquipoV2.astro'
+import { ic, FORMACION_V2 } from '../../lib/homeV2'
+import '../../styles/home-v2.css'
+
+// PRUEBA INTERNA (23/12/2026): /nuestra-vision con la marca nueva. El vídeo,
+// la frase de la visión y el mensaje de Rida son los de la página de siempre,
+// palabra por palabra. Debajo, el equipo (el mismo componente de la home).
+export const prerender = true
+const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Para vivir, trabajar e integrarte en Países Bajos, el idioma es la clave. Pero nadie lo enseñaba desde el español. Con el método correcto, con quien lo entiende, todo cambia. Por eso creamos Nawar: un método diseñado desde el español, por quienes entienden tus retos, tus dudas y tu punto de partida. Hispanohablantes de todo el mundo ya están aprendiendo con Nawar. El neerlandés no es imposible, solo necesitabas el método adecuado.'
+---
+
+<Layout
+  noindex={true}
+  consentimiento={true}
+  title="Nuestra visión | Holandés Nawar"
+  description="Nawar nació para que ningún hispanohablante tenga que enfrentarse al neerlandés sin el método que realmente funciona."
+>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class="u-in">
+        <div class="v-hero">
+          <video class="v-video" src="https://docs.holandesnawar.com/audio/Sobrenosotros1-ezgif.com-webp-to-mp4-converter%20(1).mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="v-hero-txt">
+            <p class="u-eti">Nuestra visión</p>
+            <h1 class="u-h1">Ayudarte a aprender <span class="g">neerlandés.</span></h1>
+            <p>Nawar nació para que ningún hispanohablante tenga que enfrentarse al neerlandés sin el método que realmente funciona.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="u-sec u-in">
+        <p class="v-frase" id="v-frase">{FRASE.split(' ').map((w) => <span>{w} </span>)}</p>
+      </section>
+
+      <section class="u-in">
+        <div class="v-ceo rv">
+          <div class="v-ceo-izq">
+            <img src="/img/equipo/rida.webp" alt="Rida Nawar" loading="lazy" />
+            <h2 class="u-h2">Nacido del amor por el pueblo <span class="g">hispano unido.</span></h2>
+          </div>
+          <div class="v-ceo-der">
+            <blockquote>
+              <p>Empecé Nawar porque yo mismo viví la frustración de aprender neerlandés sin los recursos correctos. Los métodos disponibles eran genéricos, pensados para cualquiera menos para un hispanohablante.</p>
+              <p>Con el tiempo entendí que el español y el neerlandés tienen mucho más en común de lo que parece. Solo hacía falta alguien que lo enseñara desde el lugar correcto.</p>
+              <p>Por eso construí Nawar desde cero: un método diseñado para quien piensa en español, que quiere vivir, trabajar e integrarse de verdad en los Países Bajos. Esto no es un curso de idiomas. Es el método que yo hubiera querido tener.</p>
+            </blockquote>
+            <p class="v-firma"><b>Rida Nawar</b><span>Fundador de Nawar</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="u-sec u-in" id="equipo">
+        <div class="u-cab">
+          <div>
+            <p class="u-eti">El equipo</p>
+            <h2 class="u-h2">Las personas <span class="b">detrás de la escuela.</span></h2>
+          </div>
+        </div>
+        <EquipoV2 />
+      </section>
+
+      <section class="u-in v-final rv">
+        <h2 class="u-h2">El neerlandés no es imposible. <span class="b">Solo necesitabas el método adecuado.</span></h2>
+        <a href={FORMACION_V2} class="u-btn">Ver la formación <Fragment set:html={ic.flecha} /></a>
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  // La frase se enciende palabra a palabra al bajar.
+  const caja = document.getElementById('v-frase')
+  const pal = caja ? Array.from(caja.querySelectorAll('span')) : []
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (quieto) pal.forEach((p) => p.classList.add('on'))
+  else if (caja) {
+    const pintar = () => {
+      const r = caja.getBoundingClientRect()
+      const h = innerHeight
+      const p = Math.min(1, Math.max(0, (h * 0.85 - r.top) / (r.height + h * 0.35)))
+      const n = Math.round(p * pal.length)
+      pal.forEach((s, i) => s.classList.toggle('on', i < n))
+    }
+    addEventListener('scroll', pintar, { passive: true })
+    pintar()
+  }
+</script>

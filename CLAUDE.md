@@ -107,6 +107,29 @@ Datos de las dos en `src/lib/formacionV2.ts` (dolores, cambio, situaciones,
 directo, fases, competencias, comparativa, perfiles, pasos, preguntas; cada
 página elige sus preguntas por número). Preguntas: `PreguntasV2.astro`.
 
+### Segunda vuelta (23/12/2026): el centro con gracia y las subpáginas
+- **Solución** (home): un panel azul noche (`.s-panel`) con el título, el
+  botón y las 3 piezas con fondo animado (`.s-pilares`; en el móvil se pasan
+  con el dedo).
+- **La formación en la home**: `CaminoV2.astro`, el camino animado: 4 etapas
+  + certificado + «A1-A2 próximamente» (lleva a la lista de espera). La línea
+  se va llenando sola mientras se ve; clic en una etapa la fija. En el móvil,
+  vertical.
+- **Equipo**: `EquipoV2.astro`, las 7 personas como franjas iguales; se abre
+  una (sola cada 4,5 s, o al pasar el ratón) con su nombre y su bio. En el
+  móvil, tarjetas que se pasan con el dedo. Se usa en la home y en la visión.
+- **Etiquetas sin check** (lo pidió el usuario).
+- **Preguntas en el móvil**: sin el panel aparte; la respuesta se abre debajo
+  de su pregunta (`.u-faq-r`) y «¿Otra duda?» es una fila compacta.
+- **Pie en el móvil**: compacto y centrado, como el de UDIA.
+- **Subpáginas de pruebas** (el menú y el pie de la web de pruebas llevan a
+  ellas): `nuestra-vision` (vídeo, frase y mensaje de Rida, palabra por
+  palabra los de la de siempre, + equipo), `contacto` (envía a `/api/contact`
+  como la de siempre), `blog` (lista con filtros; los artículos siguen en
+  `/blog/slug`) y `lista-de-espera-a1-a2` (`LISTA_A1A2` en `homeV2.ts`;
+  envía a `/api/waitlist` con la etiqueta de systeme.io **«Lista de espera
+  A1-A2»**).
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,

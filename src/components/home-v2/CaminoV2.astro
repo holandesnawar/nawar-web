@@ -1,0 +1,87 @@
+---
+// «El camino» animado de la home en pruebas (23/12/2026): sustituye a las
+// tres tarjetas de las formaciones («no me convence», «le falta gracia en el
+// centro»). Una línea de cero al A1 con las 4 etapas reales del plan
+// (lib/formacionV2.ts → FASES) y el certificado: una luz la recorre etapa a
+// etapa y abajo se lee la que toca (semanas, objetivo e hito). Al final, la
+// A1-A2 «próximamente», con su lista de espera. Se para fuera de la pantalla;
+// con «reducir movimiento» sale todo encendido y quieto.
+import { FASES } from '../../lib/formacionV2'
+import { ic, LISTA_A1A2 } from '../../lib/homeV2'
+
+const PARADAS = [
+  ...FASES.map((f) => ({ n: f.n, t: f.nombre, sem: f.semanas, obj: f.objetivo, hito: f.hito, mods: f.modulos })),
+  { n: 'A1', t: 'Certificado A1', sem: 'Al terminar', obj: 'Recibes el certificado de Holandés Nawar con tu nivel A1: pone por escrito lo que ya sabes hacer.', hito: 'Y te contamos el siguiente paso para seguir hacia el A2.', mods: [] as string[] },
+]
+---
+
+<div class="c-camino" id="c-camino">
+  <div class="c-pista">
+    <span class="c-linea" aria-hidden="true"><span class="c-relleno" id="c-relleno"></span></span>
+    <ol class="c-paradas">
+      {PARADAS.map((p, i) => (
+        <li class={`c-parada${i === PARADAS.length - 1 ? ' meta' : ''}`} data-i={i}>
+          <button type="button" data-i={i}>
+            <span class="c-bola">{i === PARADAS.length - 1 ? <Fragment set:html={ic.medalla} /> : p.n}</span>
+            <span class="c-txt"><small>{p.sem}</small><b>{p.t}</b></span>
+          </button>
+          <p class="c-movil">{p.hito}</p>
+        </li>
+      ))}
+      <li class="c-parada luego">
+        <a href={LISTA_A1A2}>
+          <span class="c-bola">A2</span>
+          <span class="c-txt"><small>Próximamente</small><b>Formación A1-A2</b></span>
+        </a>
+      </li>
+    </ol>
+  </div>
+
+  <div class="c-panel" aria-live="polite">
+    {PARADAS.map((p, i) => (
+      <div class={`c-cara${i === 0 ? ' activa' : ''}`} data-i={i}>
+        <div>
+          <small>{p.sem} · {p.t}</small>
+          <p class="c-obj">{p.obj}</p>
+        </div>
+        <div class="c-hito">
+          <Fragment set:html={ic.diana} />
+          <p><b>{i === PARADAS.length - 1 ? 'Después:' : 'Hito:'}</b> {p.hito}</p>
+          {p.mods.length > 0 && <p class="c-mods">{p.mods.map((m) => <span lang="nl">{m}</span>)}</p>}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var caja = document.getElementById('c-camino')
+    if (!caja) return
+    var paradas = caja.querySelectorAll('.c-parada[data-i]')
+    var caras = caja.querySelectorAll('.c-cara')
+    var relleno = document.getElementById('c-relleno')
+    var total = paradas.length
+    var actual = 0, reloj = null, quieto = false
+    var poner = function (i) {
+      actual = i
+      paradas.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('activa', j === i) })
+      caras.forEach(function (c, j) { c.classList.toggle('activa', j === i) })
+      relleno.style.setProperty('--p', (i / (total - 1)))
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { poner(total - 1); return }
+    var paso = function () {
+      // Al llegar al certificado se queda un poco más y vuelve a empezar.
+      if (actual === total - 1) { poner(0) } else { poner(actual + 1) }
+    }
+    var arrancar = function () { if (!reloj && !quieto) reloj = setInterval(paso, 2600) }
+    var parar = function () { clearInterval(reloj); reloj = null }
+    caja.querySelectorAll('button[data-i]').forEach(function (b) {
+      b.addEventListener('click', function () { quieto = true; parar(); poner(+b.dataset.i) })
+    })
+    poner(0)
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) arrancar(); else parar() })
+    }, { threshold: 0.35 }).observe(caja)
+  })()
+</script>
