@@ -49,10 +49,10 @@ const ic = {
 
 const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
 
-// La cabecera: las 7 personas del equipo y la clase en directo, en tres
+// La cabecera: las 7 personas del equipo (solo las fotos), en tres
 // columnas que suben sin parar (21/12). Las tres recorren la MISMA lista,
 // cada una un tercio por delante: como en cada columna se ven menos de tres
-// tarjetas y entre una columna y la siguiente hay 8/3, nunca sale la misma
+// tarjetas y entre una columna y la siguiente hay 7/3, nunca sale la misma
 // cara dos veces a la vez.
 type Ficha = { foto: string; nombre: string; rol: string }
 const p = (n: string): Ficha => { const x = persona(n); return { foto: x.foto, nombre: x.nombre, rol: x.rol } }
@@ -62,7 +62,6 @@ const ANILLO: Ficha[] = [
   { foto: '/img/equipo/miguel.webp', nombre: 'Miguel', rol: 'Equipo de operaciones' },
   p('Paul'),
   p('Diego'),
-  { foto: '/img/formacion-v2/profe-clase.jpg', nombre: 'Clase en directo', rol: 'Cada semana' },
   p('Bas'),
   { foto: '/img/equipo/belen.webp', nombre: 'Belén', rol: 'Equipo de admisiones' },
 ]
@@ -201,7 +200,7 @@ const jsonld = [
                 <div class="u-col" style={`--k:${k}`}>
                   <div class="u-pista">
                     {[...ANILLO, ...ANILLO].map((f) => (
-                      <div class="u-ficha"><img src={f.foto} alt="" loading="eager" /><div class="nom">{f.nombre}<span>{f.rol}</span></div></div>
+                      <div class="u-ficha"><img src={f.foto} alt="" loading="eager" /></div>
                     ))}
                   </div>
                 </div>
@@ -613,16 +612,49 @@ const jsonld = [
     verFaq(0)
   })()
 
-  // El logo del pie se enciende como un neón: con el ratón encima del pie,
-  // y en el móvil (sin ratón) al llegar a él.
-  const pieArriba = document.querySelector('.u-pie-arriba')
-  const marca = document.getElementById('u-marca')
-  if (pieArriba && marca) {
-    if (window.matchMedia('(hover: hover)').matches) {
-      pieArriba.addEventListener('mouseenter', () => marca.classList.add('encendido'))
-      pieArriba.addEventListener('mouseleave', () => marca.classList.remove('encendido'))
-    } else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => marca.classList.toggle('encendido', en.isIntersecting), { threshold: 0.6 }).observe(marca)
+  // El logo del pie se enciende como un neón poco a poco: en el ordenador,
+  // según lo cerca que esté el ratón; en el móvil, según lo cerca que esté
+  // del centro de la pantalla al bajar. Pone --luz (0 a 1) en .u-marca y la
+  // mueve con suavidad hacia su objetivo en cada fotograma.
+  ;(function () {
+    var marca = document.getElementById('u-marca')
+    if (!marca) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      marca.style.setProperty('--luz', '0.85'); return
     }
-  }
+    var conRaton = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    var luz = 0, objetivo = 0, mx = -1e4, my = -1e4, andando = false
+    function calcular() {
+      var r = marca.getBoundingClientRect()
+      if (conRaton) {
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2
+        // distancia al rectángulo del logo (0 dentro)
+        var dx = Math.max(Math.abs(mx - cx) - r.width / 2, 0)
+        var dy = Math.max(Math.abs(my - cy) - r.height / 2, 0)
+        var d = Math.sqrt(dx * dx + dy * dy)
+        objetivo = Math.max(0, Math.min(1, 1 - d / 420))
+      } else {
+        var vh = window.innerHeight, c = r.top + r.height / 2
+        objetivo = Math.max(0, Math.min(1, 1 - Math.abs(c - vh * 0.5) / (vh * 0.62)))
+      }
+      objetivo = objetivo * objetivo * (3 - 2 * objetivo)
+    }
+    function paso() {
+      calcular()
+      luz += (objetivo - luz) * 0.12
+      if (Math.abs(objetivo - luz) < 0.003) luz = objetivo
+      marca.style.setProperty('--luz', luz.toFixed(3))
+      if (luz !== objetivo) requestAnimationFrame(paso); else andando = false
+    }
+    function mover() { if (!andando) { andando = true; requestAnimationFrame(paso) } }
+    if (conRaton) {
+      window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; mover() }, { passive: true })
+      document.addEventListener('pointerleave', function () { mx = my = -1e4; mover() })
+      window.addEventListener('scroll', mover, { passive: true })
+    } else {
+      window.addEventListener('scroll', mover, { passive: true })
+      window.addEventListener('resize', mover)
+      mover()
+    }
+  })()
 </script>
