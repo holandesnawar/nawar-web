@@ -413,13 +413,13 @@ const Header: React.FC<{ title: string; show: string; subAt: number; out: number
   const appear = interpolate(frame, [0, 0.12 * fps], [0, 1], clamp);
   const p = ease(frame, fps, out, 0.45);
   const sub = ease(frame, fps, subAt, 0.3);
-  const subOut = interpolate(frame / fps, [out - 0.05, out + 0.2], [1, 0], clamp);
+  const subOut = interpolate(frame / fps, [out - 0.3, out], [1, 0], clamp);
   return (
     <>
       <div
         style={{
           position: 'absolute',
-          top: interpolate(p, [0, 1], [560, 250]),
+          top: interpolate(p, [0, 1], [620, 250]),
           left: 0,
           right: 0,
           display: 'flex',
@@ -444,7 +444,7 @@ const Header: React.FC<{ title: string; show: string; subAt: number; out: number
         <div
           style={{
             position: 'absolute',
-            top: 800,
+            top: 850,
             left: 80,
             right: 80,
             textAlign: 'center',
@@ -479,7 +479,7 @@ export const Piezas: React.FC<{ spec: PiezasSpec; audio: AudioMap; timeline: Pie
   const inMessage = !!msg && t >= msg.in && !inOutro;
   const items = timeline.items;
   const idx = items.findIndex((it, i) => t >= it.start && (i === items.length - 1 || t < items[i + 1].start));
-  const albumIn = ease(frame, fps, timeline.hookOut, 0.4);
+  const albumIn = ease(frame, fps, 0.15, 0.4);
 
   return (
     <AbsoluteFill style={{ backgroundColor: C.azul }}>
@@ -495,9 +495,9 @@ export const Piezas: React.FC<{ spec: PiezasSpec; audio: AudioMap; timeline: Pie
         />
       )}
       {inMessage && spec.message && msg && <Message m={spec.message} at={msg.in} out={msg.out} />}
-      {!inOutro && !inMessage && t >= timeline.hookOut && (
+      {!inOutro && !inMessage && (
         <>
-          {idx >= 0 && (
+          {idx >= 0 && t >= timeline.hookOut && (
             <Card
               key={idx}
               item={spec.items[idx]}

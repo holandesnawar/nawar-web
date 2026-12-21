@@ -55,7 +55,7 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
   const hookOut = HOOK_VOICE_AT + speech('hook') + 0.4;
   // La frase sale cuando Yair la empieza, tras la pausa del título ("Kerst por piezas…").
   const hw = audio.hook?.words ?? [];
-  const pauseAt = hw.findIndex((w, k) => k > 0 && w.start - hw[k - 1].end > 0.25);
+  const pauseAt = hw.findIndex((w, k) => k > 0 && /[….!?]$/.test(hw[k - 1].w));
   const hookSubAt = HOOK_VOICE_AT + (pauseAt > 0 ? hw[pauseAt].start : 0.8);
   sfx.push({ name: 'swish-whoosh', at: hookOut - 0.08, volume: VOL.whoosh });
 
