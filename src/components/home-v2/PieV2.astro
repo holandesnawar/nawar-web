@@ -63,7 +63,7 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
 
 <script is:inline>
   // El logo del pie se enciende (el neón de NeonNawar): en el ordenador al
-  // pasar el ratón por el pie, en el móvil al llegar a él al bajar. Al salir
+  // acercar el ratón al logo, en el móvil al llegar a él al bajar. Al salir
   // se apaga, y la próxima vez vuelve a empezar desde el dibujo.
   ;(function () {
     var marca = document.getElementById('u-marca')
@@ -88,11 +88,30 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
       marca.classList.remove('on')
       if (yaVisto()) marca.classList.add('visto')
     }
+    // Ordenador: se enciende cuando el ratón está de verdad cerca del logo
+    // (a 24 px o menos de él) y se apaga al alejarse (más de 60 px).
+    // Móvil: cuando el logo llega al centro de la pantalla al bajar.
+    var logo = marca.querySelector('.neon-stage') || marca
+    function distancia(x, y) {
+      var r = logo.getBoundingClientRect()
+      var dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom)
+      return Math.sqrt(dx * dx + dy * dy)
+    }
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      zona.addEventListener('mouseenter', encender)
+      var pendiente = false, ux = 0, uy = 0
+      document.addEventListener('pointermove', function (e) {
+        ux = e.clientX; uy = e.clientY
+        if (pendiente) return
+        pendiente = true
+        requestAnimationFrame(function () {
+          pendiente = false
+          var d = distancia(ux, uy)
+          if (d <= 24) encender(); else if (d > 60) apagar()
+        })
+      }, { passive: true })
       zona.addEventListener('mouseleave', apagar)
     } else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es[0].isIntersecting ? encender() : apagar() }, { threshold: 0.6 }).observe(marca)
+      new IntersectionObserver(function (es) { es[0].isIntersecting ? encender() : apagar() }, { rootMargin: '-30% 0px -30% 0px' }).observe(logo)
     } else { encender() }
   })()
 </script>
