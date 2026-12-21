@@ -82,13 +82,13 @@ const MODULOS = [
 ]
 
 // Los profesores, con su foto (lib/equipo.ts), y quien te acompaña fuera de
-// las clases. Belén y Miguel aún sin foto: salen sus iniciales hasta tenerla
+// las clases. Belén aún sin foto: salen sus iniciales hasta tenerla
 // (poner la ruta en `foto`, vertical o cuadrada).
 const PROFES = ['Rida', 'Paul', 'Bas', 'Luna'].map(persona)
 const ACOMPANAN = [
   { nombre: 'Diego Sosa', rol: 'Equipo de admisiones', foto: persona('Diego').foto, d: 'Te atiende en tu llamada de admisión y resuelve tus dudas antes de empezar.' },
   { nombre: 'Belén', rol: 'Equipo de admisiones', foto: '', d: 'Te atiende en tu llamada de admisión y te ayuda a elegir por dónde empezar.' },
-  { nombre: 'Miguel', rol: 'Equipo de operaciones', foto: '', d: 'Se ocupa de que todo vaya sobre ruedas y de tu seguimiento durante la formación.' },
+  { nombre: 'Miguel', rol: 'Equipo de operaciones', foto: '/img/equipo/miguel.webp', d: 'Se ocupa de que todo vaya sobre ruedas y de tu seguimiento durante la formación.' },
 ]
 const iniciales = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('')
 
@@ -109,12 +109,13 @@ const DUDAS = [
 ]
 
 // Las caras que flotan alrededor del logo del pie (posición en %).
-const CARAS = [
+const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
   { n: 'Rida', x: -6, y: 10, r: 0 },
   { n: 'Paul', x: 30, y: -24, r: 1.2 },
   { n: 'Luna', x: 78, y: -16, r: 2.4 },
   { n: 'Bas', x: 102, y: 38, r: 0.6 },
   { n: 'Diego', x: 18, y: 92, r: 1.8 },
+  { n: 'Miguel', x: 66, y: 98, r: 3, f: '/img/equipo/miguel.webp' },
 ]
 
 const jsonld = [
@@ -535,7 +536,7 @@ const jsonld = [
         <div class="u-marca" aria-hidden="true">
           <img src="/img/home-v2/logo-corto-oscuro.svg" alt="" />
           {CARAS.map((c) => (
-            <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={persona(c.n).foto} alt="" loading="lazy" /></span>
+            <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={c.f || persona(c.n).foto} alt="" loading="lazy" /></span>
           ))}
         </div>
         <p>Escuela de holandés para hispanohablantes</p>
