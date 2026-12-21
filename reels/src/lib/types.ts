@@ -174,7 +174,7 @@ export type PiezasItem = {
   /** La palabra montada, sin artículo ("nijlpaard"). */
   word: string;
   art?: string;
-  /** Traducción literal de las piezas, que dice Yair ("Caballo del Nilo…"). */
+  /** Traducción literal de las piezas, solo en pantalla ("Caballo del Nilo…"). */
   literal: string;
   /** Lo que significa de verdad, con emoji ("🦛 hipopótamo"). */
   means: string;
@@ -188,8 +188,9 @@ export type PiezasSpec = {
   title: string;
   hook: { say: string; show?: string; emoji?: string };
   items: PiezasItem[];
-  /** Mensaje corto a la comunidad antes del cierre (tarjeta + voz). */
-  message?: { title: string; text: string; say: string };
+  /** Mensaje corto a la comunidad antes del cierre (tarjeta + voz): Yair dice `say`, luego
+   * `nl` en neerlandés (audio aparte) y luego `sayAfter`. */
+  message?: { title: string; text: string; sign?: string; say: string; nl?: string; sayAfter?: string };
   cta: { top: string; bottom: string; say: string };
   cover?: CoverSpec;
   music?: string | false;

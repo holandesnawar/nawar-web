@@ -148,16 +148,20 @@ metálica, el corte a fondo celeste con lo que significa de verdad (`means`, Yai
 
 ## Plantilla `piezas` (Holandés por piezas: palabras compuestas)
 
-Ejemplos: `src/reels/animales-por-piezas.json` y `src/reels/kerst-por-piezas.json`. Aparecen las
-piezas con su emoji, Yair dice la traducción literal, las piezas encajan con el clic de la serie
-(`sfx/snap.mp3`) y Yair dice la palabra en neerlandés; se revela qué es y el emoji vuela a su
-hueco del álbum de abajo. Movimiento tranquilo: entradas suaves, sin rebotes, giros ni temblores.
+Ejemplos: `src/reels/animales-por-piezas.json` y `src/reels/kerst-por-piezas.json`. Sin portada:
+el título sale en la primera pantalla y sube a la cabecera. Aparecen las piezas con su emoji, sale
+la traducción literal (solo texto) y hay tiempo para adivinar; encajan con el clic de la serie
+(`sfx/snap.mp3`), Yair dice la palabra en neerlandés, pausa, y se revela qué es (Yair lo dice una
+sola vez); el emoji vuela a su hueco del álbum. Abajo, el logo de la escuela. Movimiento tranquilo: entradas suaves, sin rebotes, giros ni temblores.
 La palabra montada va en una tarjeta marino, cada pieza en blanco / celeste.
 
 - `pieces[].art` (opcional): de/het en la última pieza, para enseñar que el artículo de la
   palabra compuesta lo pone siempre la última pieza.
 - `message` (opcional): tarjeta crema con un mensaje a la comunidad antes del cierre
-  (`title`, `text` con `*resaltado*` y `\n`, `say`).
+  (`title`, `text` con `*resaltado*` y `\n`, `sign`, `say`; `nl` se dice en neerlandés en su
+  propio audio y luego `sayAfter`).
+- Palabras que v4 lee en inglés dentro del español: escribirlas a la española en `meansSay`
+  («jerséi»); en pantalla sale `means`.
 
 ```jsonc
 {

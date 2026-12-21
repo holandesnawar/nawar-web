@@ -1,7 +1,8 @@
-// Ritmo de "Holandés por piezas" (unos 4 s por palabra, sale de la duración real de la voz):
-//   caen las piezas (pop, pop) → Yair dice la traducción literal → un instante para adivinar
-//   → las piezas encajan (clic de marca) y la voz nativa dice la palabra → se revela qué es
-//   (Yair) → el emoji vuela a su hueco del álbum.
+// Ritmo de "Holandés por piezas" (unos 8 s por palabra, sale de la duración real de la voz):
+//   aparecen las piezas (pop, pop) → un segundo con el "+" → sale la traducción literal en
+//   pantalla y tiempo para adivinar → encajan (clic de marca) y Yair dice la palabra en
+//   neerlandés → pausa → se revela qué es (Yair) y queda en pantalla para leerlo → el emoji
+//   vuela a su hueco del álbum.
 import { VOL } from './sfx';
 import type { SfxCue, VoiceCue } from './timeline';
 import type { AudioMap, PiezasSpec } from './types';
@@ -35,10 +36,12 @@ export type PiezasTimeline = {
 };
 
 const HOOK_VOICE_AT = 0.03;
-/** Tiempo para adivinar antes de que encajen las piezas. */
-const GUESS = 0.7;
-/** Con las dos piezas y el "+" en pantalla, un segundo antes de hablar. */
+/** Con las dos piezas y el "+" en pantalla, un segundo antes de la traducción literal. */
 const LOOK = 1.0;
+/** Tiempo para leer la traducción literal y adivinar antes de que encajen las piezas. */
+const GUESS = 2.0;
+/** Pausa entre la palabra en neerlandés y lo que significa. */
+const AFTER_NL = 1.4;
 /** Tiempo mínimo con la traducción en pantalla para leerla. */
 const READ = 2.4;
 
@@ -64,12 +67,13 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
     const start = t;
     const drops = it.pieces.map((_, k) => start + 0.1 + k * 0.25);
     drops.forEach((d) => sfx.push({ name: 'pop', at: d, volume: VOL.pop }));
+    // La traducción literal sale en pantalla (sin voz) y queda tiempo para leer y adivinar.
     const literal = drops[drops.length - 1] + LOOK;
-    say(`item-${i}-a`, literal);
-    const snap = literal + speech(`item-${i}-a`) + GUESS;
+    const snap = literal + GUESS;
     sfx.push({ name: 'snap', at: snap, volume: VOL.snap });
+    // Yair dice la palabra en cuanto sale y luego unos segundos de pausa.
     say(`item-${i}-nl`, snap + 0.1);
-    const reveal = snap + 0.1 + speech(`item-${i}-nl`) + 0.35;
+    const reveal = snap + 0.1 + speech(`item-${i}-nl`) + AFTER_NL;
     sfx.push({ name: 'pop', at: reveal, volume: VOL.pop * 1.2 });
     say(`item-${i}-b`, reveal + 0.05);
     const collect = reveal + Math.max(READ, speech(`item-${i}-b`) + 1.2);
@@ -84,7 +88,16 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
     const mIn = t + 0.15;
     sfx.push({ name: 'metallic-riser', at: mIn - 0.4, volume: VOL.riser * 0.8 });
     say('message', mIn + 0.35);
-    const out = mIn + 0.35 + speech('message') + 0.6;
+    let m = mIn + 0.35 + speech('message');
+    if (audio['message-nl']) {
+      say('message-nl', m + 0.3);
+      m += 0.3 + speech('message-nl');
+    }
+    if (audio['message-end']) {
+      say('message-end', m + 0.2);
+      m += 0.2 + speech('message-end');
+    }
+    const out = m + 1.0;
     message = { in: mIn, out };
     t = out;
   }

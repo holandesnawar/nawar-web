@@ -3,7 +3,7 @@
 // Yair dice la palabra en neerlandés → se revela qué es → el emoji vuela a su hueco del álbum.
 // Movimiento tranquilo: entradas suaves sin rebote, nada tiembla ni gira.
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Background, Flash, Outro, SoundTrack } from '../components/Scene';
 import { Emoji, Rich } from '../components/Text';
 import { C, FONT } from '../lib/brand';
@@ -200,6 +200,9 @@ const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; n: number; total: num
   const reveal = ease(frame, fps, tm.reveal, 0.35);
   const exit = interpolate(t, [tm.collect, tm.collect + 0.25], [0, 1], clamp);
   const me = split(item.means);
+  const norm = (x: string) =>
+    x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^(el|la|los|las|un|una)\s+/, '').replace(/[^a-z ]/g, '').trim();
+  const sameAsMeaning = norm(literalText(item.literal)) === norm(me.text);
 
   // Palabra montada: cada pieza con su color.
   let pos = 0;
@@ -209,7 +212,7 @@ const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; n: number; total: num
     pos += len;
     return { text, color: INK[k % INK.length] };
   });
-  const wfs = Math.min(140, Math.floor(820 / (item.word.length * 0.58)));
+  const wfs = Math.min(140, Math.floor(860 / (item.word.length * 0.58)));
   const playing = t >= tm.snap + 0.1 && t < nlEnd;
 
   // El emoji grande vuela a su hueco del álbum.
@@ -235,10 +238,10 @@ const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; n: number; total: num
           <div
             style={{
               position: 'absolute',
-              top: 480,
-              left: 60,
-              right: 60,
-              height: 270,
+              top: 470,
+              left: 36,
+              right: 36,
+              height: 300,
               borderRadius: 48,
               background: C.marino,
               boxShadow: '0 24px 50px rgba(0,8,50,.35)',
@@ -269,8 +272,8 @@ const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; n: number; total: num
           </div>
         )}
 
-        {/* Traducción literal */}
-        {t >= tm.literal && (
+        {/* Traducción literal (solo en pantalla); si dice lo mismo que el significado, se va al revelarlo */}
+        {t >= tm.literal && !(sameAsMeaning && t >= tm.reveal + 0.3) && (
           <div
             style={{
               position: 'absolute',
@@ -281,7 +284,7 @@ const Card: React.FC<{ item: PiezasItem; tm: PiezasTiming; n: number; total: num
               color: C.celeste,
               fontSize: snapped ? 48 : 60,
               fontWeight: 800,
-              opacity: lit,
+              opacity: lit * (sameAsMeaning ? 1 - reveal : 1),
               textShadow: '0 6px 20px rgba(0,10,60,.4)',
             }}
           >
@@ -389,7 +392,7 @@ const Message: React.FC<{ m: NonNullable<PiezasSpec['message']>; at: number; out
           <Marked text={m.text} />
         </div>
         <div style={{ marginTop: 44, fontSize: 40, fontWeight: 800, opacity: b }}>
-          — Toda la familia Nawar <Emoji char="❤️" size={40} style={{ verticalAlign: 'middle' }} />
+          {m.sign ?? '— Toda la familia Nawar'} <Emoji char="❤️" size={40} style={{ verticalAlign: 'middle' }} />
         </div>
       </div>
     </AbsoluteFill>
@@ -510,20 +513,19 @@ export const Piezas: React.FC<{ spec: PiezasSpec; audio: AudioMap; timeline: Pie
           <AbsoluteFill style={{ opacity: albumIn, transform: `translateY(${40 * (1 - albumIn)}px)` }}>
             <Album items={spec.items} tms={items} />
           </AbsoluteFill>
-          <div
+          {/* Logo de la escuela, con el mismo borde blanco que en el resto de reels */}
+          <Img
+            src={staticFile('brand/logo-nawar.webp')}
             style={{
               position: 'absolute',
-              top: 1500,
-              width: '100%',
-              textAlign: 'center',
-              fontFamily: FONT,
-              fontWeight: 600,
-              fontSize: 32,
-              color: 'rgba(255,255,255,.6)',
+              top: 1490,
+              left: (1080 - 170) / 2,
+              width: 170,
+              opacity: albumIn,
+              filter:
+                'drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 18px rgba(0,0,0,.25))',
             }}
-          >
-            @holandes.nawar
-          </div>
+          />
         </>
       )}
       {inOutro && (

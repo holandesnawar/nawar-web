@@ -264,13 +264,15 @@ async function prepare(file) {
     spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, it.note, nl, 'nl']));
     takeOut = await take([...spec.items.map((it, i) => [`item-${i}-es`, it.say]), ['cta', spec.cta.say]], es);
   } else if (spec.template === 'piezas') {
-    // La palabra montada, también con Yair (en neerlandés, algo lento); en una sola toma, la
-    // traducción literal, lo que significa, el mensaje final y el cierre.
+    // La palabra montada, también con Yair (en neerlandés, algo lento). En una sola toma, lo
+    // que significa (la traducción literal solo sale en pantalla), el mensaje final y el cierre.
     spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.word}.`, nl, 'nl']));
+    if (spec.message?.nl) jobs.push(['message-nl', spec.message.nl, nl, 'nl']);
     takeOut = await take(
       [
-        ...spec.items.flatMap((it, i) => [[`item-${i}-a`, it.literal], [`item-${i}-b`, it.meansSay]]),
+        ...spec.items.map((it, i) => [`item-${i}-b`, it.meansSay]),
         ...(spec.message ? [['message', spec.message.say]] : []),
+        ...(spec.message?.sayAfter ? [['message-end', spec.message.sayAfter]] : []),
         ['cta', spec.cta.say],
       ],
       es,
