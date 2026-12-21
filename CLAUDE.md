@@ -63,39 +63,49 @@ www.holandesnawar.com/zz-marca-q7x3k9 — `noindex`, fuera del mapa del sitio
 (regla `/zz-`). Es la home nueva, hecha mirando udia.es sección a sección y con
 nuestra marca. Archivos:
 
-- `src/pages/zz-marca-q7x3k9/index.astro` — la página (datos arriba:
-  `ANILLO`, `SITUACIONES`, `MODULOS`, `PROFES`, `ACOMPANAN`, `QUIEN`,
-  `COMPARA`, `DUDAS`).
+- `src/pages/zz-marca-q7x3k9/index.astro` — la home (datos arriba: `ANILLO`,
+  `PROFES`, `ACOMPANAN`, `QUIEN`) y `formacion.astro` — la formación.
 - `src/pages/zz-marca-q7x3k9/recursos/index.astro` y `[slug].astro` — Recursos
   (las dos guías, estilo recursos de UDIA), datos en `src/lib/recursosV2.ts`.
 - `src/styles/home-v2.css` — todo bajo `.u`.
 - `src/components/home-v2/`: `BarraV2` (menú), `PieV2` (pie con el neón),
   `NeonNawar`, `FondoNawar`, `SalidaPopup`, `SemanaEscuela`,
-  `CertificadoActual`, `PixelArte`.
+  `CertificadoActual`, `PixelArte`, `PreguntasV2`.
 - `src/lib/homeV2.ts` — `BASE_V2`, `ACCESO`, logos e iconos (`ic`).
 
-### Orden de secciones (aprobado: «Montar este orden»)
+### Dos páginas (23/12/2026): home corta + página de la formación
+El usuario: «solo me gustan las secciones primeras y últimas; las centrales,
+donde se describe y soluciona el problema, no me convencen». Se separa:
+
+**Home** (`index.astro`):
 1. Cabecera: «La escuela de holandés para hispanohablantes.» + 3 columnas de
    fotos del equipo (las 7 personas) que suben sin repetir cara a la vez; solo
    fotos, sin nombres. La pastilla «+360 lecciones…» va **debajo** de las
-   caras (en el móvil, justo debajo de las fotos), para no tapar a nadie.
-   Debajo, la franja «Así es la escuela».
-2. «Por qué existe Nawar» (bloque oscuro) + 3 tarjetas con fondo animado.
-3. «En tu día a día» — situaciones con foto, en **orden de módulo**: colegio
-   (M2), supermercado (M3), trabajo (M4), casa (M6), médico (M7).
-4. La diferencia (la comparativa de la home actual).
-5. «Así es una semana» (la sección de /formacion, en banda blanca).
-6. El camino: formación A0-A1 + A1-A2 «próxima» + los 10 módulos + el
-   certificado real.
-7. Equipo: 4 profes grandes (Rida, Paul, Bas, Luna) + Diego, Belén
-   (admisiones) y Miguel (operaciones).
-8. Para quién es (los 4 perfiles de la home).
-9. «Vamos a crear un plan personalizado para ti.» (la sección de UDIA que le
-   gusta).
-10. Preguntas frecuentes: título arriba; debajo, lista a la izquierda y panel
-    de la respuesta a la derecha **empezando a la altura de la primera
-    pregunta**, del tamaño de la respuesta (sin hueco vacío) y pegado al bajar.
-11. Pie.
+   caras. Debajo, la franja «Así es la escuela».
+2. «¿Te suena?»: el problema, los 3 primeros dolores de /formacion.
+3. La solución: el bloque oscuro «Por qué existe Nawar» («No te falta
+   capacidad. Te faltaba un método en español.») + 3 tarjetas con fondo
+   animado. Botón a la página de la formación.
+4. La formación en resumen: las tarjetas A0-A1 / A1-A2 «próxima» / «¿Ya sabes
+   algo?».
+5. Equipo · 6. Para quién es · 7. Plan personalizado · 8. Preguntas generales ·
+   9. Pie.
+
+**Formación** (`formacion.astro`, `/zz-marca-q7x3k9/formacion`; el menú y el
+pie de la web de pruebas llevan aquí con `FORMACION_V2`): la /formacion de
+siempre con la marca nueva. Cabecera con portada animada (palabras) → los 6
+dolores + «No es falta de capacidad…» → antes/después (tabla) → situaciones
+con foto → «Así es una semana» → masterclass y grupos de conversación → plan
+por etapas (bloque oscuro, 4 etapas) → «En 16 semanas, esto lo haces tú» +
+certificado → la diferencia (comparativa) → «¿Te reconoces?» + «No es para ti
+si…» → admisión en 3 pasos → preguntas del método → pie.
+⚠️ **Aún sin formulario**: sus botones van a `/formacion` (CTA_PRINCIPAL),
+donde está el de verdad con su embudo. Al pasarla a producción, traer
+`FormSolicitud` y el script de /formacion.
+
+Datos de las dos en `src/lib/formacionV2.ts` (dolores, cambio, situaciones,
+directo, fases, competencias, comparativa, perfiles, pasos, preguntas; cada
+página elige sus preguntas por número). Preguntas: `PreguntasV2.astro`.
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
@@ -135,7 +145,9 @@ El script de Rida tal cual en `public/js/nawar-fondos.js` (se carga una vez por
 página). Temas: `grachten` (casas del canal), `tulpen` (tulipanes), `molen`
 (molino), `woorden` (palabras NL ↔ ES). Puestos: miniaturas de las tarjetas de
 «Por qué existe Nawar» (clases → molino, dudas → canal, comunidad →
-tulipanes); portadas del camino (A0-A1 → palabras, A1-A2 → canal). En una
+tulipanes); portadas del camino (A0-A1 → palabras, A1-A2 → canal); en la
+formación, la portada de la cabecera (palabras) y las del directo (masterclass
+→ molino, conversación → tulipanes). En una
 miniatura pequeña las palabras no se leen: van solo en portadas grandes.
 
 ### Fotos de las situaciones

@@ -1,0 +1,70 @@
+---
+// Preguntas frecuentes de la web nueva en pruebas (23/12/2026), compartidas
+// por la home y la página de la formación: título arriba; debajo, la lista a
+// la izquierda y el panel con la respuesta a la derecha. Antes vivía dentro de
+// la home.
+import { ic } from '../../lib/homeV2'
+import type { Duda } from '../../lib/formacionV2'
+
+interface Props { dudas: Duda[] }
+const { dudas } = Astro.props
+---
+
+<section class="u-sec u-in">
+  <div class="u-cab">
+    <div>
+      <p class="u-eti">Preguntas frecuentes</p>
+      <h2 class="u-h2">Lo que nos preguntan <span class="b">antes de empezar.</span></h2>
+    </div>
+  </div>
+  <div class="u-faq">
+    <div>
+      <ul class="u-faq-lista" id="u-faq">
+        {dudas.map((d, i) => (
+          <li><button type="button" class={i === 0 ? 'activa' : ''} data-i={i}><span>{i + 1}</span>{d.q}</button></li>
+        ))}
+      </ul>
+      <div class="u-otra">
+        <div><b>¿Otra duda?</b><small>Te responde la escuela.</small></div>
+        <a href="/contacto" class="u-btn chico">Escríbenos <Fragment set:html={ic.flecha} /></a>
+      </div>
+    </div>
+    <div class="u-panel" id="u-panel">
+      <div class="u-panel-nav">
+        <span><b id="u-faq-n">1</b> / {dudas.length}</span>
+        <div>
+          <button type="button" id="u-faq-ant" aria-label="Anterior" set:html={ic.izq} />
+          <button type="button" id="u-faq-sig" aria-label="Siguiente" set:html={ic.der} />
+        </div>
+      </div>
+      {dudas.map((d, i) => (
+        <div class="u-resp" data-i={i} hidden={i !== 0}>
+          <h3>{d.q}</h3>
+          <p>{d.a}</p>
+          {d.chips.length > 0 && (
+            <div class="u-chips">{d.chips.map((c) => <span><Fragment set:html={ic.check} />{c}</span>)}</div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    // La lista de la izquierda manda en el panel de la derecha.
+    var botones = document.querySelectorAll('#u-faq button')
+    var resps = document.querySelectorAll('#u-panel .u-resp')
+    var num = document.getElementById('u-faq-n')
+    var faq = 0
+    var verFaq = function (i) {
+      faq = (i + resps.length) % resps.length
+      botones.forEach(function (b, j) { b.classList.toggle('activa', j === faq) })
+      resps.forEach(function (r, j) { r.hidden = j !== faq })
+      num.textContent = faq + 1
+    }
+    botones.forEach(function (b) { b.addEventListener('click', function () { verFaq(+b.dataset.i) }) })
+    document.getElementById('u-faq-ant').addEventListener('click', function () { verFaq(faq - 1) })
+    document.getElementById('u-faq-sig').addEventListener('click', function () { verFaq(faq + 1) })
+  })()
+</script>
