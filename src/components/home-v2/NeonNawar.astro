@@ -64,6 +64,16 @@
   :global(.visto.on) .fill { animation: neonOn .2s ease-out forwards, breathe 4s ease-in-out .4s infinite; }
   :global(.visto.on) .halo { animation: haloOn .35s ease-out forwards; }
 
+  /* Al apagarse (clase .apagando, 0,9 s): el logo se va fundiendo y el
+     contorno vuelve poco a poco. */
+  :global(.apagando) .fill { animation: neonOff .9s ease-in forwards; }
+  :global(.apagando) .halo { animation: neonOff .9s ease-in forwards; }
+  :global(.apagando) .ln { stroke-dashoffset: 0; animation: lineBack .9s ease-in forwards; }
+  :global(.apagando.visto) .ln { animation-name: lineBackVisto; }
+  @keyframes neonOff { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes lineBack { from { opacity: 0; } to { opacity: 0.22; } }
+  @keyframes lineBackVisto { from { opacity: 0; } to { opacity: 0.9; } }
+
   @keyframes draw { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: .9; } }
   @keyframes lineOut { to { opacity: 0; } }
   @keyframes neonOn { 0% { opacity: 0; } 100% { opacity: 1; } }

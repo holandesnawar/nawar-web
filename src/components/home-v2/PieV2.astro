@@ -74,8 +74,11 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
     var VISTO = 'nawar.neon.visto', tVisto = 0
     function yaVisto() { try { return !!localStorage.getItem(VISTO) } catch (e) { return false } }
     if (yaVisto()) marca.classList.add('visto')
+    var tApagado = 0
     function encender() {
       if (marca.classList.contains('on')) return
+      clearTimeout(tApagado)
+      marca.classList.remove('apagando')
       void marca.offsetWidth
       marca.classList.add('on')
       if (!marca.classList.contains('visto')) {
@@ -87,6 +90,9 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
       clearTimeout(tVisto)
       marca.classList.remove('on')
       if (yaVisto()) marca.classList.add('visto')
+      // Se apaga despacio (0,9 s), no de golpe.
+      marca.classList.add('apagando')
+      tApagado = setTimeout(function () { marca.classList.remove('apagando') }, 950)
     }
     // Ordenador: se enciende cuando el ratón está de verdad cerca del logo
     // (a 24 px o menos de él) y se apaga al alejarse (más de 60 px).
