@@ -163,8 +163,9 @@ Sin casilla de privacidad (preferencia del usuario).
 
 ## La web de verdad (lo que hay en producción)
 
-- **Botones principales** salen de `src/lib/cta.ts` (`CTA_PRINCIPAL`, hoy el
-  proceso de admisión). Cambiar el destino ahí, no componente a componente.
+- **Botones principales** salen de `src/lib/cta.ts` (`CTA_PRINCIPAL`, hoy
+  `/formacion`: la página que explica la formación, con su vídeo y preguntas).
+  Cambiar el destino ahí, no componente a componente.
 - **Embudos**: `/proceso-de-admision` (vídeo + preguntas + Calendly),
   `/formacion-nawar-fb` (anuncios de Meta) y su copia `/formacion`,
   landings con precio (`/formacion-nawar`, `/formacion-a0-a1`) y sin precio,
