@@ -1030,3 +1030,18 @@
 @media (min-width: 1001px) { .r-doc p { font-size: 25px; } .r-doc { height: 330px; top: 45px; } }
 @media (max-width: 1000px) { .r-alta { padding-bottom: 76px; } .r-sube .r-form-caja { margin-top: -44px; } }
 @media (max-width: 760px) { .h-suena { margin-bottom: 84px; } .u main > .u-sec:has(.v-frase) { padding-bottom: 84px; } }
+
+/* La guía: el formulario junto al título y fijo al bajar (solo ordenador). El
+   fondo de la cabecera va de lado a lado desde dentro de la rejilla. */
+.r-doble { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-rows: auto 1fr; column-gap: 72px; align-items: start; }
+.r-doble-cab { position: relative; z-index: 0; padding: 56px 0 72px; }
+.r-doble-cab::before { content: ''; position: absolute; z-index: -1; inset: 0 -100vw; background: #eaf0fb; }
+.r-doble .r-titulo { text-wrap: balance; }
+.r-doble .r-texto { grid-column: 1; padding-top: 72px; }
+.r-doble .r-form-caja { grid-column: 2; grid-row: 1 / span 2; z-index: 1; top: 96px; margin-top: 40px; }
+@media (max-width: 1000px) {
+  .r-doble { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .r-doble-cab { padding: 36px 0 76px; }
+  .r-doble .r-form-caja { grid-column: 1; grid-row: auto; order: 0; margin-top: -44px; }
+  .r-doble .r-texto { padding-top: 40px; }
+}

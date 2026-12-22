@@ -193,11 +193,19 @@ la de verdad (Black Friday no: no hace falta).
 - `lib/embudoV2.ts`: bajo `/zz-` **no** se marcan los pasos de vídeo ni del
   embudo en los KPIs; al mover las páginas empiezan a contar solas. Los
   formularios **sí envían de verdad**. `EMBUDO_V2` (`homeV2.ts`) = las rutas.
-- **Legales** (`LegalV2.astro`): los cuatro, texto copiado palabra por palabra.
-  ⚠️ Cookies y privacidad están anticuadas en las dos webs (avisado).
+- **Legales** (`LegalV2.astro`): contratación y términos, copiados palabra por
+  palabra. **Cookies y privacidad son un BORRADOR nuevo** (22/12, lo pidió el
+  usuario), con lo pendiente en `<mark>`; las de verdad siguen con el antiguo.
+  ⚠️ El borrador dice que Google y Meta solo cargan con permiso. Hoy no se
+  cumple en las páginas sin `consentimiento` (formación, admisión, guías…), ni
+  en los avisos a Meta desde el servidor. Arreglarlo es decisión del usuario
+  (se pierden mediciones); no publicar el texto antes.
+- **Guías de recursos**: el formulario va junto al título y, en ordenador, se
+  queda fijo al bajar (`.r-doble`, sticky; en el móvil no).
 - **Empresas** (`bedrijven/`, en neerlandés, `bedrijven-v2.css`): la calculadora
   sube a la cabecera; `BarraV2`, `PieV2` y `PreguntasV2` llevan `nl`.
 - **Blog**: `blog/[slug]`, misma colección que `/blog/slug` (`texto-v2.css`).
+- «Matricularme» lleva a la formación **arriba del todo**, sin ancla.
 - Menú: «Inicio» el primero, también en ordenador.
 - Donde la portada decía «tres meses» pone «16 semanas» (como el resto). La
   pregunta «¿…en tres meses…?» sale de `lib/cualificacion.ts`, compartida con

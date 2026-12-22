@@ -8,8 +8,10 @@ export const LOGO = '/img/home-v2/logo-claro.svg'
 export const LOGO_OSCURO = '/img/home-v2/logo-oscuro.svg'
 // La página de la formación en pruebas (23/12/2026): lo que explica el método.
 export const FORMACION_V2 = `${BASE_V2}/formacion`
-// Su formulario de solicitud (22/12/2026): a donde llevan los «Matricularme».
-export const SOLICITUD_V2 = `${FORMACION_V2}#solicitud-a`
+// A donde llevan los «Matricularme» (22/12/2026): a la página de la formación,
+// ARRIBA DEL TODO (el formulario ya está en la cabecera). Sin `#solicitud-a`:
+// con ancla entraba un poco bajada y salía la barra blanca (lo pidió el usuario).
+export const SOLICITUD_V2 = FORMACION_V2
 // El camino de después del formulario de la formación (22/12/2026): el mismo
 // que EMBUDO_WEB (lib/admision.ts), con las páginas nuevas.
 export const EMBUDO_V2 = {
