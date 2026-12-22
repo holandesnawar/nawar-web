@@ -24,8 +24,10 @@ const { r } = Astro.props as { r: Recurso }
   <div class="u">
     <BarraV2 />
     <main>
-      <section class="r-cab r-alta">
-        <div class="u-in">
+      {/* 22/12/2026: el formulario va al lado del título y, en el ordenador, se
+          queda fijo mientras se baja (por eso todo vive en la misma rejilla). */}
+      <div class="u-in r-doble">
+        <div class="r-doble-cab">
           <nav class="r-migas" aria-label="Estás en">
             <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} />
             <a href={`${BASE_V2}/recursos`}>Recursos</a><Fragment set:html={ic.der} />
@@ -34,24 +36,6 @@ const { r } = Astro.props as { r: Recurso }
           <div class="r-chips"><span class="lleno">{r.formato}</span><span>{r.tema}</span></div>
           <h1 class="u-h1 r-titulo">{r.titulo}</h1>
           <p class="u-lead r-entrada">{r.descripcion}</p>
-        </div>
-      </section>
-
-      <section class="u-in r-guia r-sube">
-        <div class="r-texto">
-          <h2 class="u-h3">Qué te llevas</h2>
-          <ul class="r-checks">
-            {r.llevas.map((t) => <li><i set:html={ic.check} />{t}</li>)}
-          </ul>
-
-          <h2 class="u-h3">Para quién es</h2>
-          <p class="r-parrafo">{r.paraQuien}</p>
-
-          <h2 class="u-h3">Por dentro</h2>
-          <p class="r-parrafo">{r.formatoLargo}</p>
-          <figure class="r-portada">
-            <img src={r.portada} alt={r.portadaAlt} loading="lazy" />
-          </figure>
         </div>
 
         <aside class="r-form-caja">
@@ -81,7 +65,22 @@ const { r } = Astro.props as { r: Recurso }
             <p>Revisa tu correo para ver tu guía. Si no la ves en unos minutos, mira en la carpeta de spam.</p>
           </div>
         </aside>
-      </section>
+        <div class="r-texto">
+          <h2 class="u-h3">Qué te llevas</h2>
+          <ul class="r-checks">
+            {r.llevas.map((t) => <li><i set:html={ic.check} />{t}</li>)}
+          </ul>
+
+          <h2 class="u-h3">Para quién es</h2>
+          <p class="r-parrafo">{r.paraQuien}</p>
+
+          <h2 class="u-h3">Por dentro</h2>
+          <p class="r-parrafo">{r.formatoLargo}</p>
+          <figure class="r-portada">
+            <img src={r.portada} alt={r.portadaAlt} loading="lazy" />
+          </figure>
+        </div>
+      </div>
     </main>
     <PieV2 />
   </div>

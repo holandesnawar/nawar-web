@@ -9,8 +9,8 @@ import PieV2 from './PieV2.astro'
 import { ic, BASE_V2 } from '../../lib/homeV2'
 import '../../styles/home-v2.css'
 import '../../styles/texto-v2.css'
-interface Props { slug: string; titulo: string; descripcion: string; indice: string[]; fecha?: string }
-const { slug, titulo, descripcion, indice, fecha } = Astro.props
+interface Props { slug: string; titulo: string; descripcion: string; indice: string[]; fecha?: string; borrador?: boolean }
+const { slug, titulo, descripcion, indice, fecha, borrador = false } = Astro.props
 const DOCS = [
   ['condiciones-de-contratacion', 'Contratación'],
   ['terminos-y-condiciones', 'Términos'],
@@ -19,7 +19,7 @@ const DOCS = [
 ]
 ---
 
-<Layout noindex={true} title={`${titulo} — Holandés Nawar`} description={descripcion}>
+<Layout noindex={true} consentimiento={true} title={`${titulo} — Holandés Nawar`} description={descripcion}>
   <div class="u">
     <BarraV2 />
     <main>
@@ -30,6 +30,7 @@ const DOCS = [
           </nav>
           <h1 class="u-h1 r-titulo">{titulo}</h1>
           {fecha && <p class="u-lead">Última actualización: {fecha}</p>}
+          {borrador && <p class="u-lead">Borrador de diciembre de 2026, pendiente de revisión. Lo marcado en amarillo está por confirmar.</p>}
           <nav class="t-docs" aria-label="Textos legales">
             {DOCS.map(([s, t]) => <a href={`${BASE_V2}/${s}`} aria-current={s === slug ? 'page' : undefined}>{t}</a>)}
           </nav>

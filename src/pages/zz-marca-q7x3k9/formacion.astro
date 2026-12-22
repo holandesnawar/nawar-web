@@ -259,7 +259,9 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
   const caja = document.getElementById('solicitud-a') as HTMLElement
   document.querySelectorAll('[data-ir-form], a[href="#solicitud-a"]').forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault()
-    caja.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    // En el ordenador el formulario está en la cabecera: arriba del todo.
+    if (window.matchMedia('(min-width: 1001px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' })
+    else caja.scrollIntoView({ behavior: 'smooth', block: 'center' })
     setTimeout(() => caja.querySelector<HTMLInputElement>('[data-campo="nombre"]')?.focus({ preventScroll: true }), 600)
   }))
 
