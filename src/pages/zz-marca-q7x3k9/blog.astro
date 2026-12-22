@@ -7,7 +7,7 @@ import { ic, BASE_V2 } from '../../lib/homeV2'
 import '../../styles/home-v2.css'
 
 // PRUEBA INTERNA (23/12/2026): la lista del blog con la marca nueva. Los
-// artículos siguen siendo los de siempre (/blog/slug).
+// artículos, en blog/[slug].astro.
 export const prerender = true
 const CAT: Record<string, string> = { inburgering: 'Inburgering', cultura: 'Cultura', vocabulario: 'Vocabulario', pronunciacion: 'Pronunciación' }
 const posts = (await getCollection('blog')).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
@@ -41,7 +41,7 @@ const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month
       <section class="u-in u-sec">
         <div class="b-lista" id="b-lista">
           {posts.map((p, i) => (
-            <a href={`/blog/${p.slug}`} class:list={['b-tarj', { grande: i === 0 }]} data-c={p.data.category ?? ''}>
+            <a href={`${BASE_V2}/blog/${p.slug}`} class:list={['b-tarj', { grande: i === 0 }]} data-c={p.data.category ?? ''}>
               <span class="b-img">
                 {p.data.mainImage ? <img src={p.data.mainImage.src} alt={p.data.mainImage.alt ?? ''} loading="lazy" /> : <i />}
               </span>

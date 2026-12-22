@@ -1,0 +1,53 @@
+---
+/**
+ * Los textos legales con la marca nueva (22/12/2026): título, pestañas para ir
+ * de uno a otro, índice a la izquierda y el texto en casi negro, sin cajas.
+ */
+import Layout from '../../layouts/Layout.astro'
+import BarraV2 from './BarraV2.astro'
+import PieV2 from './PieV2.astro'
+import { ic, BASE_V2 } from '../../lib/homeV2'
+import '../../styles/home-v2.css'
+import '../../styles/texto-v2.css'
+interface Props { slug: string; titulo: string; descripcion: string; indice: string[]; fecha?: string }
+const { slug, titulo, descripcion, indice, fecha } = Astro.props
+const DOCS = [
+  ['condiciones-de-contratacion', 'Contratación'],
+  ['terminos-y-condiciones', 'Términos'],
+  ['politica-de-privacidad', 'Privacidad'],
+  ['cookies', 'Cookies'],
+]
+---
+
+<Layout noindex={true} title={`${titulo} — Holandés Nawar`} description={descripcion}>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class="r-cab t-cab">
+        <div class="u-in">
+          <nav class="r-migas" aria-label="Estás en">
+            <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} /><span>{titulo}</span>
+          </nav>
+          <h1 class="u-h1 r-titulo">{titulo}</h1>
+          {fecha && <p class="u-lead">Última actualización: {fecha}</p>}
+          <nav class="t-docs" aria-label="Textos legales">
+            {DOCS.map(([s, t]) => <a href={`${BASE_V2}/${s}`} aria-current={s === slug ? 'page' : undefined}>{t}</a>)}
+          </nav>
+        </div>
+      </section>
+      <div class="u-in t-dos">
+        <nav class="t-indice" aria-label="En esta página">
+          <b>En esta página</b>
+          <ol>{indice.map((t, i) => <li><a href={`#s${i + 1}`}>{t}</a></li>)}</ol>
+        </nav>
+        <article class="t-texto"><slot /></article>
+      </div>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  import { seguirIndice } from '../../lib/indiceV2'
+  seguirIndice()
+</script>

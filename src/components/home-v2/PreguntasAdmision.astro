@@ -1,0 +1,234 @@
+---
+/**
+ * Las preguntas de admisión y el calendario de la llamada, con la marca nueva
+ * (22/12/2026). Lo usan las tres páginas del camino en la web de pruebas:
+ *  - `web`: /formacion/proceso-de-admision (tras el vídeo de la formación);
+ *  - `admision`: /proceso-de-admision/paso-3;
+ *  - `llamada`: /proceso-agendar, la del QR y los enlaces del ebook.
+ * Las pantallas y los ids son los de /formacion/proceso-de-admision; el guion
+ * está en lib/preguntasV2.ts. La portada de cada una va en el <slot />.
+ */
+import MarcoEmbudo from './MarcoEmbudo.astro'
+import { AGENDA_URL } from '../../lib/agenda'
+import { LETRAS, PREGUNTAS } from '../../lib/cualificacion'
+import { BASE_V2, LOGO_OSCURO } from '../../lib/homeV2'
+
+interface Props { modo: 'web' | 'admision' | 'llamada'; centrada?: boolean }
+const { modo, centrada = false } = Astro.props
+
+const CALENDLY_URL = AGENDA_URL
+const WHATSAPP_URL = 'https://wa.me/31645607264'
+const parrafos = (t: string) => t.split(/\n\n+/).map((s) => s.trim()).filter(Boolean)
+---
+
+<MarcoEmbudo>
+  <div class:list={['ag', 'ag-en-portada', { centrada }]} id="ag-page" data-modo={modo}>
+    <div class="ag-progress" aria-hidden="true"><div class="ag-progress-fill" id="ag-fill"></div></div>
+
+    <form id="ag-form" novalidate>
+      <div class="ag-honeypot" aria-hidden="true">
+        <label>No rellenar <input type="text" id="ag-hp" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <slot />
+
+      <!-- 1 · Tu contacto -->
+      <section class="ag-pane" data-pane="datos" hidden>
+        <h2 class="ag-q">Tu contacto</h2>
+        <p class="ag-lead">Antes de continuar, necesitamos conocerte un poquito mejor.</p>
+        <div class="ag-fields">
+          <div class="ag-field">
+            <label class="ag-label" for="first_name">Nombre <span class="ag-req">*</span></label>
+            <input id="first_name" name="first_name" type="text" class="ag-input" placeholder="Juan" autocomplete="given-name" required />
+          </div>
+          <div class="ag-field">
+            <label class="ag-label" for="last_name">Apellidos <span class="ag-req">*</span></label>
+            <input id="last_name" name="last_name" type="text" class="ag-input" placeholder="García" autocomplete="family-name" />
+          </div>
+          <div class="ag-field">
+            <label class="ag-label" for="email">Tu mejor email <span class="ag-req">*</span></label>
+            <p class="ag-help">Te mandamos tu plan y el acceso. Nada de spam.</p>
+            <input id="email" name="email" type="email" class="ag-input" placeholder="correo@ejemplo.com" autocomplete="email" required />
+          </div>
+          <div class="ag-field">
+            <label class="ag-label" for="phone">Teléfono con WhatsApp <span class="ag-req">*</span></label>
+            <p class="ag-help">Con el prefijo de tu país (+31, +32, +34…), para confirmarte la cita por WhatsApp.</p>
+            <input id="phone" name="phone" type="tel" class="ag-input" placeholder="+31 6 …" autocomplete="tel" required />
+          </div>
+        </div>
+        <p class="ag-err" id="ag-err-datos">Revisa el nombre, el correo y el teléfono.</p>
+        <div class="ag-actions ag-between">
+          <button type="button" class="ag-btn-ghost" data-go="intro">‹ Anterior</button>
+          <button type="button" class="ag-btn" data-go="q0">Aceptar ›</button>
+        </div>
+        {/* Solo aquí, donde se piden los datos: antes iba al pie de TODAS las
+            pantallas y molestaba. Donde se recogen datos personales tiene
+            que seguir estando el enlace a la política. */}
+        <p class="ag-legal">Al continuar aceptas la <a href={`${BASE_V2}/politica-de-privacidad`}>política de privacidad</a>.</p>
+      </section>
+
+      <!-- Preguntas -->
+      {PREGUNTAS.map((p, i) => {
+        const partes = parrafos(p.titulo)
+        const pregunta = partes[partes.length - 1]
+        const intro = partes.slice(0, -1)
+        return (
+          <section class="ag-pane" data-pane={`q${i}`} data-clave={p.clave} data-tipo={p.tipo} hidden>
+            {intro.map((t) => <p class="ag-intro">{t}</p>)}
+            <h2 class="ag-q">{pregunta} <span class="ag-req">*</span></h2>
+            {p.ayuda ? <p class="ag-lead">{p.ayuda}</p> : null}
+
+            {p.tipo === 'opciones' ? (
+              <div class="ag-options" role="radiogroup" aria-label={pregunta}>
+                {p.opciones.map((o, j) => (
+                  <button type="button" class="ag-option" data-valor={o.valor} data-letra={LETRAS[j]} data-detalle={o.detalle?.clave} role="radio" aria-checked="false">
+                    <span class="ag-key" aria-hidden="true">{LETRAS[j]}</span>
+                    <span>{o.texto}</span>
+                  </button>
+                ))}
+                {p.opciones.filter((o) => o.detalle).map((o) => (
+                  <div class="ag-detalle" data-detalle-de={o.valor} hidden>
+                    <input type="text" class="ag-input" data-detalle-clave={o.detalle!.clave} placeholder={o.detalle!.placeholder} maxlength="80" autocomplete="country-name" />
+                  </div>
+                ))}
+              </div>
+            ) : p.tipo === 'escala' ? (
+              <div class="ag-scale-wrap">
+                <div class="ag-scale" role="radiogroup" aria-label={pregunta}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button type="button" class="ag-scale-btn" data-valor={String(n)} data-letra={String(n)} role="radio" aria-checked="false">{n}</button>
+                  ))}
+                </div>
+                <div class="ag-scale-labels" aria-hidden="true">
+                  <span>{p.extremos[0]}</span>
+                  <span>{p.extremos[1]}</span>
+                  <span>{p.extremos[2]}</span>
+                </div>
+              </div>
+            ) : (
+              <div class="ag-textwrap">
+                <textarea class="ag-textarea" data-texto={p.clave} data-minimo={String(p.minimo)} rows="3" placeholder={p.placeholder ?? 'Escribe aquí…'} maxlength="800"></textarea>
+                <p class="ag-hint">Pulsa <strong>Mayús ⇧ + Intro ↵</strong> para añadir un párrafo.</p>
+              </div>
+            )}
+
+            <p class="ag-err" data-err={`q${i}`}>
+              {p.tipo === 'texto'
+                ? 'Cuéntanoslo con un poco más de detalle para continuar.'
+                : p.tipo === 'opciones' && p.opciones.some((o) => o.detalle)
+                  ? 'Elige una opción y, si estás en otro país, dinos cuál.'
+                  : 'Elige una opción para continuar.'}
+            </p>
+            <div class="ag-actions ag-between">
+              <button type="button" class="ag-btn-ghost" data-go={i === 0 ? 'datos' : `q${i - 1}`}>‹ Anterior</button>
+              <button type="button" class="ag-btn" data-continuar={`q${i}`}>{i === PREGUNTAS.length - 1 ? 'Ver si encajo ›' : 'Aceptar ›'}</button>
+            </div>
+          </section>
+        )
+      })}
+
+      <section class="ag-pane" data-pane="enviando" hidden>
+        <h2 class="ag-q">Un segundo…</h2>
+        <p class="ag-lead">Guardando tus respuestas.</p>
+      </section>
+
+      <!-- Encajas: se dice qué viene (una llamada) y se pide el compromiso de
+           asistir antes de enseñar el calendario, como ICO. Un "sí" aquí
+           es una cita que casi seguro se cumple; un "no" no gasta hueco. -->
+      <section class="ag-pane" data-pane="encajas" hidden>
+        <span class="ag-badge">Encajas</span>
+        <h2 class="ag-q"><span data-nombre></span>por lo que nos cuentas, encajas para una llamada con el equipo.</h2>
+        <p class="ag-lead">
+          Es una <strong>llamada de media hora</strong> para ver tu caso y darte un plan concreto. Puedes hacernos
+          todas las preguntas que tengas, sin compromiso.
+        </p>
+        <div class="ag-separador" aria-hidden="true"></div>
+        <h2 class="ag-q">¿Te comprometes a asistir a la llamada que reserves? <span class="ag-req">*</span></h2>
+        <div class="ag-options" role="radiogroup" aria-label="Compromiso de asistir" id="ag-compromiso">
+          <button type="button" class="ag-option" data-valor="si" data-letra="A" role="radio" aria-checked="false">
+            <span class="ag-key" aria-hidden="true">A</span>
+            <span>Sí, entiendo y voy a asistir a la llamada</span>
+          </button>
+          <button type="button" class="ag-option" data-valor="no" data-letra="B" role="radio" aria-checked="false">
+            <span class="ag-key" aria-hidden="true">B</span>
+            <span>No, prefiero no reservar la llamada ahora</span>
+          </button>
+        </div>
+        <div class="ag-actions">
+          <button type="button" class="ag-btn-ghost" data-go={`q${PREGUNTAS.length - 1}`}>‹ Anterior</button>
+        </div>
+      </section>
+
+      <section class="ag-pane" data-pane="noreserva" hidden>
+        <h2 class="ag-title-sm">Sin problema</h2>
+        <p class="ag-lead">
+          Cuando sea tu momento, vuelve a esta página o escríbenos por <a class="ag-enlace" href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp</a>.
+          Mientras tanto, la guía de las bases te sirve para ir avanzando, gratis.
+        </p>
+        <div class="ag-actions">
+          <a class="ag-btn" href={`${BASE_V2}/recursos/bases-neerlandes`}>Descargar la guía gratis ›</a>
+          <button type="button" class="ag-btn-ghost" id="ag-volver-reservar">‹ Mejor sí, quiero reservar</button>
+        </div>
+      </section>
+
+      <section class="ag-pane ag-pane-reserva" data-pane="apto" hidden>
+        <div class="ag-reserva">
+          <div class="ag-reserva-texto">
+            <div class="ag-reserva-contenido">
+              <img src={LOGO_OSCURO} alt="Holandés Nawar" class="ag-logo-split" width="151" height="40" />
+              <span class="ag-badge">Último paso</span>
+              <h2 class="ag-q">Elige el día y la hora que mejor te vengan para tu llamada con el equipo.</h2>
+              <p class="ag-lead">
+                Nos tomamos muy en serio cada llamada: tenemos pocos huecos a la semana, y cada uno que se queda
+                vacío es una llamada que otra persona no ha podido tener.
+              </p>
+              <p class="ag-sub">Así que asegúrate de esto:</p>
+              <ul class="ag-list">
+                <li>Estás en un sitio tranquilo, sin ruido y con buena conexión.</li>
+                <li>Tienes a mano todo lo que quieras preguntarnos.</li>
+                <li>Eres puntual.</li>
+              </ul>
+              <p class="ag-lead ag-nota">
+                Si te surge un imprevisto y no puedes asistir, avísanos por
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp</a> con la máxima antelación posible.
+              </p>
+              <div class="ag-actions">
+                <button type="button" class="ag-btn-ghost" id="ag-cal-volver">‹ Anterior</button>
+              </div>
+            </div>
+          </div>
+          <div class="ag-calendario" id="ag-calendario" data-url={CALENDLY_URL}>
+            <div class="ag-cal-barra">
+              <span>Elige día y hora</span>
+              <button type="button" class="ag-cal-cerrar" id="ag-cal-cerrar" aria-label="Cerrar el calendario">×</button>
+            </div>
+            <div class="ag-calendario-caja" id="ag-calendly"></div>
+            <p class="ag-cal-alt">¿No ves el calendario? <a id="ag-agenda" href={CALENDLY_URL} target="_blank" rel="noopener">Ábrelo aquí</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ag-pane" data-pane="reservada" hidden>
+        <span class="ag-badge">Llamada reservada</span>
+        <h2 class="ag-title-sm">¡Hecho! Nos vemos en la llamada</h2>
+        <p class="ag-lead">Te acaba de llegar un correo con el día, la hora y el enlace. Si necesitas cambiarla, en ese mismo correo tienes el botón para hacerlo.</p>
+      </section>
+
+      <section class="ag-pane" data-pane="noapto" hidden>
+        <h2 class="ag-title-sm">Gracias por contarnos</h2>
+        <p class="ag-lead">Ahora mismo la formación no es lo que más te ayuda: es un camino de 16 semanas con clases en vivo, y pide un momento que ahora mismo no es el tuyo. Lo que sí te sirve ya es la guía de las bases, gratis. Cuando sea el momento, aquí estamos.</p>
+        <div class="ag-actions">
+          <a class="ag-btn" href={`${BASE_V2}/recursos/bases-neerlandes`}>Descargar la guía gratis ›</a>
+        </div>
+        <p class="ag-lead ag-nota">Para cualquier duda, puedes contactarnos en <a class="ag-enlace" href="mailto:info@holandesnawar.com">info@holandesnawar.com</a>.</p>
+      </section>
+
+      <p class="ag-err" id="ag-err-envio">No se pudo enviar. Vuelve a intentarlo en un momento.</p>
+    </form>
+  </div>
+</MarcoEmbudo>
+
+<script>
+  import { engancharPreguntas } from '../../lib/preguntasV2'
+  engancharPreguntas()
+</script>

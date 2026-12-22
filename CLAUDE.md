@@ -123,8 +123,7 @@ página elige sus preguntas por número). Preguntas: `PreguntasV2.astro`.
 - **Subpáginas de pruebas** (el menú y el pie de la web de pruebas llevan a
   ellas): `nuestra-vision` (vídeo, frase y mensaje de Rida, palabra por
   palabra los de la de siempre, + equipo), `contacto` (envía a `/api/contact`
-  como la de siempre), `blog` (lista con filtros; los artículos siguen en
-  `/blog/slug`) y `lista-de-espera-a1-a2` (`LISTA_A1A2` en `homeV2.ts`;
+  como la de siempre), `blog` (lista con filtros) y `lista-de-espera-a1-a2` (`LISTA_A1A2` en `homeV2.ts`;
   envía a `/api/waitlist` con la etiqueta de systeme.io **«Lista de espera
   A1-A2»**).
 
@@ -179,6 +178,30 @@ filetes en vez de tarjetas, y pastilla de etiqueta solo donde aporta.
 - **404 nueva en pruebas**: `/zz-marca-q7x3k9/no-encontrada` («Aquí no vive
   nadie», casas 4-0-4 que se encienden al tocarlas). La de verdad sigue siendo
   `src/pages/404.astro` hasta que el usuario lo diga.
+
+### Quinta vuelta (22/12/2026): el resto de páginas en uso
+Decidido con el usuario: **se cambia toda la web a la vez**, así que las que se
+usan tienen ya su versión nueva en `/zz-marca-q7x3k9/` **con la misma ruta** que
+la de verdad (Black Friday no: no hace falta).
+- **Embudo** (`MarcoEmbudo.astro` + `embudo-v2.css`): `formacion/vsl`,
+  `formacion/proceso-de-admision`, `proceso-de-admision` y `/paso-3`,
+  `proceso-agendar` (la del **QR del ebook**: `/black-friday/oferta` acaba ahí),
+  `matricula-a0-a1` y `/gracias`. Noche, solo el logo, y **la calle de abajo se
+  enciende casa a casa** según se contesta o avanza el vídeo (`encenderCasas`).
+  Las tres de preguntas comparten `PreguntasAdmision.astro` (`modo`) y
+  `lib/preguntasV2.ts`; si se cambia el guion de las de siempre, cambiarlo ahí.
+- `lib/embudoV2.ts`: bajo `/zz-` **no** se marcan los pasos de vídeo ni del
+  embudo en los KPIs; al mover las páginas empiezan a contar solas. Los
+  formularios **sí envían de verdad**. `EMBUDO_V2` (`homeV2.ts`) = las rutas.
+- **Legales** (`LegalV2.astro`): los cuatro, texto copiado palabra por palabra.
+  ⚠️ Cookies y privacidad están anticuadas en las dos webs (avisado).
+- **Empresas** (`bedrijven/`, en neerlandés, `bedrijven-v2.css`): la calculadora
+  sube a la cabecera; `BarraV2`, `PieV2` y `PreguntasV2` llevan `nl`.
+- **Blog**: `blog/[slug]`, misma colección que `/blog/slug` (`texto-v2.css`).
+- Menú: «Inicio» el primero, también en ordenador.
+- Donde la portada decía «tres meses» pone «16 semanas» (como el resto). La
+  pregunta «¿…en tres meses…?» sale de `lib/cualificacion.ts`, compartida con
+  las de verdad: no se tocó.
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,

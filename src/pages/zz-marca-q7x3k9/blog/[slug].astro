@@ -1,0 +1,98 @@
+---
+// PRUEBA INTERNA (22/12/2026): los artículos del blog con la marca nueva. El
+// texto sale de la misma colección que /blog/slug, que sigue siendo el de Google.
+import { getCollection } from 'astro:content'
+import Layout from '../../../layouts/Layout.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import CalleNawar from '../../../components/home-v2/CalleNawar.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import { ic, BASE_V2, FORMACION_V2 } from '../../../lib/homeV2'
+import '../../../styles/home-v2.css'
+import '../../../styles/texto-v2.css'
+
+export const prerender = true
+export async function getStaticPaths() {
+  const todos = (await getCollection('blog')).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  return todos.map((p) => {
+    // Primero los del mismo tema; luego, los más nuevos.
+    const otros = todos.filter((o) => o.slug !== p.slug)
+    const mas = [...otros.filter((o) => o.data.category === p.data.category), ...otros.filter((o) => o.data.category !== p.data.category)].slice(0, 3)
+    return { params: { slug: p.slug }, props: { p, mas } }
+  })
+}
+const { p, mas } = Astro.props
+const { Content, headings } = await p.render()
+const indice = headings.filter((h) => h.depth === 2)
+const CAT: Record<string, string> = { inburgering: 'Inburgering', cultura: 'Cultura', vocabulario: 'Vocabulario', pronunciacion: 'Pronunciación' }
+const datos = (x: typeof p) => [
+  x.data.category ? CAT[x.data.category] : 'Artículo',
+  x.data.publishedAt.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
+  x.data.readingMinutes && `${x.data.readingMinutes} min`,
+].filter(Boolean).join(' · ')
+const publica = `https://www.holandesnawar.com/blog/${p.slug}`
+const texto = encodeURIComponent(`${p.data.title} ${publica}`)
+---
+
+<Layout noindex={true} consentimiento={true} title={p.data.seo?.title || p.data.title} description={p.data.seo?.description || p.data.excerpt}>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class:list={['r-cab', 't-cab', { 'con-foto': p.data.mainImage }]}>
+        <div class="u-in">
+          <nav class="r-migas" aria-label="Estás en">
+            <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} /><a href={`${BASE_V2}/blog`}>Blog</a>
+          </nav>
+          <p class="t-datos">{datos(p)}</p>
+          <h1 class="u-h1 r-titulo">{p.data.title}</h1>
+          {p.data.excerpt && <p class="u-lead r-entrada">{p.data.excerpt}</p>}
+          {p.data.mainImage && <p class="t-foto"><img src={p.data.mainImage.src} alt={p.data.mainImage.alt || ''} /></p>}
+        </div>
+      </section>
+
+      <div class="u-in t-dos">
+        <nav class="t-indice" aria-label="En este artículo">
+          {indice.length > 1 && <Fragment><b>En este artículo</b><ol>{indice.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></Fragment>}
+        </nav>
+        <article class="t-texto">
+          <Content />
+          <p class="t-compartir">
+            <span>Compartir</span>
+            <a href={`https://wa.me/?text=${texto}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(publica)}`} target="_blank" rel="noopener noreferrer">Facebook</a>
+            <button type="button" id="t-copiar" data-url={publica}>Copiar enlace</button>
+          </p>
+        </article>
+      </div>
+
+      <section class="u-in t-mas">
+        <h2 class="u-h2">Sigue leyendo</h2>
+        <div class="b-lista">
+          {mas.map((o) => (
+            <a href={`${BASE_V2}/blog/${o.slug}`} class="b-tarj">
+              <span class="b-img">{o.data.mainImage ? <img src={o.data.mainImage.src} alt="" loading="lazy" /> : <i />}</span>
+              <span class="b-cuerpo"><small>{datos(o)}</small><b>{o.data.title}</b></span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="t-final">
+        <div class="u-in">
+          <h2 class="u-h2">Aprende holandés desde cero, explicado en español.</h2>
+          <a href={FORMACION_V2} class="u-btn blanco">Ver la formación <Fragment set:html={ic.flecha} /></a>
+        </div>
+        <CalleNawar />
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  import { seguirIndice } from '../../../lib/indiceV2'
+  seguirIndice()
+  const b = document.getElementById('t-copiar') as HTMLButtonElement
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.url || ''); b.textContent = 'Enlace copiado' } catch { b.textContent = b.dataset.url || '' }
+  })
+</script>

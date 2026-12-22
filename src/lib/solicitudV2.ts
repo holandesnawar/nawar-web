@@ -2,7 +2,7 @@
  * El guion del formulario de solicitud para la página de la formación nueva
  * (/zz-marca-q7x3k9/formacion, 22/12/2026). Es una COPIA del de
  * src/pages/formacion/index.astro, palabra por palabra: mismos datos, mismo
- * origen (EMBUDO_WEB), mismo Lead de Meta y mismo salto al vídeo.
+ * origen (EMBUDO_WEB), mismo Lead de Meta; salta al vídeo de la web nueva (EMBUDO_V2).
  * ⚠️ Si se cambia allí, traerlo aquí. Al pasar esta página a la de verdad,
  * que /formacion use este archivo y se borre la copia.
  *
@@ -12,6 +12,7 @@
 import { leerUTM, guardarUTM } from './utm'
 import { contextoDelLead } from './recorrido'
 import { marcarPaso } from './pasosEmbudo'
+import { EMBUDO_V2 } from './homeV2'
 import { CLAVE_DATOS, EMBUDO_WEB, LEAD_WEB, PIXEL_META, conLaEntrada, telefonoCompleto, type DatosAdmision } from './admision'
 
 export function engancharSolicitud() {
@@ -166,7 +167,7 @@ export function engancharSolicitud() {
           // privada), que la página del vídeo no le devuelva aquí. Medio
           // segundo de margen para que salga el aviso del píxel.
           marcarPaso('web', 'datos')
-          setTimeout(() => { window.location.href = conLaEntrada(EMBUDO_WEB.video, { d: '1' }) }, guardado ? 500 : 150)
+          setTimeout(() => { window.location.href = conLaEntrada(EMBUDO_V2.video, { d: '1' }) }, guardado ? 500 : 150)
         })
     })
   })

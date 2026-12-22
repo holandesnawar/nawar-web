@@ -1,0 +1,124 @@
+---
+// PRUEBA INTERNA (22/12/2026): /bedrijven/contact con la marca nueva. Envía lo
+// mismo (/api/bedrijven). `?onderwerp=dossier|subsidie|voorstel` elige el asunto.
+import Layout from '../../../layouts/Layout.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import CalleNawar from '../../../components/home-v2/CalleNawar.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import { MAIL } from '../../../lib/bedrijven'
+import { BASE_V2 } from '../../../lib/homeV2'
+import '../../../styles/home-v2.css'
+import '../../../styles/formacion-v2.css'
+import '../../../styles/bedrijven-v2.css'
+
+export const prerender = true
+const EMPRESAS = `${BASE_V2}/bedrijven`
+const AANTALLEN = ['1 tot 5', '6 tot 15', '16 tot 50', 'Meer dan 50']
+const ONDERWERPEN = [
+  { v: 'voorstel', t: 'Een voorstel op maat' },
+  { v: 'dossier', t: 'Het dossier ontvangen' },
+  { v: 'subsidie', t: 'Subsidie uitzoeken' },
+  { v: 'anders', t: 'Iets anders' },
+]
+---
+
+<Layout
+  lang="nl"
+  consentimiento={true}
+  title="Contact voor bedrijven | Holandés Nawar"
+  description="Vraag een voorstel op maat aan voor de Nederlandse les van je Spaanstalige medewerkers."
+  noindex={true}
+>
+  <div class="u">
+    <BarraV2 nl oscura />
+    <main>
+      <section class="fo-hero be-contact">
+        <div class="u-in fo-hero-in">
+          <div>
+            <h1 class="u-h1">Informatie voor bedrijven</h1>
+            <p class="fo-lead">
+              Wil je je Spaanstalige medewerkers Nederlands laten leren, of heb je een vraag over de opleiding of
+              subsidie? Vul het formulier in, dan nemen we zo snel mogelijk contact met je op.
+            </p>
+            <dl class="be-gegevens">
+              <div><dt>E-mail</dt><dd><a href={`mailto:${MAIL}`}>{MAIL}</a></dd></div>
+              <div><dt>Meer weten?</dt><dd><a href={EMPRESAS}>De opleiding</a><a href={`${EMPRESAS}/subsidies`}>Subsidies</a><a href={`${EMPRESAS}#dossier`}>Het dossier</a></dd></div>
+            </dl>
+          </div>
+          <div class="be-form" id="formulier">
+          <form class="ct-form" novalidate>
+            <input type="text" name="website" class="ct-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="ct-heel"><span>Organisatienaam <em>*</em></span><input name="organisatie" autocomplete="organization" required /></label>
+            <label class="ct-heel"><span>Voor- en achternaam <em>*</em></span><input name="naam" autocomplete="name" required /></label>
+            <label><span>E-mailadres <em>*</em></span><input name="email" type="email" autocomplete="email" required /></label>
+            <label><span>Telefoonnummer <em>*</em></span><input name="telefoon" type="tel" autocomplete="tel" required /></label>
+            <label><span>Vestigingsplaats <em>*</em></span><input name="plaats" autocomplete="address-level2" required /></label>
+            <label><span>Aantal Spaanstalige medewerkers</span>
+              <select name="aantal">
+                <option value="">Kies…</option>
+                {AANTALLEN.map((a) => <option>{a}</option>)}
+              </select>
+            </label>
+            <label><span>Sector</span><input name="sector" placeholder="Bijv. schoonmaak, logistiek, horeca" /></label>
+            <label><span>Waar gaat het over?</span>
+              <select name="onderwerp">
+                {ONDERWERPEN.map((o) => <option value={o.v}>{o.t}</option>)}
+              </select>
+            </label>
+            <label class="ct-heel"><span>Je vraag of toelichting</span><textarea name="vraag" rows="5"></textarea></label>
+            <button type="submit" class="u-btn ct-knop ct-heel">Verstuur aanvraag</button>
+            <p class="ct-fout ct-heel" role="alert" hidden></p>
+            <p class="ct-klein ct-heel">We gebruiken je gegevens alleen om contact met je op te nemen. Lees onze <a href={`${BASE_V2}/politica-de-privacidad`}>privacyverklaring</a>.</p>
+          </form>
+            <div class="ct-klaar" hidden>
+              <strong>Bedankt voor je aanvraag!</strong>
+              <p>We nemen zo snel mogelijk contact met je op.</p>
+            </div>
+          </div>
+        </div>
+        <CalleNawar class="fo-calle" />
+      </section>
+    </main>
+    <PieV2 nl />
+  </div>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.ct-form')
+  const klaar = document.querySelector<HTMLElement>('.ct-klaar')
+  if (form && klaar) {
+    const o = new URLSearchParams(location.search).get('onderwerp')
+    const sel = form.querySelector<HTMLSelectElement>('select[name="onderwerp"]')!
+    if (o && [...sel.options].some((x) => x.value === o)) sel.value = o
+    const fout = form.querySelector<HTMLElement>('.ct-fout')!
+    const knop = form.querySelector<HTMLButtonElement>('button')!
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>
+      const ontbreekt = ['organisatie', 'naam', 'email', 'telefoon', 'plaats'].filter((k) => !String(d[k] || '').trim())
+      fout.hidden = true
+      form.querySelectorAll('.fout').forEach((el) => el.classList.remove('fout'))
+      if (ontbreekt.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) {
+        ontbreekt.forEach((k) => form.querySelector(`[name="${k}"]`)?.classList.add('fout'))
+        fout.textContent = ontbreekt.length ? 'Vul de verplichte velden in (met *).' : 'Vul een geldig e-mailadres in.'
+        fout.hidden = false
+        return
+      }
+      knop.disabled = true
+      knop.textContent = 'Versturen…'
+      try {
+        const r = await fetch('/api/bedrijven', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        if (!r.ok) throw new Error(String(r.status))
+        form.hidden = true
+        klaar.hidden = false
+        klaar.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      } catch {
+        fout.textContent = 'Er ging iets mis. Probeer het opnieuw of mail naar info@holandesnawar.com.'
+        fout.hidden = false
+      } finally {
+        knop.disabled = false
+        knop.textContent = 'Verstuur aanvraag'
+      }
+    })
+  }
+</script>
