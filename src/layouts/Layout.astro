@@ -2,6 +2,7 @@
 import { PIXEL_META } from '../lib/admision'
 import '../styles/global.css'
 import AvisoCookies from '../components/AvisoCookies.astro'
+import AvisoV2 from '../components/home-v2/AvisoV2.astro'
 import Analytics from '@vercel/analytics/astro'
 import SpeedInsights from '@vercel/speed-insights/astro'
 
@@ -18,8 +19,9 @@ interface Props {
   /** Idioma de la página (la de empresas, /bedrijven, va en neerlandés). */
   lang?: string
   /** Aviso de cookies: Google Analytics y el píxel de Meta solo se cargan si
-   *  la persona los acepta (components/AvisoCookies.astro). */
-  consentimiento?: boolean
+   *  la persona los acepta (components/AvisoCookies.astro). `'v2'`: el aviso de la web nueva
+   *  (home-v2/AvisoV2.astro), que además espera a cargar Metricool. */
+  consentimiento?: boolean | 'v2'
   /** Otro icono de pestaña (20/12/2026, la página de pruebas de la marca nueva). */
   favicon?: { svg?: string; png: string; apple: string }
 }
@@ -37,6 +39,11 @@ const {
   favicon,
 } = Astro.props
 
+// ⚠️ Se elige aquí y no en el marcado: con dos `{…}` seguidas dentro del body, el
+// compilador de Astro pinta la segunda como texto (salían los dos avisos y Metricool sin permiso).
+const Aviso: any = consentimiento === 'v2' ? AvisoV2 : AvisoCookies
+const METRICOOL = 'https://tracker.metricool.com/c3po.jpg?hash=2df77e6320bc7d718f71d0b1461f5004'
+const METRICOOL_IMG = consentimiento === 'v2' ? '' : `<img src="${METRICOOL}" alt="" aria-hidden="true" width="1" height="1" style="display:none">`
 const siteURL = 'https://www.holandesnawar.com'
 
 /* Píxel de Meta (conjunto de datos "Hebben&Zijn").
@@ -205,18 +212,11 @@ const META_PIXEL_NOSCRIPT = `<img height="1" width="1" style="display:none" alt=
   <body class="min-h-screen antialiased" style="background:#1D0084">
     <slot />
     {consentimiento && (
-      <AvisoCookies lang={lang === 'nl' ? 'nl' : 'es'} gaId="G-S3GJTLQHRJ" pixelSnippet={META_PIXEL ? META_PIXEL_SNIPPET : ''} />
+      <Aviso lang={lang === 'nl' ? 'nl' : 'es'} gaId="G-S3GJTLQHRJ" pixelSnippet={META_PIXEL ? META_PIXEL_SNIPPET : ''} metricool={METRICOOL} />
     )}
 
     <!-- Metricool tracking pixel — métricas de visitas del blog/web -->
-    <img
-      src="https://tracker.metricool.com/c3po.jpg?hash=2df77e6320bc7d718f71d0b1461f5004"
-      alt=""
-      aria-hidden="true"
-      width="1"
-      height="1"
-      style="display:none"
-    />
+    <Fragment set:html={METRICOOL_IMG} />
 
     <!-- Vercel Analytics — pageviews y visitantes anónimos -->
     <Analytics />

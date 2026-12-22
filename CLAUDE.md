@@ -196,10 +196,15 @@ la de verdad (Black Friday no: no hace falta).
 - **Legales** (`LegalV2.astro`): contratación y términos, copiados palabra por
   palabra. **Cookies y privacidad son un BORRADOR nuevo** (22/12, lo pidió el
   usuario), con lo pendiente en `<mark>`; las de verdad siguen con el antiguo.
-  ⚠️ El borrador dice que Google y Meta solo cargan con permiso. Hoy no se
-  cumple en las páginas sin `consentimiento` (formación, admisión, guías…), ni
-  en los avisos a Meta desde el servidor. Arreglarlo es decisión del usuario
-  (se pierden mediciones); no publicar el texto antes.
+- **Aviso de cookies** (`AvisoV2.astro`, `consentimiento="v2"` en el Layout): en
+  TODAS las páginas de la web nueva, también el embudo. Sin permiso no cargan
+  Google, Meta ni Metricool, y el servidor tampoco avisa a Meta
+  (`lib/consentimientoV2.ts`). «Rechazar» pesa igual que «Aceptar»; se reabre
+  desde el pie con `data-cookies`. Una página nueva debe llevar esa prop.
+  ⚠️ Compilador de Astro: dos `{…}` seguidas dentro del `<body>` del Layout, y la
+  segunda sale como texto en TODA la web. Por eso se decide en el frontmatter.
+  ⚠️ Las páginas de verdad siguen como estaban (formación, admisión y guías
+  cargan sin preguntar): no publicar los textos nuevos antes del cambio.
 - **Guías de recursos**: el formulario va junto al título y, en ordenador, se
   queda fijo al bajar (`.r-doble`, sticky; en el móvil no).
 - **Empresas** (`bedrijven/`, en neerlandés, `bedrijven-v2.css`): la calculadora

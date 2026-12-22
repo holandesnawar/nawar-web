@@ -9,6 +9,7 @@
  * No marca la «visita» del embudo mientras sea una prueba (contaría como
  * visita de /formacion en los KPIs): al pasarla, añadir marcarPaso('web', 'visita').
  */
+import { aceptaPublicidad } from './consentimientoV2'
 import { leerUTM, guardarUTM } from './utm'
 import { contextoDelLead } from './recorrido'
 import { marcarPaso } from './pasosEmbudo'
@@ -125,7 +126,8 @@ export function engancharSolicitud() {
           textos: {},
           ...contextoDelLead(),
           ...leerUTM(),
-          lead_event_id: leadYaContado ? '' : leadId,
+          // Sin permiso de publicidad, el servidor tampoco avisa a Meta.
+          lead_event_id: leadYaContado || !aceptaPublicidad() ? '' : leadId,
           lead_contenido: 'Formación Nawar web',
           pagina: location.href,
         }),

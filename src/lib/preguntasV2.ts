@@ -5,6 +5,7 @@
  * ⚠️ Mientras la web nueva sea una prueba, un cambio allí hay que traerlo aquí.
  * Al pasarla a la de verdad, las cuatro copias de siempre sobran.
  */
+import { aceptaPublicidad } from './consentimientoV2'
 import { leerUTM, guardarUTM } from './utm'
 import { contextoDelLead } from './recorrido'
 import { CLAVE_DATOS, CLAVE_VIDEO, type DatosAdmision } from './admision'
@@ -358,7 +359,7 @@ export function engancharPreguntas() {
         email: val('email').toLowerCase(),
         phone: val('phone'),
         calendly_evento: d.payload?.event?.uri ?? '',
-        ...(M.embudo ? { schedule_event_id: scheduleId, schedule_contenido: M.contenido, pagina: location.href } : {}),
+        ...(M.embudo ? { schedule_event_id: aceptaPublicidad() ? scheduleId : '', schedule_contenido: M.contenido, pagina: location.href } : {}),
       }),
     }).catch(() => {})
     setTimeout(() => {
