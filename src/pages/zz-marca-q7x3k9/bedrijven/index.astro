@@ -1,0 +1,224 @@
+---
+// PRUEBA INTERNA (22/12/2026): /bedrijven con la marca nueva. Los textos son
+// los de src/pages/bedrijven/index.astro (reglas y supuestos, allí). La
+// calculadora sube a la cabecera: es lo que más dice a quien contrata.
+import Layout from '../../../layouts/Layout.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import CalleNawar from '../../../components/home-v2/CalleNawar.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import PreguntasV2 from '../../../components/home-v2/PreguntasV2.astro'
+import DossierV2 from '../../../components/home-v2/DossierV2.astro'
+import { WHATSAPP, ICONO, REGELINGEN } from '../../../lib/bedrijven'
+import { ic, BASE_V2 } from '../../../lib/homeV2'
+import '../../../styles/home-v2.css'
+import '../../../styles/formacion-v2.css'
+import '../../../styles/bedrijven-v2.css'
+
+export const prerender = true
+const EMPRESAS = `${BASE_V2}/bedrijven`
+const CALC = { horasSemana: 2, semanas: 46, euroHora: 30, porDefecto: 5, max: 100 }
+const PIJN = [
+  { i: 'tolk', t: 'Collega’s die moeten vertalen', d: 'Iemand uit het team stopt met zijn eigen werk om uit te leggen wat er bedoeld wordt.' },
+  { i: 'herhaal', t: 'Alles twee keer zeggen', d: 'Instructies, planningen en afspraken worden herhaald, of overgezet naar het Engels.' },
+  { i: 'fout', t: 'Werk dat over moet', d: 'Een half begrepen opdracht wordt verkeerd uitgevoerd. Dat kost tijd, materiaal en soms een klant.' },
+  { i: 'deur', t: 'Goede mensen die vertrekken', d: 'Wie er in het team niet bij hoort, haakt sneller af. Dan begin je opnieuw met werven.' },
+]
+const INHOUD = [
+  { i: 'boek', t: 'Lessen in hun eigen taal', d: 'Video, woordenschat, oefeningen, lezen, luisteren en spreken. Alles uitgelegd in het Spaans.' },
+  { i: 'live', t: 'Elke week een live masterclass', d: 'Eén onderwerp per week, live uitgelegd door een docent en direct toe te passen.' },
+  { i: 'groep', t: 'Twee keer per week spreken', d: 'Conversatiegroepen in kleine groepjes, met begeleiding. Zo durven ze het te gebruiken.' },
+  { i: 'vraag', t: 'Vragen aan de docenten', d: 'Iets niet begrepen? Ze stellen hun vraag en krijgen uitleg van een docent.' },
+  { i: 'mobiel', t: '20 tot 30 minuten per dag', d: 'Op telefoon of laptop, wanneer het uitkomt. Geen lokaal, geen reistijd.' },
+  { i: 'cert', t: 'Certificaat bij afronding', d: 'Een duidelijk eindpunt: van nul tot niveau A1 in 16 weken.' },
+]
+const SPAANS = [
+  { i: 'taal', t: 'Alles vanuit het Spaans', d: 'Elke uitleg, elk voorbeeld en elke oefening gaat van het Spaans naar het Nederlands. Ze begrijpen vanaf les één wat ze leren, zonder omweg via het Engels.' },
+  { i: 'doel', t: 'Gemaakt voor Spaanstaligen', d: 'We leggen precies uit waar het Nederlands anders werkt dan het Spaans: de klanken, de woordvolgorde, de en het. Daar lopen Spaanstaligen op vast, en daar beginnen wij.' },
+  { i: 'groep', t: 'Eén doelgroep, één specialisme', d: 'We doen niets anders: Spaanstaligen in Nederland en België Nederlands leren. Daardoor halen je medewerkers er het beste resultaat uit.' },
+]
+const SLOT = [
+  'Van nul tot niveau A1 in 16 weken',
+  'Al het lesmateriaal van het Spaans naar het Nederlands',
+  'Elke week een live masterclass en twee conversatiegroepen',
+  'Zes maanden toegang tot het platform',
+  'Certificaat voor elke deelnemer',
+]
+const VRAGEN = [
+  { q: 'Moeten ze al Nederlands spreken?', a: 'Nee. De opleiding begint bij nul en bouwt op tot niveau A1.', chips: [] },
+  { q: 'Voor wie is het?', a: 'Voor Spaanstalige medewerkers in Nederland en België. De uitleg is in het Spaans, de taal die ze leren is Nederlands.', chips: [] },
+  { q: 'Hoeveel tijd kost het?', a: 'Het programma duurt 16 weken, met 20 tot 30 minuten per dag en een live les per week. Ze hebben 6 maanden toegang.', chips: [] },
+  { q: 'Onder of na werktijd?', a: 'Dat bepaal je zelf. Alles is online, dus beide kan.', chips: [] },
+  { q: 'Wat kost het?', a: 'Dat hangt af van het aantal medewerkers. Vul het contactformulier in en je krijgt een voorstel op maat.', chips: [] },
+  { q: 'Is er subsidie mogelijk?', a: 'Voor veel branches bestaat een regeling die taaltraining (deels) vergoedt. Welke bij jou past, hangt af van je sector en de voorwaarden van het fonds. Op de pagina Subsidies staan ze op een rij, en we zoeken het graag met je uit.', chips: [] },
+]
+const SUBSIDIE_KORT = ['slim', 'doorzaam', 'ras', 'colland'].map((id) => REGELINGEN.find((r) => r.id === id)!)
+const fmt = (n: number) => n.toLocaleString('nl-NL')
+const uren0 = CALC.porDefecto * CALC.horasSemana * CALC.semanas
+const WA0 = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hallo! Ik wil mijn team van ${CALC.porDefecto} medewerkers Nederlands laten leren bij Holandés Nawar.`)}`
+---
+
+<Layout
+  lang="nl"
+  consentimiento={true}
+  title="Nederlands voor je Spaanstalige medewerkers | Holandés Nawar"
+  description="Je Spaanstalige medewerkers leren Nederlands van nul tot A1 in 16 weken, uitgelegd in het Spaans. Bereken hoeveel de taalbarrière jouw bedrijf nu kost."
+  noindex={true}
+>
+  <div class="u">
+    <BarraV2 nl oscura />
+    <main>
+      <section class="fo-hero be-hero">
+        <div class="u-in fo-hero-in">
+          <div>
+            <p class="fo-sobre">Voor Spaanstalige teams</p>
+            <h1 class="u-h1">Stop met vertalen, herhalen en herstellen</h1>
+            <p class="fo-lead">
+              Wij zijn gespecialiseerd in één groep: Spaanstalige medewerkers. Al het lesmateriaal gaat van het Spaans
+              naar het Nederlands, zodat ze sneller zelfstandig zijn op de werkvloer en beter meedoen in het team.
+            </p>
+            <a href={`${EMPRESAS}/contact`} class="u-btn blanco be-cta">Vraag een voorstel aan <Fragment set:html={ic.flecha} /></a>
+            <ul class="fo-pruebas">
+              <li><b>16 weken</b><span>van nul tot A1</span></li>
+              <li><b>Live</b><span>elke week een masterclass</span></li>
+              <li><b>Certificaat</b><span>bij afronding</span></li>
+            </ul>
+          </div>
+
+          <div class="be-calc" id="rekenen" data-calc={JSON.stringify(CALC)}>
+            <h2>Bereken hoeveel je verliest</h2>
+            <p class="be-calc-uitleg">Kies hoeveel Spaanstalige medewerkers moeite hebben met het Nederlands.</p>
+            <p class="be-aantal"><output id="bz-n">{CALC.porDefecto}</output><span>medewerkers</span></p>
+            <input type="range" id="bz-range" min="1" max={CALC.max} value={CALC.porDefecto} aria-label="Aantal medewerkers" />
+            <div class="be-chips">{[1, 3, 5, 10, 25, 50].map((n) => <button type="button" data-n={n}>{n}</button>)}</div>
+            <dl>
+              <div class="hoofd"><dt>Wat het je kost per jaar</dt><dd id="bz-euro">€ {fmt(uren0 * CALC.euroHora)}</dd></div>
+              <div><dt>Uren verloren per jaar</dt><dd id="bz-uren">{fmt(uren0)} u</dd></div>
+              <div><dt>Volle werkdagen</dt><dd id="bz-dagen">{fmt(Math.round(uren0 / 8))}</dd></div>
+            </dl>
+            <a href={WA0} class="u-btn" data-wa target="_blank" rel="noopener"><span id="bz-cta">Mijn team van {CALC.porDefecto} opleiden</span> <Fragment set:html={ic.flecha} /></a>
+            <p class="be-calc-noot">
+              Indicatieve schatting op basis van {CALC.horasSemana} uur per week per medewerker, {CALC.semanas} werkweken
+              en een gemiddelde kostprijs van € {CALC.euroHora} per uur.
+            </p>
+          </div>
+        </div>
+        <CalleNawar class="fo-calle" />
+      </section>
+
+      <section class="be-pijn">
+        <img src="/img/home-v2/situaciones/trabajo.webp" alt="Een medewerker aan het werk in een magazijn" loading="lazy" />
+        <div class="be-pijn-tekst">
+          <h2 class="u-h2">Goede mensen, maar de taal zit in de weg</h2>
+          <p class="fo-lado">
+            Ze doen hun werk goed, tot er iets uitgelegd moet worden. Dan kost het iedereen tijd: hen, hun collega’s en jou.
+          </p>
+          <ul>
+            {PIJN.map((p) => (
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO[p.i]} /></svg><h3>{p.t}</h3><p>{p.d}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="be-sec">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Van het Spaans naar het Nederlands, voor het beste resultaat</h2>
+            <p class="fo-lado">
+              Wie Nederlands leert in het Nederlands of het Engels, moet eerst de uitleg ontcijferen. Bij ons niet:
+              alles is gemaakt voor Spaanstaligen, van de eerste video tot de laatste oefening.
+            </p>
+          </div>
+          <div class="be-drie">{SPAANS.map((v) => <article><h3>{v.t}</h3><p>{v.d}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section class="be-sec wit">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Een complete opleiding, niet een losse cursus</h2>
+            <p class="fo-lado">
+              Een vast programma van 16 weken, met elke dag een korte les en elke week live contact met een docent.
+            </p>
+          </div>
+          <div class="be-drie">
+            {INHOUD.map((v) => (
+              <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO[v.i]} /></svg><h3>{v.t}</h3><p>{v.d}</p></article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="be-sec">
+        <div class="u-in">
+          <h2 class="u-h2 fo-t">In drie stappen van start</h2>
+          <ol class="fo-pasos">
+            <li><i>1</i><b>Vul het formulier in</b><span>Vertel hoeveel medewerkers het betreft en in welke sector je werkt. Of stuur ons een WhatsApp.</span></li>
+            <li><i>2</i><b>Voorstel op maat</b><span>Je krijgt een voorstel met het aantal plaatsen, de startdatum en de prijs.</span></li>
+            <li><i>3</i><b>Je team begint</b><span>Ze krijgen toegang tot het platform en de live lessen en starten bij les 1.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="be-sec wit">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Vaak betaal je niet het volle bedrag</h2>
+            <p class="fo-lado">
+              Voor veel branches bestaat een regeling die taaltraining voor medewerkers (deels) vergoedt. Een paar voorbeelden:
+            </p>
+          </div>
+          <div class="be-regels">
+            {SUBSIDIE_KORT.map((r) => (
+              <a href={`${EMPRESAS}/subsidies#${r.id}`}><b>{r.naam}</b><span>{r.situatie}</span><strong>{r.hoogte}</strong><Fragment set:html={ic.der} /></a>
+            ))}
+          </div>
+          <a href={`${EMPRESAS}/subsidies`} class="u-btn be-meer">Bekijk alle regelingen <Fragment set:html={ic.flecha} /></a>
+        </div>
+      </section>
+
+      <DossierV2 />
+
+      <PreguntasV2 dudas={VRAGEN} nl />
+
+      <section class="be-slot">
+        <div class="u-in">
+          <h2 class="u-h2">Klaar om je team verder te helpen?</h2>
+          <ul>{SLOT.map((t) => <li><Fragment set:html={ic.check} />{t}</li>)}</ul>
+          <a href={`${EMPRESAS}/contact`} class="u-btn blanco">Vraag een voorstel aan <Fragment set:html={ic.flecha} /></a>
+        </div>
+      </section>
+    </main>
+    <PieV2 nl />
+  </div>
+</Layout>
+
+<script is:inline define:vars={{ WHATSAPP }}>
+  (function () {
+    var caja = document.querySelector('[data-calc]')
+    if (!caja) return
+    var C = JSON.parse(caja.getAttribute('data-calc'))
+    var range = document.getElementById('bz-range')
+    var fmt = function (n) { return Math.round(n).toLocaleString('nl-NL') }
+    function pinta(n) {
+      n = Math.max(1, Math.min(C.max, Math.round(n)))
+      range.value = n
+      range.style.setProperty('--p', ((n - 1) / (C.max - 1)) * 100 + '%')
+      var uren = n * C.horasSemana * C.semanas
+      document.getElementById('bz-n').textContent = n
+      document.getElementById('bz-uren').textContent = fmt(uren) + ' u'
+      document.getElementById('bz-euro').textContent = '€ ' + fmt(uren * C.euroHora)
+      document.getElementById('bz-dagen').textContent = fmt(uren / 8)
+      document.getElementById('bz-cta').textContent = 'Mijn team van ' + n + ' opleiden'
+      caja.querySelectorAll('[data-n]').forEach(function (b) { b.classList.toggle('on', +b.dataset.n === n) })
+      var tekst = 'Hallo! Ik wil mijn team van ' + n + (n === 1 ? ' medewerker' : ' medewerkers') + ' Nederlands laten leren bij Holandés Nawar.'
+      var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(tekst)
+      document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = url })
+    }
+    range.addEventListener('input', function () { pinta(+range.value) })
+    caja.querySelectorAll('[data-n]').forEach(function (b) {
+      b.addEventListener('click', function () { pinta(+b.dataset.n) })
+    })
+    pinta(+range.value)
+  })()
+</script>

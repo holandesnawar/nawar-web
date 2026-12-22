@@ -1,0 +1,51 @@
+---
+// PRUEBA INTERNA (22/12/2026): el gracias del formulario corto con la marca
+// nueva. ⚠️ La persona NO ha pagado: se le guarda la plaza mientras se habla.
+import Layout from '../../../layouts/Layout.astro'
+import MarcoEmbudo from '../../../components/home-v2/MarcoEmbudo.astro'
+
+export const prerender = true
+
+/** El remitente real de systeme.io. */
+const REMITENTE = 'info@holandesnawar.com'
+const pasos = [
+  {
+    n: '01',
+    t: 'Te escribimos',
+    d: 'En menos de 24 horas, por WhatsApp al número que nos has dejado.',
+  },
+  {
+    n: '02',
+    t: 'Resolvemos tus dudas',
+    d: 'Vemos de dónde partes, cómo funciona la formación y si te encaja de verdad.',
+  },
+  {
+    n: '03',
+    t: 'Completas la matrícula',
+    d: 'Si lo ves claro, completamos la matrícula y entras en la escuela.',
+  },
+]
+---
+
+<Layout
+  title="Plaza reservada — Formación Nawar A0-A1"
+  description="Hemos recibido tu solicitud. El equipo de Holandés Nawar te contacta para completar la matrícula."
+  noindex={true}
+>
+  <MarcoEmbudo encendida>
+    <div class="gr">
+      <h1 class="mx-title">Tu plaza está reservada.</h1>
+      <p class="mx-lead">
+        Hemos recibido tu solicitud. Te la guardamos mientras hablamos: el equipo te escribe para completar la
+        matrícula contigo y resolver lo que necesites antes de decidir.
+      </p>
+      <ol class="gr-pasos">
+        {pasos.map((p, i) => <li><i aria-hidden="true">{i + 1}</i><b>{p.t}</b><span>{p.d}</span></li>)}
+      </ol>
+      <p class="gr-correo">
+        <b>Mira también tu correo.</b> Te llegará confirmación desde <strong>{REMITENTE}</strong>. Si ha caído en spam o
+        en promociones, muévela a la bandeja de entrada: así lo que te mandemos después llega bien.
+      </p>
+    </div>
+  </MarcoEmbudo>
+</Layout>

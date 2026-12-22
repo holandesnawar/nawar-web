@@ -7,15 +7,15 @@
 import { ic, BASE_V2 } from '../../lib/homeV2'
 import type { Duda } from '../../lib/formacionV2'
 
-interface Props { dudas: Duda[] }
-const { dudas } = Astro.props
+interface Props { dudas: Duda[]; nl?: boolean }
+const { dudas, nl = false } = Astro.props
 ---
 
 <section class="u-sec u-in">
   <div class="u-cab">
     <div>
-      <p class="u-eti">Preguntas frecuentes</p>
-      <h2 class="u-h2">Lo que nos preguntan <span class="b">antes de empezar.</span></h2>
+      <p class="u-eti">{nl ? 'Veelgestelde vragen' : 'Preguntas frecuentes'}</p>
+      {nl ? <h2 class="u-h2">Goed om te weten</h2> : <h2 class="u-h2">Lo que nos preguntan <span class="b">antes de empezar.</span></h2>}
     </div>
   </div>
   <div class="u-faq">
@@ -34,16 +34,16 @@ const { dudas } = Astro.props
         ))}
       </ul>
       <div class="u-otra">
-        <div><b>¿Otra duda?</b><small>Te responde la escuela.</small></div>
-        <a href={`${BASE_V2}/contacto`} class="u-btn chico">Escríbenos <Fragment set:html={ic.flecha} /></a>
+        <div><b>{nl ? 'Nog een vraag?' : '¿Otra duda?'}</b><small>{nl ? 'We helpen je graag.' : 'Te responde la escuela.'}</small></div>
+        <a href={`${BASE_V2}/${nl ? 'bedrijven/contact' : 'contacto'}`} class="u-btn chico">{nl ? 'Contact' : 'Escríbenos'} <Fragment set:html={ic.flecha} /></a>
       </div>
     </div>
     <div class="u-panel" id="u-panel">
       <div class="u-panel-nav">
         <span><b id="u-faq-n">1</b> / {dudas.length}</span>
         <div>
-          <button type="button" id="u-faq-ant" aria-label="Anterior" set:html={ic.izq} />
-          <button type="button" id="u-faq-sig" aria-label="Siguiente" set:html={ic.der} />
+          <button type="button" id="u-faq-ant" aria-label={nl ? 'Vorige' : 'Anterior'} set:html={ic.izq} />
+          <button type="button" id="u-faq-sig" aria-label={nl ? 'Volgende' : 'Siguiente'} set:html={ic.der} />
         </div>
       </div>
       {dudas.map((d, i) => (

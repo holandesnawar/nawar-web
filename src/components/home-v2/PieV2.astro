@@ -6,6 +6,9 @@ import NeonNawar from './NeonNawar.astro'
 import { EQUIPO } from '../../lib/equipo'
 import { ic, ACCESO, LOGO_OSCURO, FORMACION_V2, BASE_V2, LISTA_A1A2 } from '../../lib/homeV2'
 
+/** `nl`: el pie de las páginas para empresas, en neerlandés. */
+const { nl = false } = Astro.props as { nl?: boolean }
+const EMPRESAS = `${BASE_V2}/bedrijven`
 const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
 // Las caras que flotan alrededor del logo del pie (posición en %).
 const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
@@ -22,38 +25,53 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
 <!-- Pie -->
 <footer class="u-pie">
   <div class="u-pie-arriba">
-    <small>Aunque empieces desde cero,</small>
-    <h2>aquí aprendes holandés de verdad.</h2>
+    <small>{nl ? 'Je team begint bij nul' : 'Aunque empieces desde cero,'}</small>
+    <h2>{nl ? 'en leert hier echt Nederlands.' : 'aquí aprendes holandés de verdad.'}</h2>
     <div class="u-marca" id="u-marca" aria-hidden="true">
       <NeonNawar />
       {CARAS.map((c) => (
         <span class="cara" style={`left:${c.x}%;top:${c.y}%;animation-delay:-${c.r}s`}><img src={c.f || persona(c.n).foto} alt="" loading="lazy" /></span>
       ))}
     </div>
-    <p>Escuela de holandés para hispanohablantes</p>
+    <p>{nl ? 'Online school Nederlands voor Spaanstaligen' : 'Escuela de holandés para hispanohablantes'}</p>
   </div>
   <div class="u-in">
     <div class="u-pie-cols">
       <div class="marca">
         <img src={LOGO_OSCURO} alt="Holandés Nawar" />
-        <p>Escuela de holandés para hispanohablantes.</p>
+        <p>{nl ? 'Online school Nederlands voor Spaanstaligen.' : 'Escuela de holandés para hispanohablantes.'}</p>
         <div class="u-redes">
           <a href="https://www.instagram.com/holandes.nawar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" set:html={ic.ig} />
           <a href="https://www.facebook.com/holandes.nawar/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" set:html={ic.fb} />
-          <a href="mailto:info@holandesnawar.com" aria-label="Correo" set:html={ic.correo} />
+          <a href="mailto:info@holandesnawar.com" aria-label={nl ? 'E-mail' : 'Correo'} set:html={ic.correo} />
         </div>
       </div>
+      {nl ? (
+        <Fragment>
+          <div>
+            <h4>Bedrijven</h4>
+            <ul><li><a href={EMPRESAS}>Opleiding</a></li><li><a href={`${EMPRESAS}/subsidies`}>Subsidies</a></li><li><a href={`${EMPRESAS}/contact`}>Contact</a></li></ul>
+          </div>
+          <div>
+            <h4>School</h4>
+            <ul><li><a href={`${BASE_V2}/`}>Website in het Spaans</a></li><li><a href={ACCESO}>Inloggen</a></li></ul>
+          </div>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <div>
+            <h4>Escuela</h4>
+            <ul><li><a href={`${BASE_V2}/nuestra-vision`}>Nuestra visión</a></li><li><a href={`${BASE_V2}/blog`}>Blog</a></li><li><a href={`${BASE_V2}/contacto`}>Contacto</a></li></ul>
+          </div>
+          <div>
+            <h4>Formación</h4>
+            <ul><li><a href={FORMACION_V2}>Holandés A0-A1</a></li><li><a href={LISTA_A1A2}>A1-A2 (lista de espera)</a></li><li><a href={ACCESO}>Acceso alumnos</a></li></ul>
+          </div>
+        </Fragment>
+      )}
       <div>
-        <h4>Escuela</h4>
-        <ul><li><a href={`${BASE_V2}/nuestra-vision`}>Nuestra visión</a></li><li><a href={`${BASE_V2}/blog`}>Blog</a></li><li><a href={`${BASE_V2}/contacto`}>Contacto</a></li></ul>
-      </div>
-      <div>
-        <h4>Formación</h4>
-        <ul><li><a href={FORMACION_V2}>Holandés A0-A1</a></li><li><a href={LISTA_A1A2}>A1-A2 (lista de espera)</a></li><li><a href={ACCESO}>Acceso alumnos</a></li></ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul><li><a href="/condiciones-de-contratacion">Condiciones de contratación</a></li><li><a href="/terminos-y-condiciones">Términos y condiciones</a></li><li><a href="/politica-de-privacidad">Política de privacidad</a></li><li><a href="/cookies">Cookies</a></li></ul>
+        <h4>{nl ? 'Juridisch' : 'Legal'}</h4>
+        <ul><li><a href={`${BASE_V2}/condiciones-de-contratacion`}>{nl ? 'Verkoopvoorwaarden' : 'Condiciones de contratación'}</a></li><li><a href={`${BASE_V2}/terminos-y-condiciones`}>{nl ? 'Gebruiksvoorwaarden' : 'Términos y condiciones'}</a></li><li><a href={`${BASE_V2}/politica-de-privacidad`}>{nl ? 'Privacyverklaring' : 'Política de privacidad'}</a></li><li><a href={`${BASE_V2}/cookies`}>Cookies</a></li></ul>
       </div>
     </div>
     <div class="u-pie-abajo"><span>© 2026 Holandés Nawar</span><a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a></div>

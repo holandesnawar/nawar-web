@@ -1,0 +1,113 @@
+---
+// PRUEBA INTERNA (22/12/2026): /bedrijven/subsidies con la marca nueva. Datos en
+// REGELINGEN (lib/bedrijven.ts), los mismos que la de siempre. ⚠️ No prometer
+// que valgan para Nawar: lo decide cada fondo.
+import Layout from '../../../layouts/Layout.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import PreguntasV2 from '../../../components/home-v2/PreguntasV2.astro'
+import { ALTIJD, REGELINGEN } from '../../../lib/bedrijven'
+import { ic, BASE_V2 } from '../../../lib/homeV2'
+import '../../../styles/home-v2.css'
+import '../../../styles/formacion-v2.css'
+import '../../../styles/bedrijven-v2.css'
+
+export const prerender = true
+const CONTACT = `${BASE_V2}/bedrijven/contact?onderwerp=subsidie#formulier`
+const HULP = [
+  { nr: '01', t: 'Samen uitzoeken', d: 'Je vertelt ons je branche, je cao of sectorfonds en hoeveel medewerkers het betreft. We kijken welke regelingen in aanmerking komen.' },
+  { nr: '02', t: 'Trainingsvoorstel', d: 'Je krijgt een voorstel met leerdoelen, opzet en doorlooptijd: de onderbouwing die een aanvraag meestal vraagt.' },
+  { nr: '03', t: 'Bewijs van deelname', d: 'Na afloop krijg je een overzicht van deelname en voortgang per medewerker, plus het certificaat. Handig voor de verantwoording.' },
+]
+const VRAGEN = [
+  { q: 'Geldt een regeling ook voor jullie opleiding?', a: 'Dat hangt af van de voorwaarden van het fonds. Sommige fondsen vergoeden alleen opleiders die erkend zijn of op hun eigen lijst staan. Vraag het ons vóórdat je iets aanvraagt, dan zoeken we het samen uit.', chips: [] },
+  { q: 'Kan ik regelingen combineren?', a: 'Soms wel, soms niet. Dat hangt af van de voorwaarden van elke regeling. Dezelfde kosten twee keer laten vergoeden mag nooit.', chips: [] },
+  { q: 'Moet de training onder werktijd?', a: 'Dat bepaal je zelf: de opleiding is online. Sommige regelingen stellen wel eisen aan de urenverantwoording.', chips: [] },
+  { q: 'Wat als het budget op is?', a: 'Bij landelijke regelingen is het budget beperkt: wie eerder aanvraagt, heeft meer kans. Er is vaak nog een route via het sectorfonds of de regio.', chips: [] },
+]
+---
+
+<Layout
+  lang="nl"
+  consentimiento={true}
+  title="Subsidie voor Nederlandse les van je medewerkers | Holandés Nawar"
+  description="Alle regelingen voor taaltraining van medewerkers op een rij: SLIM, Doorzaam, RAS, Colland en meer. Met bedragen, voorwaarden en aanvraagperiodes."
+  noindex={true}
+>
+  <div class="u">
+    <BarraV2 nl />
+    <main>
+      <section class="r-cab be-cab">
+        <div class="u-in">
+          <h1 class="u-h1">Subsidie voor de Nederlandse les <span class="b">van je medewerkers</span></h1>
+          <p class="u-lead">
+            Vaak betaal je niet het volle bedrag. Voor veel branches bestaat een regeling die taaltraining op het werk
+            (deels) vergoedt. Hieronder staan ze op een rij, met bedragen, voorwaarden en aanvraagperiodes.
+          </p>
+          <a href={CONTACT} class="u-btn be-cta">Laat ons meekijken <Fragment set:html={ic.flecha} /></a>
+        </div>
+      </section>
+
+      <section class="be-sec wit" id="regelingen">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Welke regeling past bij jou?</h2>
+            <p class="fo-lado">Zoek de situatie die het meest op die van jouw organisatie lijkt.</p>
+          </div>
+          <div class="be-fondsen">
+            {REGELINGEN.map((r) => (
+              <details id={r.id}>
+                <summary><span>{r.situatie}</span><b>{r.naam}</b><strong>{r.hoogte}</strong><i aria-hidden="true" /></summary>
+                <div class="be-fonds">
+                  <p>{r.voor}</p>
+                  <dl>
+                    <div><dt>Aanvragen</dt><dd>{r.periode}</dd></div>
+                    <div><dt>Voor</dt><dd>{r.gebruik}</dd></div>
+                    <div><dt>Let op</dt><dd>{r.let_op}</dd></div>
+                  </dl>
+                </div>
+              </details>
+            ))}
+          </div>
+          <h3 class="be-tussen">Je branche staat er niet bij</h3>
+          <div class="be-twee">{ALTIJD.map((a) => <article><h3>{a.naam}</h3><p>{a.tekst}</p></article>)}</div>
+          <p class="fo-nota be-noot">
+            Bedragen, percentages en aanvraagperiodes zijn die van 2026 en kunnen elk jaar veranderen. Controleer de exacte
+            voorwaarden altijd bij het fonds of de instantie die de regeling uitvoert.
+          </p>
+        </div>
+      </section>
+
+      <section class="be-sec">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Wat wij voor je aanvraag doen</h2>
+            <p class="fo-lado">De aanvraag zelf doe je bij het fonds. Wij leveren wat je daarvoor nodig hebt.</p>
+          </div>
+          <ol class="fo-pasos">{HULP.map((h, i) => <li><i>{i + 1}</i><b>{h.t}</b><span>{h.d}</span></li>)}</ol>
+        </div>
+      </section>
+
+      <div class="be-faq-wit"><PreguntasV2 dudas={VRAGEN} nl /></div>
+
+      <section class="be-slot">
+        <div class="u-in">
+          <h2 class="u-h2">Benieuwd wat er voor jouw team mogelijk is?</h2>
+          <p class="fo-lead">Vertel ons je branche en het aantal medewerkers. We kijken met je mee, kosteloos en zonder verplichting.</p>
+          <a href={CONTACT} class="u-btn blanco">Laat ons meekijken <Fragment set:html={ic.flecha} /></a>
+        </div>
+      </section>
+    </main>
+    <PieV2 nl />
+  </div>
+</Layout>
+
+<script>
+  // Quien llega a #slim (desde la página de empresas) encuentra su fila abierta.
+  const abre = () => {
+    const d = location.hash && document.getElementById(location.hash.slice(1))
+    if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView() }
+  }
+  abre()
+  window.addEventListener('hashchange', abre)
+</script>

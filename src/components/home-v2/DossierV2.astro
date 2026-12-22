@@ -1,0 +1,96 @@
+---
+/**
+ * El dossier de /bedrijven con la marca nueva (22/12/2026). Mismo envío y mismo
+ * DOSSIER_URL que components/bedrijven/DossierBlok.astro.
+ */
+import { DOSSIER_URL, ICONO } from '../../lib/bedrijven'
+import { ic } from '../../lib/homeV2'
+const INHOUD = [
+  'Wat je medewerkers leren, module voor module',
+  'Hoe een week eruitziet: lessen, live les en conversatie',
+  'Hoe je de voortgang van je team volgt',
+  'Wat je na 16 weken mag verwachten',
+]
+---
+
+<section class="be-dossier" id="dossier">
+  <div class="u-in">
+    <div>
+      <h2 class="u-h2">Download het dossier voor werkgevers</h2>
+      <p class="fo-lead">Alles wat je van de opleiding mag verwachten, op een rij. Handig om intern te delen.</p>
+      <ul>{INHOUD.map((t) => <li><Fragment set:html={ic.check} />{t}</li>)}</ul>
+    </div>
+    <div class="be-form">
+        <form class="dz-form" data-dossier={DOSSIER_URL} novalidate>
+          <input type="text" name="website" class="dz-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label><span>Voor- en achternaam</span><input name="naam" autocomplete="name" required /></label>
+          <label><span>Organisatie</span><input name="organisatie" autocomplete="organization" required /></label>
+          <label><span>Zakelijk e-mailadres</span><input name="email" type="email" autocomplete="email" required /></label>
+          <button type="submit" class="u-btn dz-knop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.download} /></svg>
+            <span>Download het dossier</span>
+          </button>
+          <p class="dz-fout" role="alert" hidden></p>
+          <p class="dz-klein">We gebruiken je gegevens alleen om contact met je op te nemen.</p>
+        </form>
+
+        <div class="dz-klaar" hidden>
+          <strong>Bedankt!</strong>
+          <p class="dz-klaar-tekst"></p>
+          <a class="u-btn dz-knop" hidden target="_blank" rel="noopener" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.download} /></svg>
+            Open het dossier
+          </a>
+        </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.dz-form')
+  const klaar = document.querySelector<HTMLElement>('.dz-klaar')
+  if (form && klaar) {
+    const fout = form.querySelector<HTMLElement>('.dz-fout')!
+    const knop = form.querySelector<HTMLButtonElement>('button')!
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const d = new FormData(form)
+      const naam = String(d.get('naam') || '').trim()
+      const organisatie = String(d.get('organisatie') || '').trim()
+      const email = String(d.get('email') || '').trim()
+      fout.hidden = true
+      if (!naam || !organisatie || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fout.textContent = 'Vul je naam, organisatie en een geldig e-mailadres in.'
+        fout.hidden = false
+        return
+      }
+      knop.disabled = true
+      try {
+        const r = await fetch('/api/bedrijven', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ onderwerp: 'dossier', naam, organisatie, email, website: d.get('website') || '' }),
+        })
+        if (!r.ok) throw new Error(String(r.status))
+        const url = form.dataset.dossier || ''
+        const tekst = klaar.querySelector<HTMLElement>('.dz-klaar-tekst')!
+        const link = klaar.querySelector<HTMLAnchorElement>('a')!
+        if (url) {
+          tekst.textContent = 'Hier is het dossier. We sturen je ook een bericht om te kijken wat bij je team past.'
+          link.href = url
+          link.hidden = false
+          window.open(url, '_blank', 'noopener')
+        } else {
+          tekst.textContent = `We sturen het dossier naar ${email}. Je hoort binnenkort van ons.`
+        }
+        form.hidden = true
+        klaar.hidden = false
+      } catch {
+        fout.textContent = 'Er ging iets mis. Probeer het opnieuw of mail naar info@holandesnawar.com.'
+        fout.hidden = false
+      } finally {
+        knop.disabled = false
+      }
+    })
+  }
+</script>

@@ -1,0 +1,21 @@
+---
+/**
+ * El marco de las páginas del embudo (vídeo, preguntas, llamada, matrícula)
+ * con la marca nueva, 22/12/2026: noche, solo el logo arriba (sin menú, para no
+ * distraer) y abajo la calle Nawar, que se enciende casa a casa según se
+ * avanza (`encenderCasas` de lib/embudoV2.ts). `encendida`: ya con luz.
+ */
+import CalleNawar from './CalleNawar.astro'
+import { BASE_V2, LOGO_OSCURO } from '../../lib/homeV2'
+import '../../styles/home-v2.css'
+import '../../styles/embudo-v2.css'
+interface Props { aviso?: string; encendida?: boolean }
+const { aviso = '', encendida = false } = Astro.props
+---
+
+<div class="u em">
+  {aviso && <p class="em-aviso">{aviso}</p>}
+  <a href={`${BASE_V2}/`} class="em-logo" aria-label="Volver al inicio"><img src={LOGO_OSCURO} alt="Holandés Nawar" width="151" height="40" /></a>
+  <main class="em-in"><slot /></main>
+  <CalleNawar apagada={!encendida} id="em-calle" class="em-calle" />
+</div>
