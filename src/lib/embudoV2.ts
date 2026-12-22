@@ -8,12 +8,13 @@
  */
 import { marcarPaso, marcarVideo } from './pasosEmbudo'
 import { eventoDelVideo } from './metaNavegador'
+import { aceptaPublicidad } from './consentimientoV2'
 
 const cuenta = () => !location.pathname.startsWith('/zz-')
 
 export const paso: typeof marcarPaso = (...a) => { if (cuenta()) marcarPaso(...a) }
 export const video: typeof marcarVideo = (...a) => { if (cuenta()) marcarVideo(...a) }
-export const eventoVideo: typeof eventoDelVideo = (...a) => { if (cuenta()) eventoDelVideo(...a) }
+export const eventoVideo: typeof eventoDelVideo = (...a) => { if (cuenta() && aceptaPublicidad()) eventoDelVideo(...a) }
 
 /** Enciende las `n` primeras casas de la calle (diez en total). */
 export function encenderCasas(n: number) {

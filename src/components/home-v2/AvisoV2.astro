@@ -1,0 +1,158 @@
+---
+/**
+ * El aviso de cookies de la web nueva (22/12/2026). Mismo formato que el de
+ * siempre (AvisoCookies.astro: barra abajo, Ajustes / Rechazar / Aceptar) y
+ * misma clave (`nawar.cookies`), con los colores nuevos y cuatro cosas más:
+ *  - va en TODAS las páginas nuevas, también en el embudo;
+ *  - Metricool entra en Analítica (antes se cargaba siempre);
+ *  - «Rechazar» pesa lo mismo que «Aceptar»;
+ *  - si alguien cambia a «no», se paran Google y Meta y se borran sus cookies.
+ * Lo pone el Layout con `consentimiento="v2"`. Se reabre con cualquier
+ * elemento que lleve `data-cookies` (pie y política de cookies).
+ */
+import { BASE_V2 } from '../../lib/homeV2'
+interface Props { lang?: 'es' | 'nl'; gaId: string; pixelSnippet?: string; metricool: string }
+const { lang = 'es', gaId, pixelSnippet = '', metricool } = Astro.props
+const T = {
+  es: {
+    titulo: 'Aviso de cookies',
+    texto: 'Usamos cookies para medir las visitas y nuestros anuncios. Tú decides.',
+    info: 'Más información', ajustes: 'Ajustes', rechazar: 'Rechazar', aceptar: 'Aceptar', guardar: 'Guardar',
+    analitica: 'Analítica', analiticaD: 'Contar visitas con Google Analytics y Metricool.',
+    publicidad: 'Publicidad', publicidadD: 'Medir nuestros anuncios con Meta. Si nos dejas tu nombre, correo o teléfono, le llegan cifrados.',
+  },
+  nl: {
+    titulo: 'Cookiemelding',
+    texto: 'We gebruiken cookies om bezoeken en onze advertenties te meten. Jij kiest.',
+    info: 'Meer informatie', ajustes: 'Instellingen', rechazar: 'Weigeren', aceptar: 'Accepteren', guardar: 'Opslaan',
+    analitica: 'Analyse', analiticaD: 'Bezoeken tellen met Google Analytics en Metricool.',
+    publicidad: 'Advertenties', publicidadD: 'Onze advertenties meten met Meta. Als je je naam, e-mailadres of telefoonnummer achterlaat, gaan die versleuteld naar Meta.',
+  },
+}[lang]
+---
+
+<div id="ck" class="ck" hidden data-ga={gaId} data-pixel={pixelSnippet} data-metricool={metricool} role="region" aria-label={T.titulo}>
+  <div class="ck-caja">
+    <div class="ck-ajustes" hidden>
+      <label><span><strong>{T.analitica}</strong>{T.analiticaD}</span><input type="checkbox" data-cat="analitica" /></label>
+      <label><span><strong>{T.publicidad}</strong>{T.publicidadD}</span><input type="checkbox" data-cat="publicidad" /></label>
+    </div>
+    <div class="ck-pie">
+      <p>{T.texto} <a href={`${BASE_V2}/cookies`}>{T.info}</a></p>
+      <div class="ck-botones">
+        <button type="button" class="ck-ver">{T.ajustes}</button>
+        <button type="button" class="ck-guardar" hidden>{T.guardar}</button>
+        <button type="button" class="ck-no ck-lleno">{T.rechazar}</button>
+        <button type="button" class="ck-si ck-lleno">{T.aceptar}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var CLAVE = 'nawar.cookies' // la misma que lib/consentimientoV2.ts
+    var el = document.getElementById('ck')
+    if (!el) return
+    var q = function (s) { return el.querySelector(s) }
+    var cargado = {}
+
+    function analitica() {
+      window['ga-disable-' + el.dataset.ga] = false
+      if (cargado.analitica) return
+      cargado.analitica = true
+      var s = document.createElement('script')
+      s.async = true
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + el.dataset.ga
+      document.head.appendChild(s)
+      window.dataLayer = window.dataLayer || []
+      window.gtag = function () { window.dataLayer.push(arguments) }
+      window.gtag('js', new Date())
+      window.gtag('config', el.dataset.ga)
+      new Image().src = el.dataset.metricool
+    }
+    function publicidad() {
+      if (!el.dataset.pixel) return
+      if (cargado.publicidad) { if (window.fbq) window.fbq('consent', 'grant'); return }
+      cargado.publicidad = true
+      var s = document.createElement('script')
+      s.textContent = el.dataset.pixel
+      document.head.appendChild(s)
+    }
+    function borrar(patron) {
+      var partes = location.hostname.split('.')
+      var dominios = ['', location.hostname]
+      if (partes.length > 1) dominios.push('.' + partes.slice(-2).join('.'))
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim()
+        if (!patron.test(n)) return
+        dominios.forEach(function (d) {
+          document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '')
+        })
+      })
+    }
+    function aplicar(e) {
+      if (e.analitica) analitica()
+      else { window['ga-disable-' + el.dataset.ga] = true; borrar(/^_ga/) }
+      if (e.publicidad) publicidad()
+      else { if (cargado.publicidad && window.fbq) window.fbq('consent', 'revoke'); borrar(/^_fb[pc]$/) }
+    }
+    function leer() {
+      try { return JSON.parse(localStorage.getItem(CLAVE) || 'null') } catch (x) { return null }
+    }
+    function guardar(a, p) {
+      var e = { analitica: a, publicidad: p, fecha: new Date().toISOString() }
+      try { localStorage.setItem(CLAVE, JSON.stringify(e)) } catch (x) {}
+      el.hidden = true
+      aplicar(e)
+    }
+    var casillas = el.querySelectorAll('input')
+    function abrir(ajustes) {
+      var e = leer() || {}
+      casillas.forEach(function (c) { c.checked = !!e[c.dataset.cat] })
+      q('.ck-ajustes').hidden = !ajustes
+      q('.ck-ver').hidden = ajustes
+      q('.ck-guardar').hidden = !ajustes
+      el.hidden = false
+    }
+    q('.ck-ver').onclick = function () { abrir(true); casillas[0].focus() }
+    q('.ck-guardar').onclick = function () { guardar(casillas[0].checked, casillas[1].checked) }
+    q('.ck-no').onclick = function () { guardar(false, false) }
+    q('.ck-si').onclick = function () { guardar(true, true) }
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-cookies]')
+      if (b) { ev.preventDefault(); abrir(true); casillas[0].focus() }
+    })
+
+    var hecho = leer()
+    if (hecho) aplicar(hecho)
+    else abrir(false)
+  })()
+</script>
+
+<style>
+  .ck { position: fixed; inset: auto 0 20px; z-index: 9999; padding: 0 24px; pointer-events: none; font: 400 15px/1.45 Inter, system-ui, sans-serif; color: #120a4d; }
+  .ck-caja { pointer-events: auto; max-width: 880px; margin: 0 auto; background: #fff; border-radius: 18px; box-shadow: 0 18px 50px rgba(18, 10, 77, 0.28); }
+  .ck [hidden], .ck[hidden] { display: none; }
+  .ck-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 14px 14px 24px; }
+  .ck p { margin: 0; }
+  .ck a { color: #2a10a8; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .ck-botones { display: flex; flex: none; gap: 8px; }
+  .ck button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: #2a10a8; font: 600 15px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  .ck button:hover { background: #eaf0fb; }
+  .ck button.ck-lleno { background: #2a10a8; color: #fff; }
+  .ck button.ck-lleno:hover { background: #160070; }
+  .ck :is(button, a, input):focus-visible { outline: 2px solid #2474e5; outline-offset: 2px; }
+  .ck-ajustes { padding: 10px 24px; border-bottom: 1px solid #dde5f6; }
+  .ck label { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 0; cursor: pointer; }
+  .ck label strong { display: block; font-weight: 600; }
+  .ck input { flex: none; width: 22px; height: 22px; accent-color: #2a10a8; cursor: pointer; }
+  @media (max-width: 760px) {
+    .ck { bottom: 16px; }
+    .ck-pie { flex-direction: column; align-items: stretch; padding: 18px; }
+    .ck-ajustes { padding: 8px 18px; }
+    .ck-botones { justify-content: space-between; gap: 6px; }
+    .ck button { padding: 0 12px; }
+    .ck button.ck-lleno { flex: 1; }
+  }
+</style>

@@ -1,8 +1,9 @@
 ---
 // PRUEBA INTERNA (22/12/2026): BORRADOR nuevo de /cookies, escrito a partir de lo que
 // hace el código. NO está revisado por un profesional y la página de verdad
-// sigue con el texto antiguo. ⚠️ Dice que Google y Meta solo cargan con permiso:
-// hoy eso solo se cumple en las páginas con `consentimiento`.
+// sigue con el texto antiguo. Dice que Google, Meta y
+// Metricool solo cargan con permiso: en la web nueva se cumple (AvisoV2); en la
+// de siempre, todavía no en todas las páginas.
 import LegalV2 from '../../components/home-v2/LegalV2.astro'
 import { BASE_V2 } from '../../lib/homeV2'
 
@@ -21,7 +22,7 @@ const INDICE = ['Tu elección', 'Lo necesario para que la web funcione', 'Medici
 
 <h2 id="s1">Tu elección</h2>
 <p>Las cookies de analítica y de publicidad solo se activan si las aceptas. Puedes aceptarlas, rechazarlas o elegir por separado, y cambiar de idea cuando quieras. Rechazarlas no te impide usar la web ni pedir información.</p>
-<button type="button" class="u-btn" id="c-elegir">Cambiar mi elección</button>
+<button type="button" class="u-btn" data-cookies>Cambiar mi elección</button>
 
 <h2 id="s2">Lo necesario para que la web funcione</h2>
 <p>No necesita tu permiso. Se guarda en tu propio navegador y no se usa para publicidad.</p>
@@ -40,7 +41,7 @@ const INDICE = ['Tu elección', 'Lo necesario para que la web funcione', 'Medici
   <div class="ct-row"><span><code>nawar.visita.primera</code></span><span>La fecha de tu primera visita, para saber si es una visita nueva o repetida.</span><span>Hasta que la borres</span></div>
   <div class="ct-row"><span><code>nawar_utm</code> y <code>nawar_recorrido</code></span><span>La campaña de la que vienes y las páginas que has visto. Si nos dejas tus datos, se envían junto con el formulario.</span><span>Hasta cerrar la pestaña</span></div>
 </div>
-<p>También usamos Vercel Analytics y Speed Insights, que miden visitas y velocidad sin cookies, y Metricool, que cuenta visitas con una imagen invisible. <mark>Metricool: confirmar si necesita permiso.</mark></p>
+<p>También usamos Vercel Analytics y Speed Insights, que miden visitas y velocidad sin cookies.</p>
 
 <h2 id="s4">Analítica, solo si la aceptas</h2>
 <div class="cookie-table">
@@ -48,6 +49,7 @@ const INDICE = ['Tu elección', 'Lo necesario para que la web funcione', 'Medici
   <div class="ct-row"><span><code>_ga</code> (Google Analytics)</span><span>Distinguir a unos visitantes de otros.</span><span>2 años</span></div>
   <div class="ct-row"><span><code>_ga_S3GJTLQHRJ</code> (Google Analytics)</span><span>Mantener el estado de la visita.</span><span>2 años</span></div>
 </div>
+<p>También Metricool, que cuenta visitas cargando una imagen invisible.</p>
 
 <h2 id="s5">Publicidad, solo si la aceptas</h2>
 <div class="cookie-table">
@@ -79,7 +81,3 @@ const INDICE = ['Tu elección', 'Lo necesario para que la web funcione', 'Medici
 <h2 id="s8">Contacto</h2>
 <p>Si tienes cualquier duda, escríbenos a <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a>.</p>
 </LegalV2>
-
-<script>
-  document.getElementById('c-elegir')?.addEventListener('click', () => (window as any).nawarCookies?.abrir())
-</script>
