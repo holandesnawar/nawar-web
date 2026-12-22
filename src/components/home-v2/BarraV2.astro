@@ -2,14 +2,18 @@
 // La barra de arriba de la web nueva en pruebas, compartida por la home
 // (/zz-marca-q7x3k9) y los recursos. Lleva también el aparecer al bajar
 // (.rv) de toda la página.
-import { CTA_PRINCIPAL } from '../../lib/cta'
-import { ic, ACCESO, LOGO, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
+import { ic, ACCESO, LOGO, LOGO_OSCURO, BASE_V2, FORMACION_V2, SOLICITUD_V2 } from '../../lib/homeV2'
+/** `oscura`: la página empieza en azul noche; la barra va encima, con el logo
+ *  y los enlaces en blanco, y al bajar vuelve a ser la clara de siempre.
+ *  `cta`: a dónde lleva «Matricularme» (la formación baja a su formulario). */
+interface Props { oscura?: boolean; cta?: string }
+const { oscura = false, cta = SOLICITUD_V2 } = Astro.props
 ---
 
 <!-- Barra de arriba -->
-<header class="u-nav" id="u-nav">
+<header class:list={['u-nav', { oscura }]} id="u-nav">
   <div class="u-in u-nav-in">
-    <a href={`${BASE_V2}/`} class="u-logo" aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" /></a>
+    <a href={`${BASE_V2}/`} class="u-logo" aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" class="claro" />{oscura && <img src={LOGO_OSCURO} alt="" width="151" height="40" class="sobre" />}</a>
     <nav class="u-menu" aria-label="Principal">
       <a href={FORMACION_V2}>Formación</a>
       <a href={`${BASE_V2}/nuestra-vision`}>Nuestra visión</a>
@@ -19,7 +23,7 @@ import { ic, ACCESO, LOGO, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
     </nav>
     <div class="u-nav-der">
       <a href={ACCESO} class="acceso">Acceso alumnos <Fragment set:html={ic.diag} /></a>
-      <a href={CTA_PRINCIPAL} class="u-btn chico">Matricularme</a>
+      <a href={cta} class="u-btn chico">Matricularme</a>
     </div>
     <button class="u-hamb" id="u-hamb" aria-label="Abrir el menú" aria-expanded="false" set:html={ic.menu} />
   </div>
@@ -38,7 +42,7 @@ import { ic, ACCESO, LOGO, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
     <a href={`${BASE_V2}/contacto`} style="--i:5">Contacto</a>
     <div class="u-capa-btns" style="--i:6">
       <a href={ACCESO} class="u-capa-acceso">Acceso alumnos</a>
-      <a href={CTA_PRINCIPAL} class="u-capa-cta">Matricularme <Fragment set:html={ic.flecha} /></a>
+      <a href={cta} class="u-capa-cta">Matricularme <Fragment set:html={ic.flecha} /></a>
     </div>
     <button type="button" class="u-capa-cerrar" id="u-capa-cerrar" aria-label="Cerrar el menú" style="--i:7" set:html={ic.cruz} />
   </nav>

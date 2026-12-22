@@ -40,8 +40,8 @@ const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month
 
       <section class="u-in u-sec">
         <div class="b-lista" id="b-lista">
-          {posts.map((p) => (
-            <a href={`/blog/${p.slug}`} class="b-tarj" data-c={p.data.category ?? ''}>
+          {posts.map((p, i) => (
+            <a href={`/blog/${p.slug}`} class:list={['b-tarj', { grande: i === 0 }]} data-c={p.data.category ?? ''}>
               <span class="b-img">
                 {p.data.mainImage ? <img src={p.data.mainImage.src} alt={p.data.mainImage.alt ?? ''} loading="lazy" /> : <i />}
               </span>
@@ -69,5 +69,8 @@ const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month
     filtros.querySelectorAll('button').forEach((x) => x.classList.toggle('lleno', x === b))
     const c = b.dataset.c || ''
     tarj.forEach((t) => { t.hidden = !!c && t.dataset.c !== c })
+    // La primera que se ve, en grande.
+    const vis = tarj.filter((t) => !t.hidden)
+    tarj.forEach((t) => t.classList.toggle('grande', t === vis[0]))
   })
 </script>

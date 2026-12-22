@@ -1,0 +1,91 @@
+---
+// La calle Nawar (22/12/2026): diez casas de canal, una por módulo, con las
+// ventanas que se encienden (el dibujo, en lib/calleNawar.ts).
+//  - entera: con muelle, agua y reflejo, a lo ancho de un bloque oscuro.
+//  - un trozo (desde/hasta): las casas de una etapa, con su nombre debajo.
+// `apagada`: no se enciende sola (lista de espera: la calle siguiente).
+// Se enciende al entrar en pantalla, casa a casa; con «reducir movimiento»,
+// encendida del todo desde el principio.
+import { ALTO, ANCHO, CASAS, SUELO, XS, numero, pintarCasas, pintarMuelle } from '../../lib/calleNawar'
+interface Props { numeros?: string[]; desde?: number; hasta?: number; nombres?: boolean; apagada?: boolean; class?: string; id?: string }
+const { numeros, desde = 0, hasta = 10, nombres = false, apagada = false, class: clase = '', id } = Astro.props
+const entera = desde === 0 && hasta === 10
+const x0 = XS[desde], w = XS[hasta] - XS[desde]
+const uid = `calle-${desde}-${hasta}-${apagada ? 'n' : 's'}`
+const alto = Math.max(...CASAS.slice(desde, hasta).map((c) => c.h + (c.f === 'torre' ? 106 : 14)))
+const caja = entera ? `0 40 ${ANCHO} ${ALTO - 40}` : `${x0 - 6} ${SUELO - alto} ${w + 12} ${alto + (nombres ? 52 : 4)}`
+---
+
+<div class:list={['calle', clase, { entera, apagada }]} id={id} data-calle={apagada ? 'no' : 'si'} aria-hidden="true">
+  <svg viewBox={caja} preserveAspectRatio="xMidYMax meet">
+    {entera && (
+      <Fragment>
+        <defs>
+          <radialGradient id="calle-halo"><stop offset="0" stop-color="#ffcf73" stop-opacity=".55" /><stop offset="1" stop-color="#ffcf73" stop-opacity="0" /></radialGradient>
+          <linearGradient id={`${uid}-m`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+          <mask id={`${uid}-k`}><rect x="-400" y={SUELO + 16} width={ANCHO + 800} height="110" fill={`url(#${uid}-m)`} /></mask>
+        </defs>
+        <g mask={`url(#${uid}-k)`}><g class="reflejo" transform={`translate(0 ${(SUELO + 16) * 2}) scale(1 -1)`}><use href={`#${uid}`} /></g></g>
+        <g class="ondas" stroke="#8cc4ff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".35">
+          <path d="M60 438h90M260 452h60M420 436h120M640 458h80M810 440h70M960 454h110M1160 438h60M1290 456h90M150 474h70M520 480h90M900 482h70M1220 484h80" />
+        </g>
+      </Fragment>
+    )}
+    <g id={uid} set:html={pintarCasas(desde, hasta)} />
+    {entera ? <g set:html={pintarMuelle()} /> : <path d={`M${x0 - 6} ${SUELO}h${w + 12}`} stroke="#c9dcff" stroke-width="2.5" opacity=".7" />}
+    {numeros && <g set:html={numeros.map((n, k) => (n ? numero(k, n) : '')).join('')} />}
+    {nombres && CASAS.slice(desde, hasta).map((c, k) => (
+      <text x={XS[desde + k] + c.w / 2} y={SUELO + 24} text-anchor="middle" class="nombre"><tspan>{c.nl.includes(' & ') ? c.nl.split(' & ')[0] + ' &' : c.nl}</tspan>{c.nl.includes(' & ') && <tspan x={XS[desde + k] + c.w / 2} dy="17">{c.nl.split(' & ')[1]}</tspan>}</text>
+    ))}
+  </svg>
+</div>
+
+<style is:global>
+  .calle { display: block; line-height: 0; }
+  .calle svg { display: block; width: 100%; height: auto; overflow: visible; }
+  /* Con variables y no con .on .v: el reflejo es un <use>, y ahí dentro solo
+     llega lo que se hereda. */
+  .calle { --la: #0f0858; --lb: #0f0858; --lc: #0f0858; }
+  .calle.on { --la: #ffcf73; --lb: #ffdf9e; --lc: #ffbd5e; }
+  .calle .vid { fill: #0f0858; transition: fill 0.7s ease calc(var(--i, 0) * 0.26s + var(--d, 0s)); }
+  .calle .v.duerme .vid { fill: #0f0858 !important; transition-delay: 0s; }
+  .calle .halo { opacity: 0; transition: opacity 1.2s ease 0.3s; }
+  .calle .luz { fill: #34298f; transition: fill 1s ease 0.3s; }
+  .calle.on .halo { opacity: 1; }
+  .calle.on .luz { fill: #ffe3a6; }
+  .calle .nombre { fill: #fff; font: 600 13px/1 Inter, system-ui, sans-serif; letter-spacing: -0.01em; }
+  .calle .ondas { animation: calle-ondas 7s ease-in-out infinite alternate; }
+  @keyframes calle-ondas { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+  /* En el móvil la calle no cabe entera: se ve más grande y pasea despacio. */
+  .calle.entera { overflow: hidden; }
+  @media (max-width: 760px) {
+    .calle.entera svg { width: 1000px; max-width: none; animation: calle-pasea 46s ease-in-out infinite alternate; }
+    @keyframes calle-pasea { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 1000px)); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .calle .vid { transition: none; }
+    .calle .ondas, .calle.entera svg { animation: none; }
+  }
+</style>
+
+<script>
+  // Encender al verla; después, de vez en cuando alguien apaga o enciende una luz.
+  const calles = Array.from(document.querySelectorAll<HTMLElement>('.calle'))
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const vistas = new Set<HTMLElement>()
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const c = e.target as HTMLElement
+    if (e.isIntersecting) { vistas.add(c); if (c.dataset.calle === 'si') c.classList.add('on') } else vistas.delete(c)
+  }), { threshold: 0.25 })
+  calles.forEach((c) => io.observe(c))
+  if (!quieto) {
+    setInterval(() => {
+      if (document.hidden) return
+      vistas.forEach((c) => {
+        if (!c.classList.contains('entera') || !c.classList.contains('on')) return
+        const v = c.querySelectorAll('.v')
+        v[Math.floor(Math.random() * v.length)]?.classList.toggle('duerme')
+      })
+    }, 1800)
+  }
+</script>

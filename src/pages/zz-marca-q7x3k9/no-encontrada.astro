@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BarraV2 from '../../components/home-v2/BarraV2.astro'
+import CalleNawar from '../../components/home-v2/CalleNawar.astro'
+import PieV2 from '../../components/home-v2/PieV2.astro'
+import { ic, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
+import '../../styles/home-v2.css'
+import '../../styles/formacion-v2.css'
+
+// PRUEBA INTERNA (22/12/2026): la página 404 nueva («se me ocurrió renovar la
+// página 404»). La calle Nawar con los números 4, 0 y 4 en las puertas y nadie
+// en casa: las luces se encienden al tocar cada casa. La de verdad sigue siendo
+// src/pages/404.astro; al aprobarla, pasar esto allí (un 404
+// tampoco se indexa).
+export const prerender = true
+---
+
+<Layout
+  noindex={true}
+  consentimiento={true}
+  title="Página no encontrada | Holandés Nawar"
+  description="Esta página no existe o ha cambiado de dirección."
+>
+  <div class="u">
+    <BarraV2 oscura />
+    <main>
+      <section class="fo-hero n-hero">
+        <div class="u-in">
+          <p class="fo-sobre"><span lang="nl">Hier woont niemand.</span> Error 404</p>
+          <h1 class="u-h1">Aquí no vive nadie.</h1>
+          <p class="fo-lead">La dirección está mal escrita o la página se ha mudado. Pero ya sabes una frase en holandés: <strong lang="nl">hier woont niemand.</strong></p>
+          <div class="n-btns">
+            <a href={`${BASE_V2}/`} class="u-btn blanco">Volver al inicio <Fragment set:html={ic.flecha} /></a>
+            <a href={FORMACION_V2} class="u-btn-texto">Ver la formación <Fragment set:html={ic.flecha} /></a>
+          </div>
+        </div>
+        <CalleNawar apagada id="n-calle" numeros={['', '', '', '4', '0', '4']} />
+        <p class="u-in fo-pie">Toca una casa, por si acaso.</p>
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  document.getElementById('n-calle')?.addEventListener('click', (e) => {
+    (e.target as Element).closest('.casa')?.classList.toggle('viva')
+  })
+</script>
