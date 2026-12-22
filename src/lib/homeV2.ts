@@ -8,6 +8,8 @@ export const LOGO = '/img/home-v2/logo-claro.svg'
 export const LOGO_OSCURO = '/img/home-v2/logo-oscuro.svg'
 // La página de la formación en pruebas (23/12/2026): lo que explica el método.
 export const FORMACION_V2 = `${BASE_V2}/formacion`
+// Su formulario de solicitud (22/12/2026): a donde llevan los «Matricularme».
+export const SOLICITUD_V2 = `${FORMACION_V2}#solicitud-a`
 // La lista de espera de la A1-A2 (23/12/2026): etiqueta «Lista de espera A1-A2» en systeme.io.
 export const LISTA_A1A2 = `${BASE_V2}/lista-de-espera-a1-a2`
 

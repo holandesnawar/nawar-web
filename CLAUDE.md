@@ -99,9 +99,7 @@ con foto → «Así es una semana» → masterclass y grupos de conversación �
 por etapas (bloque oscuro, 4 etapas) → «En 16 semanas, esto lo haces tú» +
 certificado → la diferencia (comparativa) → «¿Te reconoces?» + «No es para ti
 si…» → admisión en 3 pasos → preguntas del método → pie.
-⚠️ **Aún sin formulario**: sus botones van a `/formacion` (CTA_PRINCIPAL),
-donde está el de verdad con su embudo. Al pasarla a producción, traer
-`FormSolicitud` y el script de /formacion.
+(Rehecha en la cuarta vuelta: ver abajo. **Ya tiene formulario**.)
 
 Datos de las dos en `src/lib/formacionV2.ts` (dolores, cambio, situaciones,
 directo, fases, competencias, comparativa, perfiles, pasos, preguntas; cada
@@ -153,6 +151,35 @@ página elige sus preguntas por número). Preguntas: `PreguntasV2.astro`.
   con borde, «Matricularme» celeste, X para cerrar) con los colores nuevos.
 - **Pie**: enlaces en blanco.
 
+### Cuarta vuelta (22/12/2026): la calle Nawar, el formulario y el camino
+El usuario: «profesional, no típico de IA, que marque la diferencia». Norma de
+esta vuelta: secciones a todo lo ancho que alternan fondo, letra grande,
+filetes en vez de tarjetas, y pastilla de etiqueta solo donde aporta.
+- **La calle Nawar** (`src/lib/calleNawar.ts` + `CalleNawar.astro`): dibujo SVG
+  propio, **diez casas de canal, una por módulo**, con ventanas que se
+  encienden al verla. Entera (con agua y reflejo) o un trozo (`desde`/`hasta`,
+  con nombres). `apagada` no se enciende sola. Sustituye al fondo de palabras.
+  Las luces van por variables CSS (`--la`…) para que el reflejo (`<use>`) las
+  herede. En el móvil la calle entera pasea despacio.
+- **Formación**: cabecera de noche con `FormSolicitud` y la calle; «lo que
+  cambia» (dolores y antes/después juntos); plan con `PlanV2.astro` (recorrido
+  fijo en ordenador, píldoras fijas en el móvil, como /formacion); botón
+  pegado. Estilos en `src/styles/formacion-v2.css`.
+  ⚠️ El formulario **envía de verdad**: `src/lib/solicitudV2.ts` es copia del
+  guion de /formacion (si se cambia uno, cambiar el otro). No marca la
+  «visita» del embudo mientras sea prueba; sí «datos».
+- Los «Matricularme» de la web de pruebas llevan a `SOLICITUD_V2`.
+- **Home** (cabecera intacta): problema con foto y tres frases, «para quién»
+  sin tarjetas y la matrícula de noche con la calle.
+- **Visión**: vídeo desde arriba del todo con la barra encima (`BarraV2
+  oscura`) y la foto de Rida grande. **Contacto y guías**: el formulario sube
+  junto al título. **Blog**: el último artículo en grande, sin cajas.
+  **Recursos**: una guía por fila. **Lista A1-A2**: la calle a oscuras, que se
+  enciende al apuntarse.
+- **404 nueva en pruebas**: `/zz-marca-q7x3k9/no-encontrada` («Aquí no vive
+  nadie», casas 4-0-4 que se encienden al tocarlas). La de verdad sigue siendo
+  `src/pages/404.astro` hasta que el usuario lo diga.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
@@ -187,6 +214,7 @@ Las dos animaciones del usuario (`nawar-neon_1.html` y
 - Redes del pie: iconos sin fondo, 24 px.
 
 ### Fondos animados de la marca (`FondoNawar.astro`)
+⚠️ Desde el 22/12/2026 no se usan en ninguna página (los sustituye la calle).
 El script de Rida tal cual en `public/js/nawar-fondos.js` (se carga una vez por
 página). Temas: `grachten` (casas del canal), `tulpen` (tulipanes), `molen`
 (molino), `woorden` (palabras NL ↔ ES). Puestos: miniaturas de las tarjetas de

@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import BarraV2 from '../../components/home-v2/BarraV2.astro'
+import CalleNawar from '../../components/home-v2/CalleNawar.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
-import { ic, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
+import { ic, FORMACION_V2 } from '../../lib/homeV2'
 import '../../styles/home-v2.css'
+import '../../styles/formacion-v2.css'
 
 // PRUEBA INTERNA (23/12/2026): lista de espera de la formación A1-A2. Envía a
 // /api/waitlist (systeme.io) con la etiqueta «Lista de espera A1-A2». Solo
@@ -18,19 +20,17 @@ export const prerender = true
   description="Apúntate a la lista de espera de la formación A1-A2 de Holandés Nawar y te avisamos en cuanto abra."
 >
   <div class="u">
-    <BarraV2 />
+    <BarraV2 oscura />
     <main>
-      <section class="r-cab">
+      <!-- La calle siguiente, todavía a oscuras: se enciende al apuntarse. -->
+      <section class="fo-hero l-hero">
         <div class="u-in">
-          <nav class="r-migas" aria-label="Estás en">
-            <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} />
-            <a href={FORMACION_V2}>Formación</a><Fragment set:html={ic.der} />
-            <span>A1-A2</span>
-          </nav>
-          <div class="r-chips"><span class="lleno">Próximamente</span><span>Formación A1-A2</span></div>
-          <h1 class="u-h1 r-titulo">La formación A1-A2, <span class="b">la primera en saberlo.</span></h1>
-          <p class="u-lead r-entrada">La continuación de la A0-A1, para seguir subiendo hasta el nivel A2. Todavía no tiene fecha de apertura: apúntate y te avisamos por correo en cuanto abra.</p>
+          <p class="fo-sobre">Formación A1-A2 · Próximamente</p>
+          <h1 class="u-h1">La calle siguiente todavía está a oscuras.</h1>
+          <p class="fo-lead">La continuación de la A0-A1, para seguir hasta el nivel A2. Aún no tiene fecha: apúntate <strong>y te avisamos por correo en cuanto se enciendan las luces.</strong></p>
+          <a href="#r-form" class="u-btn blanco">Apuntarme a la lista <Fragment set:html={ic.flecha} /></a>
         </div>
+        <CalleNawar apagada id="l-calle" />
       </section>
 
       <section class="u-in r-guia">
@@ -103,6 +103,9 @@ export const prerender = true
       if (!res.ok) throw new Error()
       form.hidden = true
       if (hecho) hecho.hidden = false
+      const calle = document.getElementById('l-calle')
+      calle?.classList.add('on')
+      calle?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     } catch {
       boton.disabled = false
       decir('No se ha podido enviar. Inténtalo de nuevo en un momento.')
