@@ -72,11 +72,11 @@ function withTempo(r, tempo) {
   };
 }
 
-async function tts({ text, voiceId, lang, speed, tempo }) {
-  return withTempo(await ttsRaw({ text, voiceId, lang, speed }), tempo);
+async function tts({ text, voiceId, lang, speed, tempo, prev }) {
+  return withTempo(await ttsRaw({ text, voiceId, lang, speed, prev }), tempo);
 }
 
-async function ttsRaw({ text, voiceId, lang, speed }) {
+async function ttsRaw({ text, voiceId, lang, speed, prev }) {
   // El neerlandés forzando el idioma "nl" para que no lo pronuncie con acento español.
   const body =
     voiceId === YAIR
@@ -86,7 +86,7 @@ async function ttsRaw({ text, voiceId, lang, speed }) {
           language_code: lang === 'nl' ? 'nl' : 'es',
           // Contexto en neerlandés (no se oye): sin él, palabras cortas como "borrel" salen
           // con fonética española.
-          ...(lang === 'nl' ? { previous_text: NL_CONTEXT } : {}),
+          ...(lang === 'nl' ? { previous_text: NL_CONTEXT } : prev ? { previous_text: prev } : {}),
           voice_settings: YAIR_SETTINGS,
         }
       : {
@@ -284,12 +284,15 @@ async function prepare(file) {
       jobs.push([`item-${i}-nl`, `${it.art ? `${it.art} ` : ''}${it.word}.`, nl, 'nl']);
     });
     if (spec.message?.nl) jobs.push(['message-nl', spec.message.nl, nl, 'nl']);
+    // El final del mensaje, en su propio audio y con lo anterior como contexto (no se oye),
+    // para que suene tranquilo, como continuación, y no como frase nueva entusiasmada.
+    if (spec.message?.sayAfter)
+      jobs.push(['message-end', spec.message.sayAfter, es, 'es', `${spec.message.say} ${spec.message.nl ?? ''}`.trim()]);
     takeOut = await take(
       [
         ...spec.items.map((it, i) => [`item-${i}-b`, it.meansSay]),
         ...(spec.message ? [['message', spec.message.say]] : []),
-        ...(spec.message?.sayAfter ? [['message-end', spec.message.sayAfter]] : []),
-        ['cta', spec.cta.say],
+        ...(spec.outro === false ? [] : [['cta', spec.cta.say]]),
       ],
       es,
     );
@@ -309,15 +312,15 @@ async function prepare(file) {
   } else {
     spec.items?.forEach((it, i) => jobs.push([`item-${i}`, it.say ?? it.nl, nl, 'nl']));
   }
-  if (!takeOut.cta) jobs.push(['cta', spec.cta.say, es, 'es']);
+  if (!takeOut.cta && spec.outro !== false) jobs.push(['cta', spec.cta.say, es, 'es']);
 
   const out = { ...takeOut };
-  for (const [name, raw, voiceId, lang] of jobs) {
+  for (const [name, raw, voiceId, lang, prev] of jobs) {
     // La voz no lee los emojis.
     const text = clean(raw);
     const yair = voiceId === YAIR;
     const tempo = yair ? (lang === 'nl' ? NL_TEMPO : name === 'hook' ? HOOK_TEMPO : BODY_TEMPO) : undefined;
-    const r = await tts({ text, voiceId, lang, tempo });
+    const r = await tts({ text, voiceId, lang, tempo, prev });
     const gain = voiceGain(join(VOICE_DIR, `${r.key}.mp3`));
     out[name] = { src: `voice/${r.key}.mp3`, gain, speechEnd: r.speechEnd, duration: r.duration, words: r.words };
   }

@@ -434,6 +434,23 @@ const Card: React.FC<{
   );
 };
 
+/** Foto desenfocada con el azul de la marca encima (como los reels con foto de fondo). Quieta. */
+const PhotoBackground: React.FC<{ src: string }> = ({ src }) => (
+  <AbsoluteFill>
+    {/* En gris y más clara para que, bajo el azul, se vean las formas (como en tus reels con foto) */}
+    <Img
+      src={staticFile(src)}
+      style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.5) brightness(1.3)' }}
+    />
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(180deg, rgba(48,112,218,.72) 0%, rgba(42,70,184,.72) 50%, rgba(36,28,150,.74) 100%)',
+      }}
+    />
+  </AbsoluteFill>
+);
+
 /** "Hoy es *eerste kerstdag*…" → lo marcado en celeste. */
 const Marked: React.FC<{ text: string }> = ({ text }) => (
   <>
@@ -472,7 +489,9 @@ const Message: React.FC<{
   const { fps } = useVideoConfig();
   const a = ease(frame, fps, at, 0.45);
   const b = ease(frame, fps, at + 0.25, 0.45);
-  const o = 1 - interpolate(frame / fps, [out - 0.2, out], [0, 1], clamp);
+  const { durationInFrames } = useVideoConfig();
+  // Si el vídeo acaba en el mensaje, no se va.
+  const o = out >= durationInFrames / fps - 0.05 ? 1 : 1 - interpolate(frame / fps, [out - 0.2, out], [0, 1], clamp);
   return (
     <AbsoluteFill
       style={{ fontFamily: FONT, opacity: o, alignItems: "center" }}
@@ -644,7 +663,7 @@ export const Piezas: React.FC<{
           transform: `scale(${interpolate(frame, [0, 0.45 * fps], [1.3, 1], { ...clamp, easing: easeOut })})`,
         }}
       >
-        <Background theme="azul" />
+        {spec.bgPhoto ? <PhotoBackground src={spec.bgPhoto} /> : <Background theme="azul" />}
         {!inOutro && !inMessage && (
           <Header
             title={spec.title}

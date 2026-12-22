@@ -106,9 +106,15 @@ export const piezasTimeline = (spec: PiezasSpec, audio: AudioMap): PiezasTimelin
       say('message-end', m + 0.2);
       m += 0.2 + speech('message-end');
     }
-    const out = m + 0.7;
+    const out = m + (spec.outro === false ? 1.6 : 0.7);
     message = { in: mIn, out };
     t = out;
+  }
+
+  if (spec.outro === false) {
+    // Sin cierre: el vídeo acaba con el mensaje en pantalla.
+    const end = message ? message.out : t + 0.5;
+    return { duration: end, hookVoiceAt: HOOK_VOICE_AT, hookOut, hookSubAt, items, message, flashes, outro: end + 99, ctaIn: end + 99, cardIn: end + 99, tap: end + 99, voices, sfx };
   }
 
   const outro = t + 0.15;

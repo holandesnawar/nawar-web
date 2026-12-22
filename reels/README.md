@@ -160,8 +160,11 @@ La palabra montada va en una tarjeta marino, cada pieza en blanco / celeste.
 - `message` (opcional): tarjeta crema con un mensaje a la comunidad antes del cierre
   (`title`, `text` con `*resaltado*` y `\n`, `sign`, `say`; `nl` se dice en neerlandés en su
   propio audio y luego `sayAfter`).
+- `bgPhoto`: foto de fondo (en `public/`), quieta, en gris y con el degradado azul de la marca
+  encima. `brand/bg-navidad.jpg` es un árbol de Navidad desenfocado (bokeh) dibujado para este reel.
+- `outro: false`: sin cierre de «Síguenos»; el vídeo acaba en la tarjeta del mensaje.
 - `music` / `musicLevel`: otra pista de `public/music/` y su volumen relativo (1 = el de siempre).
-  `music/navidad-nawar.mp3` sale del reel «Cómo se dice 17» del Drive, encadenada hasta 107 s.
+  `music/navidad.mp3`: música navideña original generada con ElevenLabs Music (90 s, instrumental).
 - Palabras que v4 lee en inglés dentro del español: escribirlas a la española en `meansSay`
   («jerséi»); en pantalla sale `means`.
 

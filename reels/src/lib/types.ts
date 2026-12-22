@@ -196,6 +196,10 @@ export type PiezasSpec = {
   music?: string | false;
   /** Multiplicador del volumen de la música (1 = el de siempre). */
   musicLevel?: number;
+  /** false: sin cierre de "Síguenos"; el vídeo acaba en el mensaje. */
+  outro?: false;
+  /** Fondo: foto (en public/) desenfocada con el azul de la marca encima. */
+  bgPhoto?: string;
   voice?: { es?: string; nl?: string };
 };
 
