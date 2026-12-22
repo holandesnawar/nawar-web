@@ -130,6 +130,20 @@ página elige sus preguntas por número). Preguntas: `PreguntasV2.astro`.
   envía a `/api/waitlist` con la etiqueta de systeme.io **«Lista de espera
   A1-A2»**).
 
+### Tercera vuelta (24/12/2026)
+- **La cabecera con las caras no se toca** (es lo que más le gusta).
+- **Fuera la sección del equipo de la home** y el enlace «Equipo» del menú:
+  las caras ya salen en la cabecera y en el pie. El equipo (`EquipoV2`) queda
+  en `/nuestra-vision`.
+- **«Por qué existe Nawar»** (`.h-pq`): bloque azul noche con las 5
+  situaciones de `CAMBIO` y un interruptor «Hoy / Con Nawar» que las cambia a
+  la vez (cambia solo una vez al verlo; luego lo maneja quien lee).
+- **La formación** (`.h-ficha`): la ficha de la A0-A1 (lo que incluye +
+  botón) con las fotos de las situaciones pasando solas al lado (frase en
+  neerlandés y en español), y debajo la franja «A1-A2 próximamente» a la
+  lista de espera. `CaminoV2` ya no se usa en la home (no gustó).
+- Modo oscuro: **no** lo quiere.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
