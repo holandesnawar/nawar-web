@@ -2,13 +2,13 @@
 import Layout from '../../layouts/Layout.astro'
 import BarraV2 from '../../components/home-v2/BarraV2.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
-import EquipoV2 from '../../components/home-v2/EquipoV2.astro'
 import { ic, FORMACION_V2 } from '../../lib/homeV2'
 import '../../styles/home-v2.css'
 
 // PRUEBA INTERNA (23/12/2026): /nuestra-vision con la marca nueva. El vídeo,
 // la frase de la visión y el mensaje de Rida son los de la página de siempre,
-// palabra por palabra. Debajo, el equipo (el mismo componente de la home).
+// palabra por palabra. 24/12: como la de siempre, a todo lo ancho (sin
+// cajas) y sin el equipo.
 export const prerender = true
 const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Para vivir, trabajar e integrarte en Países Bajos, el idioma es la clave. Pero nadie lo enseñaba desde el español. Con el método correcto, con quien lo entiende, todo cambia. Por eso creamos Nawar: un método diseñado desde el español, por quienes entienden tus retos, tus dudas y tu punto de partida. Hispanohablantes de todo el mundo ya están aprendiendo con Nawar. El neerlandés no es imposible, solo necesitabas el método adecuado.'
 ---
@@ -22,23 +22,21 @@ const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Par
   <div class="u">
     <BarraV2 />
     <main>
-      <section class="u-in">
-        <div class="v-hero">
+      <section class="v-hero">
           <video class="v-video" src="https://docs.holandesnawar.com/audio/Sobrenosotros1-ezgif.com-webp-to-mp4-converter%20(1).mp4" autoplay muted loop playsinline preload="metadata"></video>
-          <div class="v-hero-txt">
+          <div class="u-in v-hero-txt">
             <p class="u-eti">Nuestra visión</p>
             <h1 class="u-h1">Ayudarte a aprender <span class="g">neerlandés.</span></h1>
             <p>Nawar nació para que ningún hispanohablante tenga que enfrentarse al neerlandés sin el método que realmente funciona.</p>
           </div>
-        </div>
       </section>
 
       <section class="u-sec u-in">
         <p class="v-frase" id="v-frase">{FRASE.split(' ').map((w) => <span>{w} </span>)}</p>
       </section>
 
-      <section class="u-in">
-        <div class="v-ceo rv">
+      <section class="v-ceo">
+        <div class="u-in v-ceo-in rv">
           <div class="v-ceo-izq">
             <img src="/img/equipo/rida.webp" alt="Rida Nawar" loading="lazy" />
             <h2 class="u-h2">Nacido del amor por el pueblo <span class="g">hispano unido.</span></h2>
@@ -52,16 +50,6 @@ const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Par
             <p class="v-firma"><b>Rida Nawar</b><span>Fundador de Nawar</span></p>
           </div>
         </div>
-      </section>
-
-      <section class="u-sec u-in" id="equipo">
-        <div class="u-cab">
-          <div>
-            <p class="u-eti">El equipo</p>
-            <h2 class="u-h2">Las personas <span class="b">detrás de la escuela.</span></h2>
-          </div>
-        </div>
-        <EquipoV2 />
       </section>
 
       <section class="u-in v-final rv">

@@ -23,15 +23,26 @@ import { ic, ACCESO, LOGO, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
     </div>
     <button class="u-hamb" id="u-hamb" aria-label="Abrir el menú" aria-expanded="false" set:html={ic.menu} />
   </div>
-  <div class="u-hoja" id="u-hoja">
-    <a href={FORMACION_V2}>Formación</a>
-    <a href={`${BASE_V2}/nuestra-vision`}>Nuestra visión</a>
-    <a href={`${BASE_V2}/recursos`}>Recursos</a>
-    <a href={`${BASE_V2}/blog`}>Blog</a>
-    <a href={ACCESO}>Acceso alumnos</a>
-    <a href={CTA_PRINCIPAL} class="u-btn">Matricularme <Fragment set:html={ic.flecha} /></a>
-  </div>
 </header>
+
+<!-- Menú del móvil (24/12): el de la web de siempre (pantalla entera que cae
+     desde arriba, enlaces al centro) con los colores nuevos. Va fuera de la
+     barra: su fondo difuminado haría que «fixed» se midiera desde ella. -->
+<div class="u-capa" id="u-capa" hidden>
+  <nav class="u-capa-in" aria-label="Menú">
+    <a href={`${BASE_V2}/`} style="--i:0">Inicio</a>
+    <a href={FORMACION_V2} style="--i:1">Formación</a>
+    <a href={`${BASE_V2}/nuestra-vision`} style="--i:2">Nuestra visión</a>
+    <a href={`${BASE_V2}/recursos`} style="--i:3">Recursos</a>
+    <a href={`${BASE_V2}/blog`} style="--i:4">Blog</a>
+    <a href={`${BASE_V2}/contacto`} style="--i:5">Contacto</a>
+    <div class="u-capa-btns" style="--i:6">
+      <a href={ACCESO} class="u-capa-acceso">Acceso alumnos</a>
+      <a href={CTA_PRINCIPAL} class="u-capa-cta">Matricularme <Fragment set:html={ic.flecha} /></a>
+    </div>
+    <button type="button" class="u-capa-cerrar" id="u-capa-cerrar" aria-label="Cerrar el menú" style="--i:7" set:html={ic.cruz} />
+  </nav>
+</div>
 
 <script is:inline>
   (function () {
@@ -41,11 +52,21 @@ import { ic, ACCESO, LOGO, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
     window.addEventListener('scroll', alBajar, { passive: true }); alBajar()
 
     // Menú del móvil.
-    var hamb = document.getElementById('u-hamb'), hoja = document.getElementById('u-hoja')
-    hamb.addEventListener('click', function () {
-      var abierta = hoja.classList.toggle('abierta'); hamb.setAttribute('aria-expanded', abierta)
-    })
-    hoja.addEventListener('click', function (e) { if (e.target.closest('a')) hoja.classList.remove('abierta') })
+    var hamb = document.getElementById('u-hamb'), capa = document.getElementById('u-capa')
+    var abrir = function () {
+      capa.hidden = false; capa.classList.remove('cierra'); capa.classList.add('abre')
+      hamb.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden'
+    }
+    var cerrar = function () {
+      capa.classList.remove('abre'); capa.classList.add('cierra')
+      hamb.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''
+      setTimeout(function () { if (capa.classList.contains('cierra')) capa.hidden = true }, 420)
+    }
+    hamb.addEventListener('click', abrir)
+    document.getElementById('u-capa-cerrar').addEventListener('click', cerrar)
+    capa.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar() })
+    window.addEventListener('resize', function () { if (window.innerWidth > 1000 && !capa.hidden) cerrar() })
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !capa.hidden) cerrar() })
 
     // Aparecer al bajar.
     var io = new IntersectionObserver(function (es) {

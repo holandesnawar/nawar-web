@@ -143,6 +143,15 @@ página elige sus preguntas por número). Preguntas: `PreguntasV2.astro`.
   neerlandés y en español), y debajo la franja «A1-A2 próximamente» a la
   lista de espera. `CaminoV2` ya no se usa en la home (no gustó).
 - Modo oscuro: **no** lo quiere.
+- **Sin cajas**: «Por qué existe Nawar» (fondo azul noche) y la formación
+  (fondo blanco) van a todo lo ancho, no en tarjeta con bordes; las fotos de
+  la formación, en el móvil, de borde a borde. Tarjetas y letra más grandes.
+- **Nuestra visión** como la de siempre: vídeo a pantalla entera y el
+  mensaje de Rida en franja azul a todo lo ancho. Sin el equipo.
+- **Menú del móvil** (`.u-capa` en `BarraV2`): el de la web de siempre
+  (pantalla entera que cae desde arriba, enlaces centrados, «Acceso alumnos»
+  con borde, «Matricularme» celeste, X para cerrar) con los colores nuevos.
+- **Pie**: enlaces en blanco.
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
