@@ -8,7 +8,7 @@
  *  - «Rechazar» pesa lo mismo que «Aceptar»;
  *  - si alguien cambia a «no», se paran Google y Meta y se borran sus cookies.
  * Lo pone el Layout con `consentimiento="v2"`. Se reabre con cualquier
- * elemento que lleve `data-cookies` (pie y política de cookies).
+ * elemento que lleve `data-cookies` (el botón de la página de cookies; en el pie no, 23/12).
  */
 import { BASE_V2 } from '../../lib/homeV2'
 interface Props { lang?: 'es' | 'nl'; gaId: string; pixelSnippet?: string; metricool: string }
@@ -131,28 +131,29 @@ const T = {
 </script>
 
 <style>
-  .ck { position: fixed; inset: auto 0 20px; z-index: 9999; padding: 0 24px; pointer-events: none; font: 400 15px/1.45 Inter, system-ui, sans-serif; color: #120a4d; }
-  .ck-caja { pointer-events: auto; max-width: 880px; margin: 0 auto; background: #fff; border-radius: 18px; box-shadow: 0 18px 50px rgba(18, 10, 77, 0.28); }
+  .ck { position: fixed; inset: auto 0 20px; z-index: 9999; padding: 0 24px; pointer-events: none; font: 400 13.5px/1.45 Inter, system-ui, sans-serif; color: #120a4d; }
+  .ck-caja { pointer-events: auto; width: fit-content; max-width: 720px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: 0 18px 50px rgba(18, 10, 77, 0.28); }
   .ck [hidden], .ck[hidden] { display: none; }
-  .ck-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 14px 14px 24px; }
+  .ck-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 9px 9px 9px 18px; }
   .ck p { margin: 0; }
   .ck a { color: #2a10a8; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .ck-botones { display: flex; flex: none; gap: 8px; }
-  .ck button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: #2a10a8; font: 600 15px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  .ck-botones { display: flex; flex: none; gap: 6px; }
+  .ck button { min-height: 36px; padding: 0 13px; border: 0; border-radius: 9px; background: none; color: #2a10a8; font: 600 13.5px/1 Inter, system-ui, sans-serif; cursor: pointer; }
   .ck button:hover { background: #eaf0fb; }
   .ck button.ck-lleno { background: #2a10a8; color: #fff; }
   .ck button.ck-lleno:hover { background: #160070; }
   .ck :is(button, a, input):focus-visible { outline: 2px solid #2474e5; outline-offset: 2px; }
-  .ck-ajustes { padding: 10px 24px; border-bottom: 1px solid #dde5f6; }
-  .ck label { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 0; cursor: pointer; }
+  .ck-ajustes { padding: 6px 18px; border-bottom: 1px solid #dde5f6; }
+  .ck label { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 8px 0; cursor: pointer; }
   .ck label strong { display: block; font-weight: 600; }
-  .ck input { flex: none; width: 22px; height: 22px; accent-color: #2a10a8; cursor: pointer; }
+  .ck input { flex: none; width: 18px; height: 18px; accent-color: #2a10a8; cursor: pointer; }
   @media (max-width: 760px) {
-    .ck { bottom: 16px; }
-    .ck-pie { flex-direction: column; align-items: stretch; padding: 18px; }
-    .ck-ajustes { padding: 8px 18px; }
+    .ck { bottom: 12px; padding: 0 12px; }
+    .ck-caja { width: auto; }
+    .ck-pie { flex-direction: column; align-items: stretch; padding: 12px 14px; }
+    .ck-ajustes { padding: 6px 14px; }
     .ck-botones { justify-content: space-between; gap: 6px; }
-    .ck button { padding: 0 12px; }
+    .ck button { min-height: 40px; padding: 0 12px; }
     .ck button.ck-lleno { flex: 1; }
   }
 </style>

@@ -7,8 +7,8 @@ import '../../styles/home-v2.css'
 import BarraV2 from '../../components/home-v2/BarraV2.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
 import PreguntasV2 from '../../components/home-v2/PreguntasV2.astro'
-import { ic, FORMACION_V2, SOLICITUD_V2, LISTA_A1A2 } from '../../lib/homeV2'
-import { DOLORES, CAMBIO, SITUACIONES, DUDAS as TODAS } from '../../lib/formacionV2'
+import { ic, FORMACION_V2, SOLICITUD_V2, LISTA_A1A2, DOSSIER_PDF } from '../../lib/homeV2'
+import { DOLORES, CAMBIO, FASES, DUDAS as TODAS } from '../../lib/formacionV2'
 
 export const prerender = true
 
@@ -178,8 +178,8 @@ const jsonld = [
         </div>
       </section>
 
-      <!-- La formación (24/12): la ficha y, al lado, las situaciones reales
-           con foto pasando solas. -->
+      <!-- La formación (24/12): la ficha y, al lado, la escuela por dentro
+           con las cuatro etapas (23/12: las fotos pasando no gustaron). -->
       <section class="h-ficha-sec" id="formaciones">
         <div class="u-in">
         <div class="h-ficha rv">
@@ -195,17 +195,14 @@ const jsonld = [
             </ul>
             <div class="h-ficha-btns">
               <a href={FORMACION_V2} class="u-btn">Ver la formación <Fragment set:html={ic.flecha} /></a>
+              <a href={DOSSIER_PDF} download class="u-btn-texto">Descargar el dossier <Fragment set:html={ic.descarga} /></a>
             </div>
           </div>
-          <div class="h-fotos" aria-label="Situaciones que trabajas en la formación">
-            <div class="h-fotos-pista">
-              {[...SITUACIONES, ...SITUACIONES].map((x, k) => (
-                <figure aria-hidden={k >= SITUACIONES.length ? 'true' : undefined}>
-                  <img src={`/img/home-v2/situaciones/${x.foto}.webp`} alt="" loading="lazy" decoding="async" style={`object-position:${x.pos}`} />
-                  <figcaption><small>{x.t}</small><b lang="nl">{x.nl}</b><span>{x.es}</span></figcaption>
-                </figure>
-              ))}
-            </div>
+          <div class="h-prog">
+            <img src="/img/formacion-v2/leccion.webp" alt="Una lección de la Formación Nawar abierta en la escuela" width="1200" height="675" loading="lazy" decoding="async" />
+            <ol>
+              {FASES.map((f) => <li><small>{f.semanas}</small><b>{f.nombre}</b></li>)}
+            </ol>
           </div>
         </div>
         <a href={LISTA_A1A2} class="h-a1a2 rv">
@@ -269,6 +266,8 @@ const jsonld = [
       tog.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === v))
       tog.classList.toggle('con', v === 'con')
       lista.classList.toggle('con', v === 'con')
+      // La sección entera se enciende: clara en «Hoy», azul noche «Con Nawar».
+      lista.closest('.h-pq')?.classList.toggle('con', v === 'con')
     }
     tog.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('button')

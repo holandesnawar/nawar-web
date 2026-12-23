@@ -23,7 +23,12 @@ export const EMBUDO_V2 = {
 // La lista de espera de la A1-A2 (23/12/2026): etiqueta «Lista de espera A1-A2» en systeme.io.
 export const LISTA_A1A2 = `${BASE_V2}/lista-de-espera-a1-a2`
 
+// El dossier de la formación (23/12/2026): se genera con scripts/dossier.cjs.
+export const DOSSIER_PDF = '/dossier/dossier-formacion-nawar-a0-a1.pdf'
+export const DOSSIER_PAGINAS = 17
+
 export const ic = {
+  descarga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
   flecha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   diag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   izq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
