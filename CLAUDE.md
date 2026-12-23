@@ -233,6 +233,9 @@ la de verdad (Black Friday no: no hace falta).
 - Aviso de cookies compacto y **sin enlace «cambiar cookies» en el pie** (el
   botón está en la página de cookies). Panel de preguntas en blanco liso.
 
+- **Claudia** se suma al equipo (cabecera de la home, pie y dossier): ya son 8.
+  Falta que el usuario diga su papel; en la web de siempre no está.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
