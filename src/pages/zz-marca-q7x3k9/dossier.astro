@@ -33,6 +33,7 @@ const PERSONAS = [
   ...EQUIPO,
   { nombre: 'Belén', rol: 'Equipo de admisiones', foto: '/img/equipo/belen.webp' },
   { nombre: 'Miguel', rol: 'Equipo de operaciones', foto: '/img/equipo/miguel.webp' },
+  { nombre: 'Claudia', rol: '', foto: '/img/equipo/claudia.webp' },
 ]
 const RESPUESTAS = [
   { q: DUDAS[1].q, a: 'No. Está pensada para hispanohablantes desde nivel 0, incluso si nunca has estudiado otro idioma.' },
@@ -154,7 +155,7 @@ const NUM = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n
     <section class="h">
       <h2>Quién te acompaña</h2>
       <ul class="equipo">
-        {PERSONAS.map((p) => <li><img src={p.foto} alt="" /><b>{p.nombre}</b><span>{p.rol}</span></li>)}
+        {PERSONAS.map((p) => <li><img src={p.foto} alt="" /><b>{p.nombre}</b>{p.rol && <span>{p.rol}</span>}</li>)}
       </ul>
     </section>
 
@@ -280,7 +281,7 @@ const NUM = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n
   .sabras li { padding: 22px 0; min-height: 100px; border-top: 1px solid #d3d6ea; font-size: 20px; line-height: 29px; }
   .sabras b { font-weight: 600; color: #2474e5; }
 
-  .equipo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; margin-top: 64px; }
+  .equipo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin-top: 64px; }
   .equipo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
   .equipo b { display: block; font-size: 17px; line-height: 23px; font-weight: 600; }
   .equipo span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 20px; }

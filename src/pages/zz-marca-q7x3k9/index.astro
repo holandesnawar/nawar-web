@@ -29,10 +29,10 @@ export const prerender = true
 
 const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
 
-// La cabecera: las 7 personas del equipo (solo las fotos), en tres
+// La cabecera: las 8 personas del equipo (solo las fotos), en tres
 // columnas que suben sin parar (21/12). Las tres recorren la MISMA lista,
 // cada una un tercio por delante: como en cada columna se ven menos de tres
-// tarjetas y entre una columna y la siguiente hay 7/3, nunca sale la misma
+// tarjetas y entre una columna y la siguiente hay 8/3, nunca sale la misma
 // cara dos veces a la vez.
 type Ficha = { foto: string; nombre: string; rol: string }
 const p = (n: string): Ficha => { const x = persona(n); return { foto: x.foto, nombre: x.nombre, rol: x.rol } }
@@ -41,6 +41,7 @@ const ANILLO: Ficha[] = [
   p('Luna'),
   { foto: '/img/equipo/miguel.webp', nombre: 'Miguel', rol: 'Equipo de operaciones' },
   p('Paul'),
+  { foto: '/img/equipo/claudia.webp', nombre: 'Claudia', rol: '' }, // 23/12: falta su papel
   p('Diego'),
   p('Bas'),
   { foto: '/img/equipo/belen.webp', nombre: 'Belén', rol: 'Equipo de admisiones' },
