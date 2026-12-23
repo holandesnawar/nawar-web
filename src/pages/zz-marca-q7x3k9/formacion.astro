@@ -303,4 +303,22 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
     pegado.tabIndex = ver ? 0 : -1
   })
   ;[caja, document.getElementById('fo-cierre'), document.querySelector('.u footer')].forEach((x) => x && io.observe(x))
+
+  // Sobre una sección oscura, el botón se pone claro al instante. Se mira una
+  // línea de 1 px a la altura de su centro (se recoloca si cambia el alto).
+  const oscuras = document.querySelectorAll('.pl, #fo-cierre, .u footer')
+  let linea: IntersectionObserver | undefined
+  const mirar = () => {
+    if (!pegado.offsetHeight) return
+    const y = Math.round(pegado.offsetTop + pegado.offsetHeight / 2)
+    const debajo = new Set<Element>()
+    linea?.disconnect()
+    linea = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? debajo.add(e.target) : debajo.delete(e.target)))
+      pegado.classList.toggle('blanco', debajo.size > 0)
+    }, { rootMargin: `-${y}px 0px -${innerHeight - y - 1}px 0px` })
+    oscuras.forEach((x) => linea!.observe(x))
+  }
+  mirar()
+  addEventListener('resize', mirar)
 </script>
