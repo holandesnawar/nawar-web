@@ -9,7 +9,7 @@ import PreguntasV2 from '../../components/home-v2/PreguntasV2.astro'
 import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
 import { ic, DOSSIER_PDF, DOSSIER_PAGINAS } from '../../lib/homeV2'
 import {
-  CAMBIO, SITUACIONES, EN_DIRECTO, SABRAS, resaltar,
+  SITUACIONES, EN_DIRECTO, SABRAS, resaltar,
   COMPARA, PERFILES, PASOS_ADMISION, DUDAS as TODAS,
 } from '../../lib/formacionV2'
 import '../../styles/home-v2.css'
@@ -19,7 +19,8 @@ export const prerender = true
 
 // PRUEBA INTERNA (rehecha el 22/12/2026): la página de la formación con la
 // marca nueva. Cabecera de noche con el formulario de verdad (sin la calle
-// de casas desde el 23/12: «no tiene nada que ver con una formación»); lo que cambia; situaciones con foto; la semana;
+// de casas desde el 23/12: «no tiene nada que ver con una formación»); el método en tres
+// frases (24/12); situaciones con foto; la semana;
 // el directo; el plan con recorrido fijo, como en /formacion (PlanV2); lo que
 // sabrás hacer; la diferencia; para quién; la admisión y preguntas. Los fondos
 // se alternan y no hay filas de tarjetas iguales. Sin indexar (regla /zz-).
@@ -28,6 +29,24 @@ export const prerender = true
 // /formacion): crea el lead en la escuela y pasa al vídeo. Al probar en local,
 // interceptar /api/.
 
+// Las tres frases del método, cada palabra con la suya. <u> = lo que se marca.
+const FRASES = [
+  {
+    t: 'El hambre se tiene',
+    d: 'En inglés se dice «I am hungry», con el verbo «to be». En holandés tienes hambre, igual que en español.',
+    pares: [{ nl: 'Ik <u>heb</u>', es: '<u>Tengo</u>', clave: true }, { nl: 'honger', es: 'hambre' }],
+  },
+  {
+    t: 'También hay diminutivos',
+    d: 'Donde tú dices «-ito» o «-ita», en holandés va «-je». Una casa es «huis»; una casita, «huisje».',
+    pares: [{ nl: 'Een', es: 'Una' }, { nl: 'kop<u>je</u>', es: 'tac<u>ita</u>', clave: true }, { nl: 'koffie', es: 'de café' }],
+  },
+  {
+    t: 'Y lo que es distinto, te lo explicamos',
+    d: 'Aquí el verbo va en segundo lugar. Si empiezas por «mañana», el «yo» pasa detrás. Con eso ya ordenas muchas frases.',
+    pares: [{ nl: 'Morgen', es: 'Mañana' }, { nl: '<u>ga</u>', es: '<u>voy</u>', clave: true }, { nl: 'ik', es: 'yo' }, { nl: 'naar huis', es: 'a casa' }],
+  },
+]
 // Las preguntas del método; las generales van en la home.
 // Lo que se ve en el mockup, con palabras.
 const PACK = [
@@ -68,23 +87,28 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
         </div>
       </section>
 
-      <!-- Lo que cambia: el problema y la solución en una sola lista -->
-      <section class="fo-blanca">
-        <div class="u-in fo-cambio">
-          <div class="fo-cambio-izq">
-            <h2 class="u-h2">Lo que hoy hacen por ti, <span class="g">en 16 semanas lo haces tú.</span></h2>
-            <p>No es falta de capacidad. Es que nunca has tenido <strong>un método pensado para ti:</strong> en español, paso a paso y con alguien que te corrija.</p>
-            <a href="#solicitud-a" class="u-btn" data-ir-form>Solicitar información <Fragment set:html={ic.flecha} /></a>
+      <!-- La prueba del método: tres frases de verdad, palabra por palabra.
+           (Antes, «lo que cambia»: repetía «Por qué existe Nawar» de la home.) -->
+      <section class="fo-blanca" id="metodo">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Ya sabes más holandés <span class="g">de lo que crees.</span></h2>
+            <p class="fo-lado">Si te lo explican desde el inglés, todo parece nuevo. Desde el español, muchas cosas ya las tienes. <strong>Míralo en tres frases.</strong></p>
           </div>
-          <ol>
-            {CAMBIO.map((c) => (
-              <li class="rv">
-                <h3><Fragment set:html={c.ico} />{c.t}</h3>
-                <p class="hoy"><small>Hoy</small>{c.hoy}</p>
-                <p class="con"><small>Con Nawar</small>{c.con}</p>
+          <ol class="fo-frases" id="fo-frases">
+            {FRASES.map((x) => (
+              <li>
+                <p class="frase">
+                  {x.pares.map((p) => <span class={p.clave ? 'par clave' : 'par'}><b lang="nl" set:html={p.nl} /><em set:html={p.es} /></span>)}
+                </p>
+                <div>
+                  <h3>{x.t}</h3>
+                  <p>{x.d}</p>
+                </div>
               </li>
             ))}
           </ol>
+          <p class="fo-remate">Así es toda la formación: <strong>partimos de lo que ya sabes y te explicamos lo que cambia.</strong></p>
         </div>
       </section>
 
@@ -303,6 +327,12 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
     pegado.tabIndex = ver ? 0 : -1
   })
   ;[caja, document.getElementById('fo-cierre'), document.querySelector('.u footer')].forEach((x) => x && io.observe(x))
+
+  // Las frases: lo que se marca se subraya al llegar a cada una.
+  const frases = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('vista'); frases.unobserve(e.target) }
+  }), { rootMargin: '0px 0px -25% 0px' })
+  document.querySelectorAll('#fo-frases li').forEach((x) => frases.observe(x))
 
   // Sobre una sección oscura, el botón se pone claro al instante. Se mira una
   // línea de 1 px a la altura de su centro (se recoloca si cambia el alto).

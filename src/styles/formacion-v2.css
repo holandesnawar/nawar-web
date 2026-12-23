@@ -26,19 +26,19 @@
 .fo-lado, .fo-lado p { margin: 0; font-size: 19px; line-height: 30px; color: var(--tinta); }
 .fo-lado .u-btn { margin-top: 24px; }
 
-.fo-cambio { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 88px; align-items: start; }
-.fo-cambio-izq { position: sticky; top: 124px; }
-.fo-cambio-izq .u-h2 { font-size: 50px; }
-.fo-cambio-izq p { margin: 24px 0 32px; font-size: 19px; line-height: 30px; color: var(--tinta); }
-.fo-cambio ol { list-style: none; margin: 0; padding: 0; }
-.fo-cambio li { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; padding: 30px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); }
-.fo-cambio li:first-child { border-top: 0; padding-top: 0; }
-.fo-cambio h3 { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 0; font-size: 25px; font-weight: 600; letter-spacing: -0.025em; color: var(--marino); }
-.fo-cambio h3 svg { width: 24px; height: 24px; color: var(--azul); }
-.fo-cambio li p { margin: 0; font-size: 17px; line-height: 26px; color: var(--tinta-2); }
-.fo-cambio li small { display: block; margin-bottom: 2px; font-size: 14px; font-weight: 600; }
-.fo-cambio .con { color: var(--tinta); font-weight: 600; }
-.fo-cambio .con small { color: var(--azul); }
+.fo-frases { list-style: none; margin: 0; padding: 0; }
+.fo-frases li { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: center; padding: 44px 0; border-top: 1px solid rgba(29, 0, 132, 0.18); }
+.fo-frases .frase { display: flex; flex-wrap: wrap; gap: 18px 0.28em; margin: 0; font-size: 60px; line-height: 1.1; letter-spacing: -0.045em; }
+.fo-frases .par b { display: block; font-weight: 600; color: var(--tinta); white-space: nowrap; }
+.fo-frases .par em { display: block; margin-top: 10px; font-size: 24px; line-height: 32px; font-style: normal; font-weight: 500; letter-spacing: -0.015em; color: var(--tinta); }
+.fo-frases u { text-decoration: none; color: var(--azul); background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 0.7s 0.2s ease; }
+.fo-frases em u { font-weight: 600; background-size: 0 2px; }
+.fo-frases .vista u { background-size: 100% 3px; }
+.fo-frases .vista em u { background-size: 100% 2px; }
+.fo-frases h3 { margin: 0 0 8px; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.025em; color: var(--clave); text-wrap: balance; }
+.fo-frases div p { margin: 0; font-size: 17.5px; line-height: 27px; color: var(--tinta); }
+.fo-remate { margin: 0; padding-top: 32px; border-top: 1px solid rgba(29, 0, 132, 0.18); font-size: 21px; line-height: 31px; letter-spacing: -0.01em; color: var(--tinta); }
+@media (prefers-reduced-motion: reduce) { .fo-frases u { transition: none; } }
 
 .fo-vivo article { display: grid; grid-template-columns: 250px 1.2fr 1fr; gap: 48px; align-items: center; padding: 44px 0; border-top: 1px solid rgba(29, 0, 132, 0.18); }
 .fo-veces { display: flex; align-items: flex-end; gap: 14px; margin: 0; color: var(--clave); }
@@ -102,8 +102,8 @@
 .u .fo-pegado.visible { transform: none; visibility: visible; transition: transform 0.3s ease; }
 
 @media (max-width: 1080px) {
-  .fo-hero-in, .fo-cambio, .fo-dos, .fo-dossier { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-  .fo-cambio-izq { position: static; }
+  .fo-hero-in, .fo-dos, .fo-dossier { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .fo-frases li { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .fo-vivo article { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 960px) { .fo-hero { margin-top: -64px; padding-top: 64px; } }
@@ -129,12 +129,13 @@
   .fo-pack img { width: calc(100% + 32px); max-width: none; margin: 28px -16px 20px; }
   .fo-pack ul { grid-template-columns: 1fr; }
   .fo-pack li { padding: 18px 0; }
-  .fo-cambio { gap: 48px; }
-  .fo-cambio-izq .u-h2 { font-size: 36px; }
-  .fo-cambio-izq p { font-size: 17px; line-height: 27px; margin: 18px 0 26px; }
-  .fo-cambio-izq .u-btn, .fo-lado .u-btn { width: 100%; }
-  .fo-cambio li { grid-template-columns: 1fr; gap: 12px; padding: 26px 0; }
-  .fo-cambio h3 { font-size: 22px; }
+  .fo-lado .u-btn { width: 100%; }
+  .fo-frases li { padding: 32px 0; gap: 20px; }
+  .fo-frases .frase { font-size: min(46px, 11.8vw); gap: 14px 0.26em; }
+  .fo-frases .par em { margin-top: 4px; font-size: 19px; line-height: 26px; }
+  .fo-frases h3 { font-size: 21px; line-height: 27px; }
+  .fo-frases div p { font-size: 17px; }
+  .fo-remate { padding-top: 26px; font-size: 18.5px; line-height: 28px; }
   .fo-veces b { font-size: 108px; }
   .fo-vivo h3 { font-size: 28px; }
   .fo-vivo article { padding: 34px 0; }
