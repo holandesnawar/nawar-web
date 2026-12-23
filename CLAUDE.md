@@ -233,6 +233,9 @@ la de verdad (Black Friday no: no hace falta).
 - Aviso de cookies compacto y **sin enlace «cambiar cookies» en el pie** (el
   botón está en la página de cookies). Panel de preguntas en blanco liso.
 
+- **Títulos: cada color en su línea** (primero negro, debajo azul; `.g`/`.b` en
+  bloque). En la portada, «hispanohablantes.» en azul. La sección de la home se
+  llama «Formación Holandés Nawar A0-A1».
 - **Claudia** se suma al equipo (cabecera de la home, pie y dossier): ya son 8.
   Falta que el usuario diga su papel; en la web de siempre no está.
 
