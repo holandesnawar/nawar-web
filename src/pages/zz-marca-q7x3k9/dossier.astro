@@ -5,30 +5,27 @@
 // después de `astro build`. ⚠️ Si se cambia algo aquí o en lib/formacionV2.ts,
 // volver a generarlo. Los textos salen de los mismos datos que la página de la
 // formación: nada inventado, sin testimonios y sin precio.
+// Rehecho el 23/12: «aburrido, todo texto vacío». Portada sin personas (el
+// tulipán del logo en grande), fotos en azul de la marca (public/dossier/) y
+// poco texto por hoja.
 import '../../styles/fuentes-locales.css'
 import { EQUIPO } from '../../lib/equipo'
 import { ic } from '../../lib/homeV2'
-import { CAMBIO, EN_DIRECTO, FASES, SITUACIONES, SABRAS, resaltar, COMPARA, PERFILES, PASOS_ADMISION, DUDAS } from '../../lib/formacionV2'
+import { CAMBIO, EN_DIRECTO, FASES, SITUACIONES, SABRAS, PERFILES, PASOS_ADMISION } from '../../lib/formacionV2'
 
 export const prerender = true
 
 const WEB = 'https://www.holandesnawar.com/formacion'
 const INCLUYE = [
-  { ico: ic.libro, t: '10 módulos en español', d: 'Vídeos cortos, vocabulario con audio, lectura y escucha.' },
-  { ico: ic.check, t: 'Ejercicios que se corrigen solos', d: 'Escuchar, leer, escribir y hablar. Si fallas, ves por qué.' },
-  { ico: ic.directo, t: 'Masterclass semanal', d: 'Un tema concreto, en directo y con un profesor.' },
-  { ico: ic.charla, t: 'Dos grupos de conversación', d: 'Cada semana, para hablar con otros alumnos y un profe.' },
-  { ico: ic.chat, t: 'Consultas con profesores', d: 'Dejas tu duda por escrito y te responde un profesor.' },
-  { ico: ic.gente, t: 'Comunidad de alumnos', d: 'Hispanohablantes que avanzan contigo.' },
-  { ico: ic.vuelta, t: 'Grabaciones y 6 meses de acceso', d: 'Con margen para repetir y recuperar semanas.' },
-  { ico: ic.medalla, t: 'Certificado al terminar', d: 'De la escuela, con tu nombre.' },
+  { ico: ic.libro, t: '10 módulos explicados en español' },
+  { ico: ic.check, t: 'Ejercicios que se corrigen al momento' },
+  { ico: ic.directo, t: 'Masterclass semanal con un profesor' },
+  { ico: ic.charla, t: 'Dos grupos de conversación por semana' },
+  { ico: ic.chat, t: 'Consultas: un profesor te responde' },
+  { ico: ic.gente, t: 'Comunidad de alumnos hispanohablantes' },
+  { ico: ic.vuelta, t: 'Grabaciones y 6 meses de acceso' },
+  { ico: ic.medalla, t: 'Certificado de la escuela con tu nombre' },
 ]
-const SEMANA = [
-  { img: 'leccion', t: 'Sigues las lecciones', d: 'Se abre el contenido que toca. Con 20-30 minutos al día mantienes el ritmo.' },
-  { img: 'ejercicios', t: 'Practicas hasta dominarlo', d: 'Ejercicios que se corrigen al momento y repaso de lo que más te cuesta.' },
-  { img: 'consultas', t: 'Resuelves tus dudas', d: 'El equipo responde tus preguntas en español, para que no te quedes bloqueado.' },
-]
-const FRASES = [SITUACIONES[1], SITUACIONES[2], SITUACIONES[4]]
 const PERSONAS = [
   ...EQUIPO,
   { nombre: 'Belén', rol: 'Equipo de admisiones', foto: '/img/equipo/belen.webp' },
@@ -36,14 +33,21 @@ const PERSONAS = [
   { nombre: 'Claudia', rol: '', foto: '/img/equipo/claudia.webp' },
 ]
 const RESPUESTAS = [
-  { q: DUDAS[1].q, a: 'No. Está pensada para hispanohablantes desde nivel 0, incluso si nunca has estudiado otro idioma.' },
-  { q: DUDAS[3].q, a: 'Con 20 o 30 minutos al día avanzas bien. Lo único con horario son las clases en directo.' },
-  { q: '¿Y si no puedo ir a una masterclass?', a: 'Queda grabada y la ves después.' },
-  { q: DUDAS[8].q, a: 'A2 o B1, según la fecha de tu permiso de residencia. En los dos casos se empieza por el A1.' },
-  { q: '¿Puedo hacerla desde el móvil?', a: 'Sí. Las lecciones las haces cuando y donde te viene mejor.' },
-  { q: DUDAS[10].q, a: 'Tienes 15 días de garantía. Si ves que no es para ti, te devolvemos el dinero.' },
+  { q: '¿Necesito saber algo antes?', a: 'No. Empiezas desde cero, aunque nunca hayas estudiado otro idioma.' },
+  { q: '¿Cuánto tiempo le dedico?', a: 'Con 20 o 30 minutos al día avanzas bien.' },
+  { q: '¿Y si me pierdo una masterclass?', a: 'Queda grabada y la ves después.' },
+  { q: '¿Y si no es para mí?', a: 'Tienes 15 días de garantía: te devolvemos el dinero.' },
 ]
-const NUM = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n > 10 ? '' : String(n) }
+// Cada etapa: su foto, su situación (frase en neerlandés) y su color.
+const ETAPAS = [
+  { foto: 'colegio', pos: '55% 50%', s: SITUACIONES[0], c: '#4da3ff' },
+  { foto: 'trabajo', pos: '30% 50%', s: SITUACIONES[2], c: '#4da3ff' },
+  { foto: 'medico', pos: '35% 50%', s: SITUACIONES[4], c: '#4da3ff' },
+  { foto: '', pos: '', s: null, c: '#4da3ff' },
+]
+// El camino: dónde cae cada etapa (en píxeles de la hoja).
+const NODOS = [[80, 470], [370, 400], [660, 330], [950, 260]]
+const palabra = (t: string) => (t.match(/\[([^\]]+)\]/) || ['', t])[1]
 ---
 
 <!doctype html>
@@ -51,140 +55,123 @@ const NUM = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Dossier · Formación Nawar A0-A1</title>
+    <title>Dossier · Formación Holandés Nawar A0-A1</title>
   </head>
   <body>
     <section class="h n portada">
-      <div>
-        <img class="logo-g" src="/img/home-v2/logo-oscuro.svg" alt="Holandés Nawar" />
-        <h1>Formación Nawar A0-A1</h1>
-        <p>Holandés desde cero, explicado en español.</p>
-        <small>Dossier de la formación</small>
-      </div>
-      <img class="retrato" src="/img/equipo/rida.webp" alt="Rida Nawar, fundador de la escuela" />
+      <img class="tulipan" src="/dossier/tulipan.svg" alt="" />
+      <img class="logo-g" src="/img/home-v2/logo-oscuro.svg" alt="Holandés Nawar" />
+      <h1>De cero<br />al A1.</h1>
+      <p><b>Formación Holandés Nawar A0-A1</b>Holandés para hispanohablantes, en 16 semanas.</p>
     </section>
 
-    <section class="h">
-      <h2>Lo que hoy hacen por ti, en 16 semanas lo haces tú.</h2>
-      <table class="cambio">
-        <thead><tr><th></th><th>Hoy</th><th>Con Nawar</th></tr></thead>
-        <tbody>{CAMBIO.map((c) => <tr><th>{c.t}</th><td>{c.hoy}</td><td class="con">{c.con}</td></tr>)}</tbody>
-      </table>
+    <section class="h mitades">
+      <div class="hoy"><h2>Hoy</h2><ul>{CAMBIO.map((c) => <li>{c.hoy}</li>)}</ul></div>
+      <div class="con"><h2>Con Nawar</h2><ul>{CAMBIO.map((c) => <li>{c.con}</li>)}</ul></div>
     </section>
 
-    <section class="h vistazo">
-      <h2>La formación de un vistazo</h2>
-      <div class="dos">
-        <img src="/img/formacion-v2/leccion.webp" alt="Una lección de la formación en la escuela" />
-        <dl>
-          <div><dt>16</dt><dd>semanas, de cero al A1</dd></div>
-          <div><dt>10</dt><dd>módulos en 4 etapas</dd></div>
-          <div><dt>+360</dt><dd>lecciones explicadas en español</dd></div>
-          <div><dt>3</dt><dd>citas en directo cada semana</dd></div>
-        </dl>
-      </div>
+    <section class="h n cifras">
+      <p class="mega">16<span>semanas</span></p>
+      <dl>
+        <div><dt>10</dt><dd>módulos en cuatro etapas</dd></div>
+        <div><dt>+360</dt><dd>lecciones explicadas en español</dd></div>
+        <div><dt>3</dt><dd>citas en directo cada semana</dd></div>
+      </dl>
     </section>
 
-    <section class="h">
-      <h2>Todo lo que incluye</h2>
-      <ul class="incluye">
-        {INCLUYE.map((x) => <li><Fragment set:html={x.ico} /><div><b>{x.t}</b><span>{x.d}</span></div></li>)}
-      </ul>
-    </section>
-
-    <section class="h">
-      <h2>Así es una semana</h2>
-      <div class="semana">
-        {SEMANA.map((s) => <article><div><img src={`/img/formacion-v2/${s.img}.webp`} alt="" /></div><b>{s.t}</b><p>{s.d}</p></article>)}
-      </div>
-    </section>
-
-    <section class="h n">
-      <h2>Y cada semana, en directo</h2>
-      <div class="vivo">
-        {EN_DIRECTO.map((x, k) => (
-          <article>
-            <p class="veces"><b>{k + 1}</b>{k === 0 ? 'vez por semana' : 'veces por semana'}</p>
-            <h3>{x.t}</h3>
-            <p>{x.d}</p>
-            <ul>{x.puntos.map((p) => <li><Fragment set:html={ic.check} />{p}</li>)}</ul>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="h n">
-      <h2>El plan de estudios</h2>
-      <p class="entra">Diez módulos en cuatro etapas, con un hito concreto al final de cada una.</p>
-      <ol class="etapas">
-        {FASES.map((f, i) => (
-          <li>
-            <small>{f.semanas}</small>
-            <h3>{f.nombre}</h3>
-            <p>{f.sub}</p>
-            <ul>{f.modulos.map((m, k) => <li><i>{NUM(i, k)}</i>{m}</li>)}</ul>
-          </li>
-        ))}
+    <section class="h dentro">
+      <h2>La escuela, <span>por dentro.</span></h2>
+      <img class="pack" src="/img/black-friday/escuela-todo.webp" alt="La formación entera: lecciones, ejercicios, consultas, comunidad y certificado" />
+      <ol>
+        <li><b>Sigues la lección</b>Vídeo corto, vocabulario con audio, lectura y escucha.</li>
+        <li><b>Practicas</b>Escuchar, leer, escribir y hablar, con corrección al momento.</li>
+        <li><b>Preguntas</b>Un profesor te responde en español.</li>
       </ol>
     </section>
 
-    {FASES.map((f, i) => (
-      <section class="h etapa">
-        <div class="izq">
-          <p class="sobre">Etapa {i + 1} · {f.semanas}</p>
-          <h2>{f.nombre}</h2>
-          <p class="obj">{f.objetivo}</p>
-          <ul>{f.temas.map((t) => <li>{t}</li>)}</ul>
+    <section class="h n incluye">
+      <img class="tulipan" src="/dossier/tulipan.svg" alt="" />
+      <h2>Todo lo que incluye</h2>
+      <ul>{INCLUYE.map((x) => <li><Fragment set:html={x.ico} />{x.t}</li>)}</ul>
+    </section>
+
+    <section class="h vivo">
+      {EN_DIRECTO.map((x, k) => (
+        <div class={k === 0 ? 'uno' : 'dos'}>
+          <p class="veces">{k + 1}</p>
+          <small>{k === 0 ? 'vez por semana' : 'veces por semana'}</small>
+          <h2>{x.t}</h2>
+          <ul>{x.puntos.map((p) => <li>{p}</li>)}</ul>
         </div>
-        <div class="der">
-          {FRASES[i] ? (
-            <div class="frase"><small>{FRASES[i].t}</small><b lang="nl">{FRASES[i].nl}</b><span>{FRASES[i].es}</span></div>
-          ) : (
-            <div class="frase"><small>Tu certificado de la escuela</small><img src="/img/formacion-v2/certificado.webp" alt="Certificado de la Formación Nawar A0-A1" /></div>
-          )}
-          <p class="hito"><small>Al terminar la etapa</small>{f.hito}</p>
+      ))}
+    </section>
+
+    <section class="h n camino">
+      <h2>El camino hasta el A1</h2>
+      <svg class="linea" viewBox="0 0 1280 720" aria-hidden="true">
+        <defs><linearGradient id="cam" x1="0" x2="1"><stop offset="0" stop-color="#4da3ff" /><stop offset="1" stop-color="#cfe6ff" /></linearGradient></defs>
+        <path d="M-20 494 L1300 175" fill="none" stroke="url(#cam)" stroke-width="5" />
+      </svg>
+      {FASES.map((f, i) => (
+        <div class="nodo" style={`left:${NODOS[i][0]}px;top:${NODOS[i][1]}px;--c:${ETAPAS[i].c}`}>
+          <i>{i + 1}</i>
+          <small>{f.semanas}</small>
+          <h3>{f.nombre}</h3>
+          <p>{f.modulos.join(' · ')}</p>
+        </div>
+      ))}
+    </section>
+
+    {FASES.map((f, i) => (
+      <section class="h etapa" style={`--c:${ETAPAS[i].c}`}>
+        {ETAPAS[i].s ? (
+          <figure>
+            <img src={`/dossier/${ETAPAS[i].foto}.webp`} alt="" style={`object-position:${ETAPAS[i].pos}`} />
+            <figcaption><b lang="nl">{ETAPAS[i].s.nl}</b>{ETAPAS[i].s.es}</figcaption>
+          </figure>
+        ) : (
+          <figure class="cert">
+            <img class="tulipan" src="/dossier/tulipan.svg" alt="" />
+            <img class="papel" src="/img/formacion-v2/certificado.webp" alt="Certificado de la formación" />
+            <figcaption><b>Y te llevas tu certificado.</b>De la escuela, con tu nombre.</figcaption>
+          </figure>
+        )}
+        <div class="txt">
+          <p class="num">{i + 1}</p>
+          <small>{f.semanas}</small>
+          <h2>{f.nombre}</h2>
+          <ul>{f.temas.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
+          <p class="hito"><b>Al terminar</b>{f.hito}</p>
         </div>
       </section>
     ))}
 
-    <section class="h">
-      <h2>Lo que sabrás hacer al terminar</h2>
-      <ul class="sabras">{SABRAS.map((x) => <li set:html={resaltar(x)} />)}</ul>
+    <section class="h sabras">
+      <h2>En 16 semanas, <span>esto lo haces tú.</span></h2>
+      <p>{SABRAS.slice(0, 7).map((x, i) => <span class={i % 2 ? 'b' : ''}>{palabra(x).charAt(0).toUpperCase() + palabra(x).slice(1)}</span>)}</p>
     </section>
 
-    <section class="h">
-      <h2>Quién te acompaña</h2>
-      <ul class="equipo">
-        {PERSONAS.map((p) => <li><img src={p.foto} alt="" /><b>{p.nombre}</b>{p.rol && <span>{p.rol}</span>}</li>)}
-      </ul>
+    <section class="h n equipo">
+      <h2>Las personas que te acompañan</h2>
+      <ul>{PERSONAS.map((p) => <li><img src={p.foto} alt="" /><p><b>{p.nombre}</b>{p.rol}</p></li>)}</ul>
     </section>
 
-    <section class="h">
-      <h2>En qué se diferencia</h2>
-      <table class="cambio">
-        <thead><tr><th></th><th>Los cursos de siempre</th><th>Holandés Nawar</th></tr></thead>
-        <tbody>{COMPARA.map((c) => <tr><th>{c.t}</th><td>{c.otros}</td><td class="con">{c.nawar}</td></tr>)}</tbody>
-      </table>
+    <section class="h perfiles">
+      <h2>¿Te reconoces?</h2>
+      <div>{PERFILES.map((x) => <article><b>«{x.q}»</b><p>{x.r}</p></article>)}</div>
     </section>
 
-    <section class="h">
-      <h2>¿Es para ti?</h2>
-      <div class="perfiles">{PERFILES.map((x) => <article><b>«{x.q}»</b><p>{x.r}</p></article>)}</div>
-      <p class="noes"><b>No es para ti si</b> ya tienes un nivel A2 o superior, buscas resultados sin práctica o no puedes dedicarle al menos dos horas a la semana.</p>
-    </section>
-
-    <section class="h">
-      <h2>Preguntas frecuentes</h2>
-      <div class="perfiles dudas">{RESPUESTAS.map((x) => <article><b>{x.q}</b><p>{x.a}</p></article>)}</div>
+    <section class="h dudas">
+      <h2>Antes de <span>empezar.</span></h2>
+      <div>{RESPUESTAS.map((x) => <article><b>{x.q}</b><p>{x.a}</p></article>)}</div>
     </section>
 
     <section class="h n cierre">
-      <h2>Tu admisión empieza en 30 segundos</h2>
-      <ol>{PASOS_ADMISION.map((x, k) => <li><i>{k + 1}</i><b>{x.t}</b><span>{x.d}</span></li>)}</ol>
-      <div class="cta">
-        <a href={WEB}>Solicitar información</a>
-        <p>www.holandesnawar.com/formacion<br />info@holandesnawar.com</p>
-      </div>
+      <img class="tulipan" src="/dossier/tulipan.svg" alt="" />
+      <h2>¿Empezamos?</h2>
+      <ol>{PASOS_ADMISION.map((x, k) => <li><i>{k + 1}</i><b>{x.t}</b></li>)}</ol>
+      <a href={WEB}>Solicitar información</a>
+      <p>www.holandesnawar.com/formacion<br />info@holandesnawar.com</p>
     </section>
   </body>
 </html>
@@ -194,111 +181,126 @@ const NUM = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; counter-reset: hoja; font-family: Inter, system-ui, sans-serif; color: #120a4d; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
   ul, ol { list-style: none; }
+  i { font-style: normal; }
   a { color: inherit; text-decoration: none; }
-  svg { width: 26px; height: 26px; flex: none; color: #2474e5; }
 
-  .h { position: relative; counter-increment: hoja; width: 1280px; height: 720px; padding: 68px 80px 84px; overflow: hidden; break-after: page; background: #fff; }
+  .h { position: relative; counter-increment: hoja; width: 1280px; height: 720px; padding: 72px 80px; overflow: hidden; break-after: page; background: #f4f7fe; }
   .h:last-of-type { break-after: auto; }
-  .h.n { color: #fff; background: #160e70; }
-  .h.n svg { color: #8cc4ff; }
-  .h::before { content: ''; position: absolute; left: 80px; bottom: 32px; width: 92px; height: 24px; background: url(/img/home-v2/logo-claro.svg) left center / contain no-repeat; }
-  .h.n::before { background-image: url(/img/home-v2/logo-oscuro.svg); }
-  .h::after { content: counter(hoja); position: absolute; right: 80px; bottom: 34px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  h2 { max-width: 900px; font-size: 48px; line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; color: #1d0084; text-wrap: balance; }
+  .h.n { color: #fff; background: radial-gradient(circle at 100% 0%, #2f18bd 0%, transparent 58%), #160e70; }
+  h2 { font-size: 64px; line-height: 1.02; font-weight: 600; letter-spacing: -0.045em; color: #120a4d; text-wrap: balance; }
+  h2 span { display: block; color: #2a10a8; }
   .n h2 { color: #fff; }
+  .tulipan { position: absolute; }
 
-  .portada { display: grid; grid-template-columns: 1fr 540px; padding: 0; }
-  .portada::before, .portada::after { display: none; }
-  .portada > div { display: flex; flex-direction: column; padding: 72px 40px 64px 80px; }
-  .portada .logo-g { width: 190px; }
-  .portada h1 { margin-top: auto; font-size: 76px; line-height: 1; font-weight: 600; letter-spacing: -0.045em; }
-  .portada p { margin-top: 24px; font-size: 24px; line-height: 34px; color: #cfe5ff; }
-  .portada small { margin-top: auto; font-size: 16px; font-weight: 600; color: #8cc4ff; }
-  .retrato { width: 540px; height: 720px; object-fit: cover; }
+  .portada .tulipan { width: 860px; right: -150px; top: -40px; }
+  .portada .logo-g { position: relative; width: 200px; }
+  .portada h1 { position: absolute; left: 72px; bottom: 176px; font-size: 176px; line-height: 0.88; font-weight: 600; letter-spacing: -0.065em; }
+  .portada p { position: absolute; left: 80px; bottom: 68px; font-size: 22px; line-height: 34px; color: #cfe5ff; }
+  .portada p b { display: block; font-size: 24px; font-weight: 600; color: #fff; }
 
-  .cambio { width: 100%; margin-top: 36px; border-collapse: collapse; text-align: left; font-size: 18px; line-height: 26px; }
-  .cambio th, .cambio td { padding: 13px 24px; border-top: 1px solid #d3d6ea; vertical-align: top; font-weight: 400; }
-  .cambio tbody th { width: 220px; padding-left: 0; font-weight: 600; color: #1d0084; }
-  .cambio thead th { border: 0; font-size: 16px; font-weight: 600; }
-  .cambio thead th:last-child { background: #2a10a8; color: #fff; border-radius: 14px 14px 0 0; }
-  .cambio .con { width: 460px; background: #2a10a8; color: #fff; border-color: #4a34bd; }
-  .cambio tr:last-child .con { border-radius: 0 0 14px 14px; }
+  .mitades { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+  .mitades > div { padding: 72px 64px 0 80px; }
+  .mitades .hoy { background: #dfe4f2; color: #4b4a74; }
+  .mitades .hoy h2 { color: #77769e; }
+  .mitades .con { padding-left: 64px; color: #fff; background: radial-gradient(circle at 100% 0%, #3a22d0, transparent 60%), #1d0f85; }
+  .mitades .con h2 { color: #fff; }
+  .mitades ul { margin-top: 44px; }
+  .mitades li { display: flex; align-items: center; height: 88px; border-top: 1px solid rgba(29, 0, 132, 0.18); font-size: 22px; line-height: 29px; letter-spacing: -0.01em; }
+  .mitades .con li { border-color: rgba(140, 196, 255, 0.35); font-weight: 600; }
 
-  .dos { display: grid; grid-template-columns: 640px 1fr; gap: 72px; align-items: center; margin-top: 44px; }
-  .dos > img { width: 100%; }
-  dl > div { display: grid; grid-template-columns: 170px 1fr; align-items: center; padding: 16px 0; border-top: 1px solid #d3d6ea; }
-  dl > div:first-child { border: 0; }
-  dt { font-size: 60px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: #2a10a8; }
-  dd { font-size: 18px; line-height: 25px; }
+  .cifras { display: grid; grid-template-columns: 1fr 480px; align-items: center; gap: 40px; }
+  .mega { font-size: 470px; line-height: 0.78; font-weight: 600; letter-spacing: -0.08em; margin-left: -28px; color: #4da3ff; }
+  .mega span { display: block; margin: 48px 0 0 36px; font-size: 72px; line-height: 1; letter-spacing: -0.045em; color: #fff; }
+  .cifras dl > div { padding: 26px 0; border-top: 1px solid rgba(140, 196, 255, 0.35); }
+  .cifras dl > div:first-child { border: 0; }
+  .cifras dt { font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.06em; }
+  .cifras dd { margin-top: 8px; font-size: 22px; line-height: 30px; color: #cfe5ff; }
 
-  .incluye { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; margin-top: 44px; }
-  .incluye li { display: flex; gap: 20px; padding: 21px 0; border-top: 1px solid #d3d6ea; }
-  .incluye b { display: block; font-size: 21px; line-height: 28px; font-weight: 600; letter-spacing: -0.015em; }
-  .incluye span { font-size: 17px; line-height: 25px; }
+  .dentro { background: #fff; }
+  .dentro .pack { position: absolute; width: 850px; right: 24px; top: 24px; }
+  .dentro h2 { width: 320px; }
+  .dentro ol { position: absolute; left: 80px; right: 80px; bottom: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .dentro li { padding-top: 16px; border-top: 3px solid #2a10a8; font-size: 17px; line-height: 25px; }
+  .dentro li b { display: block; font-size: 23px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
 
-  .semana { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
-  .semana article > div { display: grid; place-items: center; height: 210px; margin-bottom: 26px; }
-  .semana img { max-width: 100%; max-height: 210px; }
-  .semana b { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
-  .semana p { margin-top: 8px; font-size: 17px; line-height: 26px; }
+  .incluye .tulipan { width: 620px; right: -400px; top: -110px; opacity: 0.55; }
+  .incluye ul { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; margin-top: 52px; }
+  .incluye li { display: flex; align-items: center; gap: 24px; height: 106px; border-top: 1px solid rgba(140, 196, 255, 0.35); font-size: 24px; line-height: 31px; font-weight: 600; letter-spacing: -0.02em; }
+  .incluye svg { flex: none; width: 44px; height: 44px; stroke-width: 1.5; color: #8cc4ff; }
 
-  .vivo { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; margin-top: 44px; }
-  .veces { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 26px; font-size: 18px; font-weight: 600; color: #8cc4ff; }
-  .veces b { font-size: 104px; line-height: 0.76; font-weight: 600; letter-spacing: -0.06em; }
-  .vivo h3 { margin-bottom: 10px; font-size: 28px; font-weight: 600; letter-spacing: -0.025em; }
-  .vivo article > p:not(.veces) { font-size: 17.5px; line-height: 27px; color: #e4ebff; }
-  .vivo ul { margin-top: 22px; }
-  .vivo li { display: flex; gap: 14px; align-items: center; padding: 9px 0; font-size: 17px; }
-  .vivo li svg { width: 18px; height: 18px; }
+  .vivo { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+  .vivo > div { position: relative; padding: 0 64px 56px 80px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .vivo .uno { color: #fff; background: #2a10a8; }
+  .vivo .dos { padding-left: 64px; background: #8cc4ff; }
+  .vivo .veces { position: absolute; right: 48px; top: 40px; font-size: 400px; line-height: 0.78; font-weight: 600; letter-spacing: -0.08em; color: #4530cf; }
+  .vivo .dos .veces { color: #b5d9ff; }
+  .vivo small { font-size: 22px; font-weight: 600; }
+  .vivo h2 { position: relative; margin: 8px 0 24px; font-size: 56px; }
+  .vivo .uno h2 { color: #fff; }
+  .vivo li { padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.3); font-size: 19px; line-height: 27px; }
+  .vivo .dos li { border-color: rgba(18, 10, 77, 0.25); }
 
-  .entra { margin-top: 18px; font-size: 20px; line-height: 30px; color: #cfe5ff; }
-  .etapas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 64px; }
-  .etapas > li { padding-top: 24px; border-top: 3px solid #4da3ff; }
-  .etapas small { font-size: 16px; font-weight: 600; color: #8cc4ff; }
-  .etapas h3 { min-height: 60px; margin: 8px 0 8px; font-size: 26px; line-height: 30px; font-weight: 600; letter-spacing: -0.025em; }
-  .etapas p { min-height: 48px; font-size: 16px; line-height: 24px; color: #e4ebff; }
-  .etapas ul { margin-top: 20px; }
-  .etapas ul li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(140, 196, 255, 0.28); font-size: 17px; font-weight: 500; }
-  .etapas i { width: 20px; font-style: normal; color: #8cc4ff; }
+  .camino .linea { position: absolute; inset: 0; width: 1280px; height: 720px; }
+  .nodo { position: absolute; width: 262px; }
+  .nodo i { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: var(--c); color: #120a4d; font-size: 25px; font-weight: 700; }
+  .nodo small { display: block; margin-top: 26px; font-size: 16px; font-weight: 600; color: var(--c); }
+  .nodo h3 { margin: 4px 0 8px; font-size: 26px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em; }
+  .nodo p { font-size: 16px; line-height: 24px; color: #dfe9ff; }
 
-  .etapa { display: grid; grid-template-columns: 1fr 460px; padding: 0; }
-  .etapa .izq { padding: 68px 64px 84px 80px; }
-  .sobre { margin-bottom: 14px; font-size: 18px; font-weight: 600; color: #2474e5; }
-  .obj { margin-top: 18px; font-size: 20px; line-height: 30px; }
-  .etapa .izq ul { margin-top: 26px; }
-  .etapa .izq li { padding: 11px 0; border-top: 1px solid #d3d6ea; font-size: 17.5px; line-height: 26px; }
-  .etapa .der { display: flex; flex-direction: column; justify-content: space-between; padding: 72px 56px 76px; color: #fff; background: #160e70; }
-  .etapa::after { color: #fff; right: 56px; }
-  .etapa .der small { display: block; margin-bottom: 12px; font-size: 16px; line-height: 22px; font-weight: 600; color: #8cc4ff; }
-  .frase b { display: block; font-size: 42px; line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
-  .frase span { display: block; margin-top: 16px; font-size: 19px; line-height: 28px; color: #cfe5ff; }
-  .frase img { display: block; width: 100%; margin-top: 20px; border-radius: 8px; }
-  .hito { padding-top: 24px; border-top: 1px solid rgba(140, 196, 255, 0.35); font-size: 20px; line-height: 29px; }
+  .etapa { display: grid; grid-template-columns: 620px 1fr; padding: 0; background: #fff; }
+  .etapa figure { position: relative; overflow: hidden; background: #160e70; }
+  .etapa figure > img:not(.tulipan, .papel) { width: 100%; height: 720px; object-fit: cover; display: block; }
+  .etapa figure::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgba(18, 8, 96, 0), rgba(18, 8, 96, 0.95) 72%); }
+  .etapa figcaption { position: absolute; z-index: 2; left: 80px; right: 48px; bottom: 60px; font-size: 21px; line-height: 30px; color: #dfe9ff; }
+  .etapa figcaption b { display: block; margin-bottom: 10px; font-size: 48px; line-height: 1.05; font-weight: 600; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
+  .etapa .cert .tulipan { width: 700px; left: 160px; top: -120px; }
+  .etapa .papel { position: absolute; z-index: 1; width: 500px; left: 60px; top: 130px; transform: rotate(-5deg); border-radius: 8px; }
+  .etapa .cert::after { display: none; }
+  .etapa .txt { position: relative; padding: 72px 80px 0 64px; }
+  .etapa .num { position: absolute; right: 64px; top: 56px; font-size: 170px; line-height: 0.75; font-weight: 600; letter-spacing: -0.06em; color: var(--c); }
+  .etapa small { font-size: 18px; font-weight: 600; color: #2a10a8; }
+  .etapa h2 { max-width: 370px; min-height: 116px; margin-top: 10px; font-size: 56px; }
+  .etapa li { padding: 13px 0; border-top: 1px solid #d3d6ea; font-size: 18px; line-height: 26px; }
+  .etapa ul { margin-top: 34px; }
+  .etapa .hito { position: absolute; left: 64px; right: 80px; bottom: 60px; padding-left: 20px; border-left: 5px solid var(--c); font-size: 18px; line-height: 26px; }
+  .etapa .hito b { display: block; font-weight: 600; color: #2a10a8; }
 
-  .sabras { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; margin-top: 44px; }
-  .sabras li { padding: 22px 0; min-height: 100px; border-top: 1px solid #d3d6ea; font-size: 20px; line-height: 29px; }
-  .sabras b { font-weight: 600; color: #2474e5; }
+  .sabras { background: #8cc4ff; }
+  .sabras h2 { font-size: 30px; letter-spacing: -0.025em; }
+  .sabras h2 span { display: inline; }
+  .sabras p { margin-top: 26px; }
+  .sabras p span { display: block; font-size: 78px; line-height: 1.02; font-weight: 600; letter-spacing: -0.055em; color: #120a4d; }
+  .sabras p .b { color: #fff; }
 
-  .equipo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin-top: 64px; }
-  .equipo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
-  .equipo b { display: block; font-size: 17px; line-height: 23px; font-weight: 600; }
-  .equipo span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 20px; }
+  .equipo { padding: 0; }
+  .equipo h2 { position: absolute; left: 80px; top: 72px; width: 300px; font-size: 46px; }
+  .equipo ul { position: absolute; left: 400px; top: 0; width: 880px; display: grid; grid-template-columns: repeat(4, 220px); }
+  .equipo li { position: relative; height: 360px; overflow: hidden; }
+  .equipo img { width: 100%; height: 360px; object-fit: cover; object-position: 50% 20%; display: block; }
+  .equipo li::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, rgba(18, 8, 96, 0), rgba(18, 8, 96, 0.95)); }
+  .equipo li p { position: absolute; z-index: 1; left: 18px; right: 12px; bottom: 16px; font-size: 14.5px; line-height: 20px; color: #dfe9ff; }
+  .equipo li b { display: block; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.02em; color: #fff; }
 
-  .perfiles { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; margin-top: 44px; }
-  .perfiles article { padding: 24px 0 28px; border-top: 1px solid #d3d6ea; }
-  .perfiles b { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; color: #2a10a8; }
-  .perfiles p { margin-top: 8px; font-size: 18px; line-height: 27px; }
-  .dudas b { font-size: 21px; line-height: 28px; }
-  .noes { padding-top: 24px; border-top: 1px solid #d3d6ea; font-size: 18px; line-height: 27px; }
+  .perfiles { padding-bottom: 0; }
+  .perfiles > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; margin-top: 44px; }
+  .perfiles article { height: 226px; padding-top: 24px; border-top: 3px solid #2a10a8; }
+  .perfiles b { display: block; min-height: 78px; font-size: 34px; line-height: 39px; font-weight: 600; letter-spacing: -0.035em; color: #2a10a8; text-wrap: balance; }
+  .perfiles article p { margin-top: 14px; font-size: 20px; line-height: 29px; }
 
-  .cierre ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
-  .cierre li { padding-top: 26px; border-top: 3px solid #4da3ff; }
-  .cierre i { display: block; margin-bottom: 16px; font-size: 56px; line-height: 0.9; font-style: normal; font-weight: 600; letter-spacing: -0.05em; color: #8cc4ff; }
-  .cierre li b { display: block; margin-bottom: 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-  .cierre li span { font-size: 17px; line-height: 26px; color: #e4ebff; }
-  .cta { display: flex; align-items: center; gap: 36px; margin-top: 60px; }
-  .cta a { padding: 20px 34px; border-radius: 12px; background: #fff; color: #1d0084; font-size: 19px; font-weight: 600; }
-  .cta p { font-size: 17px; line-height: 26px; }
+  .dudas { display: grid; grid-template-columns: 400px 1fr; gap: 64px; background: #fff; }
+  .dudas article { padding: 32px 0; border-top: 1px solid #c9cdea; }
+  .dudas article:first-child { border: 0; padding-top: 4px; }
+  .dudas b { font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -0.03em; }
+  .dudas article p { margin-top: 6px; font-size: 20px; line-height: 30px; }
+
+  .cierre .tulipan { width: 760px; right: -180px; top: 90px; }
+  .cierre h2 { position: relative; font-size: 128px; letter-spacing: -0.06em; }
+  .cierre ol { position: relative; width: 560px; margin-top: 40px; }
+  .cierre li { display: flex; align-items: center; gap: 24px; height: 70px; border-top: 1px solid rgba(140, 196, 255, 0.4); font-size: 25px; letter-spacing: -0.02em; }
+  .cierre li b { font-weight: 600; }
+  .cierre i { width: 26px; font-weight: 600; color: #8cc4ff; }
+  .cierre a { position: absolute; left: 80px; bottom: 68px; padding: 21px 34px; border-radius: 12px; background: #fff; color: #1d0084; font-size: 20px; font-weight: 600; }
+  .cierre > p { position: absolute; left: 372px; bottom: 71px; font-size: 18px; line-height: 28px; }
 </style>

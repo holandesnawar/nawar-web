@@ -51,6 +51,15 @@
 .fo-vivo li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--azul); }
 .fo-nota { margin: 0; padding-top: 28px; border-top: 1px solid rgba(29, 0, 132, 0.18); font-size: 17px; }
 
+.u-sec + .fo-pack { padding-bottom: 110px; }
+.fo-pack .u-h2 { text-align: center; }
+.fo-pack img { display: block; width: 100%; max-width: 1040px; height: auto; margin: 44px auto 24px; }
+.fo-pack ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+.fo-pack li { display: flex; gap: 18px; padding: 26px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); }
+.fo-pack li svg { flex: none; width: 26px; height: 26px; margin-top: 1px; color: var(--azul); }
+.fo-pack li b { display: block; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.015em; }
+.fo-pack li span { font-size: 16.5px; line-height: 25px; color: var(--tinta); }
+
 .fo-dossier { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 88px; align-items: center; }
 .fo-dossier p { margin: 22px 0 30px; font-size: 19px; line-height: 30px; color: var(--tinta); }
 .fo-dossier small { display: block; margin-top: 14px; font-size: 15px; color: var(--tinta-2); }
@@ -86,7 +95,9 @@
 .fo-pasos b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
 .fo-pasos span { font-size: 17px; line-height: 27px; color: var(--tinta); }
 
-.u .fo-pegado { background: var(--hoja); color: #0a1656 !important; position: fixed; right: 24px; bottom: 24px; z-index: 55; box-shadow: 0 18px 40px -12px rgba(8, 4, 50, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.22); transform: translateY(100px); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
+.u .fo-pegado { background: var(--boton); position: fixed; right: 24px; bottom: 24px; z-index: 55; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); transform: translateY(100px); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
+/* Con el menú abierto, fuera: en el iPhone tiñe la barra de abajo. */
+.u:has(.u-capa:not([hidden])) .fo-pegado { display: none; }
 .u .fo-pegado.visible { transform: none; visibility: visible; transition: transform 0.3s ease; }
 
 @media (max-width: 1080px) {
@@ -112,6 +123,11 @@
   .fo-dos { gap: 20px; margin-bottom: 36px; }
   .fo-lado, .fo-lado p, .fo-dossier p { font-size: 17px; line-height: 27px; }
   .fo-dossier .u-btn { width: 100%; }
+  .u-sec + .fo-pack { padding-bottom: 72px; }
+  .fo-pack .u-h2 { text-align: left; }
+  .fo-pack img { width: calc(100% + 32px); max-width: none; margin: 28px -16px 20px; }
+  .fo-pack ul { grid-template-columns: 1fr; }
+  .fo-pack li { padding: 18px 0; }
   .fo-cambio { gap: 48px; }
   .fo-cambio-izq .u-h2 { font-size: 36px; }
   .fo-cambio-izq p { font-size: 17px; line-height: 27px; margin: 18px 0 26px; }
