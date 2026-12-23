@@ -200,7 +200,7 @@ la de verdad (Black Friday no: no hace falta).
   TODAS las páginas de la web nueva, también el embudo. Sin permiso no cargan
   Google, Meta ni Metricool, y el servidor tampoco avisa a Meta
   (`lib/consentimientoV2.ts`). «Rechazar» pesa igual que «Aceptar»; se reabre
-  desde el pie con `data-cookies`. Una página nueva debe llevar esa prop.
+  desde la página de cookies con `data-cookies`. Una página nueva debe llevar esa prop.
   ⚠️ Compilador de Astro: dos `{…}` seguidas dentro del `<body>` del Layout, y la
   segunda sale como texto en TODA la web. Por eso se decide en el frontmatter.
   ⚠️ Las páginas de verdad siguen como estaban (formación, admisión y guías
@@ -215,6 +215,23 @@ la de verdad (Black Friday no: no hace falta).
 - Donde la portada decía «tres meses» pone «16 semanas» (como el resto). La
   pregunta «¿…en tres meses…?» sale de `lib/cualificacion.ts`, compartida con
   las de verdad: no se tocó.
+
+### Sexta vuelta (23/12/2026)
+- **La calle de casas, fuera de la formación** (cabecera y etapas) y de
+  empresas: «no es profesional y no tiene nada que ver con una formación».
+  `PlanV2` lista los módulos de cada etapa. Sigue en la matrícula de la home,
+  el embudo, el blog, la lista A1-A2 y la 404.
+- **«Por qué existe Nawar»**: en «Hoy» la sección está apagada (clara) y «Con
+  Nawar» la enciende entera (azul noche). El aspecto de «Con Nawar» gusta.
+- **La formación en la home**: portátil con la escuela + las 4 etapas
+  (`.h-prog`); las fotos pasando solas no gustaron.
+- **Dossier en PDF** (17 hojas): plantilla `zz-marca-q7x3k9/dossier.astro`,
+  se genera con `scripts/dossier.cjs` en `public/dossier/`. Descarga directa,
+  sin pedir correo. Si cambian los datos de `formacionV2.ts`, regenerarlo.
+- **Foco de los campos**: línea de 1 px de color, **sin halo ni borde gordo**.
+- **Al pasar el ratón**, azul oscuro (`--clave`), no el claro.
+- Aviso de cookies compacto y **sin enlace «cambiar cookies» en el pie** (el
+  botón está en la página de cookies). Panel de preguntas en blanco liso.
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,

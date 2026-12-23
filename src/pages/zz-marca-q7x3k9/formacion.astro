@@ -2,13 +2,12 @@
 import Layout from '../../layouts/Layout.astro'
 import BarraV2 from '../../components/home-v2/BarraV2.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
-import CalleNawar from '../../components/home-v2/CalleNawar.astro'
 import PlanV2 from '../../components/home-v2/PlanV2.astro'
 import FormSolicitud from '../../components/formacion-v2/FormSolicitud.astro'
 import SemanaEscuela from '../../components/home-v2/SemanaEscuela.astro'
 import PreguntasV2 from '../../components/home-v2/PreguntasV2.astro'
 import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
-import { ic } from '../../lib/homeV2'
+import { ic, DOSSIER_PDF, DOSSIER_PAGINAS } from '../../lib/homeV2'
 import {
   CAMBIO, SITUACIONES, EN_DIRECTO, SABRAS, resaltar,
   COMPARA, PERFILES, PASOS_ADMISION, DUDAS as TODAS,
@@ -19,8 +18,8 @@ import '../../styles/formacion-v2.css'
 export const prerender = true
 
 // PRUEBA INTERNA (rehecha el 22/12/2026): la página de la formación con la
-// marca nueva. Cabecera de noche con el formulario de verdad y la calle Nawar
-// (diez casas, una por módulo); lo que cambia; situaciones con foto; la semana;
+// marca nueva. Cabecera de noche con el formulario de verdad (sin la calle
+// de casas desde el 23/12: «no tiene nada que ver con una formación»); lo que cambia; situaciones con foto; la semana;
 // el directo; el plan con recorrido fijo, como en /formacion (PlanV2); lo que
 // sabrás hacer; la diferencia; para quién; la admisión y preguntas. Los fondos
 // se alternan y no hay filas de tarjetas iguales. Sin indexar (regla /zz-).
@@ -43,7 +42,7 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
     <BarraV2 oscura cta="#solicitud-a" />
 
     <main>
-      <!-- Cabecera: el texto, el formulario y la calle -->
+      <!-- Cabecera: el texto y el formulario -->
       <section class="fo-hero">
         <div class="u-in fo-hero-in">
           <div class="fo-hero-txt">
@@ -58,8 +57,6 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
           </div>
           <FormSolicitud suf="a" eyebrow="Admisión abierta" titulo="Solicita información" lead="Déjanos tus datos y te enseñamos la formación por dentro. Después te contactamos para ver si encaja contigo." />
         </div>
-        <CalleNawar class="fo-calle" />
-        <p class="u-in fo-pie">Diez módulos, diez casas. <span>Cada módulo enciende la suya.</span></p>
       </section>
 
       <!-- Lo que cambia: el problema y la solución en una sola lista -->
@@ -151,6 +148,20 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
 
       <div class="fo-aire" />
       <PlanV2 />
+
+      <!-- El dossier en PDF (sale de ./dossier.astro con scripts/dossier.cjs) -->
+      <section class="u-sec u-in fo-dossier" id="dossier">
+        <a href={DOSSIER_PDF} download class="fo-dos-hojas" tabindex="-1" aria-hidden="true">
+          <img src="/dossier/pagina-3.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
+          <img src="/dossier/pagina-1.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
+        </a>
+        <div>
+          <h2 class="u-h2">Toda la formación, <span class="g">en un dossier.</span></h2>
+          <p>Qué incluye, el plan de estudios etapa a etapa, el equipo y cómo entrar. Para leerlo con calma o enseñárselo a quien quieras.</p>
+          <a href={DOSSIER_PDF} download class="u-btn">Descargar el dossier <Fragment set:html={ic.descarga} /></a>
+          <small>PDF · {DOSSIER_PAGINAS} páginas</small>
+        </div>
+      </section>
 
       <!-- Al terminar: lo que sabrás hacer -->
       <section class="fo-blanca">

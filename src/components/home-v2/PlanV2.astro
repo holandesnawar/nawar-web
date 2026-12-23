@@ -2,15 +2,15 @@
 // El plan de estudios (22/12/2026), como en /formacion: el recorrido fijo a la
 // izquierda en ordenador, las píldoras de etapas fijas arriba en el móvil y las
 // etapas una debajo de otra. Con la marca nueva: sin tarjetas, a todo lo ancho,
-// y cada etapa enseña las casas de sus módulos (CalleNawar), que se encienden.
+// y cada etapa con la lista de sus módulos (sin casitas desde el 23/12).
 // ⚠️ Móvil: nada de position: sticky ni de código en el scroll (en el iPhone
 // tiembla): fijo + IntersectionObserver, igual que en /formacion.
-import CalleNawar from './CalleNawar.astro'
 import CertificadoActual from './CertificadoActual.astro'
 import { FASES } from '../../lib/formacionV2'
 import { ic } from '../../lib/homeV2'
 const COLOR = ['#4da3ff', '#5ad1c5', '#a5b0ff', '#f2cd6b']
-const CASAS = [[0, 3], [3, 6], [6, 9], [9, 10]]
+// El número de cada módulo; el «Repaso final» no lleva.
+const MOD = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n > 10 ? '' : 'Módulo ' + n }
 const pasos = [
   ...FASES.map((f, i) => ({ id: f.n, n: f.n, t: f.nombre, s: f.semanas, c: COLOR[i] })),
   { id: 'cert', n: '✓', t: 'Certificado', s: 'Al terminar', c: '#9fd0ff' },
@@ -46,7 +46,11 @@ const pasos = [
                 <h3>{f.nombre}</h3>
                 <p class="pl-sub">{f.sub}</p>
               </div>
-              <CalleNawar desde={CASAS[i][0]} hasta={CASAS[i][1]} nombres class={i === 3 ? 'una' : ''} />
+              <ol class="pl-mods">
+                {f.modulos.map((m, k) => (
+                  <li><small>{MOD(i, k) || 'Y para cerrar'}</small><b lang={MOD(i, k) ? 'nl' : undefined}>{m}</b></li>
+                ))}
+              </ol>
             </div>
             <p class="pl-obj"><small>Objetivo</small>{f.objetivo}</p>
             <p class="pl-rot">Lo que trabajas</p>
@@ -102,7 +106,11 @@ const pasos = [
   .pl-fase:first-child { padding-top: 0; border-top: 0; }
   .pl-fase:last-child { padding-bottom: 0; }
   .pl-arriba { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 32px; align-items: end; margin-bottom: 34px; }
-  .pl-arriba .calle.una { width: 156px; justify-self: end; margin-right: 60px; }
+  .pl-mods { list-style: none; margin: 0; padding: 0; }
+  .pl-mods li { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--li); }
+  .pl-mods li:first-child { border-top: 0; }
+  .pl-mods small { font-size: 14px; color: var(--bl); }
+  .pl-mods b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   .pl-chips { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; font-size: 14.5px; font-weight: 600; color: var(--bl); }
   .pl-chips span { display: inline-flex; align-items: center; gap: 7px; }
   .pl-chips span:first-child { color: var(--c); }
@@ -145,8 +153,7 @@ const pasos = [
     .pl-pills { padding: 0 24px 14px; }
     .pl-fase { padding: 48px 0 52px; }
     .pl-arriba { grid-template-columns: 1fr; gap: 26px; margin-bottom: 30px; }
-    .pl-arriba .calle { width: 100%; }
-    .pl-arriba .calle.una { width: 46%; justify-self: start; margin: 0; }
+    .pl-mods li:first-child { border-top: 1px solid var(--li); }
     .pl-fase h3 { font-size: 36px; }
     .pl-sub { font-size: 17px; line-height: 26px; margin-top: 8px; }
     .pl-obj { font-size: 18px; line-height: 28px; padding-left: 18px; }
