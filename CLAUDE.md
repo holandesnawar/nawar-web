@@ -240,6 +240,10 @@ la de verdad (Black Friday no: no hace falta).
   llama «Formación Holandés Nawar A0-A1».
 - **«Todo esto es tu formación»** (`.fo-pack`): el mockup del paquete entero
   (`black-friday/escuela-todo.webp`), que pidió el usuario. Lleva el logo viejo.
+- **La formación no repite la home**: «lo que hoy hacen por ti» se quitó porque
+  era lo mismo que «Por qué existe Nawar». En su sitio, `#metodo` (`FRASES`):
+  tres frases en holandés palabra por palabra con el español. La home cuenta el
+  problema; la formación enseña el método.
 - **Botones sin sombra por fuera**; el pegado, en el azul de los demás y
   **blanco al instante sobre una sección oscura** (`.blanco`; lista en `formacion.astro`). En las
   etapas y el dossier, solo azules del logo: nada de turquesa, lila o amarillo.
