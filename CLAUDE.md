@@ -225,7 +225,9 @@ la de verdad (Black Friday no: no hace falta).
   Nawar» la enciende entera (azul noche). El aspecto de «Con Nawar» gusta.
 - **La formación en la home**: portátil con la escuela + las 4 etapas
   (`.h-prog`); las fotos pasando solas no gustaron.
-- **Dossier en PDF** (17 hojas): plantilla `zz-marca-q7x3k9/dossier.astro`,
+- **Dossier en PDF** (16 hojas; rehecho: «aburrido, todo texto vacío, y yo de
+  portada no». Sin personas en la portada, fotos en azul de la marca, letra
+  enorme y poco texto; la portada definitiva la trae el usuario): plantilla `zz-marca-q7x3k9/dossier.astro`,
   se genera con `scripts/dossier.cjs` en `public/dossier/`. Descarga directa,
   sin pedir correo. Si cambian los datos de `formacionV2.ts`, regenerarlo.
 - **Foco de los campos**: línea de 1 px de color, **sin halo ni borde gordo**.
@@ -236,6 +238,12 @@ la de verdad (Black Friday no: no hace falta).
 - **Títulos: cada color en su línea** (primero negro, debajo azul; `.g`/`.b` en
   bloque). En la portada, «hispanohablantes.» en azul. La sección de la home se
   llama «Formación Holandés Nawar A0-A1».
+- **«Todo esto es tu formación»** (`.fo-pack`): el mockup del paquete entero
+  (`black-friday/escuela-todo.webp`), que pidió el usuario. Lleva el logo viejo.
+- **Botones sin sombra por fuera**; el pegado, en el azul de los demás. En las
+  etapas y el dossier, solo azules del logo: nada de turquesa, lila o amarillo.
+- **Textos cercanos**: «Escríbenos, te responde la escuela» le pareció «copy
+  basura». Hablar como una persona, no como un anuncio.
 - **Claudia** se suma al equipo (cabecera de la home, pie y dossier): ya son 8.
   Falta que el usuario diga su papel; en la web de siempre no está.
 

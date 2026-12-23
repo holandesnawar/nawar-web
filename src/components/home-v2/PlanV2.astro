@@ -8,12 +8,12 @@
 import CertificadoActual from './CertificadoActual.astro'
 import { FASES } from '../../lib/formacionV2'
 import { ic } from '../../lib/homeV2'
-const COLOR = ['#4da3ff', '#5ad1c5', '#a5b0ff', '#f2cd6b']
+const COLOR = ['#8cc4ff', '#8cc4ff', '#8cc4ff', '#8cc4ff'] // solo el celeste del logo (23/12)
 // El número de cada módulo; el «Repaso final» no lleva.
 const MOD = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n > 10 ? '' : 'Módulo ' + n }
 const pasos = [
   ...FASES.map((f, i) => ({ id: f.n, n: f.n, t: f.nombre, s: f.semanas, c: COLOR[i] })),
-  { id: 'cert', n: '✓', t: 'Certificado', s: 'Al terminar', c: '#9fd0ff' },
+  { id: 'cert', n: '✓', t: 'Certificado', s: 'Al terminar', c: '#8cc4ff' },
 ]
 ---
 
@@ -58,7 +58,7 @@ const pasos = [
             <p class="pl-hito"><Fragment set:html={ic.diana} /><span><b>Hito al terminar:</b> {f.hito}</span></p>
           </article>
         ))}
-        <article class="pl-fase" id="etapa-cert" data-fase="cert" style="--c:#9fd0ff">
+        <article class="pl-fase" id="etapa-cert" data-fase="cert" style="--c:#8cc4ff">
           <p class="pl-chips"><span>Certificación</span><span><Fragment set:html={ic.medalla} />Al completar la formación</span></p>
           <h3>Tu certificado de finalización</h3>
           <div class="pl-cert"><CertificadoActual /></div>
@@ -88,7 +88,7 @@ const pasos = [
   .pl-cab strong { color: #fff; font-weight: 600; }
   .pl-dos { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 72px; align-items: start; }
   .pl-raya { height: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-  .pl-raya span { display: block; height: 100%; background: linear-gradient(90deg, #4da3ff, #5ad1c5 35%, #a5b0ff 65%, #f2cd6b); transform-origin: left; transform: scaleX(0.2); transition: transform 0.45s ease; }
+  .pl-raya span { display: block; height: 100%; background: linear-gradient(90deg, #4da3ff, #8cc4ff); transform-origin: left; transform: scaleX(0.2); transition: transform 0.45s ease; }
 
   .pl-nav { position: sticky; top: 116px; }
   .pl-paso { display: flex; justify-content: space-between; margin: 0 0 12px; font-size: 14px; color: var(--bl); }
@@ -194,10 +194,12 @@ const pasos = [
   const fija = document.getElementById('pl-fija') as HTMLElement
   const plan = document.querySelector('.pl-dos') as HTMLElement
   const ALTO_MENU = 64
-  let fijada = false
+  // Cada observador dice lo suyo con SU medida, y de ahí sale si va fijada. (Antes
+  // se volvía a medir con otra línea: al salir despacio se quedaba pegada, 23/12.)
+  const linea = ALTO_MENU + 12
+  let arriba = false, dentro = false, fijada = false
   const colocar = () => {
-    const alto = barra.offsetHeight
-    const ahora = alto > 0 && barra.getBoundingClientRect().top <= ALTO_MENU + 12.5 && plan.getBoundingClientRect().bottom > ALTO_MENU + alto
+    const ahora = arriba && dentro
     if (ahora === fijada) return
     fijada = ahora
     const [de, a] = (ahora ? [barra, fija] : [fija, barra]).map((x) => x.querySelector('.pl-pills') as HTMLElement)
@@ -205,8 +207,14 @@ const pasos = [
     fija.classList.toggle('visible', ahora)
     barra.classList.toggle('oculta', ahora)
   }
-  new IntersectionObserver(colocar, { rootMargin: `-${ALTO_MENU + 12}px 0px 0px 0px`, threshold: [0, 1] }).observe(barra)
-  new IntersectionObserver(colocar, { rootMargin: `-${ALTO_MENU + 70}px 0px 0px 0px`, threshold: [0, 1] }).observe(plan)
+  new IntersectionObserver((es) => {
+    const e = es[es.length - 1]
+    arriba = e.boundingClientRect.height > 0 && e.intersectionRatio < 1 && e.boundingClientRect.top <= linea + 1
+    colocar()
+  }, { rootMargin: `-${linea}px 0px 0px 0px`, threshold: [0, 1] }).observe(barra)
+  // La línea de abajo de la barra fija: si el plan ya no la cruza, se suelta.
+  const io2 = new IntersectionObserver((es) => { dentro = es[es.length - 1].isIntersecting; colocar() }, { rootMargin: `-${linea + 58}px 0px 0px 0px` })
+  io2.observe(plan)
 
   enlaces.forEach((a) => a.addEventListener('click', (e) => {
     const d = document.getElementById((a.getAttribute('href') || '').slice(1))

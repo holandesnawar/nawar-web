@@ -29,6 +29,15 @@ export const prerender = true
 // interceptar /api/.
 
 // Las preguntas del método; las generales van en la home.
+// Lo que se ve en el mockup, con palabras.
+const PACK = [
+  { ico: ic.libro, t: '+360 lecciones', d: 'Diez módulos explicados en español.' },
+  { ico: ic.movil, t: 'Ejercicios', d: 'Se corrigen al momento, también en el móvil.' },
+  { ico: ic.directo, t: 'Clases en directo', d: 'Una masterclass y dos grupos de conversación cada semana.' },
+  { ico: ic.chat, t: 'Consultas', d: 'Preguntas por escrito y te contesta un profesor.' },
+  { ico: ic.gente, t: 'Comunidad', d: 'Otros hispanohablantes que están en lo mismo que tú.' },
+  { ico: ic.medalla, t: 'Certificado', d: 'De la escuela y con tu nombre, al terminar.' },
+]
 const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
 ---
 
@@ -146,13 +155,21 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
         <p class="fo-nota">Entras desde la escuela con un clic, <strong>sin instalar nada.</strong></p>
       </section>
 
-      <div class="fo-aire" />
+      <!-- El paquete entero, con el mockup de siempre (23/12) -->
+      <section class="fo-blanca fo-pack" id="incluye">
+        <div class="u-in">
+          <h2 class="u-h2">Todo esto <span class="g">es tu formación.</span></h2>
+          <img src="/img/black-friday/escuela-todo.webp" alt="La formación por dentro: las lecciones, los ejercicios en el móvil, las consultas, la comunidad y el certificado" width="1400" height="861" loading="lazy" decoding="async" />
+          <ul>{PACK.map((x) => <li><Fragment set:html={x.ico} /><div><b>{x.t}</b><span>{x.d}</span></div></li>)}</ul>
+        </div>
+      </section>
+
       <PlanV2 />
 
       <!-- El dossier en PDF (sale de ./dossier.astro con scripts/dossier.cjs) -->
       <section class="u-sec u-in fo-dossier" id="dossier">
         <a href={DOSSIER_PDF} download class="fo-dos-hojas" tabindex="-1" aria-hidden="true">
-          <img src="/dossier/pagina-3.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
+          <img src="/dossier/pagina-7.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
           <img src="/dossier/pagina-1.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
         </a>
         <div>

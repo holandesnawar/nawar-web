@@ -25,7 +25,7 @@ export const LISTA_A1A2 = `${BASE_V2}/lista-de-espera-a1-a2`
 
 // El dossier de la formación (23/12/2026): se genera con scripts/dossier.cjs.
 export const DOSSIER_PDF = '/dossier/dossier-formacion-nawar-a0-a1.pdf'
-export const DOSSIER_PAGINAS = 17
+export const DOSSIER_PAGINAS = 16
 
 export const ic = {
   descarga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
