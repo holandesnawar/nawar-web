@@ -240,7 +240,8 @@ la de verdad (Black Friday no: no hace falta).
   llama «Formación Holandés Nawar A0-A1».
 - **«Todo esto es tu formación»** (`.fo-pack`): el mockup del paquete entero
   (`black-friday/escuela-todo.webp`), que pidió el usuario. Lleva el logo viejo.
-- **Botones sin sombra por fuera**; el pegado, en el azul de los demás. En las
+- **Botones sin sombra por fuera**; el pegado, en el azul de los demás y
+  **blanco al instante sobre una sección oscura** (`.blanco`; lista en `formacion.astro`). En las
   etapas y el dossier, solo azules del logo: nada de turquesa, lila o amarillo.
 - **Textos cercanos**: «Escríbenos, te responde la escuela» le pareció «copy
   basura». Hablar como una persona, no como un anuncio.
