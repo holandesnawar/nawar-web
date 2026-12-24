@@ -113,6 +113,9 @@ def main():
             w["text"] = w["text"][:1].upper() + w["text"][1:]
     clip_end = fl(K); total = fl(K + round(TAIL * FPS))
     bounds = [s["start"] for s in shots[1:]] + ([beat["start"]] if beat else [])
+    for a, b, c in zip(words, words[1:], words[2:]):       # «te cambie al inglés»: ambiguous by ear (Scribe hears both «el»
+        if (norm(a["text"]), norm(b["text"]), norm(c["text"])) == ("cambie", "el", "ingles"):   # and «al»); the script and
+            b["text"] = "al"                               # the grammar say «al»
     nw = [norm(w["text"]) for w in words]
 
     def find(phrase, after=0.0):

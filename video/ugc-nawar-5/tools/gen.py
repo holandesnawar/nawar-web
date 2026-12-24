@@ -49,7 +49,7 @@ def stock(ins, k, whoosh=True):
 
 # ============================================================================== the three situations
 def pains(ins):
-    """«…alguien que te traduzca o que te cambie el inglés»: the two situations she has named, as a quick recap, then on
+    """«…alguien que te traduzca o que te cambie al inglés»: the two situations she has named, as a quick recap, then on
     «traduzca» the third in action blue (the other two dim); NL → GB badge on «inglés». Her payoff «nunca te va a tocar
     hablar a ti» is left to her (back on camera). Block centred in the space above the captions (y 520–1156)."""
     P = "pn"; d = ins["duration"]; t0 = ins["start"]
@@ -177,7 +177,7 @@ def outro():
 
 # ============================================================================== captions
 KEEP = [["no", "te", "sientes"], ["en", "casa"], ["te", "callas"], ["en", "holanda"], ["toda", "tu", "familia"], ["trabajo", "duro"], ["tus", "hijos"],
-        ["solo", "asientes"], ["las", "citas"], ["el", "ingles"], ["a", "ti"], ["los", "anos"], ["un", "futuro", "mejor"],
+        ["solo", "asientes"], ["las", "citas"], ["al", "ingles"], ["a", "ti"], ["los", "anos"], ["un", "futuro", "mejor"],
         ["gran", "esfuerzo"], ["te", "las", "callas"], ["en", "neerlandes"], ["el", "boton"], ["el", "formulario"], ["nuestro", "equipo"],
         ["te", "atendera"], ["escucha", "esto"], ["ser", "tu"], ["le", "escuche"], ["lo", "escuchen"], ["te", "cuesta"]]
 GLUE = {"y", "que", "con", "los", "las", "la", "el", "de", "del", "por", "en", "un", "una", "te", "tu", "tus", "cuando", "si", "a", "al",

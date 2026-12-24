@@ -31,10 +31,11 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   quieres…» hay un **respiro de 0,20 s** (su último fotograma congelado + el ruido de sala de justo después, en bucle): la
   frase clave aterriza. Antes de «La vida que viniste a buscar» hay 0,1 s más de
   aire (la toma empieza en 101,30 s, después del clic de 101,15). Se quitan los arranques en falso («Cuando llegaste
-  tenías--», «La vi--», «el que--») y las tomas repetidas. Los subtítulos dicen lo que ella dice, no el guion: «te cambie
-  el inglés» (comprobado por formantes: no hay ninguna /a/ entre «cambie» e «inglés», así que no se pone «al»), «nunca te
+  tenías--», «La vi--», «el que--») y las tomas repetidas. Los subtítulos dicen lo que ella dice, no el guion: «nunca te
   va a tocar hablar a ti», «el botón de abajo», y en el vídeo 1 «Pero hay parte de esa vida que todavía te cuesta» y «…y
   lo escuchen».
+- «…o que te cambie **al** inglés» en el subtítulo: de oído es ambiguo (Scribe entiende «el» o «al»); se escribe como el
+  guion y la gramática.
 - Renderizados los dos: `renders/nawar-ad5-v2-video1.mp4` y `renders/nawar-ad5-v2-video2.mp4` (2.ª ronda).
 
 ## Estilo (nuevo)
@@ -62,7 +63,7 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   - «quien pregunte en las citas» / «el que agende las citas» → la paciente que habla y pregunta en el dentista (12137,
     ahora el tramo en que habla, sin la pantalla facial del dentista)
   - «La vida que viniste a buscar existe» → una pareja en bici bajo los árboles (41875, algo más fría y nítida)
-- **Panel «Lo que vives hoy»** (3,2 s, sobre «alguien que te traduzca o que te cambie el inglés»; «porque mientras
+- **Panel «Lo que vives hoy»** (3,2 s, sobre «alguien que te traduzca o que te cambie al inglés»; «porque mientras
   exista» queda en ella): centrado sobre los subtítulos (y 516–1156), arranca ya con el título y la primera fila (ningún
   fotograma vacío): «En el colegio · Solo asientes», «En el trabajo · Te las callas» y, en «traduzca», la fila azul
   acción «Te traducen · o te cambian al inglés»; las dos primeras se atenúan; en «inglés» sale la etiqueta 🇳🇱 → 🇬🇧
