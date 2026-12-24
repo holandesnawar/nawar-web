@@ -37,7 +37,9 @@ SEG_ADJ = {
 VARIANTS = {
     1: dict(name="Gancho A + forma 1", segs=["v1-hookA", "v1-llegaste", "v1-cuesta-colegio", "v1-arregla", "v1-mereces"],
             zoom_word="holanda",                     # the stop-scroll zoom lands on this word of the hook
-            hl=[["en", "casa"]],                     # celeste words of the hook
+            # the words set in CAPITALS (first occurrence of each phrase, in order; review v3: captions always white)
+            caps=["en casa", "estabilidad", "trabajo duro", "te cuesta", "solo asientes", "callas", "no se arregla", "ingles", "nunca",
+                  "tu quien", "escuchen"],
             inserts=[  # (id, src, from words, to words | None = the end of its shot)
                 ("stock-arrive", "cuando llegaste tenias", "estabilidad para"),
                 ("stock-family", "estabilidad para", "y mucho de"),
@@ -49,7 +51,8 @@ VARIANTS = {
             ]),
     2: dict(name="Gancho C + forma 2", segs=["v2-hookC", "v2-llegaste", "v2-afuera", "v2-colegio-arregla", "v2-mereces"],
             zoom_word="callas",
-            hl=[["te", "callas"]],
+            caps=["te callas", "estabilidad", "futuro mejor", "gran esfuerzo", "desde afuera", "solo asientes", "callas", "no se arregla",
+                  "ingles", "nunca", "tu el", "todo el mundo"],
             inserts=[
                 ("stock-arrive", "cuando llegaste tenias", "estabilidad y"),   # she counts on her fingers next: on camera
                 ("stock-workhard", "y mucho de", None),
@@ -61,7 +64,7 @@ VARIANTS = {
 }
 ENDING = ["end-vida", "end-cta"]
 END_INSERTS = [("stock-life", "la vida que", "pero se habla")]
-END_HL = [["neerlandes"]]
+END_CAPS = ["existe", "neerlandes", "clic"]
 
 
 def norm(t):
@@ -208,15 +211,15 @@ def main():
     card = beat["start"] if beat else outro          # the held beat before the CTA (the overlay itself starts at `outro`)
     ending = next(s["start"] for s in shots if s["id"] == "end-vida")
     speech_end = words[-1]["end"]
-    hl = []
-    for ph in cfg["hl"]:       # the hook's celeste words: the first occurrence only
-        i = find(" ".join(ph)); hl.append(list(range(i, i + len(ph))))
-    for ph in END_HL:
-        i = find(" ".join(ph), ending); hl.append(list(range(i, i + len(ph))))
+    caps, at0 = [], 0            # words in CAPITALS: each phrase searched after the one before it
+    for ph, k in [(x, 0) for x in cfg["caps"]] + [(x, 1) for x in END_CAPS]:
+        i = find(ph, ending) if k and at0 is not None else find(ph, words[at0]["t"] if at0 else 0.0)
+        n = len(ph.split()) if ph not in ("tu quien", "tu el") else 1      # «ser TÚ (quien / el que)…»: only «tú»
+        caps += list(range(i, i + n)); at0 = i + n
     zw = words[find(cfg["zoom_word"])]["t"]
     ed = {"variant": v, "name": cfg["name"], "fps": FPS, "clip_end": clip_end, "total": total, "speech_end": speech_end,
           "ending": ending, "outro": outro, "card": card, "beat": beat, "zoom_word_t": zw, "freeze": freeze, "jumps": jumps, "hold": {"start": clip_end, "duration": TAIL},
-          "shots": shots, "inserts": inserts, "girl": girl, "words": words, "hl": hl}
+          "shots": shots, "inserts": inserts, "girl": girl, "words": words, "caps": caps}
     out = os.path.join(ROOT, "edit.json")
     json.dump(ed, open(out, "w"), ensure_ascii=False, indent=1)
     json.dump(ed, open(os.path.join(ROOT, "tools", f"edit-v{v}.json"), "w"), ensure_ascii=False, indent=1)

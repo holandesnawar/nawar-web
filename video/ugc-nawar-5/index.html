@@ -68,16 +68,14 @@
     <audio id="sfx6" src="assets/sfx/click-soft.mp3" data-start="29.941" data-duration="0.528" data-media-start="0.0" data-track-index="66" data-volume="0.12"></audio>
     <audio id="sfx7" src="assets/sfx/whoosh-alt.mp3" data-start="33.333" data-duration="1.302" data-media-start="0.186" data-track-index="67" data-volume="0.09"></audio>
     <audio id="sfx8" src="assets/sfx/whoosh-short.mp3" data-start="37.8" data-duration="0.815" data-media-start="0.073" data-track-index="68" data-volume="0.09"></audio>
-    <audio id="sfx9" src="assets/sfx/whoosh-short.mp3" data-start="42.213" data-duration="0.815" data-media-start="0.073" data-track-index="69" data-volume="0.07"></audio>
-    <audio id="sfx10" src="assets/sfx/pop.mp3" data-start="43.554" data-duration="0.212" data-media-start="0.004" data-track-index="70" data-volume="0.09"></audio>
-    <audio id="sfx11" src="assets/sfx/click-soft.mp3" data-start="43.934" data-duration="0.528" data-media-start="0.0" data-track-index="71" data-volume="0.22"></audio>
-    <audio id="sfx12" src="assets/sfx/pop.mp3" data-start="44.694" data-duration="0.212" data-media-start="0.004" data-track-index="72" data-volume="0.06"></audio>
+    <audio id="sfx9" src="assets/sfx/pop.mp3" data-start="42.483" data-duration="0.212" data-media-start="0.004" data-track-index="69" data-volume="0.09"></audio>
+    <audio id="sfx10" src="assets/sfx/click-soft.mp3" data-start="43.934" data-duration="0.528" data-media-start="0.0" data-track-index="70" data-volume="0.22"></audio>
     <audio id="room" src="assets/audio/roomtone.wav" data-start="42.033" data-duration="0.2" data-track-index="52" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       // her framing: plain on the hook (the opening zoom is added by tools/open_zoom.py); each later stretch of her its own look, set on its
-      // first frame (a cut or a jump cut of the recording), with a +2 % drift. On the CTA she stays full frame, face lifted.
+      // first frame (a cut or a jump cut of the recording), with a +2 % drift. On the CTA she stays full frame.
       tl.fromTo("#zwc", { scale: 1.0, x: 0, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 0.096, ease: "none", immediateRender: true }, 0.0);
       tl.fromTo("#zwc", { scale: 1.0, x: 0, y: 0 }, { scale: 1.02, x: 0, y: 0, duration: 1.629, ease: "none", immediateRender: false }, 9.433);
       tl.fromTo("#zwc", { scale: 1.08, x: 0, y: 0 }, { scale: 1.1, x: 0, y: 0, duration: 3.063, ease: "none", immediateRender: false }, 13.366);
@@ -87,9 +85,9 @@
       tl.fromTo("#zwc", { scale: 1.1, x: 0, y: 0 }, { scale: 1.12, x: 0, y: 0, duration: 1.396, ease: "none", immediateRender: false }, 32.233);
       tl.fromTo("#zwc", { scale: 1.0, x: 0, y: 0 }, { scale: 1.02, x: 0, y: 0, duration: 2.896, ease: "none", immediateRender: false }, 35.2);
       tl.fromTo("#zwc", { scale: 1.08, x: 0, y: 0 }, { scale: 1.1, x: 0, y: 0, duration: 1.529, ease: "none", immediateRender: false }, 40.5);
-      tl.fromTo("#zwc", { scale: 1.08, x: 0, y: -90 }, { scale: 1.1, x: 0, y: -90, duration: 4.263, ease: "none", immediateRender: false }, 42.233);
-      tl.fromTo("#zwc", { scale: 1.14, x: 0, y: -140 }, { scale: 1.16, x: 0, y: -140, duration: 2.729, ease: "none", immediateRender: false }, 46.5);
-      tl.fromTo("#scrim", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, 42.233);
+      tl.fromTo("#zwc", { scale: 1.0, x: 0, y: 0 }, { scale: 1.02, x: 0, y: 0, duration: 4.263, ease: "none", immediateRender: false }, 42.233);
+      tl.fromTo("#zwc", { scale: 1.08, x: 0, y: 0 }, { scale: 1.1, x: 0, y: 0, duration: 2.729, ease: "none", immediateRender: false }, 46.5);
+      tl.set("#scrim", { opacity: 0 }, 42.233);      // the CTA: no shade behind the captions (review v3)
       window.__timelines["main"] = tl;
     </script>
   </body>

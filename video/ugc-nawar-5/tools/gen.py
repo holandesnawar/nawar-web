@@ -7,8 +7,8 @@
   compositions/stock-*.html   a stock clip full frame while she describes a situation (her voice goes on)
   compositions/pains.html     «porque mientras exista alguien que te traduzca…»: the three situations as rows
   compositions/hook.html      the audience chip of the hook (glass, top)
-  compositions/outro.html     the closing overlay over her (full frame): navy scrim from the bottom, new logo, CTA button, arrow
-  compositions/captions.html  white captions word by word (≤3 words a page), always on, a key word in sky blue
+  compositions/outro.html     the CTA: only the button «Haz clic en el botón» under her captions (no shade, no logo)
+  compositions/captions.html  white captions word by word (≤3 words a page), always on, always white; the key words in CAPITALS
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,8 +20,7 @@ FACE = (580, 720)                       # zoom origin in the 1080×1920 take (he
 # ~0.11 s with radial blur, like the client's reference. The hook itself is her plain shot (×1), still.
 LOOK = [1.0, 1.08, 1.02, 1.1, 1.0, 1.07, 1.03, 1.1]   # her framing per stretch: a cut between two of her shots (or a jump cut
                                         # of the recording) always changes it by ≥ 6 %, which hides the jump; no punch-ins
-CTA_LOOK = [(1.08, -90), (1.14, -140)]  # (scale, y) on the CTA: still full frame (the take covers 0–1920 at these), her
-                                        # face lifted so the chin (≈ y 990 / 955) stays above the closing overlay
+CTA_LOOK = [(1.0, 0), (1.08, 0)]         # (scale, y) on the CTA: her plain full frame; ×1.08 after the recording's own jump cut
 OPEN_STILLS = 4
 
 
@@ -59,6 +58,7 @@ def pains(ins):
     css = """
     #pn-g1 { left: -260px; top: 40px; width: 1100px; height: 1100px; }
     #pn-g2 { left: 420px; top: 1000px; width: 900px; height: 900px; opacity: 0.6; }
+    #pn-logo { top: 356px; } #pn-logo img { display: block; width: 330px; height: auto; }
     #pn-kick { top: 516px; }
     #pn-kick span { font-family: "Inter", sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.18em; text-transform: uppercase;
       color: «SKY2»; display: flex; align-items: center; gap: 18px; }
@@ -87,12 +87,14 @@ def pains(ins):
         cards.append(f'    <div id="pn-c{n}" class="pn-card pn-glass"><div class="pn-ico">{ICON[ic]}</div>'
                      f'<div class="pn-txt"><div class="pn-lab">{lab}</div><div class="pn-main">{main}</div></div></div>')
     body = f"""    <div class="pn-full pn-deep"><div id="pn-g1" class="pn-glow" data-layout-allow-overflow></div><div id="pn-g2" class="pn-glow" data-layout-allow-overflow></div></div>
+    <div id="pn-logo" class="pn-row"><img src="assets/img/logo-principal-oscuro.png" alt="Holandés Nawar" /></div>
     <div id="pn-kick" class="pn-row"><span><i></i>Lo que vives hoy<i></i></span></div>
     <div id="pn-hl"></div>
 {chr(10).join(cards)}
     <div id="pn-flags"><div class="pn-flag">{FLAG_NL}</div><div class="pn-arr">{ICON['arrow']}</div><div class="pn-flag">{FLAG_GB}</div></div>"""
     js = """
       tl.fromTo(q("g1"), { x: 0, y: 0 }, { x: 60, y: 40, duration: «D», ease: "none" }, 0);
+      tl.fromTo(q("logo"), { opacity: 0.35, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0);
       tl.fromTo(q("kick"), { opacity: 0.35, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0);
       tl.fromTo(q("c0"), { opacity: 0.2, x: 50 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0);
       tl.fromTo(q("c1"), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.16);
@@ -128,50 +130,37 @@ def hook():
 
 # ============================================================================== the closing overlay
 def outro():
-    """The CTA (review v2: no more shrinking into a small rounded frame). She stays full frame (CTA_LOOK lifts her face);
-    over the lower part a navy scrim rises from the bottom with the new logo, the action-blue button «Rellena el formulario»
-    (in on «haz», pressed on «clic») and an arrow that bounces down to the platform's own button on «abajo». Her captions sit
-    on the top of the scrim, between her chin and the logo (captions(): .cap-up). All of it inside the Meta/TikTok safe
-    zone: nothing below y 1575, nothing in the right 140 px."""
+    """The CTA (review v3: «deja solo el botón y subtítulos»): she stays full frame, nothing behind, no shade, no logo; the
+    captions stay in their place and under them only the button «Haz clic en el botón», with the arrow inside: in right after
+    «Si», pressed on «clic», the arrow bounces from «abajo». Inside the Meta/TikTok safe zone (y 1456–1580, x 140–940)."""
     P = "o"; t0 = ED["outro"]; d = round(TOTAL - t0, 3)
-    c = dict(HAZ=round(at("haz", t0) - t0, 3), CLIC=round(at("clic", t0) - t0, 3), ABA=round(at("abajo", t0) - t0, 3),
-             FORM=round(at("formulario", t0) - t0, 3), END=round(ED["speech_end"] - t0, 3))
+    c = dict(CLIC=round(at("clic", t0) - t0, 3), ABA=round(at("abajo", t0) - t0, 3), FORM=round(at("formulario", t0) - t0, 3),
+             END=round(ED["speech_end"] - t0, 3))
     css = """
-    #o-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
-      background: linear-gradient(180deg, rgba(16,10,88,0) 0%, rgba(16,10,88,0) 50%, rgba(16,10,88,0.30) 58%, rgba(16,10,88,0.62) 68%,
-        rgba(13,8,74,0.80) 79%, rgba(10,6,60,0.90) 100%); }
-    #o-glow { left: 140px; top: 1190px; width: 800px; height: 560px; opacity: 0.35; }
-    #o-logo { top: 1288px; }
-    #o-logo img { display: block; width: 360px; height: auto; }
-    #o-btnrow { top: 1418px; }
-    #o-btn { position: relative; width: 720px; height: 108px; border-radius: 999px; background: «ACTION»; overflow: hidden;
-      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22), inset 0 -8px 18px rgba(14,10,90,0.22), 0 10px 34px rgba(36,116,229,0.35);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap; }
+    #o-btnrow { top: 1456px; }
+    #o-btn { position: relative; width: 760px; height: 124px; border-radius: 999px; background: «ACTION»; overflow: hidden;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.95), 0 10px 30px rgba(10,6,40,0.38);
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      font-weight: 800; font-size: 50px; line-height: 1; letter-spacing: -0.015em; color: #FFFFFF; white-space: nowrap; }
     #o-btn span { padding-top: 3px; }
-    #o-shine { position: absolute; left: -220px; top: 0; width: 160px; height: 108px;
+    #o-arr { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 50%; background: #FFFFFF; color: «ACTION»; display: flex; align-items: center; justify-content: center; }
+    #o-arr svg { display: block; width: 42px; height: 42px; }
+    #o-shine { position: absolute; left: -220px; top: 0; width: 160px; height: 124px;
       background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }
-    #o-arrow { top: 1540px; }
-    #o-arrow svg { display: block; width: 60px; height: 60px; color: «SKY2»; }
 """
-    body = f"""    <div id="o-scrim"><div id="o-glow" class="o-glow" data-layout-allow-overflow></div></div>
-    <div id="o-logo" class="o-row"><img src="assets/img/logo-principal-oscuro.png" alt="Holandés Nawar" /></div>
-    <div id="o-btnrow" class="o-row"><div id="o-btn"><div id="o-shine" data-layout-allow-overflow></div><span>Rellena el formulario</span></div></div>
-    <div id="o-arrow" class="o-row"><div id="o-arrow-in">{ICON['down']}</div></div>"""
+    body = f"""    <div id="o-btnrow" class="o-row"><div id="o-btn"><div id="o-shine" data-layout-allow-overflow></div><span>Haz clic en el botón</span><div id="o-arr"><div id="o-arr-in">{ICON['down']}</div></div></div></div>"""
     js = """
-      tl.fromTo(q("scrim"), { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0);
-      tl.fromTo(q("logo"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.18);
-      tl.fromTo(q("btnrow"), { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, Math.max(0.7, «HAZ» - 0.12));
-      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 0.95, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "back.out(2)" }],
+      tl.fromTo(q("btnrow"), { opacity: 0, y: 40, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.7)" }, 0.25);
+      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 0.93, duration: 0.09, ease: "power2.out" }, { scale: 1.04, duration: 0.16, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.out" }],
         immediateRender: false }, «CLIC» - 0.02);
-      tl.fromTo(q("arrow"), { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, «ABA» - 0.1);
-      tl.fromTo(q("arrow-in"), { y: 0 }, { keyframes: [{ y: 14, duration: 0.3, ease: "sine.inOut" }, { y: 0, duration: 0.3, ease: "sine.inOut" },
-        { y: 14, duration: 0.3, ease: "sine.inOut" }, { y: 0, duration: 0.3, ease: "sine.inOut" }, { y: 14, duration: 0.3, ease: "sine.inOut" },
-        { y: 0, duration: 0.3, ease: "sine.inOut" }], immediateRender: false }, «ABA» + 0.15);
-      tl.fromTo(q("shine"), { x: 0 }, { x: 1200, duration: 0.8, ease: "power2.inOut" }, «FORM»);
-      tl.fromTo(q("shine"), { x: 0 }, { x: 1200, duration: 0.8, ease: "power2.inOut", immediateRender: false }, «END» - 0.3);
+      tl.fromTo(q("arr-in"), { y: 0 }, { keyframes: [{ y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" },
+        { y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" }, { y: 7, duration: 0.28, ease: "sine.inOut" },
+        { y: 0, duration: 0.28, ease: "sine.inOut" }], immediateRender: false }, «ABA» - 0.05);
+      tl.fromTo(q("shine"), { x: 0 }, { x: 1240, duration: 0.8, ease: "power2.inOut" }, «FORM»);
+      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 1.05, duration: 0.22, ease: "sine.inOut" }, { scale: 1, duration: 0.26, ease: "sine.inOut" }],
+        immediateRender: false }, «END» - 0.55);
 """
-    sfx = [(-0.02, "whoosh-short", 0.07), (max(0.7, c["HAZ"] - 0.12), "pop", 0.09), (c["CLIC"] - 0.02, "click-soft", 0.22), (c["ABA"] - 0.1, "pop", 0.06)]
+    sfx = [(0.25, "pop", 0.09), (c["CLIC"] - 0.02, "click-soft", 0.22)]
     return comp("outro", d, P, css, body, js, c), t0, d, sfx
 
 
@@ -193,8 +182,8 @@ def captions():
     def region(t):
         return max(b for b in bounds if b <= t + 0.06)        # a word a hair before a cut (Scribe lag) belongs after it
     nw = [norm(w["text"]) for w in WORDS]; inside = set()
-    hl = {i for grp in ED["hl"] for i in grp}
-    for ph in KEEP + [[nw[i] for i in grp] for grp in ED["hl"]]:
+    big = set(ED["caps"])                             # in CAPITALS and larger (review v3: always white, no colour)
+    for ph in KEEP:
         for i in range(len(nw) - len(ph) + 1):
             if nw[i:i + len(ph)] == ph:
                 inside.update(range(i, i + len(ph) - 1))
@@ -205,7 +194,7 @@ def captions():
         else:
             secs.append([i])
     def cost(pg, whole):
-        chars = sum(len(WORDS[j]["text"]) + 1 for j in pg) - 1
+        chars = sum(len(WORDS[j]["text"]) * (1.35 if j in big else 1) + 1 for j in pg) - 1      # CAPITALS are wider
         if chars > 22 or len(pg) > 4 or (len(pg) == 4 and chars > 18) or (pg[-1] in inside and pg[-1] != whole[-1]):
             return 1e9
         c = abs(len(pg) - 3) * 1.0 + max(0, chars - 15) * 0.6
@@ -239,7 +228,7 @@ def captions():
         if k + 1 < len(pages):
             t1 = max(t1, t0 + 0.05)
         spans = " ".join('<span id="cap-w%d-%d" class="cap-w%s">%s</span>' % (
-            k, n, " cap-hl" if i in hl else "", WORDS[i]["text"] + (WORDS[i].get("punct") or "").replace(":", "").replace(";", ""))
+            k, n, " cap-big" if i in big else "", (WORDS[i]["text"].upper() if i in big else WORDS[i]["text"]) + (WORDS[i].get("punct") or "").replace(":", "").replace(";", ""))
             for n, i in enumerate(pg))
         up = " cap-up" if WORDS[pg[0]]["t"] >= ED["outro"] - 0.06 else ""
         body.append('    <div id="cap-g%d" class="cap-g%s">%s</div>' % (k, up, spans))
@@ -252,13 +241,12 @@ def captions():
             js.append('      tl.fromTo(q("w%d-%d"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, %.3f);' % (k, n, a))
     css = """
     .cap-g { position: absolute; left: 140px; top: 1258px; width: 800px; height: 164px; display: flex; flex-wrap: wrap; align-content: center;
-      justify-content: center; column-gap: 17px; row-gap: 0px; opacity: 0; }
-    .cap-up { top: 1124px; height: 136px; }      /* the CTA: on the top of the closing scrim, under her chin, above the logo */
+      align-items: baseline; justify-content: center; column-gap: 17px; row-gap: 0px; opacity: 0; }
+    .cap-up .cap-w { text-shadow: 0 2px 5px rgba(10,6,40,0.80), 0 4px 22px rgba(10,6,40,0.62), 0 0 3px rgba(10,6,40,0.60); }   /* the CTA: no shade behind */
     .cap-w { display: inline-block; font-weight: 800; font-size: 66px; line-height: 78px; letter-spacing: -0.015em; white-space: nowrap;
       color: #FFFFFF; transform-origin: 50% 70%;
       text-shadow: 0 2px 4px rgba(10,6,60,0.62), 0 4px 18px rgba(10,6,60,0.50), 0 0 2px rgba(10,6,60,0.45); }
-    .cap-up .cap-w { font-size: 58px; line-height: 68px; }
-    .cap-g .cap-hl { color: «SKY2»; }
+    .cap-g .cap-big { font-weight: 900; font-size: 80px; line-height: 82px; letter-spacing: -0.02em; }
 """
     return comp("captions", TOTAL, P, css, "\n".join(body), "\n".join(js) + "\n"), len(body)
 
@@ -268,7 +256,7 @@ def zooms():
     """her framing (#zwc, origin FACE), all fromTo with explicit values so any frame renders the same whatever was seeked
     before: plain (×1) until the first cut; then each stretch of her (a shot, or the
     part of it between inserts, split again on the recording's own jump cuts) its own LOOK, set exactly on its first frame,
-    with an almost invisible push (+2 %); no punch-ins. On the CTA the CTA_LOOKs (face lifted above the overlay)."""
+    with an almost invisible push (+2 %); no punch-ins. On the CTA the CTA_LOOKs."""
     G = ED["girl"]; Z = []; shots = ED["shots"]; outro = ED["outro"]; jumps = ED.get("jumps", [])
     def tw(t0, t1, s0, s1, ease="none", y=0):
         Z.append((round(t0, 3), round(t1 - t0 - 0.004, 3), ease, {"scale": round(s1, 3), "x": 0, "y": y}, {"scale": round(s0, 3), "x": 0, "y": y}))
@@ -418,9 +406,9 @@ def index(sfx_all, overlays):
     <script>
       const tl = gsap.timeline({{ paused: true }});
       // her framing: plain on the hook (the opening zoom is added by tools/open_zoom.py); each later stretch of her its own look, set on its
-      // first frame (a cut or a jump cut of the recording), with a +2 % drift. On the CTA she stays full frame, face lifted.
+      // first frame (a cut or a jump cut of the recording), with a +2 % drift. On the CTA she stays full frame.
 {chr(10).join(ztl)}
-      tl.fromTo("#scrim", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false }}, {round(o, 3)});
+      tl.set("#scrim", {{ opacity: 0 }}, {round(o, 3)});      // the CTA: no shade behind the captions (review v3)
       window.__timelines["main"] = tl;
     </script>
   </body>

@@ -42,7 +42,8 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
 
 - **Logo nuevo** únicamente (`principal para-fondo-oscuro` en el final) y la paleta del kit: azul marino #1D0084,
   azul fondo #160E70, azul acción #2474E5, celeste #4DA3FF / #8CC4FF, blanco #F7FAFF. Nada de amarillo ni de negro.
-- **Apertura**: el efecto exacto de la referencia del cliente (grabación de pantalla del 24-12-2026): toda la imagen, con
+- **Apertura** (confirmada por el cliente el 24-12-2026: «ese era el efecto exactamente, quédate con esa copia»; es la
+  apertura de la casa para los próximos anuncios): el efecto exacto de la referencia del cliente (grabación de pantalla del 24-12-2026): toda la imagen, con
   subtítulo y chip, sale de golpe de ×1,30 a ×1 en ~0,11 s con desenfoque radial, y luego queda normal. Lo hace
   `tools/open_zoom.py` sobre el render. Sin sonido (la referencia no lleva). El chip «Para hispanohablantes en Holanda»
   está desde el fotograma 0. Descartados: el golpe a ×1,5 a los 0,7 s (v1) y abrir ampliado y bajar despacio.
@@ -68,13 +69,14 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   fotograma vacío): «En el colegio · Solo asientes», «En el trabajo · Te las callas» y, en «traduzca», la fila azul
   acción «Te traducen · o te cambian al inglés»; las dos primeras se atenúan; en «inglés» sale la etiqueta 🇳🇱 → 🇬🇧
   sobre la esquina de la fila (no tapa texto). «Nunca te toca hablar a ti» ya no está en el panel: lo dice ella.
-- **Final (CTA)**: ella sigue a pantalla completa (el cuadrito de la v1 no gustó). Abajo, un degradado azul marino con el
-  logo nuevo, el botón azul «Rellena el formulario» (sale en «haz», se pulsa en «clic») y una flecha hacia el botón de la
-  plataforma en «abajo»; los subtítulos van encima del logo, sin tapar la cara. Su último fotograma aguanta 0,4 s.
+- **Final (CTA)** (v3): solo ella a pantalla completa, los subtítulos en su sitio y debajo el botón «Haz clic en el botón»
+  con la flecha dentro. Sin degradado, sin logo («deja solo el botón y subtítulos»; el difuminado no gustó en ningún
+  vídeo). El logo nuevo va en el panel «Lo que vives hoy».
 - **Subtítulos siempre**: blancos, Poppins 800, palabra a palabra en páginas de ≤3 palabras (4 si son cortas) que nunca
   cruzan un corte ni terminan en «a», «en», «la», «o», «que»…; cada plano nuevo entra ya con su subtítulo; sombra azul
   marino más marcada (legibles sobre su blusa crema y el suelo claro de la bici), sin cajas; en la zona segura
-  (y 1258–1422, x 140–940). En celeste solo «en casa» / «te callas» del gancho y «neerlandés».
+  (y 1258–1422, x 140–940). Siempre en blanco (v3): lo importante va en MAYÚSCULAS y algo más
+  grande (`caps` en `tools/edit.py`), sin color.
 - **Sonido**: voz con paso alto, reducción de ruido ligera y −16 LUFS; música «Dreaming of You» (Michael Ramir C.,
   Mixkit #952, piano solo, sin batería) desde 62,0 s (ya suena bajo el gancho), ~21 LU bajo la voz, entrada de 0,4 s, la
   subida natural de la pista llega a 38,6 s (en el vídeo 1 justo en «La vida que viniste a buscar», recortada a
