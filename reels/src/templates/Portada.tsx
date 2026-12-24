@@ -55,7 +55,7 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
               height: '100%',
               objectFit: 'cover',
               objectPosition: cover.photoPosition ?? 'center',
-              filter: 'saturate(0.95)',
+              filter: cover.photoFilter ?? 'saturate(0.95)',
               transform: 'scale(1.03)',
             }}
           />

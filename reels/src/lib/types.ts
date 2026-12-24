@@ -37,6 +37,8 @@ export type CoverSpec = {
   photo?: string;
   /** Encuadre de la foto (CSS object-position). */
   photoPosition?: string;
+  /** Filtro CSS de la foto (p. ej. en gris y más clara para que se vea bajo el azul). */
+  photoFilter?: string;
   align?: 'left' | 'center';
   lines: CoverLine[];
   emojis?: CoverEmoji[];
