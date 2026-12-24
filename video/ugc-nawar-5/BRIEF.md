@@ -81,15 +81,12 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   +2,5 LU) y se va en el último 1,6 s. Efectos muy bajos (whoosh en los cortes a stock, pops del panel y del
   botón, clic en «clic»). Máster: −14 LUFS.
 
-## Verificación del vídeo 1 (v1 revisada)
+## Verificación (v2, los dos vídeos)
 
-- ffprobe: 1080×1920, 30 fps (1481 fotogramas), H.264 + AAC 48 kHz, 49,4 s, 82 MB. ebur128: −14,2 LUFS, LRA 4,5 LU,
-  pico real −1,0 dBTP.
-- Hoja de contactos cada segundo revisada (y tiras fotograma a fotograma del golpe de zoom y del respiro final):
-  subtítulos legibles y sin tocar los gráficos, stock acorde a cada frase, panel sin solapes, logo nuevo correcto, sin
-  fotogramas negros ni en blanco.
-- Scribe del render: las 164 palabras coinciden una a una con las elegidas; desfase 0,03–0,10 s (mediana 0,05 s), es
-  decir, sincronía intacta.
+- 1080×1920, 30 fps, H.264 + AAC. Vídeo 1: 49,2 s, −14,2 LUFS, pico −1,5 dBTP. Vídeo 2: 50,8 s, −14,1 LUFS, −1,5 dBTP.
+- Diferencia entre fotogramas en todos los cortes: cada corte es un único cambio, sin fotogramas del plano anterior; sin
+  fotogramas negros. Vistos además a ojo la apertura, los cortes, el final y una hoja a 1 fotograma por segundo.
+- Scribe de los renders: coinciden todas las palabras previstas; desfase mediano ~0,05 s (sincronía intacta).
 
 ## Abierto / para el cliente
 
