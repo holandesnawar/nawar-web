@@ -270,6 +270,10 @@ la de verdad (Black Friday no: no hace falta).
   ve una vez y se queda en el rótulo. En el móvil va arriba, no a pantalla
   entera, o el rótulo sale cortado. El final claro se queda (separa del pie).
 
+- **Reseña bajo el formulario de la formación** (`.fo-resena`, como UDIA): real,
+  con permiso de texto y foto (`public/img/alumnos/alumna-1.webp`), frase
+  literal. Falta el nombre de la alumna.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
