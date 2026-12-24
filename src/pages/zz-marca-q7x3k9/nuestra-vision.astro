@@ -7,8 +7,10 @@ import '../../styles/home-v2.css'
 
 // PRUEBA INTERNA (23/12/2026): /nuestra-vision con la marca nueva. El vídeo,
 // la frase de la visión y el mensaje de Rida son los de la página de siempre,
-// palabra por palabra. 24/12: como la de siempre, a todo lo ancho (sin
-// cajas) y sin el equipo.
+// palabra por palabra. 24/12: mismos bloques que la de siempre (botón en el
+// vídeo y tras la frase; Rida sin foto, título a la izquierda y texto a la
+// derecha) y el vídeo de la fachada, que pasó el usuario: se ve una vez y se
+// queda en el rótulo (en bucle daría un salto cada 3,5 s).
 export const prerender = true
 const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Para vivir, trabajar e integrarte en Países Bajos, el idioma es la clave. Pero nadie lo enseñaba desde el español. Con el método correcto, con quien lo entiende, todo cambia. Por eso creamos Nawar: un método diseñado desde el español, por quienes entienden tus retos, tus dudas y tu punto de partida. Hispanohablantes de todo el mundo ya están aprendiendo con Nawar. El neerlandés no es imposible, solo necesitabas el método adecuado.'
 ---
@@ -23,24 +25,28 @@ const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Par
     <BarraV2 oscura />
     <main>
       <section class="v-hero">
-          <video class="v-video" src="https://docs.holandesnawar.com/audio/Sobrenosotros1-ezgif.com-webp-to-mp4-converter%20(1).mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <video class="v-video" src="/video/nawar-fachada.mp4" poster="/video/nawar-fachada.webp" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
           <div class="u-in v-hero-txt">
-            <h1 class="u-h1">Ayudarte a aprender <span class="g">neerlandés.</span></h1>
-            <p>Nawar nació para que ningún hispanohablante tenga que enfrentarse al neerlandés sin el método que realmente funciona.</p>
+            <h1 class="u-h1">Ayudarte a aprender <span class="g">neerlandés</span></h1>
+            <div>
+              <p>Nawar nació para que ningún hispanohablante tenga que enfrentarse al neerlandés sin el método que realmente funciona.</p>
+              <a href={FORMACION_V2} class="u-btn blanco">Empieza a aprender hoy mismo <Fragment set:html={ic.flecha} /></a>
+            </div>
           </div>
       </section>
 
       <section class="u-sec u-in">
         <p class="v-frase" id="v-frase">{FRASE.split(' ').map((w) => <span>{w} </span>)}</p>
+        <p class="v-frase-btn"><a href={FORMACION_V2} class="u-btn">Quiero formarme con Nawar <Fragment set:html={ic.flecha} /></a></p>
       </section>
 
       <section class="v-ceo">
         <div class="u-in v-ceo-in rv">
           <div class="v-ceo-izq">
-            <img src="/img/equipo/rida.webp" alt="Rida Nawar" loading="lazy" />
+            <p class="u-eti">Nuestra historia</p>
+            <h2 class="u-h2">Nacido del amor por el pueblo <span class="g">hispano unido.</span></h2>
           </div>
           <div class="v-ceo-der">
-            <h2 class="u-h2">Nacido del amor por el pueblo <span class="g">hispano unido.</span></h2>
             <blockquote>
               <p>Empecé Nawar porque yo mismo viví la frustración de aprender neerlandés sin los recursos correctos. Los métodos disponibles eran genéricos, pensados para cualquiera menos para un hispanohablante.</p>
               <p>Con el tiempo entendí que el español y el neerlandés tienen mucho más en común de lo que parece. Solo hacía falta alguien que lo enseñara desde el lugar correcto.</p>

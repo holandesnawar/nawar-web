@@ -1091,3 +1091,42 @@
 @media (max-width: 1240px) { .u-nav-in { gap: 26px; } .u-menu { gap: 20px; } .u-nav-der { gap: 18px; } }
 @media (max-width: 1120px) { .u-menu, .u-nav-der { display: none; } .u-hamb { display: grid; place-items: center; } }
 @media (min-width: 761px) { .b-tarj.grande .b-tema { display: none; } }
+
+/* ── Nuestra visión (24/12, tercera): los bloques de la de siempre con el vídeo
+   de la fachada. El texto va abajo, a dos columnas, para no tapar el rótulo ── */
+.v-video { object-position: 54% 50%; }
+.v-hero::after { background: linear-gradient(180deg, transparent 45%, rgba(22, 14, 112, 0.72) 72%, rgba(22, 14, 112, 0.97) 100%); }
+.v-hero::before { height: 130px; background: linear-gradient(180deg, rgba(15, 8, 88, 0.7), transparent); }
+.v-hero-txt { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: end; padding-bottom: 64px; }
+.v-hero-txt .u-h1 { font-size: 60px; }
+.u .v-hero-txt p { max-width: 460px; margin: 0 0 26px; font-size: 18px; line-height: 28px; color: #fff; }
+.v-frase { max-width: 940px; font-size: 44px; line-height: 1.35; }
+.v-frase-btn { max-width: 940px; margin: 48px auto 0; }
+.v-ceo-in { grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.v-ceo .u-eti { margin: 0 0 22px; background: #025dc7; color: #e0f2ff; }
+.v-ceo .u-h2 { font-size: 60px; line-height: 1.04; }
+.v-ceo blockquote p { color: #fff; }
+.v-firma { border-top: 0; padding-top: 0; margin-top: 34px; }
+.v-firma::before { content: ''; display: block; width: 40px; height: 2px; margin-bottom: 18px; background: #4da3ff; }
+.v-firma b { font-size: 18px; }
+.v-firma span { font-size: 15.5px; color: #fff; }
+@media (max-width: 1100px) { .v-ceo .u-h2, .v-hero-txt .u-h1 { font-size: 48px; } }
+@media (max-width: 960px) {
+  .v-ceo-in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .v-hero-txt { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 960px) {
+  /* En vertical, a pantalla entera el rótulo salía cortado: el vídeo, arriba. */
+  .v-hero { height: auto; min-height: 0; display: block; }
+  .v-video { position: relative; display: block; height: 96vw; }
+  .v-hero::after { inset: 0 0 auto; height: calc(96vw + 1px); background: linear-gradient(180deg, transparent 62%, var(--noche) 100%); }
+  .v-hero-txt { padding-top: 8px; padding-bottom: 60px; }
+}
+@media (max-width: 760px) {
+  .v-hero-txt .u-h1 { font-size: 40px; }
+  .v-hero-txt .u-btn { width: 100%; }
+  .v-frase { font-size: 28px; }
+  .v-frase-btn { margin-top: 34px; }
+  .v-frase-btn .u-btn { width: 100%; }
+  .v-ceo .u-h2 { font-size: 40px; }
+}

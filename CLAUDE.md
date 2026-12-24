@@ -264,6 +264,11 @@ la de verdad (Black Friday no: no hace falta).
   «se sentían dos footers». No poner una sección oscura justo antes del pie.
   Botón principal, pedir propuesta; el dossier, de segundo (aún no hay PDF).
 - Contenido de los bloques azules a 80 px del borde.
+- **Nuestra visión** con los bloques de la publicada: botón en el vídeo y tras la
+  frase; Rida **sin foto** (título a la izquierda, texto a la derecha). El vídeo
+  es el de la fachada (`public/video/nawar-fachada.mp4`, lo pasó el usuario): se
+  ve una vez y se queda en el rótulo. En el móvil va arriba, no a pantalla
+  entera, o el rótulo sale cortado. El final claro se queda (separa del pie).
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
