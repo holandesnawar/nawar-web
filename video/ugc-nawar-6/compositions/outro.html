@@ -1,0 +1,60 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #1D0084; }
+    .o-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .o-lift { filter: drop-shadow(0 14px 26px rgba(16,8,82,0.24)) drop-shadow(0 2px 5px rgba(16,8,82,0.16)); }
+    .o-card { background: #FFFFFF; box-shadow: 0 18px 44px rgba(16,8,82,0.24), 0 3px 8px rgba(16,8,82,0.12); }
+    .o-b { position: absolute; border-radius: 50px; padding: 24px 40px 25px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px;
+      line-height: 1.18; letter-spacing: -0.012em; white-space: nowrap; }
+    .o-in { background: #FFFFFF; color: #1D0084; }
+    .o-out { background: #2474E5; color: #FFFFFF; }
+    .o-tail { position: absolute; bottom: 0; width: 44px; height: 40px; display: block; }
+    .o-tail.r { right: -15px; } .o-tail.l { left: -15px; }
+    .o-in .o-tail { color: #FFFFFF; } .o-out .o-tail { color: #2474E5; }
+    .o-flag { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex: 0 0 52px; }
+    .o-flag svg { display: block; width: 52px; height: 52px; }
+    .o-caret { display: inline-block; width: 5px; height: 1.02em; margin-left: 5px; border-radius: 3px; background: #2474E5; vertical-align: -0.17em; }
+
+    #o-btnrow { top: 1456px; }
+    #o-btn { position: relative; width: 760px; height: 124px; border-radius: 999px; background: #2474E5; overflow: hidden;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.95), 0 10px 30px rgba(10,6,40,0.38);
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      font-weight: 800; font-size: 50px; line-height: 1; letter-spacing: -0.015em; color: #FFFFFF; white-space: nowrap; }
+    #o-btn span { padding-top: 3px; }
+    #o-arr { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 50%; background: #FFFFFF; color: #2474E5; display: flex; align-items: center; justify-content: center; }
+    #o-arr svg { display: block; width: 42px; height: 42px; }
+    #o-shine { position: absolute; left: -220px; top: 0; width: 160px; height: 124px;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }
+
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-duration="7">
+    <div id="o-btnrow" class="o-row"><div id="o-btn"><div id="o-shine" data-layout-allow-overflow></div><span>Haz clic en el botón</span><div id="o-arr"><div id="o-arr-in"><svg viewBox="0 0 48 48"><path d="M24 8 V38 M12 27 L24 39 L36 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6"/></svg></div></div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("o-" + id);
+
+      tl.fromTo(q("btnrow"), { opacity: 0, y: 40, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.7)" }, 0.25);
+      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 0.93, duration: 0.09, ease: "power2.out" }, { scale: 1.04, duration: 0.16, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.out" }],
+        immediateRender: false }, 1.721 - 0.02);
+      tl.fromTo(q("arr-in"), { y: 0 }, { keyframes: [{ y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" },
+        { y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" }, { y: 7, duration: 0.28, ease: "sine.inOut" },
+        { y: 0, duration: 0.28, ease: "sine.inOut" }], immediateRender: false }, 2.561 - 0.05);
+      tl.fromTo(q("shine"), { x: 0 }, { x: 1240, duration: 0.8, ease: "power2.inOut" }, 3.441);
+      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 1.05, duration: 0.22, ease: "sine.inOut" }, { scale: 1, duration: 0.26, ease: "sine.inOut" }],
+        immediateRender: false }, 6.241 - 0.55);
+
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,59 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #1D0084; }
+    .yr-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .yr-lift { filter: drop-shadow(0 14px 26px rgba(16,8,82,0.24)) drop-shadow(0 2px 5px rgba(16,8,82,0.16)); }
+    .yr-card { background: #FFFFFF; box-shadow: 0 18px 44px rgba(16,8,82,0.24), 0 3px 8px rgba(16,8,82,0.12); }
+    .yr-b { position: absolute; border-radius: 50px; padding: 24px 40px 25px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px;
+      line-height: 1.18; letter-spacing: -0.012em; white-space: nowrap; }
+    .yr-in { background: #FFFFFF; color: #1D0084; }
+    .yr-out { background: #2474E5; color: #FFFFFF; }
+    .yr-tail { position: absolute; bottom: 0; width: 44px; height: 40px; display: block; }
+    .yr-tail.r { right: -15px; } .yr-tail.l { left: -15px; }
+    .yr-in .yr-tail { color: #FFFFFF; } .yr-out .yr-tail { color: #2474E5; }
+    .yr-flag { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex: 0 0 52px; }
+    .yr-flag svg { display: block; width: 52px; height: 52px; }
+    .yr-caret { display: inline-block; width: 5px; height: 1.02em; margin-left: 5px; border-radius: 3px; background: #2474E5; vertical-align: -0.17em; }
+
+    #yr-card { position: absolute; left: 140px; top: 206px; width: 800px; height: 276px; border-radius: 44px; }
+    #yr-ano { position: absolute; left: 48px; top: 48px; font-weight: 600; font-size: 46px; line-height: 1; letter-spacing: -0.01em; color: rgba(29,0,132,0.62); }
+    #yr-win { position: absolute; left: 46px; top: 100px; width: 130px; height: 140px; overflow: hidden; }
+    #yr-col { position: absolute; left: 0; top: 0; }
+    #yr-col b { display: block; height: 140px; line-height: 140px; font-weight: 800; font-size: 148px; letter-spacing: -0.04em; color: #1D0084; }
+    #yr-sep { position: absolute; left: 206px; top: 48px; width: 3px; height: 190px; border-radius: 2px; background: #DCE7FA; }
+    #yr-lab { position: absolute; left: 250px; top: 52px; font-weight: 700; font-size: 50px; line-height: 1; letter-spacing: -0.015em; word-spacing: 0.08em; white-space: nowrap; }
+    #yr-same { position: absolute; left: 250px; top: 184px; font-weight: 700; font-size: 50px; line-height: 1.1; letter-spacing: -0.015em; color: #2474E5; white-space: nowrap; }
+    #yr-bar { position: absolute; left: 250px; top: 126px; width: 500px; height: 34px; border-radius: 17px; background: #DCE7FA; }
+    #yr-fill { position: absolute; left: 0; top: 0; width: 96px; height: 34px; border-radius: 17px; background: #2474E5; }
+
+  </style>
+  <div id="root" data-composition-id="years" data-width="1080" data-height="1920" data-duration="2.587">
+    <div id="yr-card" class="yr-card"><div id="yr-ano" data-layout-allow-overlap>Año</div><div id="yr-win"><div id="yr-col" data-layout-allow-overflow><b data-layout-allow-overlap>1</b><b data-layout-allow-overlap>3</b><b data-layout-allow-overlap>5</b><b data-layout-allow-overlap>8</b></div></div>
+      <div id="yr-sep"></div><div id="yr-lab">Tu neerlandés</div><div id="yr-bar"><div id="yr-fill"></div></div><div id="yr-same">sigue igual</div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("yr-" + id);
+
+      tl.fromTo(q("card"), { opacity: 0, y: -40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power3.out" }, 0);
+      [0.467, 0.707, 1.277].forEach((t, k) => {
+        tl.fromTo(q("col"), { y: -140 * k }, { y: -140 * (k + 1), duration: 0.22, ease: "power3.inOut", immediateRender: k === 0 }, t - 0.06);
+        tl.fromTo(q("fill"), { width: 96 }, { keyframes: [{ width: 108, duration: 0.09, ease: "power2.out" }, { width: 96, duration: 0.12, ease: "power2.in" }], immediateRender: false }, t);
+      });
+      tl.fromTo(q("same"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.467 + 0.02);
+      tl.fromTo(q("card"), { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.17, ease: "power2.in", immediateRender: false }, 2.417);
+
+      window.__timelines["years"] = tl;
+    })();
+  </script>
+</template>

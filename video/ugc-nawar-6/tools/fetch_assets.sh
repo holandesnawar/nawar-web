@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild every heavy asset of UGC ad #5 («La vida que viniste a buscar», two cuts: hook A and hook C), so the repo only
-# carries sources. Run from anywhere:
+# Rebuild every heavy asset of UGC ad #6 («Te callas»), so the repo only carries sources. Run from anywhere:
 #   bash tools/fetch_assets.sh
 # Needs: curl, npm, ffmpeg, python3 (pillow, cairosvg). Everything heavy lands in .raw/ and assets/ (both git-ignored).
 # Sources kept in the repo: brand/logo-1/ (the client's NEW logo kit, Dec 2026) and tools/align/scribe_test1.json (the
@@ -14,20 +13,8 @@ echo "the take (Drive, «2026-27 ADS»): test1.mp4 — 1080×1920, 30 fps, 117.5
   "https://drive.usercontent.google.com/download?id=1GqYC6bGNAuma2Aso6DECDHQOt5msJfSa&export=download&confirm=t"
 [ -s "$RAW/test1.scribe.json" ] || cp tools/align/scribe_test1.json "$RAW/test1.scribe.json"
 
-echo "music candidates (Mixkit Stock Music Free License), all solo piano / soft score, no vocals, no drums"
-mk() { curl -sS -L --fail --retry 3 -o "$RAW/music/mixkit-$1-$2.mp3" "https://assets.mixkit.co/music/$1/$1.mp3"; echo "  got $1 $2"; }
-mk 952  dreaming-of-you   # PICK. Michael Ramir C., «Dreaming of You», film score, G major, 2:28. Soft piano; sections:
-                          #   0–18.2 s intro (≈ −30 LUFS-S), 18.2–56 fuller (−24), 56–61.5 thins to a breath, 61.6–100.6
-                          #   calm (−28), 100.6–139 lifts again (−24), fade 140–148. For a ~60 s ad start it at 61.6 s:
-                          #   the lift lands at ad ≈ 39 s («Y te mereces…» / «La vida que viniste a buscar…»).
-mk 1081 well-be-okay      # ALT 1. Michael Ramir C., «We'll Be Okay», film score, D major, 70 BPM, 1:44. The softest:
-                          #   sparse piano, steady (−24 LUFS master), thinner 40–50 s, small lift 88.4–95 s, ends 1:43.
-mk 955  i-believe-2       # ALT 2. Michael Ramir C., «I Believe 2», film score, D major, 1:44. Piano, starts at 5 s,
-                          #   steady −24…−25 from 10 s, a touch fuller from 29 s, thins after 80 s.
-mk 587  discover          # spare. Eugenio Mininni, «Discover», orchestral pop, F major: strings/pads, 32 s swelling intro,
-                          #   full from 32 s (more cinematic: risk of the «TV ad» feel the client dislikes).
-mk 599  possible-dreams   # spare. Eugenio Mininni, «Possible Dreams», classical piano, C major: sparse 0–23 s, then a
-                          #   ~10 dB jump to full (too sudden for a bed unless cut after it).
+echo "music (Mixkit Stock Music Free License): #834 «It's Love», Michael Ramir C. — tools/arrange_834.py fits it to the ad"
+[ -s "$RAW/music/mixkit-834-its-love.mp3" ] || curl -sS -L --fail --retry 3 -o "$RAW/music/mixkit-834-its-love.mp3" "https://assets.mixkit.co/music/834/834.mp3"
 
 echo "fonts + gsap (npm, pinned)"
 NPM=$(mktemp -d)
@@ -54,21 +41,27 @@ sfx 790  riser         # «Cinematic trailer riser», 2.6 s, low riser that peak
 sfx 3005 pop           # «Explainer video pops whoosh light pop», 0.2 s, warm (≈ 1 kHz): labels and icons popping in
 sfx 3124 click-soft    # «Modern technology select», tiny clean tick: the CTA button press, small UI beats
 sfx 2568 click         # «Cool interface click tone», 0.2 s: a brighter click
+mkdir -p "$RAW/sfx"   # the chat sounds: tools/prep_media.py trims and softens them into typing / backspace / tick / send
+for e in 1396:soft-typing-phone 2539:backspace-delete 1120:soft-tick 2925:bubble-send; do id=${e%%:*}
+  curl -sS -L --fail --retry 3 -o "$RAW/sfx/mixkit-$id-${e##*:}.mp3" "https://assets.mixkit.co/active_storage/sfx/$id/$id-preview.mp3"
+done
 rm -rf "$SFX"
 
 echo "the NEW logo (brand/logo-1) → assets/img/*.png (trimmed) + assets/img/svg/"
 python3 tools/brand_logos.py
 
-echo "stock clips (Mixkit Stock Video Free License) used by the two cuts (spares: .raw/stock/chosen.json)"
+echo "stock clips (Mixkit Stock Video Free License): short extracts of the full files, cropped and graded by prep_media.py"
 mkdir -p "$RAW/stock"
-for s in 4725:2160 39767:1080 1436:2160 8717:2160 42666:2160 12137:2160 41875:2160; do id=${s%%:*}; r=${s##*:}
-  [ -s "$RAW/stock/mixkit-$id.mp4" ] || curl -sS -L --fail --retry 3 -o "$RAW/stock/mixkit-$id.mp4" "https://assets.mixkit.co/videos/$id/$id-$r.mp4"
+# clip:source id:resolution:from s:length s
+for e in 4368:4368:1080:2:4 50036:50036:2160:3.6:3 42128:42128:2160:4.2:3 4511:4511:2160:3.8:2.27 4788:4788:2160:3.6:5 \
+         4794a:4794:2160:0:3.6 305:305:2160:0:4.7 4794b:4794:2160:7.2:3.9 13763:13763:2160:7.5:3.4; do
+  IFS=: read -r c id r ss t <<<"$e"; [ -s "$RAW/stock/mixkit-$c.mp4" ] && continue
+  [ -s "$RAW/stock/full-$id.mp4" ] || curl -sS -L --fail --retry 3 -o "$RAW/stock/full-$id.mp4" "https://assets.mixkit.co/videos/$id/$id-$r.mp4"
+  ffmpeg -v error -y -ss "$ss" -t "$t" -i "$RAW/stock/full-$id.mp4" -an -c:v libx264 -crf 14 -preset medium "$RAW/stock/mixkit-$c.mp4"
 done
+rm -f "$RAW"/stock/full-*.mp4
 
-echo "take.mp4 (zero-based, voice cleaned, −16 LUFS) + the 9:16 stock clips → assets/video/"
+echo "take.mp4 (zero-based, voice cleaned, −16 LUFS), the chat sounds and the stock clips → assets/"
 python3 tools/prep_media.py
 
-echo "done. Then, for each video:"
-echo "  VARIANT=1 python3 tools/edit.py && python3 tools/build_audio.py && python3 tools/gen.py && npx --yes hyperframes@0.8.139 check"
-echo "  npx --yes hyperframes@0.8.139 render . --quality high --frames-cache-dir off -o renders/nawar-ad5-v1-video1.raw.mp4"
-echo "  python3 tools/master.py renders/nawar-ad5-v1-video1.raw.mp4 renders/nawar-ad5-v1-video1.mp4"
+echo "done. Then: bash tools/build.sh  → renders/nawar-ad6-v1.mp4"

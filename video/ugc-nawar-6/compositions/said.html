@@ -1,0 +1,50 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #1D0084; }
+    .sd-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .sd-lift { filter: drop-shadow(0 14px 26px rgba(16,8,82,0.24)) drop-shadow(0 2px 5px rgba(16,8,82,0.16)); }
+    .sd-card { background: #FFFFFF; box-shadow: 0 18px 44px rgba(16,8,82,0.24), 0 3px 8px rgba(16,8,82,0.12); }
+    .sd-b { position: absolute; border-radius: 50px; padding: 24px 40px 25px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px;
+      line-height: 1.18; letter-spacing: -0.012em; white-space: nowrap; }
+    .sd-in { background: #FFFFFF; color: #1D0084; }
+    .sd-out { background: #2474E5; color: #FFFFFF; }
+    .sd-tail { position: absolute; bottom: 0; width: 44px; height: 40px; display: block; }
+    .sd-tail.r { right: -15px; } .sd-tail.l { left: -15px; }
+    .sd-in .sd-tail { color: #FFFFFF; } .sd-out .sd-tail { color: #2474E5; }
+    .sd-flag { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex: 0 0 52px; }
+    .sd-flag svg { display: block; width: 52px; height: 52px; }
+    .sd-caret { display: inline-block; width: 5px; height: 1.02em; margin-left: 5px; border-radius: 3px; background: #2474E5; vertical-align: -0.17em; }
+
+    #sd-b, #sd-w { position: absolute; left: 200px; top: 204px; border-radius: 66px; background: #2474E5; color: #FFFFFF; transform-origin: 0% 100%; }
+    #sd-b { padding: 29px 49px; display: flex; align-items: center; gap: 22px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 58px; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+    #sd-w { width: 226px; height: 132px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+    #sd-b .sd-tail, #sd-w .sd-tail { color: #2474E5; width: 52px; height: 47px; left: -10px; bottom: 2px; }
+    #sd-ck { width: 72px; height: 45px; flex: 0 0 72px; color: #FFFFFF; } #sd-ck svg { width: 72px; height: 45px; display: block; }
+    .sd-d { width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; }
+
+  </style>
+  <div id="root" data-composition-id="said" data-width="1080" data-height="1920" data-duration="1.733">
+    <div id="sd-b" class="sd-lift"><span>Ik heb een idee!</span><span id="sd-ck"><svg viewBox="0 0 64 40"><path d="M6 21 L16 31 L36 9 M28 27 L32 31 L52 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg></span><svg class="sd-tail l" viewBox="0 0 44 40"><path d="M44 0 H18 V6 C18 22 12 32 0 37 C14 43 34 40 44 28 Z" fill="currentColor"/></svg></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("sd-" + id);
+
+      tl.set(q("b"), { opacity: 0 }, 0);
+      tl.fromTo(q("b"), { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)", immediateRender: false }, 0.254);
+      tl.fromTo(q("ck"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.6)" }, 0.914);
+
+      window.__timelines["said"] = tl;
+    })();
+  </script>
+</template>

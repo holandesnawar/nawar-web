@@ -1,0 +1,79 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #1D0084; }
+    .dr-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .dr-lift { filter: drop-shadow(0 14px 26px rgba(16,8,82,0.24)) drop-shadow(0 2px 5px rgba(16,8,82,0.16)); }
+    .dr-card { background: #FFFFFF; box-shadow: 0 18px 44px rgba(16,8,82,0.24), 0 3px 8px rgba(16,8,82,0.12); }
+    .dr-b { position: absolute; border-radius: 50px; padding: 24px 40px 25px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px;
+      line-height: 1.18; letter-spacing: -0.012em; white-space: nowrap; }
+    .dr-in { background: #FFFFFF; color: #1D0084; }
+    .dr-out { background: #2474E5; color: #FFFFFF; }
+    .dr-tail { position: absolute; bottom: 0; width: 44px; height: 40px; display: block; }
+    .dr-tail.r { right: -15px; } .dr-tail.l { left: -15px; }
+    .dr-in .dr-tail { color: #FFFFFF; } .dr-out .dr-tail { color: #2474E5; }
+    .dr-flag { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex: 0 0 52px; }
+    .dr-flag svg { display: block; width: 52px; height: 52px; }
+    .dr-caret { display: inline-block; width: 5px; height: 1.02em; margin-left: 5px; border-radius: 3px; background: #2474E5; vertical-align: -0.17em; }
+
+    #dr-bar { position: absolute; left: 140px; top: 206px; width: 800px; height: 128px; border-radius: 999px; }
+    #dr-txt { position: absolute; left: 52px; top: 0; line-height: 126px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 56px; letter-spacing: -0.015em; white-space: nowrap; }
+    #dr-ph { position: absolute; left: 70px; top: 0; line-height: 126px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 50px; color: rgba(29,0,132,0.42); }
+    #dr-go { position: absolute; right: 16px; top: 16px; width: 96px; height: 96px; border-radius: 50%; background: #2474E5; color: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+    #dr-go svg { width: 56px; height: 56px; display: block; }
+
+  </style>
+  <div id="root" data-composition-id="draft" data-width="1080" data-height="1920" data-duration="4.334">
+    <div id="dr-bar" class="dr-card"><div id="dr-txt"><span id="dr-k0" class="dr-ch">T</span><span id="dr-k1" class="dr-ch">e</span><span id="dr-k2" class="dr-ch">n</span><span id="dr-k3" class="dr-ch">g</span><span id="dr-k4" class="dr-ch">o</span><span id="dr-k5" class="dr-ch">&nbsp;</span><span id="dr-k6" class="dr-ch">u</span><span id="dr-k7" class="dr-ch">n</span><span id="dr-k8" class="dr-ch">a</span><span id="dr-k9" class="dr-ch">&nbsp;</span><span id="dr-k10" class="dr-ch">i</span><span id="dr-k11" class="dr-ch">d</span><span id="dr-k12" class="dr-ch">e</span><span id="dr-k13" class="dr-ch">a</span><span id="dr-k14" class="dr-ch">…</span><i id="dr-kc" class="dr-caret"></i></div><div id="dr-ph">Mensaje</div><div id="dr-go"><svg viewBox="0 0 48 48"><path d="M24 39 V10 M12 21 L24 9 L36 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("dr-" + id);
+      tl.set(q("k0"), { display: "none" }, 0); tl.set(q("k0"), { display: "inline" }, 1.111);
+      tl.set(q("k1"), { display: "none" }, 0); tl.set(q("k1"), { display: "inline" }, 1.195);
+      tl.set(q("k2"), { display: "none" }, 0); tl.set(q("k2"), { display: "inline" }, 1.278);
+      tl.set(q("k3"), { display: "none" }, 0); tl.set(q("k3"), { display: "inline" }, 1.362);
+      tl.set(q("k4"), { display: "none" }, 0); tl.set(q("k4"), { display: "inline" }, 1.445);
+      tl.set(q("k5"), { display: "none" }, 0); tl.set(q("k5"), { display: "inline" }, 1.529);
+      tl.set(q("k6"), { display: "none" }, 0); tl.set(q("k6"), { display: "inline" }, 1.612);
+      tl.set(q("k7"), { display: "none" }, 0); tl.set(q("k7"), { display: "inline" }, 1.696);
+      tl.set(q("k8"), { display: "none" }, 0); tl.set(q("k8"), { display: "inline" }, 1.780);
+      tl.set(q("k9"), { display: "none" }, 0); tl.set(q("k9"), { display: "inline" }, 1.863);
+      tl.set(q("k10"), { display: "none" }, 0); tl.set(q("k10"), { display: "inline" }, 1.947);
+      tl.set(q("k11"), { display: "none" }, 0); tl.set(q("k11"), { display: "inline" }, 2.030);
+      tl.set(q("k12"), { display: "none" }, 0); tl.set(q("k12"), { display: "inline" }, 2.114);
+      tl.set(q("k13"), { display: "none" }, 0); tl.set(q("k13"), { display: "inline" }, 2.197);
+      tl.set(q("k14"), { display: "none" }, 0); tl.set(q("k14"), { display: "inline" }, 2.281);
+      tl.set(q("k14"), { display: "none" }, 3.281);
+      tl.set(q("k13"), { display: "none" }, 3.327);
+      tl.set(q("k12"), { display: "none" }, 3.372);
+      tl.set(q("k11"), { display: "none" }, 3.418);
+      tl.set(q("k10"), { display: "none" }, 3.464);
+      tl.set(q("k9"), { display: "none" }, 3.510);
+      tl.set(q("k8"), { display: "none" }, 3.555);
+      tl.set(q("k7"), { display: "none" }, 3.601);
+      tl.set(q("k6"), { display: "none" }, 3.647);
+      tl.set(q("k5"), { display: "none" }, 3.692);
+      tl.set(q("k4"), { display: "none" }, 3.738);
+      tl.set(q("k3"), { display: "none" }, 3.784);
+      tl.set(q("k2"), { display: "none" }, 3.830);
+      tl.set(q("k1"), { display: "none" }, 3.875);
+      tl.set(q("k0"), { display: "none" }, 3.921);
+      tl.fromTo(q("bar"), { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.3);
+      tl.set(q("ph"), { opacity: 1 }, 0); tl.set(q("ph"), { opacity: 0 }, 1.091); tl.set(q("ph"), { opacity: 1 }, 3.951);
+      tl.fromTo(q("go"), { backgroundColor: "#B9CDEE" }, { backgroundColor: "#2474E5", duration: 0.15 }, 1.091 + 0.05);
+      tl.fromTo(q("go"), { backgroundColor: "#2474E5" }, { backgroundColor: "#B9CDEE", duration: 0.15, immediateRender: false }, 3.951 - 0.1);
+
+      window.__timelines["draft"] = tl;
+    })();
+  </script>
+</template>

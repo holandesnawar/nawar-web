@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Final audio master of a render: integrated −14 LUFS, true peak ≤ −1 dBTP (two-pass loudnorm, linear), picture copied.
 
-    python3 tools/master.py renders/nawar-ad5-v1-video1.raw.mp4 renders/nawar-ad5-v1-video1.mp4
+    python3 tools/master.py renders/nawar-ad6-v1.raw.mp4 renders/nawar-ad6-v1.mp4
 """
 import json, subprocess, sys
 

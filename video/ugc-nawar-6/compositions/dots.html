@@ -1,0 +1,52 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #1D0084; }
+    .dt-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .dt-lift { filter: drop-shadow(0 14px 26px rgba(16,8,82,0.24)) drop-shadow(0 2px 5px rgba(16,8,82,0.16)); }
+    .dt-card { background: #FFFFFF; box-shadow: 0 18px 44px rgba(16,8,82,0.24), 0 3px 8px rgba(16,8,82,0.12); }
+    .dt-b { position: absolute; border-radius: 50px; padding: 24px 40px 25px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 46px;
+      line-height: 1.18; letter-spacing: -0.012em; white-space: nowrap; }
+    .dt-in { background: #FFFFFF; color: #1D0084; }
+    .dt-out { background: #2474E5; color: #FFFFFF; }
+    .dt-tail { position: absolute; bottom: 0; width: 44px; height: 40px; display: block; }
+    .dt-tail.r { right: -15px; } .dt-tail.l { left: -15px; }
+    .dt-in .dt-tail { color: #FFFFFF; } .dt-out .dt-tail { color: #2474E5; }
+    .dt-flag { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex: 0 0 52px; }
+    .dt-flag svg { display: block; width: 52px; height: 52px; }
+    .dt-caret { display: inline-block; width: 5px; height: 1.02em; margin-left: 5px; border-radius: 3px; background: #2474E5; vertical-align: -0.17em; }
+
+    #dt-b { position: absolute; left: 694px; top: 202px; width: 226px; height: 132px; border-radius: 66px; background: #2474E5; display: flex; align-items: center;
+      justify-content: center; gap: 20px; transform-origin: 0% 100%; }
+    #dt-b .dt-tail { color: #2474E5; width: 52px; height: 47px; left: -10px; bottom: 2px; }
+    .dt-d { width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; }
+
+  </style>
+  <div id="root" data-composition-id="dots" data-width="1080" data-height="1920" data-duration="1.22">
+    <div id="dt-b" class="dt-lift"><i id="dt-d0" class="dt-d"></i><i id="dt-d1" class="dt-d"></i><i id="dt-d2" class="dt-d"></i><svg class="dt-tail l" viewBox="0 0 44 40"><path d="M44 0 H18 V6 C18 22 12 32 0 37 C14 43 34 40 44 28 Z" fill="currentColor"/></svg></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("dt-" + id);
+
+      tl.fromTo(q("b"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" }, 0);
+      [0, 1, 2].forEach((k) => {
+        tl.fromTo(q("d" + k), { y: 0, opacity: 0.55 }, { keyframes: [{ y: -13, opacity: 1, duration: 0.13, ease: "sine.out" }, { y: 0, opacity: 0.55, duration: 0.15, ease: "sine.in" },
+          { y: 0, duration: 0.10 }, { y: -13, opacity: 1, duration: 0.13, ease: "sine.out" }, { y: 0, opacity: 1, duration: 0.15, ease: "sine.in" }] }, 0.10 + k * 0.09);
+      });
+      tl.fromTo(q("b"), { scale: 1, opacity: 1 }, { scale: 0.12, duration: 0.18, ease: "power2.in", immediateRender: false }, 0.977);
+      tl.set(q("b"), { opacity: 0 }, 0.977 + 0.18);
+
+      window.__timelines["dots"] = tl;
+    })();
+  </script>
+</template>
