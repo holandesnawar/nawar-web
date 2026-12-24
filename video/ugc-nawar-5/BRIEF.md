@@ -36,7 +36,8 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   lo escuchen».
 - «…o que te cambie **al** inglés» en el subtítulo: de oído es ambiguo (Scribe entiende «el» o «al»); se escribe como el
   guion y la gramática.
-- Renderizados los dos: `renders/nawar-ad5-v2-video1.mp4` y `renders/nawar-ad5-v2-video2.mp4` (2.ª ronda).
+- **v3 (24-12-2026)**: `renders/nawar-ad5-v3-video1.mp4`. El vídeo 2 pasa a ser un anuncio distinto con proyecto propio:
+  `../ugc-nawar-6`. Aquí queda solo como variante antigua.
 
 ## Estilo (nuevo)
 
@@ -61,8 +62,8 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   - «En el colegio de tus hijos…» → una madre lleva de la mano a su hija con la mochila del cole (8717)
   - «Y en el trabajo tienes muchas cosas por decir» → en una reunión, una mujer escucha callada mientras otros presentan
     (42666; sustituye al hombre solo en la mesa del 261)
-  - «quien pregunte en las citas» / «el que agende las citas» → la paciente que habla y pregunta en el dentista (12137,
-    ahora el tramo en que habla, sin la pantalla facial del dentista)
+  - «quien pregunte en las citas» → una cita normal: dos personas sentadas a una mesa, hablando (4804). El dentista (12137)
+    no gustó: «no es una cita».
   - «La vida que viniste a buscar existe» → una pareja en bici bajo los árboles (41875, algo más fría y nítida)
 - **Panel «Lo que vives hoy»** (3,2 s, sobre «alguien que te traduzca o que te cambie al inglés»; «porque mientras
   exista» queda en ella): centrado sobre los subtítulos (y 516–1156), arranca ya con el título y la primera fila (ningún
@@ -83,7 +84,7 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   +2,5 LU) y se va en el último 1,6 s. Efectos muy bajos (whoosh en los cortes a stock, pops del panel y del
   botón, clic en «clic»). Máster: −14 LUFS.
 
-## Verificación (v2, los dos vídeos)
+## Verificación (v2 los dos vídeos; v3 del vídeo 1, mismos resultados)
 
 - 1080×1920, 30 fps, H.264 + AAC. Vídeo 1: 49,2 s, −14,2 LUFS, pico −1,5 dBTP. Vídeo 2: 50,8 s, −14,1 LUFS, −1,5 dBTP.
 - Diferencia entre fotogramas en todos los cortes: cada corte es un único cambio, sin fotogramas del plano anterior; sin
@@ -102,7 +103,7 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
 - Stock sin alternativa gratuita mejor (comprobado en Mixkit, dic 2026): no hay ninguna llegada real con maletas/aeropuerto
   de licencia gratuita (22574, 27795, 28180, 27760, 27752, 46586, 15182, 15149 son restringidos; 4642 es solo bokeh de
   siluetas), por eso «Cuando llegaste» sigue siendo la pareja nueva en la puerta; ni una consulta médica con el paciente
-  hablando (6411 y 5959 restringidos), por eso sigue el dentista (12137) en su tramo hablado; ni una bici en una calle
+  hablando (6411 y 5959 restringidos); la cita es una mesa de oficina con dos personas (4804); ni una bici en una calle
   holandesa (la de 41875 y la madre con la niña de 8717 tienen aire latinoamericano).
 - Vídeo 2: la subida de la música (a 38,6 s) llega ~1 s antes de su final (39,7 s), sobre «el que hable en el trabajo…».
 - Sincronía: quedan dos desfases mínimos que se compensan (voz ~25 ms tarde por el denoise, imagen 1 fotograma tarde

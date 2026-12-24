@@ -35,8 +35,7 @@ El gancho B («Si sientes que en Holanda vives a medias por el idioma…») qued
 
 ```bash
 bash tools/fetch_assets.sh                     # toma, música, stock, fuentes, gsap, efectos, logo → .raw/ y assets/
-bash tools/build.sh 2                         # vídeo 2 → renders/nawar-ad5-v2-video2.mp4
-bash tools/build.sh 1                         # vídeo 1 → renders/nawar-ad5-v2-video1.mp4
+bash tools/build.sh 1                         # vídeo 1 → renders/nawar-ad5-v3-video1.mp4
 ```
 
 `index.html` y `compositions/` son siempre de la última variante generada (ahora: vídeo 1). El render necesita más de

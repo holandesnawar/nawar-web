@@ -25,7 +25,7 @@ OPEN_STILLS = 4
 
 
 # ============================================================================== stock clips
-ORIGIN = {"stock-workhard": "50% 22%", "stock-appt": "50% 30%"}     # keep heads in frame while the clip pushes in
+ORIGIN = {"stock-workhard": "50% 22%", "stock-appt": "50% 40%"}     # keep heads in frame while the clip pushes in
 
 
 def stock(ins, k, whoosh=True):

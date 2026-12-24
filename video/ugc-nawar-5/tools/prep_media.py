@@ -24,7 +24,7 @@ STOCK = {
     "stock-school":   ("8717", 1.0, 5.0, 1300, ""),                                          # mum + daughter, school bag
     "stock-meeting":  ("42666", 0.2, 3.7, 350, "eq=contrast=1.07:saturation=1.08,colortemperature=temperature=6000"),
                                                                                              # meeting: she listens, says nothing
-    "stock-appt":     ("12137", 14.6, 2.8, 1750, ""),                                        # the patient talks, asks the dentist
+    "stock-appt":     ("4804", 10.35, 1.65, 1570, "eq=saturation=0.92"),                     # an appointment: two people seated at a desk, talking
     "stock-life":     ("41875", 7.0, 4.4, 1620, "eq=saturation=0.94,colortemperature=temperature=7200,unsharp=5:5:0.6"),
                                                                                              # cycling under the trees (cooler, sharper)
 }

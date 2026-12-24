@@ -61,7 +61,7 @@ python3 tools/brand_logos.py
 
 echo "stock clips (Mixkit Stock Video Free License) used by the two cuts (spares: .raw/stock/chosen.json)"
 mkdir -p "$RAW/stock"
-for s in 4725:2160 39767:1080 1436:2160 8717:2160 42666:2160 12137:2160 41875:2160; do id=${s%%:*}; r=${s##*:}
+for s in 4725:2160 39767:1080 1436:2160 8717:2160 42666:2160 4804:2160 41875:2160; do id=${s%%:*}; r=${s##*:}
   [ -s "$RAW/stock/mixkit-$id.mp4" ] || curl -sS -L --fail --retry 3 -o "$RAW/stock/mixkit-$id.mp4" "https://assets.mixkit.co/videos/$id/$id-$r.mp4"
 done
 
