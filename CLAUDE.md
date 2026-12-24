@@ -272,7 +272,7 @@ la de verdad (Black Friday no: no hace falta).
 
 - **Reseña bajo el formulario de la formación** (`.fo-resena`, como UDIA): real,
   con permiso de texto y foto (`public/img/alumnos/alumna-1.webp`), frase
-  literal. Falta el nombre de la alumna.
+  literal. Firma: «Maite Paiva, alumna de Nawar».
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
