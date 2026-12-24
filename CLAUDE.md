@@ -255,6 +255,16 @@ la de verdad (Black Friday no: no hace falta).
 - **Claudia** se suma al equipo (cabecera de la home, pie y dossier): ya son 8.
   Falta que el usuario diga su papel; en la web de siempre no está.
 
+### Séptima vuelta (24/12/2026)
+- **Blog** como el de UDIA: «El blog de Nawar» en una línea (excepción a los dos
+  renglones), temas y buscador debajo de la cabecera, lo último en su tarjeta.
+- **«Empresas»** en el menú y el pie. Son siete enlaces: por debajo de 1120 px
+  sale el menú del móvil.
+- **Cierre de empresas en claro** (`.bz-einde`): en azul noche y pegado al pie
+  «se sentían dos footers». No poner una sección oscura justo antes del pie.
+  Botón principal, pedir propuesta; el dossier, de segundo (aún no hay PDF).
+- Contenido de los bloques azules a 80 px del borde.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
