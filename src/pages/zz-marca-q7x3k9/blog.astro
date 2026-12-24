@@ -24,21 +24,27 @@ const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month
   <div class="u">
     <BarraV2 />
     <main>
-      <section class="r-cab">
+      <section class="r-cab b-cab">
         <div class="u-in">
           <nav class="r-migas" aria-label="Estás en">
             <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} /><span>Blog</span>
           </nav>
-          <h1 class="u-h1 r-titulo">El blog de <span class="b">la escuela.</span></h1>
+          <h1 class="u-h1 r-titulo b-titulo">El blog de <span>Nawar</span></h1>
           <p class="u-lead r-entrada">Inburgering, vocabulario, pronunciación y cultura de los Países Bajos, explicado en español.</p>
+        </div>
+      </section>
+
+      <section class="u-in u-sec b-sec">
+        <div class="b-barra">
           <div class="r-chips b-filtros" id="b-filtros">
             <button type="button" class="lleno" data-c="">Todos</button>
             {cats.map((c) => <button type="button" data-c={c}>{CAT[c]}</button>)}
           </div>
+          <label class="b-busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+            <input type="search" id="b-busca" placeholder="Buscar artículos" aria-label="Buscar artículos" autocomplete="off" />
+          </label>
         </div>
-      </section>
-
-      <section class="u-in u-sec">
         <div class="b-lista" id="b-lista">
           {posts.map((p, i) => (
             <a href={`${BASE_V2}/blog/${p.slug}`} class:list={['b-tarj', { grande: i === 0 }]} data-c={p.data.category ?? ''}>
@@ -46,7 +52,8 @@ const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month
                 {p.data.mainImage ? <img src={p.data.mainImage.src} alt={p.data.mainImage.alt ?? ''} loading="lazy" /> : <i />}
               </span>
               <span class="b-cuerpo">
-                <small>{p.data.category ? CAT[p.data.category] : 'Artículo'} · {fecha(p.data.publishedAt)}{p.data.readingMinutes ? ` · ${p.data.readingMinutes} min` : ''}</small>
+                <span class="b-tags"><i>Lo último</i>{p.data.category && <i>{CAT[p.data.category]}</i>}</span>
+                <small><span class="b-tema">{p.data.category ? CAT[p.data.category] : 'Artículo'} · </span>{fecha(p.data.publishedAt)}{p.data.readingMinutes ? ` · ${p.data.readingMinutes} min` : ''}</small>
                 <b>{p.data.title}</b>
                 {p.data.excerpt && <span class="b-ext">{p.data.excerpt}</span>}
                 <span class="u-link">Leer <Fragment set:html={ic.flecha} /></span>
@@ -54,6 +61,7 @@ const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month
             </a>
           ))}
         </div>
+        <p class="b-nada" id="b-nada" hidden>No hay ningún artículo con esas palabras. Prueba con otra.</p>
       </section>
     </main>
     <PieV2 />
@@ -61,16 +69,31 @@ const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month
 </Layout>
 
 <script>
-  const filtros = document.getElementById('b-filtros')
+  // Temas y buscador: los dos a la vez, sin mirar tildes ni mayúsculas.
+  const filtros = document.getElementById('b-filtros')!
+  const busca = document.getElementById('b-busca') as HTMLInputElement
+  const nada = document.getElementById('b-nada')!
   const tarj = Array.from(document.querySelectorAll<HTMLElement>('#b-lista .b-tarj'))
-  filtros?.addEventListener('click', (e) => {
+  const llano = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const textos = tarj.map((t) => llano(t.querySelector('.b-cuerpo')?.textContent || ''))
+  let tema = ''
+  const pintar = () => {
+    const palabras = llano(busca.value).split(/\s+/).filter(Boolean)
+    let vistas = 0
+    tarj.forEach((t, i) => {
+      t.hidden = (!!tema && t.dataset.c !== tema) || !palabras.every((p) => textos[i].includes(p))
+      if (!t.hidden) vistas++
+      // En grande solo el último artículo, y con la lista entera.
+      t.classList.toggle('grande', i === 0 && !tema && !palabras.length)
+    })
+    nada.hidden = vistas > 0
+  }
+  filtros.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button')
     if (!b) return
     filtros.querySelectorAll('button').forEach((x) => x.classList.toggle('lleno', x === b))
-    const c = b.dataset.c || ''
-    tarj.forEach((t) => { t.hidden = !!c && t.dataset.c !== c })
-    // La primera que se ve, en grande.
-    const vis = tarj.filter((t) => !t.hidden)
-    tarj.forEach((t) => t.classList.toggle('grande', t === vis[0]))
+    tema = b.dataset.c || ''
+    pintar()
   })
+  busca.addEventListener('input', pintar)
 </script>

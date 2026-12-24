@@ -6,24 +6,21 @@
 .u .bz-smal { max-width: 860px; }
 
 /* Letra */
-.u :is(.bz-h1, .bz-h2, .bz-h3, .bz-slot-titel, .sb-titel) { font-family: inherit; font-weight: 600; color: var(--tinta); text-wrap: balance; }
+.u :is(.bz-h1, .bz-h2, .bz-h3, .sb-titel) { font-family: inherit; font-weight: 600; color: var(--tinta); text-wrap: balance; }
 .u .bz-h1 { font-size: 60px; line-height: 1.02; letter-spacing: -0.05em; color: #fff; }
 .u .bz-h2 { font-size: 54px; line-height: 1.04; letter-spacing: -0.045em; margin-bottom: 20px; }
 .u .bz-h2 .g { display: block; color: var(--clave); }
-.u :is(.bz-blok, .dz-blok) .bz-h2, .u .bz-slot-titel { color: #fff; }
+.u .bz-blok .bz-h2 { color: #fff; }
 .u .bz-blok .bz-h2 .g, .u .bz-accent { color: #8cc4ff; -webkit-text-fill-color: currentColor; }
 .u .bz-h3, .u .sb-titel { font-size: 21px; line-height: 27px; letter-spacing: -0.02em; }
-.u .bz-slot-titel { font-size: 42px; line-height: 1.08; letter-spacing: -0.04em; }
 .u :is(.bz-tekst, .bz-kaart p, .bz-sub-voor, .bz-faq p, .sb-voor, .sb-feiten dd, .sb-rij, .sb-hoogte, .sb-letop, .sb-noot) { color: var(--tinta); }
 .u .bz-kaart p { font-size: 16.5px; line-height: 26px; }
 .u .bz-lead, .u .bz-sub, .u .bz-tekst { font-size: 18px; line-height: 29px; }
 .u .u-eti { margin: 0 0 22px; }
 
 /* Los azules: noche, sin manchas */
-.u :is(.bz-hero, .bz-blok, .dz-blok, .bz-slot) { background: linear-gradient(180deg, #0f0858 0%, var(--noche) 48%, #2016a0 100%); }
+.u :is(.bz-hero, .bz-blok, .dz-blok) { background: linear-gradient(180deg, #0f0858 0%, var(--noche) 48%, #2016a0 100%); }
 .u .bz-hero { margin-top: -76px; padding-top: 76px; }
-.u .bz-slot { background: linear-gradient(180deg, #2016a0 0%, var(--noche) 100%); padding-bottom: 72px; }
-.u main:has(.bz-slot) + footer { margin-top: 0; border-radius: 0; }
 .u :is(.bz-omhulsel, .bz-sec, .dz) { background: #fff; }
 .u :is(.bz-licht, .bz-sec-licht) { background: var(--fondo); }
 .u .bz-glas { background: rgba(255, 255, 255, 0.07); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: rgba(140, 196, 255, 0.32); box-shadow: none; }
@@ -94,7 +91,6 @@
 .u.bz-pagina .sb-letop { font-size: 15px; }
 .u.bz-pagina .sb-letop svg { color: var(--azul); }
 .u.bz-pagina .sb-altijd .bz-kaart { background: #fff; }
-.u .bz-slotkaart .sb-slot-tekst { color: #fff; }
 .u #rekenen, .u #regelingen, .u #dossier { scroll-margin-top: 60px; }
 
 @media (max-width: 1100px) { .u .bz-h1 { font-size: 50px; } .u .bz-h2 { font-size: 46px; } }
@@ -103,10 +99,31 @@
   .u .dz-v2 { padding-top: 72px; }
   .u .bz-h1 { font-size: 40px; }
   .u .bz-h2 { font-size: 36px; }
-  .u .bz-slot-titel { font-size: 31px; }
   .u .bz-hero-in { padding-top: 32px; }
   .u :is(.bz-lead, .bz-sub, .bz-tekst) { font-size: 17px; line-height: 27px; }
   .u .bz-calc-n { font-size: 84px; }
   .u .bz-blok .bz-wrap { padding: 0 20px; }
   .u .bz-tag { padding: 9px 12px; }
 }
+
+/* Dentro de los bloques azules, el contenido lejos del borde (24/12: «está muy
+   pegado a la izquierda»). */
+@media (min-width: 961px) { .u .bz-blok .bz-wrap { padding: 0 80px; } .u .dz-v2 .dz-in { gap: 72px; } }
+
+/* El cierre, en claro: en azul noche y pegado al pie parecían dos pies. */
+.u .bz-einde { padding: 112px 0 120px; background: var(--fondo); }
+.u .bz-einde .bz-wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: center; }
+.u .bz-einde p { margin: 0 0 30px; font-size: 19px; line-height: 30px; color: var(--tinta); }
+.u .bz-einde .bz-h2 { margin: 0; }
+.u .bz-einde .bz-h2 + .bz-ctas { margin-top: 36px; }
+.u .bz-einde .bz-main { background: var(--boton); border: 0; color: #fff; }
+.u .bz-einde .bz-main:hover { background: var(--marino); }
+.u .bz-einde .bz-alt { color: var(--marino); border-color: rgba(29, 0, 132, 0.28); }
+.u .bz-einde .bz-alt:hover { border-color: var(--clave); }
+.u .bz-einde .bz-mail { justify-content: flex-start; margin-top: 26px; font-size: 16px; color: var(--tinta); }
+.u .bz-einde .bz-mail:hover { color: var(--clave); }
+.u .bz-einde ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(29, 0, 132, 0.16); }
+.u .bz-einde li { display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); font-size: 18px; line-height: 26px; font-weight: 500; color: var(--tinta); }
+.u .bz-einde li svg { flex: none; width: 18px; height: 18px; margin-top: 4px; stroke-width: 2.4; color: var(--clave); }
+@media (max-width: 960px) { .u .bz-einde .bz-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 640px) { .u .bz-einde { padding: 72px 0 80px; } }

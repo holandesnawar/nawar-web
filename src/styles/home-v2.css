@@ -1054,3 +1054,40 @@
   .r-doble .r-form-caja { grid-column: 1; grid-row: auto; order: 0; margin-top: -44px; }
   .r-doble .r-texto { padding-top: 40px; }
 }
+
+/* ── Blog (24/12, segunda): como el de UDIA, título en una línea, temas y
+   buscador debajo de la cabecera y el último artículo en su tarjeta ── */
+.u .b-titulo span { color: var(--clave); }
+.b-cab { padding-bottom: 80px; }
+.b-sec { padding-top: 56px; }
+.b-barra { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
+.b-barra .b-filtros { margin: 0; }
+.b-filtros button { height: 44px; padding: 0 20px; font-size: 15px; }
+.b-filtros button:not(.lleno):hover { border-color: var(--clave); }
+.b-busca { position: relative; flex: none; width: 300px; color: var(--tinta); }
+.b-busca svg { position: absolute; left: 16px; top: 15px; width: 18px; height: 18px; }
+.b-busca input { width: 100%; height: 48px; padding: 0 16px 0 46px; border: 1px solid rgba(29, 0, 132, 0.16); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: var(--tinta); outline: none; -webkit-appearance: none; appearance: none; }
+.b-busca input::placeholder { color: var(--tinta-2); }
+.b-busca input:focus { border-color: var(--clave); }
+.b-nada { margin: 0; font-size: 18px; line-height: 28px; }
+.b-tags { display: none; }
+@media (min-width: 761px) {
+  .b-tarj.grande { gap: 0; padding: 0; border: 1px solid rgba(29, 0, 132, 0.12); border-radius: 28px; background: #fff; overflow: hidden; align-items: stretch; }
+  .b-tarj.grande:hover { background: #fff; border-radius: 28px; overflow: hidden; }
+  .b-tarj.grande .b-img { border-radius: 0; aspect-ratio: auto; min-height: 460px; height: 100%; position: relative; }
+  .b-tarj.grande .b-img img { position: absolute; inset: 0; }
+  .b-tarj.grande .b-cuerpo { justify-content: center; padding: 48px; }
+  .b-tarj.grande .b-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .b-tags i { font-style: normal; font-size: 13.5px; line-height: 32px; font-weight: 600; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(29, 0, 132, 0.16); color: var(--tinta); }
+  .b-tags i:first-child { background: var(--boton); border-color: transparent; color: #fff; line-height: 34px; }
+}
+@media (max-width: 960px) {
+  .b-barra { flex-direction: column-reverse; align-items: stretch; gap: 18px; margin-bottom: 32px; }
+  .b-busca { width: 100%; }
+}
+@media (max-width: 760px) { .b-cab { padding-bottom: 48px; } .b-sec { padding-top: 32px; } }
+/* Con «Empresas» son siete enlaces: en una línea, y si no caben, el menú del móvil. */
+.u-menu a, .u-nav-der .acceso { white-space: nowrap; }
+@media (max-width: 1240px) { .u-nav-in { gap: 26px; } .u-menu { gap: 20px; } .u-nav-der { gap: 18px; } }
+@media (max-width: 1120px) { .u-menu, .u-nav-der { display: none; } .u-hamb { display: grid; place-items: center; } }
+@media (min-width: 761px) { .b-tarj.grande .b-tema { display: none; } }
