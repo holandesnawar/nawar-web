@@ -267,6 +267,13 @@ la de verdad (Black Friday no: no hace falta).
   letra #1D0084, 11 px, mayúsculas, check). Sobre fondo oscuro, la versión
   `.badge-dark` (#025dc7, letra #e0f2ff). Implementado en `.u-eti`.
 - Bloques oscuros y pie en azul noche, no en negro.
+- **El kit entero del logo** (24/12, lo pasó el usuario) está en `marca/logo/`
+  (no se sirve en la web), con su `LEEME.txt`: principal, colores planos, un solo
+  color, corto «nawar», solo la N y con borde; SVG, PDF y PNG. Usar siempre esos
+  archivos, sin recolorear. Sobre fondo oscuro la N va **blanca con el pétalo
+  celeste**; la N morada del dossier (`public/dossier/tulipan.svg`) es un adorno
+  recoloreado, no una versión oficial. ⚠️ En los «corto» la punta del pétalo
+  sale cortada por arriba (fallo del kit): usar los de `marca/logo-corto-corregido/`.
 - Logos nuevos (del zip del usuario): `public/img/home-v2/logo-claro.svg`,
   `logo-oscuro.svg`, `logo-corto-oscuro.svg`.
 
