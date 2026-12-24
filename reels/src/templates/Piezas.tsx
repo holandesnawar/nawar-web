@@ -111,23 +111,23 @@ const Album: React.FC<{ items: PiezasItem[]; tms: PiezasTiming[] }> = ({
               width: SLOT,
               height: SLOT,
               borderRadius: 28,
-              // Hueco vacío: el cristal de la web (HeroNuevo): desenfoque, capa neutra que
-              // quita el morado, borde de luz y filo blanco arriba. Sin sombra exterior.
+              // Hueco vacío: cristal claro (blanco translúcido con desenfoque, borde y filo de luz
+              // arriba), sin capa oscura para que no se vea gris. Sin sombra exterior.
               ...(landed
                 ? { background: "#fff" }
                 : {
                     background:
-                      "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.07) 100%), rgba(20, 22, 28, 0.22)",
-                    backdropFilter: "saturate(95%) blur(24px)",
-                    WebkitBackdropFilter: "saturate(95%) blur(24px)",
-                    border: "1px solid rgba(255,255,255,0.30)",
-                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.32)",
+                      "linear-gradient(145deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.14) 55%, rgba(255,255,255,0.22) 100%)",
+                    backdropFilter: "blur(20px) saturate(120%)",
+                    WebkitBackdropFilter: "blur(20px) saturate(120%)",
+                    border: "1.5px solid rgba(255,255,255,0.55)",
+                    boxShadow: "inset 0 1.5px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(255,255,255,0.15)",
                   }),
               boxSizing: "border-box",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "rgba(255,255,255,.8)",
+              color: "#fff",
               fontFamily: FONT,
               fontWeight: 900,
               fontSize: 44,
