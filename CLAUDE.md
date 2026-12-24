@@ -207,8 +207,11 @@ la de verdad (Black Friday no: no hace falta).
   cargan sin preguntar): no publicar los textos nuevos antes del cambio.
 - **Guías de recursos**: el formulario va junto al título y, en ordenador, se
   queda fijo al bajar (`.r-doble`, sticky; en el móvil no).
-- **Empresas** (`bedrijven/`, en neerlandés, `bedrijven-v2.css`): la calculadora
-  sube a la cabecera; `BarraV2`, `PieV2` y `PreguntasV2` llevan `nl`.
+- **Empresas** (`bedrijven/`, en neerlandés): rehecha el 24/12 con **los mismos
+  bloques, orden y textos que `/bedrijven`** («como la tenía antes, mismos
+  bloques»), sin inventar otra estructura. Usa `bedrijven.css` (la de siempre)
+  y encima `bedrijven-bloques.css` con la marca nueva; el dossier es
+  `DossierV2`. `contact` sigue con `bedrijven-v2.css`.
 - **Blog**: `blog/[slug]`, misma colección que `/blog/slug` (`texto-v2.css`).
 - «Matricularme» lleva a la formación **arriba del todo**, sin ancla.
 - Menú: «Inicio» el primero, también en ordenador.

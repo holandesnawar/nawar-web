@@ -4,7 +4,6 @@
  * DOSSIER_URL que components/bedrijven/DossierBlok.astro.
  */
 import { DOSSIER_URL, ICONO } from '../../lib/bedrijven'
-import { ic } from '../../lib/homeV2'
 const INHOUD = [
   'Wat je medewerkers leren, module voor module',
   'Hoe een week eruitziet: lessen, live les en conversatie',
@@ -13,12 +12,14 @@ const INHOUD = [
 ]
 ---
 
-<section class="be-dossier" id="dossier">
-  <div class="u-in">
-    <div>
-      <h2 class="u-h2">Download het dossier voor werkgevers</h2>
-      <p class="fo-lead">Alles wat je van de opleiding mag verwachten, op een rij. Handig om intern te delen.</p>
-      <ul>{INHOUD.map((t) => <li><Fragment set:html={ic.check} />{t}</li>)}</ul>
+<section class="bz-omhulsel dz-v2" id="dossier">
+  <div class="bz-blok">
+  <div class="bz-wrap dz-in">
+    <div class="dz-tekst">
+      <span class="u-eti">Dossier</span>
+      <h2 class="bz-h2">Download het dossier <span class="g">voor werkgevers</span></h2>
+      <p class="bz-lead">Alles wat je van de opleiding mag verwachten, op een rij. Handig om intern te delen.</p>
+      <ul class="bz-punten">{INHOUD.map((t) => <li><span class="bz-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONO.check} /></svg></span>{t}</li>)}</ul>
     </div>
     <div class="be-form">
         <form class="dz-form" data-dossier={DOSSIER_URL} novalidate>
@@ -43,6 +44,7 @@ const INHOUD = [
           </a>
         </div>
     </div>
+  </div>
   </div>
 </section>
 
