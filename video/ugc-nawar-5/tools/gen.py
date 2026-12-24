@@ -7,7 +7,7 @@
   compositions/stock-*.html   a stock clip full frame while she describes a situation (her voice goes on)
   compositions/pains.html     «porque mientras exista alguien que te traduzca…»: the three situations as rows
   compositions/hook.html      the audience chip of the hook (glass, top)
-  compositions/outro.html     the closing card: she shrinks into a rounded frame; new logo, the line, the CTA button
+  compositions/outro.html     the closing overlay over her (full frame): navy scrim from the bottom, new logo, CTA button, arrow
   compositions/captions.html  white captions word by word (≤3 words a page), always on, a key word in sky blue
 """
 import json, os, subprocess, sys
@@ -15,13 +15,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *          # noqa: F401,F403
 
 V = ED["variant"]
-FACE = (580, 720)                       # her face (zoom origin) in the 1080×1920 take
-ZOOM_IN = (round(ED["zoom_word_t"] - 0.25, 3), 0.24, 1.15, 1.5)  # t0, duration, scale from, to: the stop-scroll snap (7 frames)
-ZOOM_SETTLE = 1.25                                                 # …then it eases back to this by the first cut
-FRAME = dict(l=90, t=171, r=90, b=845, rad=44)                     # her rounded frame on the closing card (inset; below the
-                                                                   # platforms' top UI band)
-FRAME_LOOK = dict(scale=0.88, x=-40, y=-115)                       # her framing inside it
-SHRINK = 0.45                                                      # she shrinks into the frame during the beat, before «Si»
+FACE = (580, 720)                       # zoom origin in the 1080×1920 take (her face is at y ≈ 600–1090)
+# The opening zoom is not here: tools/open_zoom.py snaps the whole finished picture (captions too) from ×1.30 to ×1 in
+# ~0.11 s with radial blur, like the client's reference. The hook itself is her plain shot (×1), still.
+LOOK = [1.0, 1.08, 1.02, 1.1, 1.0, 1.07, 1.03, 1.1]   # her framing per stretch: a cut between two of her shots (or a jump cut
+                                        # of the recording) always changes it by ≥ 6 %, which hides the jump; no punch-ins
+CTA_LOOK = [(1.08, -90), (1.14, -140)]  # (scale, y) on the CTA: still full frame (the take covers 0–1920 at these), her
+                                        # face lifted so the chin (≈ y 990 / 955) stays above the closing overlay
 OPEN_STILLS = 4
 
 
@@ -40,9 +40,8 @@ def stock(ins, k, whoosh=True):
     body = f"""    <div id="{P}-z" data-layout-allow-overflow><video id="{P}-v" class="clip" src="{ins['src']}" muted playsinline data-start="0" data-duration="«D»" data-track-index="1"></video></div>
     <div id="{P}-scrim"></div>"""
     js = """
-      tl.fromTo(q("z"), { scale: 1.12, filter: "blur(7px)" }, { scale: 1.02, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 0);
-      tl.set(q("z"), { filter: "none" }, 0.33);
-      tl.fromTo(q("z"), { scale: 1.02 }, { scale: 1.075, duration: «D» - 0.34, ease: "none", immediateRender: false }, 0.34);
+      tl.fromTo(q("z"), { scale: 1.06 }, { scale: 1.02, duration: 0.45, ease: "sine.out" }, 0);
+      tl.fromTo(q("z"), { scale: 1.02 }, { scale: 1.075, duration: «D» - 0.47, ease: "none", immediateRender: false }, 0.47);
 """
     sfx = [(-0.30, "whoosh-short" if k % 2 == 0 else "whoosh-alt", 0.09)] if whoosh else []   # none on a stock→stock cut
     return comp(ins["id"], d, P, css, body, js, {"ORG": ORIGIN.get(ins["id"], "50% 42%")}), sfx
@@ -127,41 +126,42 @@ def hook():
     return comp("hook", d, P, css, body, js), t0, d, []
 
 
-# ============================================================================== the closing card
+# ============================================================================== the closing overlay
 def outro():
-    P = "o"; t0 = ED["card"]; d = round(TOTAL - t0, 3)     # from the beat before the CTA: she shrinks, the card forms
+    """The CTA (review v2: no more shrinking into a small rounded frame). She stays full frame (CTA_LOOK lifts her face);
+    over the lower part a navy scrim rises from the bottom with the new logo, the action-blue button «Rellena el formulario»
+    (in on «haz», pressed on «clic») and an arrow that bounces down to the platform's own button on «abajo». Her captions sit
+    on the top of the scrim, between her chin and the logo (captions(): .cap-up). All of it inside the Meta/TikTok safe
+    zone: nothing below y 1575, nothing in the right 140 px."""
+    P = "o"; t0 = ED["outro"]; d = round(TOTAL - t0, 3)
     c = dict(HAZ=round(at("haz", t0) - t0, 3), CLIC=round(at("clic", t0) - t0, 3), ABA=round(at("abajo", t0) - t0, 3),
              FORM=round(at("formulario", t0) - t0, 3), END=round(ED["speech_end"] - t0, 3))
-    F = FRAME
-    css = f"""
-    #o-ring {{ position: absolute; left: {F['l']}px; top: {F['t']}px; width: {1080 - F['l'] - F['r']}px; height: {1920 - F['t'] - F['b']}px;
-      border-radius: {F['rad']}px; box-shadow: 0 0 0 2px rgba(140,196,255,0.55), 0 0 0 10px rgba(77,163,255,0.10); }}
-    #o-logo {{ top: 1139px; }}
-    #o-logo img {{ display: block; width: 500px; height: auto; }}
-    #o-line {{ top: 1301px; }}
-    #o-line div {{ font-weight: 600; font-size: 44px; line-height: 58px; letter-spacing: -0.01em; text-align: center; color: «WHITE»; }}
-    #o-line b {{ font-weight: 800; color: «SKY2»; }}
-    #o-btnrow {{ top: 1463px; }}
-    #o-btn {{ position: relative; width: 780px; height: 116px; border-radius: 999px; background: «ACTION»; overflow: hidden;
-      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22), inset 0 -8px 18px rgba(14,10,90,0.22);
-      display: flex; align-items: center; justify-content: center; gap: 20px;
-      font-weight: 700; font-size: 46px; line-height: 1; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap; }}
-    #o-btn span {{ padding-top: 3px; }}
-    #o-shine {{ position: absolute; left: -220px; top: 0; width: 160px; height: 116px;
-      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }}
-    #o-arrow {{ top: 1601px; }}
-    #o-arrow svg {{ display: block; width: 62px; height: 62px; color: «SKY2»; }}
+    css = """
+    #o-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background: linear-gradient(180deg, rgba(16,10,88,0) 0%, rgba(16,10,88,0) 50%, rgba(16,10,88,0.30) 58%, rgba(16,10,88,0.62) 68%,
+        rgba(13,8,74,0.80) 79%, rgba(10,6,60,0.90) 100%); }
+    #o-glow { left: 140px; top: 1190px; width: 800px; height: 560px; opacity: 0.35; }
+    #o-logo { top: 1288px; }
+    #o-logo img { display: block; width: 360px; height: auto; }
+    #o-btnrow { top: 1418px; }
+    #o-btn { position: relative; width: 720px; height: 108px; border-radius: 999px; background: «ACTION»; overflow: hidden;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22), inset 0 -8px 18px rgba(14,10,90,0.22), 0 10px 34px rgba(36,116,229,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap; }
+    #o-btn span { padding-top: 3px; }
+    #o-shine { position: absolute; left: -220px; top: 0; width: 160px; height: 108px;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }
+    #o-arrow { top: 1540px; }
+    #o-arrow svg { display: block; width: 60px; height: 60px; color: «SKY2»; }
 """
-    body = f"""    <div id="o-ring"></div>
+    body = f"""    <div id="o-scrim"><div id="o-glow" class="o-glow" data-layout-allow-overflow></div></div>
     <div id="o-logo" class="o-row"><img src="assets/img/logo-principal-oscuro.png" alt="Holandés Nawar" /></div>
-    <div id="o-line" class="o-row"><div>La vida que viniste a buscar<br/>se habla en <b>neerlandés</b></div></div>
     <div id="o-btnrow" class="o-row"><div id="o-btn"><div id="o-shine" data-layout-allow-overflow></div><span>Rellena el formulario</span></div></div>
     <div id="o-arrow" class="o-row"><div id="o-arrow-in">{ICON['down']}</div></div>"""
     js = """
-      tl.fromTo(q("ring"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.3);
-      tl.fromTo(q("logo"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.4);
-      tl.fromTo(q("line"), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.62);
-      tl.fromTo(q("btnrow"), { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, Math.max(0.9, «HAZ» - 0.12));
+      tl.fromTo(q("scrim"), { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo(q("logo"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.18);
+      tl.fromTo(q("btnrow"), { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, Math.max(0.7, «HAZ» - 0.12));
       tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 0.95, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "back.out(2)" }],
         immediateRender: false }, «CLIC» - 0.02);
       tl.fromTo(q("arrow"), { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, «ABA» - 0.1);
@@ -171,7 +171,7 @@ def outro():
       tl.fromTo(q("shine"), { x: 0 }, { x: 1200, duration: 0.8, ease: "power2.inOut" }, «FORM»);
       tl.fromTo(q("shine"), { x: 0 }, { x: 1200, duration: 0.8, ease: "power2.inOut", immediateRender: false }, «END» - 0.3);
 """
-    sfx = [(-0.12, "whoosh-alt", 0.12), (max(0.9, c["HAZ"] - 0.12), "pop", 0.09), (c["CLIC"] - 0.02, "click-soft", 0.22), (c["ABA"] - 0.1, "pop", 0.06)]
+    sfx = [(-0.02, "whoosh-short", 0.07), (max(0.7, c["HAZ"] - 0.12), "pop", 0.09), (c["CLIC"] - 0.02, "click-soft", 0.22), (c["ABA"] - 0.1, "pop", 0.06)]
     return comp("outro", d, P, css, body, js, c), t0, d, sfx
 
 
@@ -188,7 +188,7 @@ CLITIC = {"te", "me", "se", "le", "les", "nos", "os", "lo"}
 
 def captions():
     P = "cap"
-    bounds = sorted({0.0, ED["outro"], ED["card"]} | {s["start"] for s in ED["shots"]} | {i["start"] for i in ED["inserts"]}
+    bounds = sorted({0.0, ED["outro"]} | {s["start"] for s in ED["shots"]} | {i["start"] for i in ED["inserts"]}
                     | {round(i["start"] + i["duration"], 3) for i in ED["inserts"]})
     def region(t):
         return max(b for b in bounds if b <= t + 0.06)        # a word a hair before a cut (Scribe lag) belongs after it
@@ -227,14 +227,11 @@ def captions():
         if ph: pages += split(ph)
     body, js = [], []
     end_all = round(min(TOTAL, ED["speech_end"] + 0.5), 3)
-    first_up = True
     for k, pg in enumerate(pages):
         r0 = region(WORDS[pg[0]]["t"])
         t0 = 0.0 if k == 0 else max(0.0, WORDS[pg[0]]["t"] - 0.05, r0)
         if k and r0 > 0 and WORDS[pg[0]]["t"] - r0 < 0.35 and (k == 0 or region(WORDS[pages[k - 1][0]]["t"]) != r0):
             t0 = r0                                   # a new shot never opens without its caption (no blank frame)
-        if WORDS[pg[0]]["t"] >= ED["outro"] - 0.06 and first_up:
-            t0 = max(t0, round(ED["card"] + SHRINK, 3)); first_up = False   # the CTA captions start once she is in her frame
         t1 = (WORDS[pages[k + 1][0]]["t"] - 0.05) if k + 1 < len(pages) else end_all
         nxt = min([x for x in bounds if x > r0 + 1e-6], default=None)
         if nxt is not None and nxt < t1 and not (r0 >= ED["outro"] - 1e-3):
@@ -246,19 +243,21 @@ def captions():
             for n, i in enumerate(pg))
         up = " cap-up" if WORDS[pg[0]]["t"] >= ED["outro"] - 0.06 else ""
         body.append('    <div id="cap-g%d" class="cap-g%s">%s</div>' % (k, up, spans))
-        js.append('      tl.fromTo(q("g%d"), { opacity: %d }, { opacity: 1, duration: 0.01 }, %.3f);' % (k, 1 if k == 0 else 0, t0))
+        # fully on at t0 itself (a 0.01 s fade from t0 left the first frame of a shot at ~7 %: boundaries sit a hair before it)
+        js.append('      tl.fromTo(q("g%d"), { opacity: %d }, { opacity: 1, duration: 0.0003 }, %.4f);' % (k, 1 if k == 0 else 0, max(0.0, t0 - 0.0004)))
         js.append('      tl.set(q("g%d"), { opacity: 0 }, %.3f);' % (k, t1))
-        for n, i in enumerate(pg if k else []):
-            a = t0 if n == 0 else max(t0, WORDS[i]["t"] - 0.05)
+        on_cut = k and abs(t0 - r0) < 1e-6 and r0 > 0       # a page that opens a new shot: its first word is already whole on
+        for n, i in enumerate(pg if k else []):            # the shot's first frame (the page itself is hidden until then)
+            a = (t0 - 0.13 if on_cut else t0) if n == 0 else max(t0, WORDS[i]["t"] - 0.05)
             js.append('      tl.fromTo(q("w%d-%d"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, %.3f);' % (k, n, a))
     css = """
     .cap-g { position: absolute; left: 140px; top: 1258px; width: 800px; height: 164px; display: flex; flex-wrap: wrap; align-content: center;
       justify-content: center; column-gap: 17px; row-gap: 0px; opacity: 0; }
-    .cap-up { top: 917px; height: 140px; }
+    .cap-up { top: 1124px; height: 136px; }      /* the CTA: on the top of the closing scrim, under her chin, above the logo */
     .cap-w { display: inline-block; font-weight: 800; font-size: 66px; line-height: 78px; letter-spacing: -0.015em; white-space: nowrap;
       color: #FFFFFF; transform-origin: 50% 70%;
       text-shadow: 0 2px 4px rgba(10,6,60,0.62), 0 4px 18px rgba(10,6,60,0.50), 0 0 2px rgba(10,6,60,0.45); }
-    .cap-up .cap-w { font-size: 60px; line-height: 70px; }
+    .cap-up .cap-w { font-size: 58px; line-height: 68px; }
     .cap-g .cap-hl { color: «SKY2»; }
 """
     return comp("captions", TOTAL, P, css, "\n".join(body), "\n".join(js) + "\n"), len(body)
@@ -266,30 +265,23 @@ def captions():
 
 # ============================================================================== her framing
 def zooms():
-    G = ED["girl"]; Z = []; shots = ED["shots"]; outro = ED["outro"]
-    def push(t0, t1, s0, s1):
-        Z.append((round(t0, 3), round(t1 - t0 - 0.004, 3), "none", {"scale": round(s1, 3)}, {"scale": round(s0, 3)}))
-    def punch(t, s, d=0.22):
-        Z.append((round(t - 0.05, 3), d, "power3.out", {"scale": round(s, 3)}, None))
-    z0, zd, zs0, zs1 = ZOOM_IN
-    first_cut = min([i["start"] for i in ED["inserts"]] + [shots[0]["duration"]])
-    push(0.0, z0, zs0 - 0.03, zs0)                                   # frame 0 already framed a touch closer, alive
-    Z.append((z0, zd, "expo.out", {"scale": zs1}, {"scale": zs0}))   # the snap onto her face
-    Z.append((round(z0 + zd, 3), round(first_cut - z0 - zd - 0.004, 3), "sine.inOut", {"scale": ZOOM_SETTLE}, {"scale": zs1}))
-    PUNCH = {"cuesta": 0.09, "afuera": 0.09, "anos": 0.08, "tu": 0.08, "neerlandes": 0.12, "callas": 0.08, "escuchen": 0.06, "escuche": 0.06}
-    LOOK = [1.08, 1.0, 1.15, 1.04, 1.12, 1.02, 1.17, 1.06]
-    used = [0]; prev = [None, -1.0]
+    """her framing (#zwc, origin FACE), all fromTo with explicit values so any frame renders the same whatever was seeked
+    before: plain (×1) until the first cut; then each stretch of her (a shot, or the
+    part of it between inserts, split again on the recording's own jump cuts) its own LOOK, set exactly on its first frame,
+    with an almost invisible push (+2 %); no punch-ins. On the CTA the CTA_LOOKs (face lifted above the overlay)."""
+    G = ED["girl"]; Z = []; shots = ED["shots"]; outro = ED["outro"]; jumps = ED.get("jumps", [])
+    def tw(t0, t1, s0, s1, ease="none", y=0):
+        Z.append((round(t0, 3), round(t1 - t0 - 0.004, 3), ease, {"scale": round(s1, 3), "x": 0, "y": y}, {"scale": round(s0, 3), "x": 0, "y": y}))
+    tw(0.0, 0.1, 1.0, 1.0)                             # the hook: her plain shot (the opening zoom is tools/open_zoom.py)
+    used = [0, 0]; prev = [1.0, -1.0]                  # last scale and where it ended (a contiguous cut must change the look)
     def stretch(a, b):
+        if a >= outro - 1e-3:
+            sc, y = CTA_LOOK[used[1] % len(CTA_LOOK)]; used[1] += 1
+            tw(a, b, sc, sc + 0.02, y=y); prev[:] = [sc + 0.02, b]; return
         s0 = LOOK[used[0] % len(LOOK)]; used[0] += 1
-        while prev[0] is not None and abs(a - prev[1]) < 0.06 and abs(s0 - prev[0]) < 0.06:
+        while abs(a - prev[1]) < 0.06 and abs(s0 - prev[0]) < 0.06:
             s0 = LOOK[used[0] % len(LOOK)]; used[0] += 1
-        pw = [w for w in WORDS if a + 0.25 <= w["t"] < b - 0.3 and norm(w["text"]) in PUNCH]
-        if pw:
-            t = pw[0]["t"]; k = PUNCH[norm(pw[0]["text"])]
-            push(a, t - 0.05, s0, s0 + 0.015); punch(t, s0 + k); push(t + 0.2, b, s0 + k, s0 + k + 0.02)
-            prev[:] = [s0 + k + 0.02, b]
-        else:
-            push(a, b, s0, s0 + 0.04); prev[:] = [s0 + 0.04, b]
+        tw(a, b, s0, s0 + 0.02); prev[:] = [s0 + 0.02, b]
     for g in G:
         for sh in shots:
             a0, b0 = max(g["start"], sh["start"]), min(g["end"], sh["start"] + sh["duration"])
@@ -297,9 +289,9 @@ def zooms():
                 b0 = g["end"] if g["end"] >= ED["clip_end"] - 1e-3 else b0
             if b0 - a0 <= 0.05 or sh["n"] == 1:
                 continue
-            if a0 >= outro - 1e-3:
-                continue                                   # the closing card: framed below
-            stretch(a0, b0)
+            cuts = [a0] + [j for j in jumps if a0 + 0.05 < j < b0 - 0.05] + [b0]
+            for x, y in zip(cuts, cuts[1:]):
+                stretch(x, y)
     return Z
 
 
@@ -363,7 +355,7 @@ HEAD = """<!doctype html>
 
 
 def index(sfx_all, overlays):
-    T = TOTAL; F = FRAME
+    T = TOTAL
     hosts = []
     for k, i in enumerate(ED["inserts"]):
         hosts.append(f'    <div id="{i["id"]}" data-composition-id="{i["id"]}" data-composition-src="compositions/{i["id"]}.html" data-start="{i["start"]}" data-duration="{i["duration"]}" data-track-index="{20 + k}" data-width="1080" data-height="1920"></div>')
@@ -381,7 +373,8 @@ def index(sfx_all, overlays):
     for (t, du, ease, to, frm) in sorted(zooms(), key=lambda z: z[0]):
         du = max(0.01, round(du, 3))
         if frm is not None:
-            ztl.append(f'      tl.fromTo("#zwc", {jsd(frm)} }}, {jsd(to)}, duration: {du}, ease: "{ease}", immediateRender: false }}, {round(t, 3)});')
+            ir = "true" if t <= 0 else "false"      # frame 0 renders its framing at once (it is never «seeked into»)
+            ztl.append(f'      tl.fromTo("#zwc", {jsd(frm)} }}, {jsd(to)}, duration: {du}, ease: "{ease}", immediateRender: {ir} }}, {round(t, 3)});')
         else:
             ztl.append(f'      tl.to("#zwc", {jsd(to)}, duration: {du}, ease: "{ease}" }}, {round(t, 3)});')
     shots = ED["shots"]; vids = []
@@ -397,8 +390,11 @@ def index(sfx_all, overlays):
         nsrc = int(round(sh0["media_start"] * 30)) + k
         still(nsrc, os.path.join(ROOT, "assets", "img", f"open-v{V}-{k}.png"))
         vids.append(f'      <img id="open{k}" class="clip" src="assets/img/open-v{V}-{k}.png" alt="" data-start="{max(0.0, round(k / 30 - 0.002, 4))}" data-duration="0.0333" data-track-index="{10 + k}" />')
+    for k, fz in enumerate(ED.get("freeze", [])):   # a jump cut of the recording just inside a shot edge: that frame, held
+        still(fz["frame"], os.path.join(ROOT, "assets", "img", f"freeze-v{V}-{k}.png"))
+        vids.append(f'      <img id="freeze{k}" class="clip" src="assets/img/freeze-v{V}-{k}.png" alt="" data-start="{fz["start"]}" data-duration="{fz["duration"]}" data-track-index="{14 + k}" />')
     hold = ED["hold"]
-    if hold["duration"] > 0:                     # her last frame, held on the closing card
+    if hold["duration"] > 0:                     # her last frame, held under the closing overlay
         nlast = int(round(shots[-1]["media_end"] * 30)) - 1
         still(nlast, os.path.join(ROOT, "assets", "img", f"last-v{V}.png"))
         vids.append(f'      <img id="hold" class="clip" src="assets/img/last-v{V}.png" alt="" data-start="{hold["start"]}" data-duration="{hold["duration"]}" data-track-index="{len(shots)}" />')
@@ -408,14 +404,11 @@ def index(sfx_all, overlays):
         vids.append(f'      <img id="beat" class="clip" src="assets/img/beat-v{V}.png" alt="" data-start="{bt["start"]}" data-duration="{bt["duration"]}" data-track-index="{len(shots) + 1}" />')
         roomtone(bt, os.path.join(ROOT, "assets", "audio", "roomtone.wav"))
         auds.append(f'    <audio id="room" src="assets/audio/roomtone.wav" data-start="{bt["start"]}" data-duration="{bt["duration"]}" data-track-index="52" data-volume="1"></audio>')
-    o = ED["card"]
-    clip0 = "inset(0px 0px 0px 0px round 0px)"
-    clip1 = f"inset({F['t']}px {F['r']}px {F['b']}px {F['l']}px round {F['rad']}px)"
-    fl = FRAME_LOOK
+    o = ED["outro"]
     html = HEAD.replace("«FONTS»", FONTS + "\n") + f"""  <body>
     <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="{T}">
     <div id="ground"><div id="ground-glow"></div></div>
-    <div id="shotbox" class="shot" style="clip-path: {clip0};"><div id="zwc" class="zw" data-layout-allow-overflow style="transform-origin: {FACE[0]}px {FACE[1]}px;">
+    <div id="shotbox" class="shot"><div id="zwc" class="zw" data-layout-allow-overflow style="transform-origin: {FACE[0]}px {FACE[1]}px;">
 {chr(10).join(vids)}
     </div></div>
     <div id="scrim"></div>
@@ -424,16 +417,10 @@ def index(sfx_all, overlays):
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
-      // her framing: frame 0 is her plain shot; the stop-scroll zoom on her face; then each stretch its own look, a slow
-      // push and a punch on the key word (origin = her face). On the CTA she shrinks into the rounded frame of the card.
+      // her framing: plain on the hook (the opening zoom is added by tools/open_zoom.py); each later stretch of her its own look, set on its
+      // first frame (a cut or a jump cut of the recording), with a +2 % drift. On the CTA she stays full frame, face lifted.
 {chr(10).join(ztl)}
-      tl.fromTo("#zwc", {{ filter: "blur(0px)" }}, {{ filter: "blur(4px)", duration: 0.05, ease: "power1.out", immediateRender: false }}, {ZOOM_IN[0]});
-      tl.to("#zwc", {{ filter: "blur(0px)", duration: 0.12, ease: "power2.out" }}, {round(ZOOM_IN[0] + 0.05, 3)});
-      tl.set("#zwc", {{ filter: "none" }}, {round(ZOOM_IN[0] + 0.18, 3)});
-      tl.fromTo("#shotbox", {{ clipPath: "{clip0}" }}, {{ clipPath: "{clip1}", duration: {SHRINK}, ease: "power3.inOut", immediateRender: false }}, {round(o, 3)});
-      tl.to("#zwc", {{ scale: {fl['scale']}, x: {fl['x']}, y: {fl['y']}, duration: {SHRINK}, ease: "power3.inOut" }}, {round(o, 3)});
-      tl.fromTo("#zwc", {{ scale: {fl['scale']} }}, {{ scale: {fl['scale'] + 0.05}, duration: {round(T - o - SHRINK - 0.01, 3)}, ease: "none", immediateRender: false }}, {round(o + SHRINK + 0.005, 3)});
-      tl.to("#scrim", {{ opacity: 0, duration: 0.4, ease: "power2.out" }}, {round(o, 3)});
+      tl.fromTo("#scrim", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false }}, {round(o, 3)});
       window.__timelines["main"] = tl;
     </script>
   </body>
@@ -447,7 +434,7 @@ def main():
     for f in os.listdir(os.path.join(ROOT, "compositions")):
         if f.endswith(".html"):
             os.remove(os.path.join(ROOT, "compositions", f))
-    sfx_all = [(ZOOM_IN[0] - 0.17, "zoom", 0.2)]      # its peak (0.2 s into the sound) on the fastest frames of the snap
+    sfx_all = []                                      # no sound on the opening zoom: the reference has none, only the voice
     k = 0; prev_end = -1.0
     for ins in ED["inserts"]:
         if ins["kind"] == "pains":
