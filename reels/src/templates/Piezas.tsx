@@ -111,13 +111,23 @@ const Album: React.FC<{ items: PiezasItem[]; tms: PiezasTiming[] }> = ({
               width: SLOT,
               height: SLOT,
               borderRadius: 28,
-              background: landed ? "#fff" : "rgba(255,255,255,.12)",
-              border: landed ? "none" : "3px dashed rgba(255,255,255,.4)",
+              // Hueco vacío: el cristal de la web (HeroNuevo): desenfoque, capa neutra que
+              // quita el morado, borde de luz y filo blanco arriba. Sin sombra exterior.
+              ...(landed
+                ? { background: "#fff" }
+                : {
+                    background:
+                      "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.07) 100%), rgba(20, 22, 28, 0.22)",
+                    backdropFilter: "saturate(95%) blur(24px)",
+                    WebkitBackdropFilter: "saturate(95%) blur(24px)",
+                    border: "1px solid rgba(255,255,255,0.30)",
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.32)",
+                  }),
               boxSizing: "border-box",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "rgba(255,255,255,.55)",
+              color: "rgba(255,255,255,.8)",
               fontFamily: FONT,
               fontWeight: 900,
               fontSize: 44,
