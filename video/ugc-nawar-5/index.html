@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #160E70; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #160E70; }
+      #ground { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        background: radial-gradient(ellipse 120% 70% at 50% 30%, #2B1FA8 0%, #160E70 50%, #0C0748 100%); }
+      #ground-glow { position: absolute; left: 140px; top: 960px; width: 800px; height: 800px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(77,163,255,0.22) 0%, rgba(77,163,255,0.06) 45%, rgba(77,163,255,0) 70%); }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .zw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; will-change: transform; }
+      .zw video, .zw img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        background: linear-gradient(180deg, rgba(6,6,22,0) 0%, rgba(6,6,22,0) 58%, rgba(6,6,22,0.30) 70%, rgba(6,6,22,0.32) 84%, rgba(6,6,22,0.24) 100%); }
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="49.334">
+    <div id="ground"><div id="ground-glow"></div></div>
+    <div id="shotbox" class="shot" style="clip-path: inset(0px 0px 0px 0px round 0px);"><div id="zwc" class="zw" data-layout-allow-overflow style="transform-origin: 580px 720px;">
+      <video id="v1" class="clip" src="assets/video/take.mp4" data-start="0.0" data-duration="3.967" data-media-start="0.5" data-track-index="0" playsinline data-has-audio="true" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.012, "v": 1}, {"t": 3.955, "v": 1}, {"t": 3.967, "v": 0}]}]}'></video>
+      <video id="v2" class="clip" src="assets/video/take.mp4" data-start="3.967" data-duration="9.3" data-media-start="26.5" data-track-index="1" playsinline data-has-audio="true" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.012, "v": 1}, {"t": 9.288, "v": 1}, {"t": 9.3, "v": 0}]}]}'></video>
+      <video id="v3" class="clip" src="assets/video/take.mp4" data-start="13.267" data-duration="11.233" data-media-start="46.767" data-track-index="2" playsinline data-has-audio="true" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.012, "v": 1}, {"t": 11.221, "v": 1}, {"t": 11.233, "v": 0}]}]}'></video>
+      <video id="v4" class="clip" src="assets/video/take.mp4" data-start="24.5" data-duration="7.734" data-media-start="70.733" data-track-index="3" playsinline data-has-audio="true" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.012, "v": 1}, {"t": 7.722, "v": 1}, {"t": 7.734, "v": 0}]}]}'></video>
+      <video id="v5" class="clip" src="assets/video/take.mp4" data-start="32.234" data-duration="5.866" data-media-start="78.767" data-track-index="4" playsinline data-has-audio="true" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.012, "v": 1}, {"t": 5.854, "v": 1}, {"t": 5.866, "v": 0}]}]}'></video>
+      <video id="v6" class="clip" src="assets/video/take.mp4" data-start="38.1" data-duration="3.934" data-media-start="101.233" data-track-index="5" playsinline data-has-audio="true" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.012, "v": 1}, {"t": 3.922, "v": 1}, {"t": 3.934, "v": 0}]}]}'></video>
+      <video id="v7" class="clip" src="assets/video/take.mp4" data-start="42.334" data-duration="6.6" data-media-start="110.833" data-track-index="6" playsinline data-has-audio="true" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.006, "v": 1}, {"t": 6.55, "v": 1}, {"t": 6.6, "v": 0}]}]}'></video>
+      <img id="open0" class="clip" src="assets/img/open-v1-0.png" alt="" data-start="0.0" data-duration="0.0333" data-track-index="10" />
+      <img id="open1" class="clip" src="assets/img/open-v1-1.png" alt="" data-start="0.0313" data-duration="0.0333" data-track-index="11" />
+      <img id="open2" class="clip" src="assets/img/open-v1-2.png" alt="" data-start="0.0647" data-duration="0.0333" data-track-index="12" />
+      <img id="open3" class="clip" src="assets/img/open-v1-3.png" alt="" data-start="0.098" data-duration="0.0333" data-track-index="13" />
+      <img id="hold" class="clip" src="assets/img/last-v1.png" alt="" data-start="48.934" data-duration="0.4" data-track-index="7" />
+      <img id="beat" class="clip" src="assets/img/beat-v1.png" alt="" data-start="42.034" data-duration="0.3" data-track-index="8" />
+    </div></div>
+    <div id="scrim"></div>
+    <div id="stock-arrive" data-composition-id="stock-arrive" data-composition-src="compositions/stock-arrive.html" data-start="3.967" data-duration="3.033" data-track-index="20" data-width="1080" data-height="1920"></div>
+    <div id="stock-family" data-composition-id="stock-family" data-composition-src="compositions/stock-family.html" data-start="7.0" data-duration="2.333" data-track-index="21" data-width="1080" data-height="1920"></div>
+    <div id="stock-workhard" data-composition-id="stock-workhard" data-composition-src="compositions/stock-workhard.html" data-start="11.067" data-duration="2.2" data-track-index="22" data-width="1080" data-height="1920"></div>
+    <div id="stock-school" data-composition-id="stock-school" data-composition-src="compositions/stock-school.html" data-start="16.433" data-duration="3.867" data-track-index="23" data-width="1080" data-height="1920"></div>
+    <div id="stock-meeting" data-composition-id="stock-meeting" data-composition-src="compositions/stock-meeting.html" data-start="20.3" data-duration="2.633" data-track-index="24" data-width="1080" data-height="1920"></div>
+    <div id="pains" data-composition-id="pains" data-composition-src="compositions/pains.html" data-start="27.367" data-duration="3.166" data-track-index="25" data-width="1080" data-height="1920"></div>
+    <div id="stock-appt" data-composition-id="stock-appt" data-composition-src="compositions/stock-appt.html" data-start="33.633" data-duration="1.567" data-track-index="26" data-width="1080" data-height="1920"></div>
+    <div id="stock-life" data-composition-id="stock-life" data-composition-src="compositions/stock-life.html" data-start="38.1" data-duration="2.4" data-track-index="27" data-width="1080" data-height="1920"></div>
+    <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.967" data-track-index="40" data-width="1080" data-height="1920"></div>
+    <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="42.034" data-duration="7.3" data-track-index="41" data-width="1080" data-height="1920"></div>
+    <div id="captions" data-track-kind="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="49.334" data-track-index="50" data-width="1080" data-height="1920"></div>
+    <audio id="music" src="assets/audio/music-bed-v1.wav" data-start="0" data-duration="49.334" data-track-index="51" data-volume="1"></audio>
+    <audio id="sfx0" src="assets/sfx/zoom.mp3" data-start="0.554" data-duration="1.073" data-media-start="0.247" data-track-index="60" data-volume="0.2"></audio>
+    <audio id="sfx1" src="assets/sfx/whoosh-short.mp3" data-start="3.667" data-duration="0.815" data-media-start="0.073" data-track-index="61" data-volume="0.09"></audio>
+    <audio id="sfx2" src="assets/sfx/whoosh-short.mp3" data-start="10.767" data-duration="0.815" data-media-start="0.073" data-track-index="62" data-volume="0.09"></audio>
+    <audio id="sfx3" src="assets/sfx/whoosh-alt.mp3" data-start="16.133" data-duration="1.302" data-media-start="0.186" data-track-index="63" data-volume="0.09"></audio>
+    <audio id="sfx4" src="assets/sfx/whoosh-short.mp3" data-start="27.067" data-duration="0.815" data-media-start="0.073" data-track-index="64" data-volume="0.09"></audio>
+    <audio id="sfx5" src="assets/sfx/pop.mp3" data-start="27.527" data-duration="0.212" data-media-start="0.004" data-track-index="65" data-volume="0.06"></audio>
+    <audio id="sfx6" src="assets/sfx/pop.mp3" data-start="28.111" data-duration="0.212" data-media-start="0.004" data-track-index="66" data-volume="0.09"></audio>
+    <audio id="sfx7" src="assets/sfx/click-soft.mp3" data-start="29.941" data-duration="0.528" data-media-start="0.0" data-track-index="67" data-volume="0.12"></audio>
+    <audio id="sfx8" src="assets/sfx/whoosh-alt.mp3" data-start="33.333" data-duration="1.302" data-media-start="0.186" data-track-index="68" data-volume="0.09"></audio>
+    <audio id="sfx9" src="assets/sfx/whoosh-short.mp3" data-start="37.8" data-duration="0.815" data-media-start="0.073" data-track-index="69" data-volume="0.09"></audio>
+    <audio id="sfx10" src="assets/sfx/whoosh-alt.mp3" data-start="41.914" data-duration="1.302" data-media-start="0.186" data-track-index="70" data-volume="0.12"></audio>
+    <audio id="sfx11" src="assets/sfx/pop.mp3" data-start="43.655" data-duration="0.212" data-media-start="0.004" data-track-index="71" data-volume="0.09"></audio>
+    <audio id="sfx12" src="assets/sfx/click-soft.mp3" data-start="44.035" data-duration="0.528" data-media-start="0.0" data-track-index="72" data-volume="0.22"></audio>
+    <audio id="sfx13" src="assets/sfx/pop.mp3" data-start="44.795" data-duration="0.212" data-media-start="0.004" data-track-index="73" data-volume="0.06"></audio>
+    <audio id="room" src="assets/audio/roomtone.wav" data-start="42.034" data-duration="0.3" data-track-index="52" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // her framing: frame 0 is her plain shot; the stop-scroll zoom on her face; then each stretch its own look, a slow
+      // push and a punch on the key word (origin = her face). On the CTA she shrinks into the rounded frame of the card.
+      tl.fromTo("#zwc", { scale: 1.12 }, { scale: 1.15, duration: 0.72, ease: "none", immediateRender: false }, 0.0);
+      tl.fromTo("#zwc", { scale: 1.15 }, { scale: 1.5, duration: 0.24, ease: "expo.out", immediateRender: false }, 0.724);
+      tl.fromTo("#zwc", { scale: 1.5 }, { scale: 1.25, duration: 2.999, ease: "sine.inOut", immediateRender: false }, 0.964);
+      tl.fromTo("#zwc", { scale: 1.08 }, { scale: 1.12, duration: 1.73, ease: "none", immediateRender: false }, 9.333);
+      tl.fromTo("#zwc", { scale: 1.0 }, { scale: 1.015, duration: 2.333, ease: "none", immediateRender: false }, 13.267);
+      tl.to("#zwc", { scale: 1.09, duration: 0.22, ease: "power3.out" }, 15.604);
+      tl.fromTo("#zwc", { scale: 1.09 }, { scale: 1.11, duration: 0.575, ease: "none", immediateRender: false }, 15.854);
+      tl.fromTo("#zwc", { scale: 1.15 }, { scale: 1.165, duration: 0.707, ease: "none", immediateRender: false }, 22.933);
+      tl.to("#zwc", { scale: 1.23, duration: 0.22, ease: "power3.out" }, 23.644);
+      tl.fromTo("#zwc", { scale: 1.23 }, { scale: 1.25, duration: 0.602, ease: "none", immediateRender: false }, 23.894);
+      tl.fromTo("#zwc", { scale: 1.04 }, { scale: 1.055, duration: 1.207, ease: "none", immediateRender: false }, 24.5);
+      tl.to("#zwc", { scale: 1.12, duration: 0.22, ease: "power3.out" }, 25.711);
+      tl.fromTo("#zwc", { scale: 1.12 }, { scale: 1.14, duration: 1.402, ease: "none", immediateRender: false }, 25.961);
+      tl.fromTo("#zwc", { scale: 1.12 }, { scale: 1.16, duration: 1.697, ease: "none", immediateRender: false }, 30.533);
+      tl.fromTo("#zwc", { scale: 1.02 }, { scale: 1.06, duration: 1.395, ease: "none", immediateRender: false }, 32.234);
+      tl.fromTo("#zwc", { scale: 1.17 }, { scale: 1.185, duration: 1.907, ease: "none", immediateRender: false }, 35.2);
+      tl.to("#zwc", { scale: 1.23, duration: 0.22, ease: "power3.out" }, 37.111);
+      tl.fromTo("#zwc", { scale: 1.23 }, { scale: 1.25, duration: 0.735, ease: "none", immediateRender: false }, 37.361);
+      tl.fromTo("#zwc", { scale: 1.06 }, { scale: 1.075, duration: 0.667, ease: "none", immediateRender: false }, 40.5);
+      tl.to("#zwc", { scale: 1.18, duration: 0.22, ease: "power3.out" }, 41.171);
+      tl.fromTo("#zwc", { scale: 1.18 }, { scale: 1.2, duration: 0.609, ease: "none", immediateRender: false }, 41.421);
+      tl.fromTo("#zwc", { filter: "blur(0px)" }, { filter: "blur(4px)", duration: 0.05, ease: "power1.out", immediateRender: false }, 0.724);
+      tl.to("#zwc", { filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 0.774);
+      tl.set("#zwc", { filter: "none" }, 0.904);
+      tl.fromTo("#shotbox", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: "inset(171px 90px 845px 90px round 44px)", duration: 0.45, ease: "power3.inOut", immediateRender: false }, 42.034);
+      tl.to("#zwc", { scale: 0.88, x: -40, y: -115, duration: 0.45, ease: "power3.inOut" }, 42.034);
+      tl.fromTo("#zwc", { scale: 0.88 }, { scale: 0.93, duration: 6.84, ease: "none", immediateRender: false }, 42.489);
+      tl.to("#scrim", { opacity: 0, duration: 0.4, ease: "power2.out" }, 42.034);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

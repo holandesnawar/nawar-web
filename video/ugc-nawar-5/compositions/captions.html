@@ -1,0 +1,385 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #F7FAFF; }
+    .cap-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    .cap-deep { background: radial-gradient(ellipse 120% 80% at 50% 28%, #2B1FA8 0%, #160E70 48%, #0C0748 100%); }
+    .cap-glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(77,163,255,0.30) 0%, rgba(77,163,255,0.10) 42%, rgba(77,163,255,0) 70%); }
+    .cap-glass { background: rgba(247,250,255,0.07); box-shadow: inset 0 0 0 1.5px rgba(247,250,255,0.16); }
+    .cap-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .cap-flag { display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: 0 0 44px; box-shadow: 0 0 0 2px rgba(247,250,255,0.9); }
+    .cap-flag svg { display: block; width: 44px; height: 44px; }
+
+    .cap-g { position: absolute; left: 140px; top: 1258px; width: 800px; height: 164px; display: flex; flex-wrap: wrap; align-content: center;
+      justify-content: center; column-gap: 17px; row-gap: 0px; opacity: 0; }
+    .cap-up { top: 917px; height: 140px; }
+    .cap-w { display: inline-block; font-weight: 800; font-size: 66px; line-height: 78px; letter-spacing: -0.015em; white-space: nowrap;
+      color: #FFFFFF; transform-origin: 50% 70%;
+      text-shadow: 0 2px 4px rgba(10,6,60,0.62), 0 4px 18px rgba(10,6,60,0.50), 0 0 2px rgba(10,6,60,0.45); }
+    .cap-up .cap-w { font-size: 60px; line-height: 70px; }
+    .cap-g .cap-hl { color: #8CC4FF; }
+
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-duration="49.334">
+    <div id="cap-g0" class="cap-g"><span id="cap-w0-0" class="cap-w">Si</span> <span id="cap-w0-1" class="cap-w">llevas</span> <span id="cap-w0-2" class="cap-w">años</span></div>
+    <div id="cap-g1" class="cap-g"><span id="cap-w1-0" class="cap-w">en</span> <span id="cap-w1-1" class="cap-w">Holanda</span> <span id="cap-w1-2" class="cap-w">y</span> <span id="cap-w1-3" class="cap-w">aún</span></div>
+    <div id="cap-g2" class="cap-g"><span id="cap-w2-0" class="cap-w">no</span> <span id="cap-w2-1" class="cap-w">te</span> <span id="cap-w2-2" class="cap-w">sientes</span></div>
+    <div id="cap-g3" class="cap-g"><span id="cap-w3-0" class="cap-w cap-hl">en</span> <span id="cap-w3-1" class="cap-w cap-hl">casa,</span></div>
+    <div id="cap-g4" class="cap-g"><span id="cap-w4-0" class="cap-w">escucha</span> <span id="cap-w4-1" class="cap-w">esto.</span></div>
+    <div id="cap-g5" class="cap-g"><span id="cap-w5-0" class="cap-w">Cuando</span> <span id="cap-w5-1" class="cap-w">llegaste</span></div>
+    <div id="cap-g6" class="cap-g"><span id="cap-w6-0" class="cap-w">tenías</span> <span id="cap-w6-1" class="cap-w">muy</span> <span id="cap-w6-2" class="cap-w">claro</span></div>
+    <div id="cap-g7" class="cap-g"><span id="cap-w7-0" class="cap-w">lo</span> <span id="cap-w7-1" class="cap-w">que</span> <span id="cap-w7-2" class="cap-w">venías</span></div>
+    <div id="cap-g8" class="cap-g"><span id="cap-w8-0" class="cap-w">a</span> <span id="cap-w8-1" class="cap-w">buscar</span></div>
+    <div id="cap-g9" class="cap-g"><span id="cap-w9-0" class="cap-w">estabilidad</span> <span id="cap-w9-1" class="cap-w">para</span> <span id="cap-w9-2" class="cap-w">ti</span></div>
+    <div id="cap-g10" class="cap-g"><span id="cap-w10-0" class="cap-w">y</span> <span id="cap-w10-1" class="cap-w">toda</span> <span id="cap-w10-2" class="cap-w">tu</span> <span id="cap-w10-3" class="cap-w">familia.</span></div>
+    <div id="cap-g11" class="cap-g"><span id="cap-w11-0" class="cap-w">Y</span> <span id="cap-w11-1" class="cap-w">mucho</span></div>
+    <div id="cap-g12" class="cap-g"><span id="cap-w12-0" class="cap-w">de</span> <span id="cap-w12-1" class="cap-w">eso</span> <span id="cap-w12-2" class="cap-w">ya</span></div>
+    <div id="cap-g13" class="cap-g"><span id="cap-w13-0" class="cap-w">lo</span> <span id="cap-w13-1" class="cap-w">has</span> <span id="cap-w13-2" class="cap-w">conseguido</span></div>
+    <div id="cap-g14" class="cap-g"><span id="cap-w14-0" class="cap-w">gracias</span></div>
+    <div id="cap-g15" class="cap-g"><span id="cap-w15-0" class="cap-w">a</span> <span id="cap-w15-1" class="cap-w">ese</span> <span id="cap-w15-2" class="cap-w">trabajo</span> <span id="cap-w15-3" class="cap-w">duro</span></div>
+    <div id="cap-g16" class="cap-g"><span id="cap-w16-0" class="cap-w">que</span> <span id="cap-w16-1" class="cap-w">has</span> <span id="cap-w16-2" class="cap-w">hecho.</span></div>
+    <div id="cap-g17" class="cap-g"><span id="cap-w17-0" class="cap-w">Pero</span> <span id="cap-w17-1" class="cap-w">hay</span> <span id="cap-w17-2" class="cap-w">parte</span></div>
+    <div id="cap-g18" class="cap-g"><span id="cap-w18-0" class="cap-w">de</span> <span id="cap-w18-1" class="cap-w">esa</span> <span id="cap-w18-2" class="cap-w">vida</span></div>
+    <div id="cap-g19" class="cap-g"><span id="cap-w19-0" class="cap-w">que</span> <span id="cap-w19-1" class="cap-w">todavía</span></div>
+    <div id="cap-g20" class="cap-g"><span id="cap-w20-0" class="cap-w">te</span> <span id="cap-w20-1" class="cap-w">cuesta.</span></div>
+    <div id="cap-g21" class="cap-g"><span id="cap-w21-0" class="cap-w">En</span> <span id="cap-w21-1" class="cap-w">el</span> <span id="cap-w21-2" class="cap-w">colegio</span></div>
+    <div id="cap-g22" class="cap-g"><span id="cap-w22-0" class="cap-w">de</span> <span id="cap-w22-1" class="cap-w">tus</span> <span id="cap-w22-2" class="cap-w">hijos</span></div>
+    <div id="cap-g23" class="cap-g"><span id="cap-w23-0" class="cap-w">todos</span> <span id="cap-w23-1" class="cap-w">hablan</span></div>
+    <div id="cap-g24" class="cap-g"><span id="cap-w24-0" class="cap-w">y</span> <span id="cap-w24-1" class="cap-w">tú</span> <span id="cap-w24-2" class="cap-w">solo</span> <span id="cap-w24-3" class="cap-w">asientes.</span></div>
+    <div id="cap-g25" class="cap-g"><span id="cap-w25-0" class="cap-w">Y</span> <span id="cap-w25-1" class="cap-w">en</span> <span id="cap-w25-2" class="cap-w">el</span> <span id="cap-w25-3" class="cap-w">trabajo</span></div>
+    <div id="cap-g26" class="cap-g"><span id="cap-w26-0" class="cap-w">tienes</span> <span id="cap-w26-1" class="cap-w">muchas</span></div>
+    <div id="cap-g27" class="cap-g"><span id="cap-w27-0" class="cap-w">cosas</span> <span id="cap-w27-1" class="cap-w">por</span> <span id="cap-w27-2" class="cap-w">decir,</span></div>
+    <div id="cap-g28" class="cap-g"><span id="cap-w28-0" class="cap-w">pero</span> <span id="cap-w28-1" class="cap-w">te</span> <span id="cap-w28-2" class="cap-w">las</span> <span id="cap-w28-3" class="cap-w">callas.</span></div>
+    <div id="cap-g29" class="cap-g"><span id="cap-w29-0" class="cap-w">Y</span> <span id="cap-w29-1" class="cap-w">eso</span></div>
+    <div id="cap-g30" class="cap-g"><span id="cap-w30-0" class="cap-w">no</span> <span id="cap-w30-1" class="cap-w">se</span> <span id="cap-w30-2" class="cap-w">arregla</span></div>
+    <div id="cap-g31" class="cap-g"><span id="cap-w31-0" class="cap-w">con</span> <span id="cap-w31-1" class="cap-w">los</span> <span id="cap-w31-2" class="cap-w">años,</span></div>
+    <div id="cap-g32" class="cap-g"><span id="cap-w32-0" class="cap-w">porque</span> <span id="cap-w32-1" class="cap-w">mientras</span> <span id="cap-w32-2" class="cap-w">exista</span></div>
+    <div id="cap-g33" class="cap-g"><span id="cap-w33-0" class="cap-w">alguien</span></div>
+    <div id="cap-g34" class="cap-g"><span id="cap-w34-0" class="cap-w">que</span> <span id="cap-w34-1" class="cap-w">te</span> <span id="cap-w34-2" class="cap-w">traduzca</span></div>
+    <div id="cap-g35" class="cap-g"><span id="cap-w35-0" class="cap-w">o</span> <span id="cap-w35-1" class="cap-w">que</span> <span id="cap-w35-2" class="cap-w">te</span> <span id="cap-w35-3" class="cap-w">cambie</span></div>
+    <div id="cap-g36" class="cap-g"><span id="cap-w36-0" class="cap-w">el</span> <span id="cap-w36-1" class="cap-w">inglés,</span></div>
+    <div id="cap-g37" class="cap-g"><span id="cap-w37-0" class="cap-w">nunca</span> <span id="cap-w37-1" class="cap-w">te</span> <span id="cap-w37-2" class="cap-w">va</span></div>
+    <div id="cap-g38" class="cap-g"><span id="cap-w38-0" class="cap-w">a</span> <span id="cap-w38-1" class="cap-w">tocar</span></div>
+    <div id="cap-g39" class="cap-g"><span id="cap-w39-0" class="cap-w">hablar</span> <span id="cap-w39-1" class="cap-w">a</span> <span id="cap-w39-2" class="cap-w">ti.</span></div>
+    <div id="cap-g40" class="cap-g"><span id="cap-w40-0" class="cap-w">Y</span> <span id="cap-w40-1" class="cap-w">te</span> <span id="cap-w40-2" class="cap-w">mereces</span></div>
+    <div id="cap-g41" class="cap-g"><span id="cap-w41-0" class="cap-w">ser</span> <span id="cap-w41-1" class="cap-w">tú</span></div>
+    <div id="cap-g42" class="cap-g"><span id="cap-w42-0" class="cap-w">quien</span> <span id="cap-w42-1" class="cap-w">pregunte</span></div>
+    <div id="cap-g43" class="cap-g"><span id="cap-w43-0" class="cap-w">en</span> <span id="cap-w43-1" class="cap-w">las</span> <span id="cap-w43-2" class="cap-w">citas,</span></div>
+    <div id="cap-g44" class="cap-g"><span id="cap-w44-0" class="cap-w">quien</span> <span id="cap-w44-1" class="cap-w">hable</span></div>
+    <div id="cap-g45" class="cap-g"><span id="cap-w45-0" class="cap-w">en</span> <span id="cap-w45-1" class="cap-w">el</span> <span id="cap-w45-2" class="cap-w">trabajo</span></div>
+    <div id="cap-g46" class="cap-g"><span id="cap-w46-0" class="cap-w">y</span> <span id="cap-w46-1" class="cap-w">lo</span> <span id="cap-w46-2" class="cap-w">escuchen.</span></div>
+    <div id="cap-g47" class="cap-g"><span id="cap-w47-0" class="cap-w">La</span> <span id="cap-w47-1" class="cap-w">vida</span></div>
+    <div id="cap-g48" class="cap-g"><span id="cap-w48-0" class="cap-w">que</span> <span id="cap-w48-1" class="cap-w">viniste</span></div>
+    <div id="cap-g49" class="cap-g"><span id="cap-w49-0" class="cap-w">a</span> <span id="cap-w49-1" class="cap-w">buscar</span> <span id="cap-w49-2" class="cap-w">existe,</span></div>
+    <div id="cap-g50" class="cap-g"><span id="cap-w50-0" class="cap-w">pero</span> <span id="cap-w50-1" class="cap-w">se</span> <span id="cap-w50-2" class="cap-w">habla</span></div>
+    <div id="cap-g51" class="cap-g"><span id="cap-w51-0" class="cap-w">en</span> <span id="cap-w51-1" class="cap-w cap-hl">neerlandés.</span></div>
+    <div id="cap-g52" class="cap-g cap-up"><span id="cap-w52-0" class="cap-w">Si</span> <span id="cap-w52-1" class="cap-w">quieres</span></div>
+    <div id="cap-g53" class="cap-g cap-up"><span id="cap-w53-0" class="cap-w">empezar</span> <span id="cap-w53-1" class="cap-w">a</span> <span id="cap-w53-2" class="cap-w">vivirla,</span></div>
+    <div id="cap-g54" class="cap-g cap-up"><span id="cap-w54-0" class="cap-w">haz</span> <span id="cap-w54-1" class="cap-w">clic</span></div>
+    <div id="cap-g55" class="cap-g cap-up"><span id="cap-w55-0" class="cap-w">en</span> <span id="cap-w55-1" class="cap-w">el</span> <span id="cap-w55-2" class="cap-w">botón</span></div>
+    <div id="cap-g56" class="cap-g cap-up"><span id="cap-w56-0" class="cap-w">de</span> <span id="cap-w56-1" class="cap-w">abajo,</span></div>
+    <div id="cap-g57" class="cap-g cap-up"><span id="cap-w57-0" class="cap-w">rellena</span> <span id="cap-w57-1" class="cap-w">el</span> <span id="cap-w57-2" class="cap-w">formulario</span></div>
+    <div id="cap-g58" class="cap-g cap-up"><span id="cap-w58-0" class="cap-w">y</span> <span id="cap-w58-1" class="cap-w">una</span> <span id="cap-w58-2" class="cap-w">persona</span></div>
+    <div id="cap-g59" class="cap-g cap-up"><span id="cap-w59-0" class="cap-w">de</span> <span id="cap-w59-1" class="cap-w">nuestro</span> <span id="cap-w59-2" class="cap-w">equipo</span></div>
+    <div id="cap-g60" class="cap-g cap-up"><span id="cap-w60-0" class="cap-w">te</span> <span id="cap-w60-1" class="cap-w">atenderá.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("cap-" + id);
+      tl.fromTo(q("g0"), { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0.000);
+      tl.set(q("g0"), { opacity: 0 }, 0.804);
+      tl.fromTo(q("g1"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.804);
+      tl.set(q("g1"), { opacity: 0 }, 1.784);
+      tl.fromTo(q("w1-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 0.804);
+      tl.fromTo(q("w1-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 0.924);
+      tl.fromTo(q("w1-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 1.484);
+      tl.fromTo(q("w1-3"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 1.564);
+      tl.fromTo(q("g2"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.784);
+      tl.set(q("g2"), { opacity: 0 }, 2.284);
+      tl.fromTo(q("w2-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 1.784);
+      tl.fromTo(q("w2-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 1.904);
+      tl.fromTo(q("w2-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 2.004);
+      tl.fromTo(q("g3"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.284);
+      tl.set(q("g3"), { opacity: 0 }, 2.964);
+      tl.fromTo(q("w3-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 2.284);
+      tl.fromTo(q("w3-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 2.424);
+      tl.fromTo(q("g4"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.964);
+      tl.set(q("g4"), { opacity: 0 }, 3.967);
+      tl.fromTo(q("w4-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 2.964);
+      tl.fromTo(q("w4-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 3.464);
+      tl.fromTo(q("g5"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.967);
+      tl.set(q("g5"), { opacity: 0 }, 4.791);
+      tl.fromTo(q("w5-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 3.967);
+      tl.fromTo(q("w5-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 4.371);
+      tl.fromTo(q("g6"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.791);
+      tl.set(q("g6"), { opacity: 0 }, 5.711);
+      tl.fromTo(q("w6-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 4.791);
+      tl.fromTo(q("w6-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 5.231);
+      tl.fromTo(q("w6-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 5.451);
+      tl.fromTo(q("g7"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 5.711);
+      tl.set(q("g7"), { opacity: 0 }, 6.251);
+      tl.fromTo(q("w7-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 5.711);
+      tl.fromTo(q("w7-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 5.811);
+      tl.fromTo(q("w7-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 5.891);
+      tl.fromTo(q("g8"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 6.251);
+      tl.set(q("g8"), { opacity: 0 }, 7.000);
+      tl.fromTo(q("w8-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 6.251);
+      tl.fromTo(q("w8-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 6.331);
+      tl.fromTo(q("g9"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 7.000);
+      tl.set(q("g9"), { opacity: 0 }, 8.291);
+      tl.fromTo(q("w9-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 7.000);
+      tl.fromTo(q("w9-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 7.691);
+      tl.fromTo(q("w9-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 7.971);
+      tl.fromTo(q("g10"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 8.291);
+      tl.set(q("g10"), { opacity: 0 }, 9.333);
+      tl.fromTo(q("w10-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 8.291);
+      tl.fromTo(q("w10-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 8.491);
+      tl.fromTo(q("w10-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 8.711);
+      tl.fromTo(q("w10-3"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 8.831);
+      tl.fromTo(q("g11"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 9.333);
+      tl.set(q("g11"), { opacity: 0 }, 9.851);
+      tl.fromTo(q("w11-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 9.333);
+      tl.fromTo(q("w11-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 9.531);
+      tl.fromTo(q("g12"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 9.851);
+      tl.set(q("g12"), { opacity: 0 }, 10.311);
+      tl.fromTo(q("w12-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 9.851);
+      tl.fromTo(q("w12-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 9.931);
+      tl.fromTo(q("w12-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 10.171);
+      tl.fromTo(q("g13"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 10.311);
+      tl.set(q("g13"), { opacity: 0 }, 11.067);
+      tl.fromTo(q("w13-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 10.311);
+      tl.fromTo(q("w13-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 10.371);
+      tl.fromTo(q("w13-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 10.511);
+      tl.fromTo(q("g14"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 11.067);
+      tl.set(q("g14"), { opacity: 0 }, 11.511);
+      tl.fromTo(q("w14-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 11.067);
+      tl.fromTo(q("g15"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 11.511);
+      tl.set(q("g15"), { opacity: 0 }, 12.551);
+      tl.fromTo(q("w15-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 11.511);
+      tl.fromTo(q("w15-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 11.611);
+      tl.fromTo(q("w15-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 11.811);
+      tl.fromTo(q("w15-3"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 12.251);
+      tl.fromTo(q("g16"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 12.551);
+      tl.set(q("g16"), { opacity: 0 }, 13.267);
+      tl.fromTo(q("w16-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 12.551);
+      tl.fromTo(q("w16-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 12.651);
+      tl.fromTo(q("w16-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 12.791);
+      tl.fromTo(q("g17"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 13.267);
+      tl.set(q("g17"), { opacity: 0 }, 14.024);
+      tl.fromTo(q("w17-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 13.267);
+      tl.fromTo(q("w17-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 13.504);
+      tl.fromTo(q("w17-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 13.724);
+      tl.fromTo(q("g18"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 14.024);
+      tl.set(q("g18"), { opacity: 0 }, 14.684);
+      tl.fromTo(q("w18-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 14.024);
+      tl.fromTo(q("w18-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 14.064);
+      tl.fromTo(q("w18-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 14.284);
+      tl.fromTo(q("g19"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 14.684);
+      tl.set(q("g19"), { opacity: 0 }, 15.424);
+      tl.fromTo(q("w19-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 14.684);
+      tl.fromTo(q("w19-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 14.884);
+      tl.fromTo(q("g20"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 15.424);
+      tl.set(q("g20"), { opacity: 0 }, 16.433);
+      tl.fromTo(q("w20-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 15.424);
+      tl.fromTo(q("w20-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 15.604);
+      tl.fromTo(q("g21"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 16.433);
+      tl.set(q("g21"), { opacity: 0 }, 17.064);
+      tl.fromTo(q("w21-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 16.433);
+      tl.fromTo(q("w21-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 16.604);
+      tl.fromTo(q("w21-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 16.744);
+      tl.fromTo(q("g22"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 17.064);
+      tl.set(q("g22"), { opacity: 0 }, 17.904);
+      tl.fromTo(q("w22-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 17.064);
+      tl.fromTo(q("w22-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 17.204);
+      tl.fromTo(q("w22-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 17.404);
+      tl.fromTo(q("g23"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 17.904);
+      tl.set(q("g23"), { opacity: 0 }, 18.624);
+      tl.fromTo(q("w23-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 17.904);
+      tl.fromTo(q("w23-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 18.204);
+      tl.fromTo(q("g24"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 18.624);
+      tl.set(q("g24"), { opacity: 0 }, 20.300);
+      tl.fromTo(q("w24-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 18.624);
+      tl.fromTo(q("w24-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 18.764);
+      tl.fromTo(q("w24-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 18.944);
+      tl.fromTo(q("w24-3"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 19.444);
+      tl.fromTo(q("g25"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 20.300);
+      tl.set(q("g25"), { opacity: 0 }, 21.044);
+      tl.fromTo(q("w25-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 20.300);
+      tl.fromTo(q("w25-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 20.464);
+      tl.fromTo(q("w25-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 20.544);
+      tl.fromTo(q("w25-3"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 20.684);
+      tl.fromTo(q("g26"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 21.044);
+      tl.set(q("g26"), { opacity: 0 }, 21.924);
+      tl.fromTo(q("w26-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 21.044);
+      tl.fromTo(q("w26-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 21.544);
+      tl.fromTo(q("g27"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 21.924);
+      tl.set(q("g27"), { opacity: 0 }, 22.933);
+      tl.fromTo(q("w27-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 21.924);
+      tl.fromTo(q("w27-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 22.244);
+      tl.fromTo(q("w27-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 22.424);
+      tl.fromTo(q("g28"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 22.933);
+      tl.set(q("g28"), { opacity: 0 }, 24.500);
+      tl.fromTo(q("w28-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 22.933);
+      tl.fromTo(q("w28-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 23.244);
+      tl.fromTo(q("w28-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 23.384);
+      tl.fromTo(q("w28-3"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 23.644);
+      tl.fromTo(q("g29"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 24.500);
+      tl.set(q("g29"), { opacity: 0 }, 24.851);
+      tl.fromTo(q("w29-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 24.500);
+      tl.fromTo(q("w29-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 24.671);
+      tl.fromTo(q("g30"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 24.851);
+      tl.set(q("g30"), { opacity: 0 }, 25.411);
+      tl.fromTo(q("w30-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 24.851);
+      tl.fromTo(q("w30-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 24.971);
+      tl.fromTo(q("w30-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 25.071);
+      tl.fromTo(q("g31"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 25.411);
+      tl.set(q("g31"), { opacity: 0 }, 26.011);
+      tl.fromTo(q("w31-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 25.411);
+      tl.fromTo(q("w31-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 25.531);
+      tl.fromTo(q("w31-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 25.711);
+      tl.fromTo(q("g32"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 26.011);
+      tl.set(q("g32"), { opacity: 0 }, 27.367);
+      tl.fromTo(q("w32-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 26.011);
+      tl.fromTo(q("w32-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 26.391);
+      tl.fromTo(q("w32-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 26.891);
+      tl.fromTo(q("g33"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 27.367);
+      tl.set(q("g33"), { opacity: 0 }, 27.911);
+      tl.fromTo(q("w33-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 27.367);
+      tl.fromTo(q("g34"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 27.911);
+      tl.set(q("g34"), { opacity: 0 }, 29.151);
+      tl.fromTo(q("w34-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 27.911);
+      tl.fromTo(q("w34-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 28.051);
+      tl.fromTo(q("w34-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 28.211);
+      tl.fromTo(q("g35"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 29.151);
+      tl.set(q("g35"), { opacity: 0 }, 29.891);
+      tl.fromTo(q("w35-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 29.151);
+      tl.fromTo(q("w35-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 29.251);
+      tl.fromTo(q("w35-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 29.451);
+      tl.fromTo(q("w35-3"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 29.631);
+      tl.fromTo(q("g36"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 29.891);
+      tl.set(q("g36"), { opacity: 0 }, 30.533);
+      tl.fromTo(q("w36-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 29.891);
+      tl.fromTo(q("w36-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 29.991);
+      tl.fromTo(q("g37"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 30.533);
+      tl.set(q("g37"), { opacity: 0 }, 30.991);
+      tl.fromTo(q("w37-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 30.533);
+      tl.fromTo(q("w37-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 30.851);
+      tl.fromTo(q("w37-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 30.931);
+      tl.fromTo(q("g38"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 30.991);
+      tl.set(q("g38"), { opacity: 0 }, 31.311);
+      tl.fromTo(q("w38-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 30.991);
+      tl.fromTo(q("w38-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 31.071);
+      tl.fromTo(q("g39"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 31.311);
+      tl.set(q("g39"), { opacity: 0 }, 32.234);
+      tl.fromTo(q("w39-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 31.311);
+      tl.fromTo(q("w39-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 31.591);
+      tl.fromTo(q("w39-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 31.731);
+      tl.fromTo(q("g40"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 32.234);
+      tl.set(q("g40"), { opacity: 0 }, 33.131);
+      tl.fromTo(q("w40-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 32.234);
+      tl.fromTo(q("w40-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 32.531);
+      tl.fromTo(q("w40-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 32.711);
+      tl.fromTo(q("g41"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 33.131);
+      tl.set(q("g41"), { opacity: 0 }, 33.633);
+      tl.fromTo(q("w41-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 33.131);
+      tl.fromTo(q("w41-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 33.431);
+      tl.fromTo(q("g42"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 33.633);
+      tl.set(q("g42"), { opacity: 0 }, 34.211);
+      tl.fromTo(q("w42-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 33.633);
+      tl.fromTo(q("w42-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 33.851);
+      tl.fromTo(q("g43"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 34.211);
+      tl.set(q("g43"), { opacity: 0 }, 35.200);
+      tl.fromTo(q("w43-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 34.211);
+      tl.fromTo(q("w43-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 34.331);
+      tl.fromTo(q("w43-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 34.511);
+      tl.fromTo(q("g44"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 35.200);
+      tl.set(q("g44"), { opacity: 0 }, 35.871);
+      tl.fromTo(q("w44-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 35.200);
+      tl.fromTo(q("w44-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 35.611);
+      tl.fromTo(q("g45"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 35.871);
+      tl.set(q("g45"), { opacity: 0 }, 36.831);
+      tl.fromTo(q("w45-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 35.871);
+      tl.fromTo(q("w45-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 35.991);
+      tl.fromTo(q("w45-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 36.251);
+      tl.fromTo(q("g46"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 36.831);
+      tl.set(q("g46"), { opacity: 0 }, 38.100);
+      tl.fromTo(q("w46-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 36.831);
+      tl.fromTo(q("w46-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 36.971);
+      tl.fromTo(q("w46-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 37.111);
+      tl.fromTo(q("g47"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 38.451);
+      tl.set(q("g47"), { opacity: 0 }, 38.891);
+      tl.fromTo(q("w47-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 38.451);
+      tl.fromTo(q("w47-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 38.651);
+      tl.fromTo(q("g48"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 38.891);
+      tl.set(q("g48"), { opacity: 0 }, 39.351);
+      tl.fromTo(q("w48-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 38.891);
+      tl.fromTo(q("w48-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 38.991);
+      tl.fromTo(q("g49"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 39.351);
+      tl.set(q("g49"), { opacity: 0 }, 40.500);
+      tl.fromTo(q("w49-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 39.351);
+      tl.fromTo(q("w49-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 39.411);
+      tl.fromTo(q("w49-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 39.951);
+      tl.fromTo(q("g50"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 40.500);
+      tl.set(q("g50"), { opacity: 0 }, 41.051);
+      tl.fromTo(q("w50-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 40.500);
+      tl.fromTo(q("w50-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 40.731);
+      tl.fromTo(q("w50-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 40.831);
+      tl.fromTo(q("g51"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 41.051);
+      tl.set(q("g51"), { opacity: 0 }, 42.034);
+      tl.fromTo(q("w51-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 41.051);
+      tl.fromTo(q("w51-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 41.171);
+      tl.fromTo(q("g52"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 42.484);
+      tl.set(q("g52"), { opacity: 0 }, 42.745);
+      tl.fromTo(q("w52-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 42.484);
+      tl.fromTo(q("w52-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 42.485);
+      tl.fromTo(q("g53"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 42.745);
+      tl.set(q("g53"), { opacity: 0 }, 43.725);
+      tl.fromTo(q("w53-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 42.745);
+      tl.fromTo(q("w53-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 43.045);
+      tl.fromTo(q("w53-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 43.125);
+      tl.fromTo(q("g54"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 43.725);
+      tl.set(q("g54"), { opacity: 0 }, 44.265);
+      tl.fromTo(q("w54-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 43.725);
+      tl.fromTo(q("w54-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 44.005);
+      tl.fromTo(q("g55"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 44.265);
+      tl.set(q("g55"), { opacity: 0 }, 44.765);
+      tl.fromTo(q("w55-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 44.265);
+      tl.fromTo(q("w55-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 44.385);
+      tl.fromTo(q("w55-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 44.485);
+      tl.fromTo(q("g56"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 44.765);
+      tl.set(q("g56"), { opacity: 0 }, 45.265);
+      tl.fromTo(q("w56-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 44.765);
+      tl.fromTo(q("w56-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 44.845);
+      tl.fromTo(q("g57"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 45.265);
+      tl.set(q("g57"), { opacity: 0 }, 46.545);
+      tl.fromTo(q("w57-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 45.265);
+      tl.fromTo(q("w57-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 45.625);
+      tl.fromTo(q("w57-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 45.725);
+      tl.fromTo(q("g58"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 46.545);
+      tl.set(q("g58"), { opacity: 0 }, 47.165);
+      tl.fromTo(q("w58-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 46.545);
+      tl.fromTo(q("w58-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 46.625);
+      tl.fromTo(q("w58-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 46.825);
+      tl.fromTo(q("g59"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 47.165);
+      tl.set(q("g59"), { opacity: 0 }, 47.865);
+      tl.fromTo(q("w59-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 47.165);
+      tl.fromTo(q("w59-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 47.245);
+      tl.fromTo(q("w59-2"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 47.525);
+      tl.fromTo(q("g60"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 47.865);
+      tl.set(q("g60"), { opacity: 0 }, 49.075);
+      tl.fromTo(q("w60-0"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 47.865);
+      tl.fromTo(q("w60-1"), { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, 47.965);
+
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

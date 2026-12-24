@@ -1,0 +1,73 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #F7FAFF; }
+    .pn-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    .pn-deep { background: radial-gradient(ellipse 120% 80% at 50% 28%, #2B1FA8 0%, #160E70 48%, #0C0748 100%); }
+    .pn-glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(77,163,255,0.30) 0%, rgba(77,163,255,0.10) 42%, rgba(77,163,255,0) 70%); }
+    .pn-glass { background: rgba(247,250,255,0.07); box-shadow: inset 0 0 0 1.5px rgba(247,250,255,0.16); }
+    .pn-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .pn-flag { display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: 0 0 44px; box-shadow: 0 0 0 2px rgba(247,250,255,0.9); }
+    .pn-flag svg { display: block; width: 44px; height: 44px; }
+
+    #pn-g1 { left: -260px; top: 40px; width: 1100px; height: 1100px; }
+    #pn-g2 { left: 420px; top: 1000px; width: 900px; height: 900px; opacity: 0.6; }
+    #pn-kick { top: 516px; }
+    #pn-kick span { font-family: "Inter", sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #8CC4FF; display: flex; align-items: center; gap: 18px; }
+    #pn-kick i { display: block; width: 44px; height: 2px; background: rgba(140,196,255,0.6); }
+    .pn-card { position: absolute; left: 140px; width: 800px; height: 168px; border-radius: 28px; display: flex; align-items: center; gap: 30px;
+      padding: 0 34px; box-sizing: border-box; }
+    .pn-ico { width: 100px; height: 100px; flex: 0 0 100px; border-radius: 26px; background: #2474E5; color: #FFFFFF; display: flex;
+      align-items: center; justify-content: center; }
+    .pn-ico svg { width: 56px; height: 56px; display: block; }
+    .pn-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .pn-lab { font-family: "Inter", sans-serif; font-weight: 600; font-size: 29px; line-height: 1.15; color: rgba(247,250,255,0.72); white-space: nowrap; }
+    .pn-main { font-weight: 700; font-size: 46px; line-height: 1.1; letter-spacing: -0.015em; color: #F7FAFF; white-space: nowrap; }
+    #pn-c0 { top: 590px; } #pn-c1 { top: 778px; } #pn-c2 { top: 966px; height: 190px; }
+    #pn-c2 .pn-main { font-size: 42px; }
+    #pn-c2 .pn-lab { color: rgba(255,255,255,0.86); }
+    #pn-hl { position: absolute; left: 140px; top: 966px; width: 800px; height: 190px; border-radius: 28px; background: #2474E5; }
+    #pn-c2 .pn-ico { background: #F7FAFF; color: #2474E5; }
+    #pn-flags { position: absolute; right: 168px; top: 934px; height: 62px; padding: 0 12px; border-radius: 999px; display: flex;
+      align-items: center; gap: 6px; color: #F7FAFF; background: #160E70; box-shadow: inset 0 0 0 1.5px rgba(247,250,255,0.28); }
+    #pn-flags .pn-flag { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px rgba(247,250,255,0.95); }
+    #pn-flags .pn-flag svg { width: 42px; height: 42px; display: block; }
+    #pn-flags .pn-arr svg { width: 30px; height: 30px; display: block; }
+
+  </style>
+  <div id="root" data-composition-id="pains" data-width="1080" data-height="1920" data-duration="3.166">
+    <div class="pn-full pn-deep"><div id="pn-g1" class="pn-glow" data-layout-allow-overflow></div><div id="pn-g2" class="pn-glow" data-layout-allow-overflow></div></div>
+    <div id="pn-kick" class="pn-row"><span><i></i>Lo que vives hoy<i></i></span></div>
+    <div id="pn-hl"></div>
+    <div id="pn-c0" class="pn-card pn-glass"><div class="pn-ico"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 20 L24 9 L42 20"/><path d="M10 18 V40 H38 V18"/><path d="M20 40 V30 H28 V40"/><circle cx="24" cy="21.5" r="3.2"/></g></svg></div><div class="pn-txt"><div class="pn-lab">En el colegio</div><div class="pn-main">Solo asientes</div></div></div>
+    <div id="pn-c1" class="pn-card pn-glass"><div class="pn-ico"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="15" width="36" height="25" rx="5"/><path d="M17 15 V11 A3 3 0 0 1 20 8 H28 A3 3 0 0 1 31 11 V15"/><path d="M6 25 H42"/></g></svg></div><div class="pn-txt"><div class="pn-lab">En el trabajo</div><div class="pn-main">Te las callas</div></div></div>
+    <div id="pn-c2" class="pn-card pn-glass"><div class="pn-ico"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 H24 M15 6 V10 M10 10 C11 17 16 22 22 24 M20 10 C19 17 14 22 8 25"/><path d="M26 42 L33 24 L40 42 M28.5 36 H37.5"/></g></svg></div><div class="pn-txt"><div class="pn-lab">Te traducen</div><div class="pn-main">o te cambian al inglés</div></div></div>
+    <div id="pn-flags"><div class="pn-flag"><svg viewBox="0 0 30 30"><rect width="30" height="10" fill="#AE1C28"/><rect y="10" width="30" height="10" fill="#FFFFFF"/><rect y="20" width="30" height="10" fill="#21468B"/></svg></div><div class="pn-arr"><svg viewBox="0 0 48 48"><path d="M10 24 H36 M27 15 L36 24 L27 33" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pn-flag"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0 L60 60 M60 0 L0 60" stroke="#FFFFFF" stroke-width="12"/><path d="M0 0 L60 60 M60 0 L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0 V60 M0 30 H60" stroke="#FFFFFF" stroke-width="18"/><path d="M30 0 V60 M0 30 H60" stroke="#C8102E" stroke-width="10"/></svg></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("pn-" + id);
+
+      tl.fromTo(q("g1"), { x: 0, y: 0 }, { x: 60, y: 40, duration: 3.166, ease: "none" }, 0);
+      tl.fromTo(q("kick"), { opacity: 0.35, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0);
+      tl.fromTo(q("c0"), { opacity: 0.2, x: 50 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0);
+      tl.fromTo(q("c1"), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.16);
+      tl.fromTo(q("c2"), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, 0.894 - 0.15);
+      tl.fromTo(q("hl"), { opacity: 0, scaleX: 0.92 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.894 - 0.05);
+      tl.to([q("c0"), q("c1")], { opacity: 0.42, duration: 0.35, ease: "power2.out" }, 0.894 - 0.05);
+      tl.fromTo(q("flags"), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 2.674 - 0.1);
+
+      window.__timelines["pains"] = tl;
+    })();
+  </script>
+</template>
