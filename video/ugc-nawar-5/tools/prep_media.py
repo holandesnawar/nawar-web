@@ -17,15 +17,20 @@ RAW, OUT = os.path.join(ROOT, ".raw"), os.path.join(ROOT, "assets", "video")
 GAINS = "volume=volume=2dB:enable='between(t,107.2,110.87)'"   # take 2 of the punchline, softer than the rest (its edges are silent)
 V_START = 0.066            # the source's video start_time (audio starts at 0)
 BASE_GRADE = "eq=contrast=1.04:saturation=0.97:gamma=0.99"
-# name: (mixkit id, from s, length s, crop x or None (native 9:16), extra grade). 24 and 25 fps sources (OneToOne) show each
+# the meeting's glass wall: the handwriting above her hair goes out of focus, only there (y < 198, feathered)
+GLASS = ("split[a][b];[b]crop=1080:220:0:0,gblur=sigma=12,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':"
+         "a='255*clip((198-Y)/30,0,1)'[c];[a][c]overlay=0:0")
+# name: (mixkit id, from s, length s, crop x (1215:2160), a whole crop or None (native 9:16), extra grade). 24 and 25 fps sources (OneToOne) show each
 # source frame once (1.25× / 1.2×): converting them with repeated frames made every clip stutter (review v4).
 STOCK = {
-    "stock-arrive":   ("4725", 4.7, 4.0, 1500, ""),                                          # new home: she smiles at the door
+    "stock-arrive":   ("4725", 4.7, 4.0, 1700, ""),                                          # new home: she smiles at the door
     "stock-family":   ("39767", 1.0, 5.0, None, "eq=brightness=0.06:gamma=1.22:saturation=1.08,colortemperature=temperature=5400"),
     "stock-workhard": ("1436", 5.0, 5.0, 1100, ""),                                          # bricklayer: face + hands on the bricks
     "stock-school":   ("8717", 1.0, 5.0, 1300, ""),                                          # mum + daughter, school bag
-    "stock-meeting":  ("42666", 0.2, 3.7, 350, "eq=contrast=1.07:saturation=1.08,colortemperature=temperature=6000"),
-                                                                                             # meeting: she listens, says nothing
+    "stock-meeting":  ("42666", 0.2, 3.7, "934:1660:90:500", "hqdn3d=1.5:4:3:6,format=gbrp12le,curves=all='0/0 0.12/0.13 0.3/0.38 0.5/0.62 0.75/0.86 1/1',"
+                       "colortemperature=temperature=6000,colorbalance=gs=-0.02:gm=-0.02,format=yuv420p," + GLASS),
+                                                                                             # meeting: she listens, says nothing (graded in 12 bits: dark source; the crop
+                                                                                             # leaves the room's sign on the glass out)
     "stock-appt":     ("4804", 10.35, 1.65, 1570, "eq=saturation=0.92"),                     # an appointment: two people seated at a desk, talking
     "stock-life":     ("41875", 7.0, 4.4, 1620, "eq=saturation=0.94,colortemperature=temperature=7200,unsharp=5:5:0.6"),
                                                                                              # cycling under the trees (cooler, sharper)
@@ -55,7 +60,7 @@ def take():
 
 def stock():
     for name, (mid, ss, dur, cx, extra) in STOCK.items():
-        crop = f"crop=1215:2160:{cx}:0,scale=1080:1920:flags=lanczos," if cx is not None else "scale=1080:1920:flags=lanczos,"
+        crop = f"crop={cx if isinstance(cx, str) else f'1215:2160:{cx}:0'},scale=1080:1920:flags=lanczos," if cx is not None else "scale=1080:1920:flags=lanczos,"
         vf = crop + ("setpts=N/(30*TB)," if name in ONE_TO_ONE else "fps=30,") + BASE_GRADE + ("," + extra if extra else "") + ",format=yuv420p"
         run("ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(dur), "-i", os.path.join(RAW, "stock", f"mixkit-{mid}.mp4"),
             "-vf", vf, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-g", "15", "-r", "30", "-movflags", "+faststart",

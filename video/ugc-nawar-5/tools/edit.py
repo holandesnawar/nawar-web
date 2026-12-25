@@ -14,8 +14,8 @@ source's presentation timeline; take.mp4 starts both streams at the source's vid
 `t − 0.066` (V0). Words: ElevenLabs Scribe (tools/align/scribe_test1.json), same shift.
 
 While she talks to camera the picture is her; when she describes a situation it cuts to a stock clip full frame (her
-voice goes on), and on «porque mientras exista alguien que te traduzca…» to the «pains» panel (INSERTS). The ending's
-«La vida que viniste a buscar existe» is a stock clip too; on the CTA she stays full frame under the closing overlay (gen.py).
+voice goes on). The ending's «La vida que viniste a buscar existe» is a stock clip too; on «alguien que te traduzca o que te cambie
+al inglés» and on the CTA she stays on camera (gen.py sets the type over her).
 """
 import json, math, os, re, sys, unicodedata
 
@@ -47,7 +47,6 @@ VARIANTS = {
                 ("stock-workhard", "gracias a ese", None),
                 ("stock-school", "en el colegio", "y en el trabajo"),
                 ("stock-meeting", "y en el trabajo", "pero te las"),
-                ("pains", "alguien que te", "nunca te va"),   # «porque mientras exista» stays on her: 3.2 s panel
                 ("stock-appt", "quien pregunte", "quien hable"),
             ]),
     2: dict(name="Gancho C + forma 2", segs=["v2-hookC", "v2-llegaste", "v2-afuera", "v2-colegio-arregla", "v2-mereces"],
@@ -59,7 +58,6 @@ VARIANTS = {
                 ("stock-workhard", "y mucho de", None),
                 ("stock-school", "en el colegio", "y en el trabajo"),
                 ("stock-meeting", "y en el trabajo", "pero te las"),   # «pero te las callas» on her: she zips her lips
-                ("pains", "alguien que te", "nunca te va"),
                 ("stock-appt", "el que agende", "el que hable"),
             ]),
 }
@@ -145,8 +143,7 @@ def main():
             end = cut_before(find(p1, words[i0]["t"]))
         else:
             sh = next(s for s in shots if s["n"] == words[i0]["shot"]); end = round(sh["start"] + sh["duration"], 3)
-        kind = "pains" if iid == "pains" else "stock"
-        inserts.append({"id": iid, "kind": kind, "src": None if kind == "pains" else f"assets/video/{iid}.mp4",
+        inserts.append({"id": iid, "kind": "stock", "src": f"assets/video/{iid}.mp4",
                         "start": start, "duration": round(end - start, 3)})
     inserts.sort(key=lambda x: x["start"])
     for x, y in zip(inserts, inserts[1:]):

@@ -7,7 +7,7 @@ destination: meta-tiktok-ads
 aspect: 1080x1920
 language: es
 audience: hispanohablantes que viven en Países Bajos desde hace años y aún viven «a medias» por el idioma
-length: 49.3s (vídeo 1) / 50.9s (vídeo 2)
+length: 48.3s
 angle: ugc-ad
 ---
 
@@ -47,7 +47,45 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   - Fuera la sombra gris que llevaba ella detrás de los subtítulos (se apagaba de golpe al llegar el CTA); los subtítulos llevan
     su propia sombra, como en el vídeo 2. `open_zoom.py` detecta un primer fotograma en blanco y lo sustituye.
 
-## Estilo (nuevo)
+- **v5 (25-12-2026)**: gráficos nuevos, propuesta A «letra y línea» (`../ugc-nawar-diseno/SISTEMA.md`).
+  - El cliente rechazó los de la v4 («de niño pequeño», «muy IA»: panel con tarjetas, naranja, titular gordo) y eligió la A **sin la
+    pantalla azul** de «Shall we speak English?»: ese momento va con ella en cámara.
+  - Fuera: el panel «Lo que vives hoy», el logo sobre fondo azul, el naranja, las sombras de abajo en el stock, los «pop» y la escala de
+    las palabras del subtítulo. El montaje (voz, cortes, palabras) no cambia.
+
+## Guion gráfico (v5)
+
+Todo encima de su pelo, sobre la imagen en movimiento; solo una línea celeste a la vez, salvo en 27,4–30,7.
+
+| Tiempo | Voz | Imagen y letra |
+|---|---|---|
+| 0,0–4,0 | «Si llevas años en Holanda y aún no te sientes EN CASA, escucha esto.» | Ella. Titular desde el fotograma 0: «Hablas español. / Vives en Holanda.» |
+| 4,0–13,4 | Llegada, familia, trabajo duro | Stock y ella, limpios |
+| 13,4–16,4 | «Pero hay parte de esa vida que todavía TE CUESTA.» | Ella. Titular «Lo tienes casi todo. / Te falta el idioma.» (la 2.ª línea en «te cuesta») |
+| 16,4–23,0 | Colegio, reunión | Stock limpio. La reunión va recortada en ella: el rótulo de la sala queda fuera y lo escrito en el cristal, desenfocado |
+| 23,0–25,4 | «pero te las CALLAS. Y eso no…» | Ella. Ellos «Wat vind jij?» (la línea se llena) / Tú «Eh…» (apagado) |
+| 27,4–30,7 | «alguien que te traduzca o que te cambie al INGLÉS,» | Ella, con cambio de encuadre. Tú «Ik wil graag…» (la línea se para donde se paran las palabras) / Ellos «Shall we speak English?» (la línea se llena en «inglés»). Se va con un fundido justo antes del corte que ya trae la grabación |
+| 30,7–40,2 | «NUNCA te va a tocar…» → «…existe,» | Limpio |
+| 40,2–41,7 | «pero se habla en NEERLANDÉS.» | Ella. Vuelve la pregunta de 23,0, «Wat vind jij?»; en «se habla» se contesta «Ik zie het anders.» y la línea llega al final |
+| 41,7–48,3 | CTA | Solo ella y los subtítulos; el botón entra a los 42,85, justo antes de «haz CLIC» (no en el corte de 0:41) |
+
+El final contesta la pregunta que este anuncio hace («Wat vind jij?»), no la de la propuesta aprobada («Haal jij de kinderen op?»):
+esa es la escena del colegio del vídeo 2 y aquí nadie la había hecho.
+
+La respuesta final entra en «habla» y no en «neerlandés» (como decía el sistema) para que se lea durante 1,1 s.
+
+## Estilo (v5)
+
+- **Letra**: Poppins 600 (titular 96 px, filas 56 px), Inter 600 (etiquetas 36 px). Blanco y celeste #9AD8FF; botón #4DA3FF con letra
+  azul marino #1D0084. Entradas: sube 12 px y aparece en 0,25 s; nada rebota ni cambia de escala.
+- **Sombra neutra** arriba (rgb 16,16,20 al 36 %, cae sin escalón hasta y 700): solo mientras hay letra; nunca en el CTA. Se va con la letra antes de
+  que la misma pared siga limpia: nunca se apaga de golpe.
+- **Subtítulos**: Poppins 600 de 62 px, MAYÚSCULAS en 700, blancos, mismo sitio y misma paginación; sombra propia, más
+  ceñida (su blusa es crema). El último subtítulo de cada plano se queda hasta el corte: no hay fotogramas sin subtítulo.
+- **Botón**: celeste plano 680×120 (y 1448), sin sombra; sube 16 px al entrar, se hunde un 2 % en «clic» y la flecha baja 6 px en «botón».
+- **Sonido**: whoosh muy bajo al entrar en stock y un clic suave en «clic». Nada más.
+
+## Estilo (v4 y anteriores; el logo, la paleta, la apertura, el stock y la música siguen valiendo)
 
 - **Logo nuevo** únicamente (`principal para-fondo-oscuro` en el final) y la paleta del kit: azul marino #1D0084,
   azul fondo #160E70, azul acción #2474E5, celeste #4DA3FF / #8CC4FF, blanco #F7FAFF. Nada de amarillo ni de negro.

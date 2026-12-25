@@ -21,17 +21,20 @@ LOOK = "eq=contrast=1.02:saturation=0.96,colorbalance=bs=0.015:bh=0.012:rh=-0.00
 # name: (file, from s, length s, crop w:h:x:y, output size, speed, per-clip fix to neutral). Speed: a number (30 fps sources);
 # "1:1" = each source frame shown exactly once (24 → 30 fps runs 1.25×, 25 → 30 fps 1.2×: no repeated frames, so no judder);
 # ("mci", f) = f × the original speed with motion-interpolated frames (minterpolate), for what must not run faster.
-P916, P98 = "1080:1920", "1080:960"
+P916 = "1080:1920"
 STOCK = {
     "stock-plane":   ("4368",  0.0, 4.0, "608:1080:0:0",      P916, "1:1", "eq=gamma=1.08:saturation=0.80,colorbalance=rm=0.02:bm=-0.02,unsharp=5:5:0.4"),
     "stock-kitchen": ("50036", 0.4, 2.5, "1215:2160:1092:0",  P916, "1:1", "eq=gamma=1.16:saturation=1.04,colorbalance=rm=-0.02:bm=0.02"),
     "stock-boxes":   ("42128", 0.0, 3.0, "1215:2160:2490:0",  P916, "1:1", "eq=gamma=1.04:saturation=0.98"),
     "stock-window":  ("4511",  0.2, 2.0, "1215:2160:690:0",   P916, 1, "eq=gamma=1.16:saturation=1.04,colorbalance=rm=0.03:gm=-0.01"),
-    "stock-school":  ("4788",  0.4, 4.5, "2430:2160:780:0",   P98,  1, "eq=gamma=1.04:saturation=0.95"),        # split screen, top
-    # she keeps quiet: only source frames 9–39, her hand over her mouth (before and after them she talks), at 0.6×
-    "stock-quiet":   ("4794a", 0.36, 1.24, "900:1600:1808:0", P916, ("mci", 0.6), "eq=gamma=1.06:saturation=0.94"),
+    # the group: native size (no scaling) from the part where the faces are open; the crop slides 150 px with the camera, so the
+    # man who talks and the woman who listens stay in frame and the tall man's face is not cut by the left edge
+    "stock-school":  ("4788",  2.45, 2.56, "1080:1920:'1790-150*(3*pow(min(n/75,1),2)-2*pow(min(n/75,1),3))':0", P916, "1:1", "eq=gamma=1.02:saturation=0.95"),
+    # she keeps quiet: only source frames 6–13, her lips pressed shut, at 0.40× (before them she talks; after them a cuff comes in
+    # from the left and the interpolation tears it). The frames after 13 are only there for the interpolator: the shot ends first
+    "stock-quiet":   ("4794b", 0.24, 0.44, "760:1351:1872:0", P916, ("mci", 0.40), "eq=gamma=1.10:saturation=0.94"),
     "stock-phone":   ("305",   0.3, 2.5, "1215:2160:1950:0",  P916, "1:1", "eq=gamma=1.42:contrast=0.95:saturation=0.80,colorbalance=rm=0.01:bm=0.01"),
-    "stock-heard":   ("4794b", 1.0, 2.6, "900:1600:1820:0",  P916, "1:1", "eq=gamma=1.06:saturation=0.94"),        # …and is heard
+    "stock-heard":   ("4794b", 1.0, 2.6, "760:1351:1872:0",  P916, "1:1", "eq=gamma=1.10:saturation=0.94"),        # …and is heard
     "stock-life":    ("13763", 0.4, 3.0, "1215:2160:2160:0",  P916, ("mci", 1), "eq=gamma=1.05:saturation=0.96"),
 }
 
@@ -75,21 +78,9 @@ def media_len(p):
     return subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip()
 
 
-def sfx():
-    """the chat sounds (Mixkit Sound Effects Free License, .raw/sfx/) → assets/sfx/, trimmed and softened."""
-    S = os.path.join(RAW, "sfx"); D = os.path.join(ROOT, "assets", "sfx")
-    for src, ss, t, af, dst in [("mixkit-1396-soft-typing-phone", 5.0, 1.6, "lowpass=f=6000,afade=t=out:st=1.5:d=0.1", "typing"),
-                                ("mixkit-2539-backspace-delete", 0.26, 1.3, "lowpass=f=5000,afade=t=out:st=1.2:d=0.1", "backspace"),
-                                ("mixkit-1120-soft-tick", 0.085, 0.15, "anull", "tick"),
-                                ("mixkit-2925-bubble-send", 0.04, 0.4, "lowpass=f=7000,afade=t=out:st=0.3:d=0.1", "send")]:
-        run("ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(t), "-i", os.path.join(S, src + ".mp3"), "-map", "0:a", "-map_metadata", "-1",
-            "-af", af + ",loudnorm=I=-20:TP=-3,aresample=48000", "-ac", "2", "-ar", "48000", "-c:a", "libmp3lame", "-q:a", "2", os.path.join(D, dst + ".mp3"))
-
-
 if __name__ == "__main__":
     import sys
     os.makedirs(OUT, exist_ok=True); only = sys.argv[1:]
     if not only or "take" in only: take()
-    if not only or "sfx" in only: sfx()
     if only: STOCK = {k: v for k, v in STOCK.items() if k in only}
     stock()

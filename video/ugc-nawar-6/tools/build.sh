@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# bash tools/build.sh  → renders/nawar-ad6-v2.mp4 (edit → music → html → check → render → opening zoom → master)
+# bash tools/build.sh  → renders/nawar-ad6-v3.mp4 (edit → music → html → check → render → opening zoom → master)
 set -euo pipefail
-cd "$(dirname "$0")/.."; O=${1:-renders/nawar-ad6-v2}; mkdir -p renders
+cd "$(dirname "$0")/.."; O=${1:-renders/nawar-ad6-v3}; mkdir -p renders
 python3 tools/edit.py && python3 tools/build_audio.py && python3 tools/gen.py
 npx --yes hyperframes@0.8.139 check
 npx --yes hyperframes@0.8.139 render . --quality high --frames-cache-dir off -o "$O.raw.mp4"

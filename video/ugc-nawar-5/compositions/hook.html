@@ -1,57 +1,44 @@
 <template>
   <script src="assets/vendor/gsap.min.js"></script>
   <style>
-    @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
     @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
     @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Poppins"; font-weight: 900; font-style: normal; src: url("assets/fonts/poppins-latin-900-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
     @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
-    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #F7FAFF; }
-    .h-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
-    .h-deep { background: radial-gradient(ellipse 120% 80% at 50% 28%, #2B1FA8 0%, #160E70 48%, #0C0748 100%); }
-    .h-glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(77,163,255,0.30) 0%, rgba(77,163,255,0.10) 42%, rgba(77,163,255,0) 70%); }
-    .h-glass { background: rgba(247,250,255,0.07); box-shadow: inset 0 0 0 1.5px rgba(247,250,255,0.16); }
-    .h-row { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
-    .h-flag { display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: 0 0 44px; box-shadow: 0 0 0 2px rgba(247,250,255,0.9); }
-    .h-flag svg { display: block; width: 44px; height: 44px; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #FFFFFF; }
 
-    #h-all { position: absolute; left: 0; top: 0; width: 1080px; height: 600px; color: #FFFFFF;
-      filter: drop-shadow(0 1px 3px rgba(24,18,28,0.42)) drop-shadow(0 6px 20px rgba(24,18,28,0.26)); }
-    .h-ln { position: absolute; white-space: nowrap; line-height: 1; overflow: hidden; }
-    .h-ln span { display: inline-block; }
-    #h-l1 { left: 122px; top: 178px; height: 104px; padding: 12px 6px 0; font-weight: 700; font-size: 76px; letter-spacing: -0.0235em; }
-    #h-n { font-style: normal; }
-    #h-l2 { left: 122px; top: 260px; width: 860px; height: 178px; font-weight: 800; font-size: 205px; letter-spacing: -0.055em; }
-    #h-l2 span { position: relative; line-height: 206px; margin-top: -31px; }
-    #h-l2 b { display: block; font-weight: 800; }
-    #h-l2 b + b { position: absolute; left: 0; top: 0; }
-    #h-l2 .h-or { color: #FF5A1F; }
-    #h-tilde { position: absolute; left: 0; top: 0; overflow: visible; }
+    .ln-all { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; color: #FFFFFF; }
+    /* neutral, only behind the type, gone (with an eased tail, no edge) above her eyes; fades with the type; never on the CTA */
+    .ln-shade { position: absolute; left: 0; top: 0; width: 1080px; }
+    .ln-h { position: absolute; left: 67px; width: 960px; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 96px; line-height: 1.08;
+      letter-spacing: -0.035em; white-space: nowrap; text-shadow: 0 2px 16px rgba(16,16,20,0.34); }
+    .ln-h div { display: block; } .ln-h .ln-b { color: #9AD8FF; }
+    .ln-q { position: absolute; left: 72px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.015em;
+      color: rgba(255,255,255,0.86); white-space: nowrap; text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-row { position: absolute; left: 72px; width: 936px; }
+    .ln-k { position: absolute; left: 0; font-family: "Inter", sans-serif; font-weight: 600; font-size: 36px; line-height: 1; letter-spacing: -0.01em;
+      white-space: nowrap; color: rgba(255,255,255,0.72); text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-v { position: absolute; top: 0; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 56px; letter-spacing: -0.03em; white-space: nowrap;
+      color: rgba(255,255,255,0.72); text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-v.ln-on { color: #FFFFFF; } .ln-k.ln-on { color: #9AD8FF; }
+    .ln-hair, .ln-line { position: absolute; display: block; left: 0; width: 936px; transform-origin: 0 50%; }
+    .ln-hair { height: 2px; background: rgba(255,255,255,0.45); }
+    .ln-line { height: 4px; background: #9AD8FF; }
+    .ln-stub { width: auto; right: 0; }          /* a line that stops where its words stop */
 
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="3.966">
-    <div id="h-all"><div class="h-ln" id="h-l1"><span class="h-w">Espa<i id="h-n">n</i>oles</span> <span class="h-w">y</span> <span class="h-w">latinos</span> <span class="h-w">en</span></div><div class="h-ln" id="h-l2"><span class="h-c"><b class="h-or" aria-hidden="true">H</b><b class="h-wh">H</b></span><span class="h-c"><b class="h-or" aria-hidden="true">o</b><b class="h-wh">o</b></span><span class="h-c"><b class="h-or" aria-hidden="true">l</b><b class="h-wh">l</b></span><span class="h-c"><b class="h-or" aria-hidden="true">a</b><b class="h-wh">a</b></span><span class="h-c"><b class="h-or" aria-hidden="true">n</b><b class="h-wh">n</b></span><span class="h-c"><b class="h-or" aria-hidden="true">d</b><b class="h-wh">d</b></span><span class="h-c"><b class="h-or" aria-hidden="true">a</b><b class="h-wh">a</b></span></div>
-      <svg id="h-tilde" width="1080" height="500" fill="none" stroke="#FF5A1F" stroke-width="11.5"><path id="h-tp" pathLength="100" d="M311 197C317 184 325 185 333 192S349 200 355 187"/></svg></div>
+    <div id="h-all" class="ln-all">
+      <div id="h-shade" class="ln-shade" style="height:700px;background:linear-gradient(180deg, rgba(16,16,20,0.360) 0%, rgba(16,16,20,0.355) 12%, rgba(16,16,20,0.335) 24%, rgba(16,16,20,0.295) 36%, rgba(16,16,20,0.238) 48%, rgba(16,16,20,0.166) 60%, rgba(16,16,20,0.094) 72%, rgba(16,16,20,0.036) 84%, rgba(16,16,20,0.009) 93%, rgba(16,16,20,0.000) 100%)"></div>
+      <div id="h-type">
+      <div class="ln-h" style="top:156px"><div id="h-ha" data-layout-allow-overlap>Hablas español.</div><div id="h-hb" class="ln-b" data-layout-allow-overlap>Vives en Holanda.</div></div>
+      </div>
+    </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       const q = (id) => document.getElementById("h-" + id);
-
-      const a = gsap.timeline({ paused: true }), W = document.querySelectorAll(".h-w"), C = document.querySelectorAll(".h-c"), WH = document.querySelectorAll(".h-wh"), OR = document.querySelectorAll(".h-or"), F = { immediateRender: false };
-      a.fromTo(W, { yPercent: 118 }, { yPercent: 0, duration: 0.42, ease: "expo.out", stagger: 0.045 }, 0);
-      a.fromTo(C, { yPercent: 104 }, { yPercent: 0, duration: 0.62, ease: "expo.out", stagger: 0.035 }, 0.06);
-      a.fromTo(WH, { clipPath: "inset(100% -10% 0% -10%)" }, { clipPath: "inset(0% -10% 0% -10%)", duration: 0.34, ease: "power3.inOut", stagger: 0.03 }, 0.24);
-      a.set(OR, { autoAlpha: 0 }, 0.84);
-      a.fromTo(q("tp"), { strokeDasharray: "100 104", strokeDashoffset: 102 }, { strokeDashoffset: 0, duration: 0.28, ease: "power2.inOut" }, 0.12);
-      a.fromTo(q("tilde"), { y: 0 }, { y: -96, duration: 0.24, ease: "power3.in", ...F }, 3.916 + 0.09);      // with its word
-      a.fromTo(q("tilde"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06, ease: "none", ...F }, 3.916 + 0.20);
-      a.fromTo(C, { yPercent: 0 }, { yPercent: -106, duration: 0.28, ease: "power3.in", stagger: 0.014, ...F }, 3.916);
-      a.fromTo(W, { yPercent: 0 }, { yPercent: -130, duration: 0.24, ease: "power3.in", stagger: 0.02, ...F }, 3.916 + 0.04);
-      tl.fromTo(a, { time: 0.35 }, { time: 0.35 + 3.966, duration: 3.966, ease: "none" }, 0);
+      tl.fromTo(q("all"), { opacity: 1 }, { opacity: 0, duration: 0.200, ease: "power1.in", immediateRender: false }, 3.726);
 
       window.__timelines["hook"] = tl;
     })();

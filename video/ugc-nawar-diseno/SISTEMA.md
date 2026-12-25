@@ -146,4 +146,5 @@ What is still weak:
 ## Decisión del cliente (25-12-2026)
 
 Elegida la **propuesta A** para los dos anuncios, **sin la pantalla azul** de «Shall we speak English?»: ese momento va también
-sobre la imagen real, con letra y línea. Nada de pantallas de color a página completa.
+sobre la imagen real, con letra y línea. En el vídeo 1 el final contesta «Wat vind jij?» con «Ik zie het anders.» (la pregunta que el
+propio anuncio hace); «Haal jij de kinderen op?» se queda en el vídeo 2. Nada de pantallas de color a página completa.

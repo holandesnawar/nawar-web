@@ -32,19 +32,9 @@ sfx() {
   ffmpeg -v error -y -i "$SFX/$1.wav" -map 0:a -map_metadata -1 -ar 48000 -ac 2 -c:a libmp3lame -q:a 2 "assets/sfx/$2.mp3"
   echo "  $2.mp3 ← $1"
 }
-sfx 1489 whoosh        # «Air woosh», 2.3 s, soft and dark (peak 0.72 s, centroid ≈ 190 Hz): section changes
-sfx 168  whoosh-short  # «Fast air sweep transition», 0.9 s (peak 0.33 s): quick cuts, cards in/out
+sfx 168  whoosh-short  # «Fast air sweep transition», 0.9 s (peak 0.33 s): cuts into a clip
 sfx 1471 whoosh-alt    # «Cinematic wind swoosh», 1.5 s (peak 0.44 s): a second soft whoosh so they do not repeat
-sfx 1492 swoosh-rise   # «Cinematic whoosh fast transition», 1.3 s, rises to a stop at 1.08 s: into a punch-in
-sfx 2608 zoom          # «Air zoom vacuum», 1.3 s, short airy suck (peak 0.45 s): the opening zoom
-sfx 790  riser         # «Cinematic trailer riser», 2.6 s, low riser that peaks at its end: before the opening lands
-sfx 3005 pop           # «Explainer video pops whoosh light pop», 0.2 s, warm (≈ 1 kHz): labels and icons popping in
-sfx 3124 click-soft    # «Modern technology select», tiny clean tick: the CTA button press, small UI beats
-sfx 2568 click         # «Cool interface click tone», 0.2 s: a brighter click
-mkdir -p "$RAW/sfx"   # the chat sounds: tools/prep_media.py trims and softens them into typing / backspace / tick / send
-for e in 1396:soft-typing-phone 2539:backspace-delete 1120:soft-tick 2925:bubble-send; do id=${e%%:*}
-  curl -sS -L --fail --retry 3 -o "$RAW/sfx/mixkit-$id-${e##*:}.mp3" "https://assets.mixkit.co/active_storage/sfx/$id/$id-preview.mp3"
-done
+sfx 3124 click-soft    # «Modern technology select», tiny clean tick: the CTA button on «clic»
 rm -rf "$SFX"
 
 echo "the NEW logo (brand/logo-1) → assets/img/*.png (trimmed) + assets/img/svg/"
@@ -61,7 +51,7 @@ for e in 4368:4368:1080:2:4 50036:50036:2160:3.6:3 42128:42128:2160:4.2:3 4511:4
 done
 rm -f "$RAW"/stock/full-*.mp4
 
-echo "take.mp4 (zero-based, voice cleaned, −16 LUFS), the chat sounds and the stock clips → assets/"
+echo "take.mp4 (zero-based, voice cleaned, −16 LUFS) and the stock clips → assets/"
 python3 tools/prep_media.py
 
-echo "done. Then: bash tools/build.sh  → renders/nawar-ad6-v1.mp4"
+echo "done. Then: bash tools/build.sh  → renders/nawar-ad6-v3.mp4"

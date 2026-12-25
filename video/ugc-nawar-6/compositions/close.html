@@ -1,0 +1,47 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #FFFFFF; }
+
+    .ln-all { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; color: #FFFFFF; }
+    /* neutral, only behind the type, gone (with an eased tail, no edge) above her eyes; fades with the type; never on the CTA */
+    .ln-shade { position: absolute; left: 0; top: 0; width: 1080px; }
+    .ln-h { position: absolute; left: 67px; width: 960px; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 96px; line-height: 1.08;
+      letter-spacing: -0.035em; white-space: nowrap; text-shadow: 0 2px 16px rgba(16,16,20,0.34); }
+    .ln-h div { display: block; } .ln-h .ln-b { color: #9AD8FF; }
+    .ln-q { position: absolute; left: 72px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.015em;
+      color: rgba(255,255,255,0.86); white-space: nowrap; text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-row { position: absolute; left: 72px; width: 936px; }
+    .ln-k { position: absolute; left: 0; font-family: "Inter", sans-serif; font-weight: 600; font-size: 36px; line-height: 1; letter-spacing: -0.01em;
+      white-space: nowrap; color: rgba(255,255,255,0.72); text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-v { position: absolute; top: 0; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 56px; letter-spacing: -0.03em; white-space: nowrap;
+      color: rgba(255,255,255,0.72); text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-v.ln-on { color: #FFFFFF; } .ln-k.ln-on { color: #9AD8FF; }
+    .ln-hair, .ln-line { position: absolute; display: block; left: 0; width: 936px; transform-origin: 0 50%; }
+    .ln-hair { height: 2px; background: rgba(255,255,255,0.45); }
+    .ln-line { height: 4px; background: #9AD8FF; }
+    .ln-stub { width: auto; right: 0; }          /* a line that stops where its words stop */
+
+  </style>
+  <div id="root" data-composition-id="close" data-width="1080" data-height="1920" data-duration="1.534">
+    <div id="cl-all" class="ln-all">
+      <div id="cl-shade" class="ln-shade" style="height:700px;background:linear-gradient(180deg, rgba(16,16,20,0.360) 0%, rgba(16,16,20,0.355) 12%, rgba(16,16,20,0.335) 24%, rgba(16,16,20,0.295) 36%, rgba(16,16,20,0.238) 48%, rgba(16,16,20,0.166) 60%, rgba(16,16,20,0.094) 72%, rgba(16,16,20,0.036) 84%, rgba(16,16,20,0.009) 93%, rgba(16,16,20,0.000) 100%)"></div>
+      <div id="cl-type">
+      <div class="ln-h" style="top:156px"><div id="cl-ha" data-layout-allow-overlap>Ahora</div><div id="cl-hb" class="ln-b" data-layout-allow-overlap>hablas tú.</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("cl-" + id);
+      tl.fromTo(q("hb"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.250, ease: "power2.out" }, 0.351);
+      tl.fromTo(q("all"), { opacity: 1 }, { opacity: 0, duration: 0.200, ease: "power1.in", immediateRender: false }, 1.294);
+
+      window.__timelines["close"] = tl;
+    })();
+  </script>
+</template>

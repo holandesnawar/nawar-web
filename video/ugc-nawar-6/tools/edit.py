@@ -10,8 +10,7 @@ The cut points are tools/align/takes.json (chosen and checked on the audio envel
 pauses kept at her own pace). Those times are on the source's presentation timeline; take.mp4 starts both streams at the
 source's video start, so every time here is `t − 0.066` (V0). Words: ElevenLabs Scribe (tools/align/scribe_test1.json).
 
-INSERTS are what covers her: `stock` (a clip full frame), `chat` (the drawn chat, full frame) and `split` (the top half
-only: she stays on camera in the bottom half, so that stretch still counts as her picture).
+INSERTS are what covers her: stock clips, full frame. Everything drawn goes over the picture (gen.py, linea.py), never instead of it.
 """
 import json, math, os, re, sys, unicodedata
 
@@ -43,10 +42,9 @@ INSERTS = [  # (id, kind, from words, to words | None = the end of its shot)
     ("stock-kitchen", "stock", "y mucho de", "gracias al gran"),
     ("stock-boxes", "stock", "gracias al gran", None),
     ("stock-window", "stock", "todavia ves", None),
-    ("split", "split", "en el colegio", "y en el trabajo"),
-    ("stock-quiet", "stock", "y en el trabajo", "cosas por decir"),           # only the moment her hand is over her mouth; then
-                                                                              # her: «cosas por decir, pero te las callas» (zips her lips)
-    ("chat", "chat", "alguien que te", "nunca te va"),
+    ("stock-school", "stock", "todos hablan", "y en el trabajo"),              # «en el colegio de tus hijos» is hers: that is what makes the group a school
+    ("stock-quiet", "stock", "y en el trabajo", "tienes muchas"),              # only the moment she presses her lips shut; then
+                                                                              # her: «tienes muchas cosas por decir, pero te las callas» (zips her lips)
     ("stock-phone", "stock", "el que agende", "el que hable"),
     ("stock-heard", "stock", "el que hable", "todo el mundo"),                # the same woman as stock-quiet, now speaking
     ("stock-life", "stock", "la vida que", "pero se habla"),
@@ -147,8 +145,6 @@ def main():
         for ins in inserts:
             if ins["start"] > g + 1e-3:
                 out.append({"start": round(g, 3), "end": ins["start"]})
-            if ins["kind"] == "split":               # the split covers only the top: she is on camera below it
-                out.append({"start": ins["start"], "end": round(ins["start"] + ins["duration"], 3), "split": True})
             g = round(ins["start"] + ins["duration"], 3)
         out.append({"start": g, "end": total})
         return out
@@ -170,8 +166,6 @@ def main():
         girl = girl_of(inserts); changed = False
         for na, nb, cs in pieces(girl):
             for nc, c in cs:
-                if any(gg.get("split") and round(gg["start"] * FPS) <= na < round(gg["end"] * FPS) for gg in girl):
-                    raise SystemExit(f"a jump cut of the recording inside the split screen (take frame {c}): move its edges")
                 pre = next((i for i in inserts if round((i["start"] + i["duration"]) * FPS) == na), None)
                 nxt = next((i for i in inserts if round(i["start"] * FPS) == nb), None)
                 if nc - na <= SNAP_HEAD * FPS and pre:
@@ -213,7 +207,7 @@ def main():
     for sh in shots:
         print(f"  shot {sh['n']} {sh['id']:20s} {sh['start']:6.2f}–{sh['start'] + sh['duration']:6.2f}  (take {sh['media_start']}–{sh['media_end']})")
     print(f"  freeze {freeze}\n  jumps {jumps}")
-    rows = [(g["start"], g["end"], "her + split" if g.get("split") else "her") for g in girl] + [(i["start"], i["start"] + i["duration"], i["id"]) for i in inserts if i["kind"] != "split"]
+    rows = [(g["start"], g["end"], "her") for g in girl] + [(i["start"], i["start"] + i["duration"], i["id"]) for i in inserts]
     for a, b, k in sorted(rows):
         print(f"  {a:6.2f}–{b:6.2f} {k:15s} " + " ".join(w["text"] + w["punct"] for w in words if a - 1e-6 <= w["t"] < b))
 
