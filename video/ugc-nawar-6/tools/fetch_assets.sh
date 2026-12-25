@@ -54,4 +54,4 @@ rm -f "$RAW"/stock/full-*.mp4
 echo "take.mp4 (zero-based, voice cleaned, −16 LUFS) and the stock clips → assets/"
 python3 tools/prep_media.py
 
-echo "done. Then: bash tools/build.sh  → renders/nawar-ad6-v3.mp4"
+echo "done. Then: bash tools/build.sh  → renders/nawar-ad6-v4.mp4"

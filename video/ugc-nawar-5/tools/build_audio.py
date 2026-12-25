@@ -5,7 +5,7 @@ Track: «Dreaming of You» (Michael Ramir C., Mixkit Stock Music Free License, #
 Its calm section re-enters at 61.6 s after a near-silent breath, and a gentle lift starts at 100.6 s; started at 62.0 s
 (already playing, so the hook has music under it) the lift lands at ad ≈ 38.6 s, around «La vida que viniste a buscar…» (the ending of both videos). Shaping:
 less low end and a dip at 2.5 kHz to stay out of her voice; the calm part at CALM_LUFS (the take is at −16 LUFS, so
-≈21 LU under her), the lift trimmed to a slight +2.5 LU; a 0.4 s fade in and a fade out over the last FADE_OUT s.
+≈23 LU under her), the lift trimmed to a slight +2.5 LU; a 0.4 s fade in and a fade out over the last FADE_OUT s.
 """
 import json, os, re, subprocess
 import numpy as np, soundfile as sf
@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MUSIC = os.path.join(ROOT, ".raw", "music", "mixkit-952-dreaming-of-you.mp3")
 OFFSET, LIFT_AT = 62.0, 100.6          # track seconds (62.0: the piano is already playing under the hook)
 EQ = "highpass=f=110,lowshelf=f=180:g=-4,equalizer=f=2500:t=q:w=0.9:g=-3"
-CALM_LUFS, LIFT_TRIM_DB = -37.0, -1.5
+CALM_LUFS, LIFT_TRIM_DB = -39.0, -1.5
 FADE_IN, FADE_OUT = 0.4, 1.6
 SR = 48000
 

@@ -13,7 +13,7 @@ import numpy as np, soundfile as sf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MUSIC = os.path.join(ROOT, ".raw", "music", "mixkit-834-its-love-arranged.wav")
 EQ = "highpass=f=110,lowshelf=f=180:g=-4,equalizer=f=2500:t=q:w=0.9:g=-3"
-CALM_LUFS, LIFT_TRIM_DB = -37.0, -1.0
+CALM_LUFS, LIFT_TRIM_DB = -39.0, -1.0
 FADE_IN, FADE_OUT = 0.2, 0.8
 SR = 48000
 

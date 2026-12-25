@@ -129,7 +129,7 @@ La respuesta final entra en «habla» y no en «neerlandés» (como decía el si
   (y 1258–1422, x 140–940). Siempre en blanco (v3): lo importante va en MAYÚSCULAS y algo más
   grande (`caps` en `tools/edit.py`), sin color.
 - **Sonido**: voz con paso alto, reducción de ruido ligera y −16 LUFS; música «Dreaming of You» (Michael Ramir C.,
-  Mixkit #952, piano solo, sin batería) desde 62,0 s (ya suena bajo el gancho), ~21 LU bajo la voz, entrada de 0,4 s, la
+  Mixkit #952, piano solo, sin batería) desde 62,0 s (ya suena bajo el gancho), ~23 LU bajo la voz, entrada de 0,4 s, la
   subida natural de la pista llega a 38,6 s (en el vídeo 1 justo en «La vida que viniste a buscar», recortada a
   +2,5 LU) y se va en el último 1,6 s. Efectos muy bajos (whoosh en los cortes a stock, pops del panel y del
   botón, clic en «clic»). Máster: −14 LUFS.

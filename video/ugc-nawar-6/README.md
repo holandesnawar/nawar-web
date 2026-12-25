@@ -9,7 +9,7 @@ El guion plano a plano está en `BRIEF.md`.
 
 ```bash
 bash tools/fetch_assets.sh     # toma, stock, música, efectos, fuentes, gsap y logo → .raw/ y assets/ (no están en git)
-bash tools/build.sh            # edit → música → html → check → render → zoom → máster: renders/nawar-ad6-v3.mp4
+bash tools/build.sh            # edit → música → html → check → render → zoom → máster: renders/nawar-ad6-v4.mp4
 ```
 
 El render tarda unos 8 minutos y necesita más de 1 GB libre. Para revisar sin renderizar:
