@@ -44,6 +44,9 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   - «La etiqueta inicial y el color del botón son muy básicos y feos»: titular sin caja y botón nuevos, con un único acento
     naranja holandés #FF5A1F. Tres propuestas y un director de arte; descartados el cartel de calle azul y el botón todo naranja.
 
+  - Fuera la sombra gris que llevaba ella detrás de los subtítulos (se apagaba de golpe al llegar el CTA); los subtítulos llevan
+    su propia sombra, como en el vídeo 2. `open_zoom.py` detecta un primer fotograma en blanco y lo sustituye.
+
 ## Estilo (nuevo)
 
 - **Logo nuevo** únicamente (`principal para-fondo-oscuro` en el final) y la paleta del kit: azul marino #1D0084,

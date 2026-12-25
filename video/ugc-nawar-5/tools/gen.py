@@ -227,7 +227,7 @@ def captions():
         spans = " ".join('<span id="cap-w%d-%d" class="cap-w%s">%s</span>' % (
             k, n, " cap-big" if i in big else "", (WORDS[i]["text"].upper() if i in big else WORDS[i]["text"]) + (WORDS[i].get("punct") or "").replace(":", "").replace(";", ""))
             for n, i in enumerate(pg))
-        up = " cap-up" if WORDS[pg[0]]["t"] >= ED["outro"] - 0.06 else ""
+        up = " cap-up"                       # her picture has no shade behind the captions (review v4)
         body.append('    <div id="cap-g%d" class="cap-g%s">%s</div>' % (k, up, spans))
         # fully on at t0 itself (a 0.01 s fade from t0 left the first frame of a shot at ~7 %: boundaries sit a hair before it)
         js.append('      tl.fromTo(q("g%d"), { opacity: %d }, { opacity: 1, duration: 0.0003 }, %.4f);' % (k, 1 if k == 0 else 0, max(0.0, t0 - 0.0004)))
@@ -332,8 +332,6 @@ HEAD = """<!doctype html>
       .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
       .zw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; will-change: transform; }
       .zw video, .zw img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      #scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
-        background: linear-gradient(180deg, rgba(6,6,22,0) 0%, rgba(6,6,22,0) 58%, rgba(6,6,22,0.30) 70%, rgba(6,6,22,0.32) 84%, rgba(6,6,22,0.24) 100%); }
 «FONTS»    </style>
   </head>
 """
@@ -396,7 +394,6 @@ def index(sfx_all, overlays):
     <div id="shotbox" class="shot"><div id="zwc" class="zw" data-layout-allow-overflow style="transform-origin: {FACE[0]}px {FACE[1]}px;">
 {chr(10).join(vids)}
     </div></div>
-    <div id="scrim"></div>
 {chr(10).join(hosts)}
 {chr(10).join(auds)}
     </div>
@@ -405,7 +402,6 @@ def index(sfx_all, overlays):
       // her framing: plain on the hook (the opening zoom is added by tools/open_zoom.py); each later stretch of her its own look, set on its
       // first frame (a cut or a jump cut of the recording), with a +2 % drift. On the CTA she stays full frame.
 {chr(10).join(ztl)}
-      tl.set("#scrim", {{ opacity: 0 }}, {round(o, 3)});      // the CTA: no shade behind the captions (review v3)
       window.__timelines["main"] = tl;
     </script>
   </body>

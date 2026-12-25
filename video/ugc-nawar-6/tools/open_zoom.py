@@ -20,6 +20,8 @@ def main(src, dst):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-frames:v", str(n), "-an", "-pix_fmt", "yuv444p", "-f", "rawvideo", "-"],
                          capture_output=True, check=True).stdout
     fr = np.frombuffer(raw, np.uint8).reshape(n, 3, H, W)
+    if np.abs(fr[0, 0].astype(int) - fr[1, 0]).mean() > 40:      # the renderer sometimes captures frame 0 before its picture
+        print("  frame 0 came out blank: frame 1 used in its place"); fr = fr.copy(); fr[0] = fr[1]
     out = []
     for k in range(n):
         ts = np.linspace(k / FPS, (k + 1) / FPS, SAMPLES)
