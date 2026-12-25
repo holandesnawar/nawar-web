@@ -271,6 +271,13 @@ la de verdad (Black Friday no: no hace falta).
   cualquiera lo puede recibir»); botón con el mensaje escrito (`WA_DOSSIER`).
   El PDF (3 hojas) lo tiene el usuario y **no se sube a la web**. La
   `/bedrijven` de verdad sigue con su formulario hasta el cambio.
+- **Empresas en dos idiomas** (25/12): `/bedrijven` (neerlandés) y su calco
+  `/empresa` (`/subsidios`, `/contacto`). Las dos salen de las mismas piezas
+  (`components/home-v2/empresas/`), con cada texto y su traducción juntos
+  (`t('nl', 'es')`); ayudas y rutas en `lib/empresasV2.ts`. Se cambia en las dos a
+  la vez. Globo en la barra (`BarraV2 empresa="es" pagina="…"`) a la misma página en
+  el otro idioma. «Empresas» del menú en español lleva a `/empresa`. El dossier solo
+  existe en neerlandés y la página lo dice.
 - Contenido de los bloques azules a 80 px del borde.
 - **Nuestra visión** con los bloques de la publicada: botón en el vídeo y tras la
   frase; Rida **sin foto** (título a la izquierda, texto a la derecha). El vídeo
