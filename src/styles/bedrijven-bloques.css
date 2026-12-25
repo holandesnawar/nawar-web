@@ -129,7 +129,8 @@
 .u .bz-einde .bz-h2 { margin: 0; }
 .u .bz-einde .bz-h2 + .bz-ctas { margin-top: 36px; }
 .u .bz-einde .bz-main { background: var(--boton); border: 0; color: #fff; }
-.u .bz-einde .bz-main:hover { background: var(--marino); }
+/* Degradado con degradado: a un color liso, la transición pasaba por blanco. */
+.u .bz-einde .bz-main:hover { background: var(--boton-hover); }
 .u .bz-einde .bz-alt { color: var(--marino); border-color: rgba(29, 0, 132, 0.28); }
 .u .bz-einde .bz-alt:hover { border-color: var(--clave); }
 .u .bz-einde .bz-mail { justify-content: flex-start; margin-top: 26px; font-size: 16px; color: var(--tinta); }
@@ -139,3 +140,53 @@
 .u .bz-einde li svg { flex: none; width: 18px; height: 18px; margin-top: 4px; stroke-width: 2.4; color: var(--clave); }
 @media (max-width: 960px) { .u .bz-einde .bz-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 @media (max-width: 640px) { .u .bz-einde { padding: 72px 0 80px; } }
+
+/* Cabeceras y cierres a pantalla completa (25/12: «que ocupe toda la página
+   hasta abajo»). */
+.u .bz-hero { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding-bottom: 72px; }
+.u .bz-hero > .bz-wrap { width: 100%; }
+.u .bz-hero + .bz-licht { margin-top: 0; }
+@media (min-width: 961px) { .u .bz-einde { display: flex; align-items: center; min-height: calc(100vh - 76px); } .u .bz-einde .bz-wrap { width: 100%; } }
+
+/* El contador de la cabecera de empresas */
+.u .bz-hero-in:has(.bz-teller) { grid-template-columns: minmax(0, 1fr) 480px; gap: 64px; }
+.u #rekenen.bz-teller { padding: 32px; }
+.bz-teller { border-radius: 24px; background: #fff; color: var(--tinta); scroll-margin-top: 100px; }
+.u .bz-teller h2 { margin: 0 0 24px; font-size: 21px; line-height: 27px; font-weight: 600; letter-spacing: -0.02em; color: var(--tinta); }
+.bz-teller-kop { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 6px 16px; margin-bottom: 20px; }
+.bz-teller-kop label { grid-column: 1 / -1; font-size: 15px; line-height: 21px; }
+.bz-teller output { min-width: 84px; font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: var(--clave); }
+.bz-teller-chips { display: flex; justify-content: flex-end; gap: 6px; padding-bottom: 8px; }
+.bz-teller-chips button { min-width: 42px; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--fondo); font: 600 15px/1 Inter, system-ui, sans-serif; color: var(--tinta); cursor: pointer; transition: background 0.2s; }
+.bz-teller-chips button:hover { background: #dfeafd; }
+.bz-teller-chips button.on { background: var(--clave); color: #fff; }
+.u .bz-teller #bz-range { display: block; max-width: none; height: 6px; margin: 0; background: linear-gradient(to right, var(--clave) var(--p, 4%), #dfe6f6 var(--p, 4%)); }
+.u .bz-teller #bz-range::-webkit-slider-thumb { border-color: var(--clave); }
+.u .bz-teller #bz-range::-moz-range-thumb { border-color: var(--clave); }
+.u .bz-teller #bz-range:focus-visible { outline: 2px solid var(--azul); outline-offset: 8px; }
+.bz-teller dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0 16px; }
+.bz-teller dl div { padding: 18px; border-radius: 14px; background: var(--fondo); }
+.bz-teller dt { font-size: 14.5px; line-height: 20px; }
+.bz-teller dd { margin: 8px 0 0; font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bz-teller .hoofd { background: #e4efff; }
+.bz-teller .hoofd dd { color: var(--clave); }
+.bz-teller p { margin: 0 0 20px; font-size: 14px; line-height: 21px; color: var(--tinta); }
+.bz-teller p b { font-weight: 600; }
+.u .bz-teller .bz-main { width: 100%; background: var(--boton); border: 0; color: #fff; }
+.u .bz-teller .bz-main:hover { background: var(--boton-hover); }
+@media (min-width: 961px) and (max-width: 1160px) { .u .bz-hero-in:has(.bz-teller) { grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; } .u #rekenen.bz-teller { padding: 26px; } .bz-teller output { min-width: 70px; font-size: 60px; } .bz-teller-chips button { min-width: 36px; padding: 0 8px; } .bz-teller dd { font-size: 28px; } }
+@media (max-width: 960px) { .u .bz-hero-in:has(.bz-teller) { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 640px) {
+  .u #rekenen.bz-teller { padding: 24px 20px; border-radius: 20px; }
+  .bz-teller-kop { grid-template-columns: minmax(0, 1fr); }
+  .bz-teller-chips { justify-content: flex-start; padding: 8px 0 0; }
+  .bz-teller-chips button { flex: 1; min-width: 0; }
+  .bz-teller dl { grid-template-columns: minmax(0, 1fr); }
+  .bz-teller dd { margin-top: 4px; }
+}
+/* El margen del pie dejaba media pantalla vacía bajo el cierre. */
+.u main:has(.bz-einde) + .u-pie { margin-top: 0; }
+.u #opleiding { scroll-margin-top: 60px; }
+/* Subsidies: a pantalla completa el título tiene que llenarla. */
+.u.bz-pagina .sb-kop { max-width: 1200px; padding-top: 0; }
+@media (min-width: 1161px) { .u .sb-kop .bz-h1 { font-size: 76px; margin-bottom: 28px; } .u .sb-kop .bz-lead { max-width: 720px; font-size: 20px; line-height: 32px; } .u .bz-einde .bz-h2 { font-size: 68px; } }
