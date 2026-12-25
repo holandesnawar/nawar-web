@@ -292,6 +292,13 @@ la de verdad (Black Friday no: no hace falta).
   con permiso de texto y foto (`public/img/alumnos/alumna-1.webp`), frase
   literal. Firma: «Maite Paiva, alumna de Nawar».
 
+- **Guías gratis** (25/12): `guia/{bases-neerlandes,hebben-zijn}` y sus `-a` de anuncios
+  (una sola página, `guia/[slug].astro`) y sus gracias, con los textos y bloques de las de
+  siempre. Datos en `recursosV2.ts` (`GUIAS`, `GRACIAS_GUIA`), envío en `lib/guiaV2.ts`
+  (compartido con Recursos). El lead de Meta no cuenta mientras estén en `/zz-`.
+  Entre la cabecera de noche y el pie va «Qué trae la guía» en claro. ⚠️ Al publicar:
+  quitar el noindex solo a las dos normales y poner a las `-a` la canónica a la normal.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,

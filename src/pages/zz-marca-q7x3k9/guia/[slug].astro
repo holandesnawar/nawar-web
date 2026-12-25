@@ -1,0 +1,78 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import { ic, BASE_V2 } from '../../../lib/homeV2'
+import { GUIAS } from '../../../lib/recursosV2'
+import '../../../styles/home-v2.css'
+import '../../../styles/guia-v2.css'
+
+// PRUEBA INTERNA (25/12/2026): las páginas de captación de las guías
+// (/guia/bases-neerlandes, /guia/hebben-zijn y sus «-a» de anuncios) con la
+// marca nueva: mismos bloques y textos. Entre la cabecera de noche y el pie va
+// lo que trae la guía, en claro, para que no se sientan dos pies. Datos en
+// lib/recursosV2.ts; el envío, en lib/guiaV2.ts.
+export const prerender = true
+export function getStaticPaths() {
+  return GUIAS.map((g) => ({ params: { slug: g.ruta }, props: g }))
+}
+const { r, gracias = '', anuncio = false } = Astro.props as (typeof GUIAS)[number]
+const L = r.landing
+---
+
+<Layout noindex={true} consentimiento="v2" title={`${L.titulo.join(' ')}: guía gratuita | Holandés Nawar`} description={r.descripcion}>
+  <div class="u">
+    <BarraV2 oscura />
+    <main>
+      <section class="g-hero">
+        <div class="u-in g-hero-in">
+          <div class="g-texto">
+            <span class="u-eti">Guía gratuita</span>
+            <h1 class="u-h1">{L.titulo[0]}<span class="b">{L.titulo[1]}</span></h1>
+            <p class="g-lead" set:html={L.entrada} />
+            <ul class="g-puntos">
+              {L.puntos.map((p) => <li><i set:html={ic.check} />{p}</li>)}
+            </ul>
+            <form
+              class="g-form"
+              id="r-form"
+              novalidate
+              data-tag={r.envio.tag}
+              data-tag-nuevo={r.envio.tagNuevo ?? ''}
+              data-guia={r.envio.guia}
+              data-gracias={gracias}
+              data-conociste={anuncio ? 'Anuncio' : ''}
+            >
+              <div class="g-campos">
+                <input name="nombre" type="text" autocomplete="name" placeholder="Nombre" aria-label="Nombre" required />
+                <input name="correo" type="email" inputmode="email" autocomplete="email" placeholder="Correo electrónico" aria-label="Correo electrónico" required />
+              </div>
+              <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <p class="g-error" id="r-error" role="alert" hidden></p>
+              <button type="submit" class="u-btn">Descargar la guía <Fragment set:html={ic.descarga} /></button>
+              <p class="g-legal">Al hacer clic, confirmas que has leído y aceptas la <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank">política de privacidad</a> y los <a href={`${BASE_V2}/terminos-y-condiciones`} target="_blank">términos y condiciones</a>.</p>
+            </form>
+            <div class="g-hecho" id="r-hecho" role="status" hidden>
+              <h2>¡Gracias! Revisa tu correo.</h2>
+              <p>Ahí tienes tu guía. Si no la ves en unos minutos, mira en la carpeta de spam.</p>
+            </div>
+          </div>
+          <div class="g-libro"><img src={r.portada} alt={r.portadaAlt} /></div>
+        </div>
+      </section>
+
+      <section class="g-dentro">
+        <div class="u-in g-dentro-in">
+          <h2 class="u-h2">{L.llevasTitulo[0]}<span class="b">{L.llevasTitulo[1]}</span></h2>
+          <ul>{r.llevas.map((t) => <li><i set:html={ic.check} />{t}</li>)}</ul>
+        </div>
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  import { montarGuia } from '../../../lib/guiaV2'
+  montarGuia()
+</script>

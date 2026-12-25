@@ -1,0 +1,42 @@
+---
+// PRUEBA INTERNA (25/12/2026): «Tu guía va en camino», con la marca nueva y los
+// textos de las de siempre. Aquí se cuenta el lead de Meta (solo con permiso de
+// cookies, y no mientras la página viva en /zz-).
+import Layout from '../../../../layouts/Layout.astro'
+import MarcoEmbudo from '../../../../components/home-v2/MarcoEmbudo.astro'
+import { ic } from '../../../../lib/homeV2'
+import { GRACIAS_GUIA } from '../../../../lib/recursosV2'
+import '../../../../styles/guia-v2.css'
+
+export const prerender = true
+export function getStaticPaths() {
+  return GRACIAS_GUIA.map((g) => ({ params: { slug: g.ruta }, props: g }))
+}
+const g = Astro.props as (typeof GRACIAS_GUIA)[number]
+/** El remitente real de systeme.io. */
+const REMITENTE = 'info@holandesnawar.com'
+---
+
+<Layout title="Tu guía va en camino | Holandés Nawar" description={g.descripcion} noindex={true} consentimiento="v2">
+  <MarcoEmbudo encendida>
+    <div class="gr" id="gr-guia" data-marca={g.marca} data-lead={g.lead}>
+      <h1 class="mx-title">Tu guía va en camino.</h1>
+      <p class="mx-lead">Te la acabamos de enviar a tu correo. Puede tardar unos minutos en llegar.</p>
+      <div class="gg-bloque">
+        <h2>Si no la ves, mira en spam o en promociones</h2>
+        <p>Viene de <strong>{REMITENTE}</strong>. Si ha caído ahí, muévela a la bandeja de entrada: así lo que te mandemos después llega bien.</p>
+      </div>
+      <div class="gg-bloque">
+        <h2>{g.titulo}</h2>
+        <p>{g.texto}</p>
+        <a href={g.href} class="mx-btn gg-btn">{g.boton} <Fragment set:html={ic.flecha} /></a>
+      </div>
+    </div>
+  </MarcoEmbudo>
+</Layout>
+
+<script>
+  import { leadGuia } from '../../../../lib/embudoV2'
+  const el = document.getElementById('gr-guia')
+  if (el) leadGuia(el.dataset.marca!, el.dataset.lead!)
+</script>
