@@ -1,0 +1,413 @@
+{
+ "source": ".raw/test1.mp4",
+ "conventions": "Times in seconds on the file's presentation timeline (what a player and ffprobe pts_time show: audio starts at 0.000, video at 0.066). Every from/to is a video frame boundary: frame k is shown over [0.066+k/30, 0.066+(k+1)/30); 'to' is exclusive. Cut both streams at the same timestamps (e.g. ffmpeg -ss/-to on the input, or trim/atrim with the same values) — never reset one stream's PTS on its own. Word times from Scribe can lag the real voice onset by up to 0.17 s (e.g. «La» 101.70 vs 101.53); the cut points were set on a 10 ms RMS envelope (noise floor about -48 dB, speech above -30 dB), level_dB_at_cuts = loudest 10 ms frame within ±10 ms of the cut.",
+ "video1": {
+  "name": "Hook A + way 1",
+  "segments": [
+   {
+    "id": "v1-hookA",
+    "from": 0.566,
+    "to": 4.533,
+    "frames": [
+     15,
+     134
+    ],
+    "dur": 3.967,
+    "words": "Si llevas años en Holanda y aún no te sientes en casa, escucha esto.",
+    "level_dB_at_cuts": [
+     -45.3,
+     -42.4
+    ],
+    "why": "Hook A, the only take (recorded in one breath with hook B). Voice onset 0.66 («S»), so 0.09 s of lead; quiet before (-46 dB). Out in the silence after «esto» (tail 4.35, quiet 4.42-4.80, -48 dB at the cut) and before hook B's «Si» (4.84)."
+   },
+   {
+    "id": "v1-llegaste",
+    "from": 26.566,
+    "to": 35.866,
+    "frames": [
+     795,
+     1074
+    ],
+    "dur": 9.3,
+    "words": "Cuando llegaste tenías muy claro lo que venías a buscar: estabilidad para ti y toda tu familia. Y mucho de eso ya lo has conseguido gracias a ese trabajo duro que has hecho.",
+    "level_dB_at_cuts": [
+     -46.7,
+     -46.5
+    ],
+    "why": "Body way 1, take 1. Starts AFTER the false start «Cuando llegaste tenías--» (25.26-26.40), in the 0.2 s silence before the restart (voice onset 26.65). Fluent from here, gestures, ends on «…trabajo duro que has hecho.»; out at 35.866 in silence (-48 dB) before take 2's «Cuando» (36.13).",
+    "join_before": "hook→body (shot change): 0.32 s of pause",
+    "note_capital": "She says it lowercase-ish as a restart after the false start; caption it «Cuando…»."
+   },
+   {
+    "id": "v1-cuesta-colegio",
+    "from": 46.833,
+    "to": 58.066,
+    "frames": [
+     1403,
+     1740
+    ],
+    "dur": 11.233,
+    "words": "Pero hay parte de esa vida que todavía te cuesta. En el colegio de tus hijos todos hablan y tú solo asientes. Y en el trabajo tienes muchas cosas por decir, pero te las callas.",
+    "level_dB_at_cuts": [
+     -36.2,
+     -38.8
+    ],
+    "why": "«Pero hay parte de esa vida que todavía te cuesta.» + the first «En el colegio… te las callas.» in one continuous run (the 0.40 s pause after «cuesta» is a natural sentence beat, kept). In point in her inhale before «Pero» (-39 dB breath, burst at 46.94), out after the «s» of «callas» (ends ~57.80) and before a small noise at 58.19.",
+    "join_before": "take change: 0.31 s of pause (incl. her short inhale)"
+   },
+   {
+    "id": "v1-arregla",
+    "from": 70.799,
+    "to": 78.533,
+    "frames": [
+     2122,
+     2354
+    ],
+    "dur": 7.734,
+    "words": "Y eso no se arregla con los años, porque mientras exista alguien que te traduzca o que te cambie el inglés, nunca te va a tocar hablar a ti.",
+    "level_dB_at_cuts": [
+     -49.3,
+     -52.1
+    ],
+    "why": "«Y eso no se arregla con los años, porque mientras exista alguien que te traduzca o que te cambie el inglés, nunca te va a tocar hablar a ti.» Only take. In point in the silence after the 2nd «callas» (70.55-70.86, -49 dB), voice onset 70.87. Out before a lip click/inhale at 78.61.",
+    "join_before": "take change: ~0.35 s of pause (her «s» tail is soft; tail-to-onset measured 0.18-0.44 s depending on threshold)"
+   },
+   {
+    "id": "v1-mereces",
+    "from": 78.833,
+    "to": 84.699,
+    "frames": [
+     2363,
+     2539
+    ],
+    "dur": 5.866,
+    "words": "Y te mereces ser tú quien pregunte en las citas, quien hable en el trabajo y lo escuchen.",
+    "level_dB_at_cuts": [
+     -39.8,
+     -44.7
+    ],
+    "why": "«Y te mereces ser tú quien pregunte en las citas, quien hable en el trabajo y lo escuchen.» (79.00 take, way 1). Same take as the previous segment: the 0.60 s pause «a ti. | Y te mereces» (with a click at 78.61) is trimmed to 0.30 s. In point inside her soft breath (-41 dB), «Y» at 78.98. Out in silence after «escuchen» (tail 84.55).",
+    "join_before": "pause trim inside one take (0.60 → 0.30 s): punch in/out here so the jump reads as intentional"
+   },
+   {
+    "id": "end-vida",
+    "from": 101.399,
+    "to": 105.233,
+    "frames": [
+     3040,
+     3155
+    ],
+    "dur": 3.834,
+    "words": "La vida que viniste a buscar existe, pero se habla en neerlandés.",
+    "level_dB_at_cuts": [
+     -45.4,
+     -46.6
+    ],
+    "why": "Take 1 of the punchline (101.70 per Scribe; real voice onset 101.53, a long «L»). Clean, no false start, the most emphatic delivery: louder (voiced mean -15.3 dB vs -17.2), double OK gesture on «la vida que viniste a buscar», pointing on «existe». Starts after a small click at 101.15 (excluded). Ends on frame 3153 (105.199): from 105.233 she lifts her hand to her hair (end-of-take gesture), so the out cannot be later.",
+    "join_before": "take change (shot change): 0.25-0.26 s of pause kept"
+   },
+   {
+    "id": "end-cta",
+    "from": 110.899,
+    "to": 117.499,
+    "frames": [
+     3325,
+     3523
+    ],
+    "dur": 6.6,
+    "words": "Si quieres empezar a vivirla, haz clic en el botón de abajo, rellena el formulario y una persona de nuestro equipo te atenderá.",
+    "level_dB_at_cuts": [
+     -34.1,
+     -41.2
+    ],
+    "why": "The only CTA take (it follows take 2 of the punchline with no pause). In point sits in the 30 ms dip between «neerlandés» (s tail -37 dB to 110.87) and the «S» of «Si» (110.91): 110.88-110.90 = -47/-47/-43 dB. Use no fade-in longer than ~8 ms here. Ends on her last frame (she holds a smile, no reach for the phone; audio ends 117.513).",
+    "join_before": "take change: only 0.09 s of pause (0.07 + 0.02), which is her own pace into the CTA (in take 2 she left 0.10 s). If a beat is wanted after the punchline, pad 0.10-0.20 s of room tone (105.233-105.40 is clean, -44 to -51 dB) under a held frame / the punch-in move; do NOT extend the video past 105.233 (hand to hair)."
+   }
+  ],
+  "duration": 48.53
+ },
+ "video2": {
+  "name": "Hook C + way 2",
+  "segments": [
+   {
+    "id": "v2-hookC",
+    "from": 19.733,
+    "to": 23.833,
+    "frames": [
+     590,
+     713
+    ],
+    "dur": 4.1,
+    "words": "Si en Holanda te callas más de lo que te gustaría, escucha esto.",
+    "level_dB_at_cuts": [
+     -46.7,
+     -47.2
+    ],
+    "why": "Hook C, take 3 of 3 (19.94). Best for a scroll-stopping first frame: from 19.73 her hand is already cupped at her mouth (stage-whisper «te callas» gesture), then lips pressed on «callas», OK sign, finger on «escucha esto». Takes 1 and 2 are prosodically similar (1 slightly more pitch movement) but visually flat (smile, finger). Take 3 is a touch slower (3.76 s vs 3.45), still natural. In point in silence (-49 dB) before «Si» (onset 19.82); out in the silence after «esto» (23.76-25.23)."
+   },
+   {
+    "id": "v2-llegaste",
+    "from": 35.999,
+    "to": 46.599,
+    "frames": [
+     1078,
+     1396
+    ],
+    "dur": 10.6,
+    "words": "Cuando llegaste tenías muy claro lo que venías a buscar: estabilidad y un futuro mejor para ti y toda tu familia. Y mucho de eso lo has conseguido gracias al gran esfuerzo que has hecho.",
+    "level_dB_at_cuts": [
+     -42.8,
+     -39.0
+    ],
+    "why": "Body way 2, take 2: «…estabilidad y un futuro mejor para ti y toda tu familia. Y mucho de eso lo has conseguido gracias al gran esfuerzo que has hecho.» Fluent, no false start, counts on her fingers (1, 2). In point in silence before «Cuando» (onset 36.13), out at the quietest frame after «hecho.» (tail 46.54, -40 dB, before her inhale).",
+    "join_before": "hook→body (shot change): 0.33 s of pause"
+   },
+   {
+    "id": "v2-afuera",
+    "from": 58.766,
+    "to": 61.799,
+    "frames": [
+     1761,
+     1852
+    ],
+    "dur": 3.033,
+    "words": "Pero hay una parte de esa vida que todavía ves desde afuera.",
+    "level_dB_at_cuts": [
+     -45.1,
+     -43.3
+    ],
+    "why": "«Pero hay una parte de esa vida que todavía ves desde afuera.» Only take of this version (closer to the script than «te cuesta»), clear, louder than the «cuesta» take. In point in deep silence (-47 dB), «Pero» burst at 58.99. Out after «afuera» (tail 61.62).",
+    "join_before": "take change: 0.29 s of pause"
+   },
+   {
+    "id": "v2-colegio-arregla",
+    "from": 62.366,
+    "to": 78.533,
+    "frames": [
+     1869,
+     2354
+    ],
+    "dur": 16.167,
+    "words": "En el colegio de tus hijos todos hablan y tú solo asientes. Y en el trabajo tienes muchas cosas por decir, pero te las callas. Y eso no se arregla con los años, porque mientras exista alguien que te traduzca o que te cambie el inglés, nunca te va a tocar hablar a ti.",
+    "level_dB_at_cuts": [
+     -47.0,
+     -52.1
+    ],
+    "why": "The second «En el colegio de tus hijos todos hablan y tú solo asientes. Y en el trabajo tienes muchas cosas por decir, pero te las callas.» (more expressive: widest pitch range of all takes, zips her lips on «te las callas») + «Y eso no se arregla con los años… nunca te va a tocar hablar a ti.» in one continuous run (natural 0.32 s beat after «callas»). Same take as the previous segment: the 0.87 s pause after «afuera» is trimmed to 0.33 s. Out before the click at 78.61.",
+    "join_before": "pause trim inside one take (0.87 → 0.33 s): punch in/out here"
+   },
+   {
+    "id": "v2-mereces",
+    "from": 86.033,
+    "to": 91.799,
+    "frames": [
+     2579,
+     2752
+    ],
+    "dur": 5.766,
+    "words": "Y mereces ser tú el que agende las citas, el que hable en el trabajo y todo el mundo le escuche.",
+    "level_dB_at_cuts": [
+     -44.8,
+     -41.0
+    ],
+    "why": "«Y mereces ser tú el que agende las citas, el que hable en el trabajo y todo el mundo le escuche.» Take 86.16 over 92.84: no false start (92.84 has «el que--» and needs a splice), better Spanish ending («y todo el mundo le escuche» vs «y lo escuchen»), more energy (-16.8 vs -17.6 dB, wider pitch) and stronger gestures (points at herself on «tú», big smile). Note: she sweeps her hand across her chin at 86.0-86.35 (natural gesture, at the start of the clip). In point in silence (-45 dB), onset 86.12; out after «escuche» (tail 91.68).",
+    "join_before": "take change: 0.25 s of pause"
+   },
+   {
+    "id": "end-vida",
+    "from": 101.399,
+    "to": 105.233,
+    "frames": [
+     3040,
+     3155
+    ],
+    "dur": 3.834,
+    "words": "La vida que viniste a buscar existe, pero se habla en neerlandés.",
+    "level_dB_at_cuts": [
+     -45.4,
+     -46.6
+    ],
+    "why": "Take 1 of the punchline (101.70 per Scribe; real voice onset 101.53, a long «L»). Clean, no false start, the most emphatic delivery: louder (voiced mean -15.3 dB vs -17.2), double OK gesture on «la vida que viniste a buscar», pointing on «existe». Starts after a small click at 101.15 (excluded). Ends on frame 3153 (105.199): from 105.233 she lifts her hand to her hair (end-of-take gesture), so the out cannot be later.",
+    "join_before": "take change (shot change): 0.25-0.26 s of pause kept"
+   },
+   {
+    "id": "end-cta",
+    "from": 110.899,
+    "to": 117.499,
+    "frames": [
+     3325,
+     3523
+    ],
+    "dur": 6.6,
+    "words": "Si quieres empezar a vivirla, haz clic en el botón de abajo, rellena el formulario y una persona de nuestro equipo te atenderá.",
+    "level_dB_at_cuts": [
+     -34.1,
+     -41.2
+    ],
+    "why": "The only CTA take (it follows take 2 of the punchline with no pause). In point sits in the 30 ms dip between «neerlandés» (s tail -37 dB to 110.87) and the «S» of «Si» (110.91): 110.88-110.90 = -47/-47/-43 dB. Use no fade-in longer than ~8 ms here. Ends on her last frame (she holds a smile, no reach for the phone; audio ends 117.513).",
+    "join_before": "take change: only 0.09 s of pause (0.07 + 0.02), which is her own pace into the CTA (in take 2 she left 0.10 s). If a beat is wanted after the punchline, pad 0.10-0.20 s of room tone (105.233-105.40 is clean, -44 to -51 dB) under a held frame / the punch-in move; do NOT extend the video past 105.233 (hand to hair)."
+   }
+  ],
+  "duration": 50.1
+ },
+ "ending": {
+  "note": "Shared by both videos (last two segments of each).",
+  "segments": [
+   {
+    "id": "end-vida",
+    "from": 101.399,
+    "to": 105.233,
+    "frames": [
+     3040,
+     3155
+    ],
+    "dur": 3.834,
+    "words": "La vida que viniste a buscar existe, pero se habla en neerlandés.",
+    "level_dB_at_cuts": [
+     -45.4,
+     -46.6
+    ],
+    "why": "Take 1 of the punchline (101.70 per Scribe; real voice onset 101.53, a long «L»). Clean, no false start, the most emphatic delivery: louder (voiced mean -15.3 dB vs -17.2), double OK gesture on «la vida que viniste a buscar», pointing on «existe». Starts after a small click at 101.15 (excluded). Ends on frame 3153 (105.199): from 105.233 she lifts her hand to her hair (end-of-take gesture), so the out cannot be later.",
+    "join_before": "take change (shot change): 0.25-0.26 s of pause kept"
+   },
+   {
+    "id": "end-cta",
+    "from": 110.899,
+    "to": 117.499,
+    "frames": [
+     3325,
+     3523
+    ],
+    "dur": 6.6,
+    "words": "Si quieres empezar a vivirla, haz clic en el botón de abajo, rellena el formulario y una persona de nuestro equipo te atenderá.",
+    "level_dB_at_cuts": [
+     -34.1,
+     -41.2
+    ],
+    "why": "The only CTA take (it follows take 2 of the punchline with no pause). In point sits in the 30 ms dip between «neerlandés» (s tail -37 dB to 110.87) and the «S» of «Si» (110.91): 110.88-110.90 = -47/-47/-43 dB. Use no fade-in longer than ~8 ms here. Ends on her last frame (she holds a smile, no reach for the phone; audio ends 117.513).",
+    "join_before": "take change: only 0.09 s of pause (0.07 + 0.02), which is her own pace into the CTA (in take 2 she left 0.10 s). If a beat is wanted after the punchline, pad 0.10-0.20 s of room tone (105.233-105.40 is clean, -44 to -51 dB) under a held frame / the punch-in move; do NOT extend the video past 105.233 (hand to hair)."
+   }
+  ]
+ },
+ "spares": [
+  {
+   "id": "hookB",
+   "from": 4.733,
+   "to": 8.833,
+   "frames": [
+    140,
+    263
+   ],
+   "dur": 4.1,
+   "words": "Si sientes que en Holanda vives a medias por el idioma, escucha esto.",
+   "level_dB_at_cuts": [
+    -39.1,
+    -34.0
+   ],
+   "why": "Hook B «Si sientes que en Holanda vives a medias por el idioma, escucha esto.», only take, clean (said right after hook A). Spare for a third version. Out sits in a steady -35 dB breath/noise bed that runs 8.7-9.4 (no silence there); fade 20-30 ms."
+  },
+  {
+   "id": "hookC-take1",
+   "from": 9.966,
+   "to": 13.733,
+   "frames": [
+    297,
+    410
+   ],
+   "dur": 3.767,
+   "words": "Si en Holanda te callas más de lo que te gustaría, escucha esto.",
+   "level_dB_at_cuts": [
+    -43.4,
+    -42.8
+   ],
+   "why": "Hook C take 1: fine, smiling, finger up; most pitch movement, but less striking image than take 3."
+  },
+  {
+   "id": "hookC-take2",
+   "from": 14.766,
+   "to": 18.533,
+   "frames": [
+    441,
+    554
+   ],
+   "dur": 3.767,
+   "words": "Si en Holanda te callas más de lo que te gustaría, escucha esto.",
+   "level_dB_at_cuts": [
+    -44.7,
+    -45.9
+   ],
+   "why": "Hook C take 2: fine, two raised fingers on «gustaría»; neutral."
+  },
+  {
+   "id": "ending-alt-vida2+cta",
+   "from": 107.366,
+   "to": 117.499,
+   "frames": [
+    3219,
+    3523
+   ],
+   "dur": 10.133,
+   "words": "La vida que viniste a buscar existe, pero se habla en neerlandés. Si quieres empezar a vivirla, haz clic en el botón de abajo, rellena el formulario y una persona de nuestro equipo te atenderá.",
+   "level_dB_at_cuts": [
+    -44.7,
+    -41.2
+   ],
+   "why": "Alternative ending in ONE piece: take 2 of the punchline (after the false start «La vi--», in point in the silence 107.27-107.43) flowing into the CTA with her own 0.10 s pause; no cut, calmer smiling delivery, no gestures."
+  },
+  {
+   "id": "mereces-take3",
+   "from": 94.466,
+   "to": 99.366,
+   "frames": [
+    2832,
+    2979
+   ],
+   "dur": 4.9,
+   "words": "Y mereces ser tú el que agende las citas, el que hable en el trabajo y lo escuchen.",
+   "level_dB_at_cuts": [
+    -39.6,
+    -37.2
+   ],
+   "why": "Third «Y mereces ser tú el que agende las citas, el que hable en el trabajo y lo escuchen.» after the false start «Y mereces ser tú el que--» (92.84-94.10). Calmer, hands-together gesture, ends «y lo escuchen»."
+  },
+  {
+   "id": "v1-llegaste-alt-splice",
+   "pieces": [
+    {
+     "from": 35.999,
+     "to": 39.199,
+     "frames": [
+      1078,
+      1174
+     ],
+     "words": "Cuando llegaste tenías muy claro lo que venías a buscar:",
+     "level_dB_at_cuts": [
+      -42.8,
+      -41.0
+     ]
+    },
+    {
+     "from": 29.599,
+     "to": 35.866,
+     "frames": [
+      886,
+      1074
+     ],
+     "words": "estabilidad para ti y toda tu familia. Y mucho de eso ya lo has conseguido gracias a ese trabajo duro que has hecho.",
+     "level_dB_at_cuts": [
+      -41.0,
+      -46.5
+     ]
+    }
+   ],
+   "why": "Option for video 1 if the restart «cuando llegaste…» at 26.68 sounds like a correction: it starts about 3 semitones lower (~255 Hz) than her fresh starts (~305 Hz at 25.26 and 36.16). Splice take 2's opening clause onto take 1's rest of the sentence in the pause after «buscar:» (0.20 s of pause kept; take 2 tail 39.05, take 1 «estabilidad» onset 29.65). Costs a jump cut mid-sentence (needs a reframe) and makes the first clause the same as video 2."
+  }
+ ],
+ "removed": [
+  "25.26-26.40 «Cuando llegaste tenías--» (false start)",
+  "93.84-94.10 «el que--» (false start, whole 92.84 take unused)",
+  "107.06-107.16 «La vi--» (false start, take 2 unused)",
+  "the unused retakes of each line, hook B (spare)",
+  "pauses longer than ~0.45 s trimmed to 0.25-0.35 s"
+ ]
+}

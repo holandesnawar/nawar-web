@@ -1,0 +1,93 @@
+<title>__TITLE__</title>
+<meta name="claude:search" content="Editable slide deck of a recorded Dutch lesson for Spanish speakers. Each 16:9 slide is shown scaled to the width; in edit mode any text can be changed by clicking it and any photo replaced with a double click, then the deck is saved as a new version. Looks like a presentation viewer with a toolbar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="pagecss">
+/* VOICE work: an editing desk for a slide deck
+   IDEA a light table: the real slides, large, one under another, with a quiet toolbar
+   PICTURE the slides themselves at full width
+   COLOUR night ground #0b0b1a, slide ink as designed, one accent #9AD8FF for edit state
+   TYPE Inter throughout
+   LAYOUT sticky toolbar, then slides stacked full width with their number; same on phone */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:#0b0b1a;color:#eaf2ff;font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#0b0b1a;z-index:11}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px max(3vw,16px,env(safe-area-inset-right,0px)) 10px max(3vw,16px,env(safe-area-inset-left,0px));background:rgba(11,11,26,.94);border-bottom:1px solid #22264a}
+.bar h1{font-size:17px;font-weight:800;margin:0 auto 0 0;letter-spacing:-.01em}
+.bar .st{font-size:13px;color:#9aa6c8}
+.bar .st.dirty{color:#ffd84a}
+.btn{font:600 14px Inter,system-ui,sans-serif;border-radius:10px;padding:9px 16px;border:1px solid #3a4277;background:#161a38;color:#eaf2ff;cursor:pointer;min-height:40px}
+.btn:hover{background:#20265a}
+.btn.on{background:#9AD8FF;color:#120081;border-color:#9AD8FF}
+.btn.save{background:#17C85D;border-color:#17C85D;color:#05210f}
+.btn:disabled{opacity:.4;cursor:default}
+.help{font-size:13px;color:#9aa6c8;padding:8px max(3vw,16px,env(safe-area-inset-right,0px)) 0 max(3vw,16px,env(safe-area-inset-left,0px))}
+.help[hidden]{display:none}
+#deck{padding:14px max(3vw,16px,env(safe-area-inset-right,0px)) 40px max(3vw,16px,env(safe-area-inset-left,0px));max-width:1500px;margin:0 auto}
+.slide{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin:0 0 6px;background:#111}
+.slide>section{position:absolute;left:0;top:0;display:block;width:1920px;height:1080px;margin:0;transform:scale(var(--s,.36));transform-origin:0 0}
+.lab{font-size:13px;color:#9aa6c8;margin:0 0 22px;display:flex;gap:10px}
+.lab b{color:#eaf2ff}
+body.edit .slide{outline:2px dashed rgba(154,216,255,.55);outline-offset:3px}
+body.edit .slide [contenteditable]:focus{outline:none}
+body.edit .slide img{cursor:copy}
+</style>
+<div class="bar">
+<h1>__TITLE__</h1>
+<span class="st" id="st">Vista</span>
+<button class="btn" id="bEdit" type="button">Editar</button>
+<button class="btn save" id="bSave" type="button" disabled>Guardar versión</button>
+<button class="btn" id="bUndo" type="button" disabled>Descartar cambios</button>
+</div>
+<p class="help" id="help" hidden>Modo edición: haz clic en cualquier texto y escribe (Ctrl/⌘+Z deshace). Doble clic en una foto para cambiarla. Al terminar, «Guardar versión».</p>
+<main id="deck">__DECK__</main>
+<input type="file" id="pick" accept="image/*" hidden>
+<script id="app">
+{
+const deck=document.getElementById('deck');
+const st=document.getElementById('st');
+const bEdit=document.getElementById('bEdit'),bSave=document.getElementById('bSave'),bUndo=document.getElementById('bUndo');
+const help=document.getElementById('help'),pick=document.getElementById('pick');
+let editing=false,dirty=false,readOnly=false,target=null;
+const fit=()=>{const w=deck.querySelector('.slide')?.clientWidth||700;deck.style.setProperty('--s',(w/1920).toFixed(5))};
+const deckObs=new ResizeObserver(fit);deckObs.observe(deck);fit();
+const roots=()=>[...deck.querySelectorAll('.slide>section>div')];
+const setStatus=(t,cls)=>{st.textContent=t;st.className='st'+(cls?' '+cls:'')};
+const markDirty=()=>{if(!dirty){dirty=true;bSave.disabled=readOnly;bUndo.disabled=false;setStatus('Cambios sin guardar','dirty')}};
+const setEdit=on=>{editing=on;document.body.classList.toggle('edit',on);bEdit.classList.toggle('on',on);bEdit.textContent=on?'Terminar edición':'Editar';help.hidden=!on;
+  roots().forEach(r=>{if(on){r.setAttribute('contenteditable','true');r.setAttribute('spellcheck','false')}else{r.removeAttribute('contenteditable');r.removeAttribute('spellcheck')}});
+  if(!dirty)setStatus(on?'Editando':'Vista')};
+bEdit.addEventListener('click',()=>setEdit(!editing));
+deck.addEventListener('input',()=>{if(editing)markDirty()});
+deck.addEventListener('dblclick',e=>{if(!editing)return;const img=e.target.closest('img');if(!img)return;e.preventDefault();target=img;pick.value='';pick.click()});
+pick.addEventListener('change',()=>{const f=pick.files&&pick.files[0];if(!f||!target)return;const url=URL.createObjectURL(f);const im=new Image();
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);target.src=c.toDataURL('image/jpeg',.86);URL.revokeObjectURL(url);markDirty()};
+  im.onerror=()=>{setStatus('No se pudo leer esa imagen','dirty');URL.revokeObjectURL(url)};im.src=url});
+bUndo.addEventListener('click',()=>{location.reload()});
+const cleanDeck=()=>{const c=deck.cloneNode(true);c.querySelectorAll('[contenteditable],[spellcheck]').forEach(n=>{n.removeAttribute('contenteditable');n.removeAttribute('spellcheck')});return c.innerHTML};
+const buildDoc=()=>{
+  const reset=(document.head.querySelector('style')||{}).textContent||'';
+  const head='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+reset+'</style></head><body>';
+  const keep=[...document.body.children].filter(n=>n.id!=='deck'&&n.id!=='app');
+  const pre=[...document.querySelectorAll('title,meta[name^="claude:"],link[rel=preconnect],link[rel=stylesheet],#pagecss')].map(n=>n.outerHTML).join('\n');
+  const bar='<div class="bar">'+document.querySelector('.bar').innerHTML.replace(/<button class="btn on" id="bEdit"[^>]*>[^<]*<\/button>/,'<button class="btn" id="bEdit" type="button">Editar</button>').replace(/<span class="st[^"]*" id="st">[^<]*<\/span>/,'<span class="st" id="st">Vista</span>').replace(/(<button class="btn save" id="bSave" type="button")[^>]*>/,'$1 disabled>').replace(/(<button class="btn" id="bUndo" type="button")[^>]*>/,'$1 disabled>')+'</div>';
+  const helpHtml='<p class="help" id="help" hidden>'+help.innerHTML+'</p>';
+  return head+pre+'\n'+bar+'\n'+helpHtml+'\n<main id="deck">'+cleanDeck()+'</main>\n<input type="file" id="pick" accept="image/*" hidden>\n<script id="app">'+document.getElementById('app').textContent+'<\/script>\n</body></html>';
+};
+bSave.addEventListener('click',async()=>{
+  if(!dirty||readOnly)return;bSave.disabled=true;setStatus('Guardando…','dirty');
+  try{const art=await claude.use('artifact');if(!art)throw{code:'unavailable'};
+    await art.publish(buildDoc());dirty=false;setStatus('Guardado: cargando la versión nueva…')}
+  catch(e){const c=e&&e.code;
+    if(c==='not_writer'||c==='not_granted'){readOnly=true;bSave.disabled=true;setStatus('Solo lectura: no puedes guardar esta página')}
+    else if(c==='conflict'){setStatus('Otra versión se guardó antes; recargando…')}
+    else if(c==='unavailable'){bSave.disabled=false;setStatus('Guardar no está disponible en esta vista','dirty')}
+    else{bSave.disabled=false;setStatus('No se pudo guardar ('+(c||'error')+'). Prueba otra vez.','dirty')}}
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+}
+</script>
