@@ -278,6 +278,9 @@ la de verdad (Black Friday no: no hace falta).
   la vez. Globo en la barra (`BarraV2 empresa="es" pagina="…"`) a la misma página en
   el otro idioma. «Empresas» del menú en español lleva a `/empresa`. El dossier solo
   existe en neerlandés y la página lo dice.
+- **Letra**: Inter se sirve desde la propia web en las páginas nuevas (`home-v2.css`
+  importa `fuentes-locales.css`; el Layout no llama a Google Fonts con
+  `consentimiento="v2"`). Con la de Google, al usuario le salía la letra del sistema.
 - Contenido de los bloques azules a 80 px del borde.
 - **Nuestra visión** con los bloques de la publicada: botón en el vídeo y tras la
   frase; Rida **sin foto** (título a la izquierda, texto a la derecha). El vídeo
