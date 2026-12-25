@@ -1,0 +1,125 @@
+---
+// PRUEBA INTERNA (22/12/2026): /bedrijven/contact con la marca nueva. Envía lo
+// mismo (/api/bedrijven). `?onderwerp=subsidie|voorstel` elige el asunto.
+import Layout from '../../../layouts/Layout.astro'
+import BarraV2 from '../../../components/home-v2/BarraV2.astro'
+import PieV2 from '../../../components/home-v2/PieV2.astro'
+import { MAIL } from '../../../lib/bedrijven'
+import { BASE_V2 } from '../../../lib/homeV2'
+import { RUTAS_EMPRESA, type Idioma } from '../../../lib/empresasV2'
+import '../../../styles/home-v2.css'
+import '../../../styles/formacion-v2.css'
+import '../../../styles/bedrijven-v2.css'
+
+interface Props { lang?: Idioma }
+const { lang = 'nl' } = Astro.props
+const t = (nl: string, es: string) => (lang === 'es' ? es : nl)
+const R = RUTAS_EMPRESA[lang]
+const AANTALLEN = [t('1 tot 5', 'De 1 a 5'), t('6 tot 15', 'De 6 a 15'), t('16 tot 50', 'De 16 a 50'), t('Meer dan 50', 'Más de 50')]
+const ONDERWERPEN = [
+  { v: 'voorstel', t: t('Een voorstel op maat', 'Una propuesta a medida') },
+  { v: 'subsidie', t: t('Subsidie uitzoeken', 'Mirar los subsidios') },
+  { v: 'anders', t: t('Iets anders', 'Otra cosa') },
+]
+---
+
+<Layout
+  lang={lang}
+  consentimiento="v2"
+  title={t('Contact voor bedrijven | Holandés Nawar', 'Contacto para empresas | Holandés Nawar')}
+  description={t('Vraag een voorstel op maat aan voor de Nederlandse les van je Spaanstalige medewerkers.', 'Pide una propuesta a medida para las clases de holandés de tus empleados hispanohablantes.')}
+  noindex={true}
+>
+  <div class="u">
+    <BarraV2 empresa={lang} pagina="contacto" oscura />
+    <main>
+      <section class="fo-hero be-contact">
+        <div class="u-in fo-hero-in">
+          <div>
+            <p class="u-eti">{t('Contact', 'Contacto')}</p>
+            <h1 class="u-h1">{t('Informatie', 'Información')} <span style="display:block;color:#8cc4ff">{t('voor bedrijven', 'para empresas')}</span></h1>
+            <p class="fo-lead">
+              {t('Wil je je Spaanstalige medewerkers Nederlands laten leren, of heb je een vraag over de opleiding of subsidie? Vul het formulier in, dan nemen we zo snel mogelijk contact met je op.', '¿Quieres que tus empleados hispanohablantes aprendan holandés, o tienes una pregunta sobre la formación o los subsidios? Rellena el formulario y te contactamos lo antes posible.')}
+            </p>
+            <dl class="be-gegevens">
+              <div><dt>{t('E-mail', 'Correo')}</dt><dd><a href={`mailto:${MAIL}`}>{MAIL}</a></dd></div>
+              <div><dt>{t('Meer weten?', '¿Quieres saber más?')}</dt><dd><a href={R.inicio}>{t('De opleiding', 'La formación')}</a><a href={R.subsidios}>{t('Subsidies', 'Subsidios')}</a><a href={`${R.inicio}#dossier`}>{t('Het dossier', 'El dossier')}</a></dd></div>
+            </dl>
+          </div>
+          <div class="be-form" id="formulier">
+          <form class="ct-form" novalidate data-lang={lang}>
+            <input type="text" name="website" class="ct-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="ct-heel"><span>{t('Organisatienaam', 'Nombre de la empresa')} <em>*</em></span><input name="organisatie" autocomplete="organization" required /></label>
+            <label class="ct-heel"><span>{t('Voor- en achternaam', 'Nombre y apellidos')} <em>*</em></span><input name="naam" autocomplete="name" required /></label>
+            <label><span>{t('E-mailadres', 'Correo electrónico')} <em>*</em></span><input name="email" type="email" autocomplete="email" required /></label>
+            <label><span>{t('Telefoonnummer', 'Teléfono')} <em>*</em></span><input name="telefoon" type="tel" autocomplete="tel" required /></label>
+            <label><span>{t('Vestigingsplaats', 'Ciudad')} <em>*</em></span><input name="plaats" autocomplete="address-level2" required /></label>
+            <label><span>{t('Aantal Spaanstalige medewerkers', 'Número de empleados hispanohablantes')}</span>
+              <select name="aantal">
+                <option value="">{t('Kies…', 'Elige…')}</option>
+                {AANTALLEN.map((a) => <option>{a}</option>)}
+              </select>
+            </label>
+            <label><span>Sector</span><input name="sector" placeholder={t('Bijv. schoonmaak, logistiek, horeca', 'Por ejemplo, limpieza, logística, hostelería')} /></label>
+            <label><span>{t('Waar gaat het over?', '¿De qué se trata?')}</span>
+              <select name="onderwerp">
+                {ONDERWERPEN.map((o) => <option value={o.v}>{o.t}</option>)}
+              </select>
+            </label>
+            <label class="ct-heel"><span>{t('Je vraag of toelichting', 'Tu pregunta o comentario')}</span><textarea name="vraag" rows="5"></textarea></label>
+            <button type="submit" class="u-btn ct-knop ct-heel">{t('Verstuur aanvraag', 'Enviar solicitud')}</button>
+            <p class="ct-fout ct-heel" role="alert" hidden></p>
+            <p class="ct-klein ct-heel">{t('We gebruiken je gegevens alleen om contact met je op te nemen. Lees onze', 'Usamos tus datos solo para contactar contigo. Lee nuestra')} <a href={`${BASE_V2}/politica-de-privacidad`}>{t('privacyverklaring', 'política de privacidad')}</a>.</p>
+          </form>
+            <div class="ct-klaar" hidden>
+              <strong>{t('Bedankt voor je aanvraag!', '¡Gracias por escribirnos!')}</strong>
+              <p>{t('We nemen zo snel mogelijk contact met je op.', 'Te contactamos lo antes posible.')}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <PieV2 empresa={lang} />
+  </div>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.ct-form')
+  const klaar = document.querySelector<HTMLElement>('.ct-klaar')
+  if (form && klaar) {
+    const t = (nl: string, es: string) => (form.dataset.lang === 'es' ? es : nl)
+    const o = new URLSearchParams(location.search).get('onderwerp')
+    const sel = form.querySelector<HTMLSelectElement>('select[name="onderwerp"]')!
+    if (o && [...sel.options].some((x) => x.value === o)) sel.value = o
+    const fout = form.querySelector<HTMLElement>('.ct-fout')!
+    const knop = form.querySelector<HTMLButtonElement>('button')!
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>
+      const ontbreekt = ['organisatie', 'naam', 'email', 'telefoon', 'plaats'].filter((k) => !String(d[k] || '').trim())
+      fout.hidden = true
+      form.querySelectorAll('.fout').forEach((el) => el.classList.remove('fout'))
+      if (ontbreekt.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) {
+        ontbreekt.forEach((k) => form.querySelector(`[name="${k}"]`)?.classList.add('fout'))
+        fout.textContent = ontbreekt.length ? t('Vul de verplichte velden in (met *).', 'Rellena los campos obligatorios (con *).') : t('Vul een geldig e-mailadres in.', 'Escribe un correo válido.')
+        fout.hidden = false
+        return
+      }
+      knop.disabled = true
+      knop.textContent = t('Versturen…', 'Enviando…')
+      try {
+        const r = await fetch('/api/bedrijven', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        if (!r.ok) throw new Error(String(r.status))
+        form.hidden = true
+        klaar.hidden = false
+        klaar.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      } catch {
+        fout.textContent = t('Er ging iets mis. Probeer het opnieuw of mail naar info@holandesnawar.com.', 'Algo ha fallado. Inténtalo otra vez o escribe a info@holandesnawar.com.')
+        fout.hidden = false
+      } finally {
+        knop.disabled = false
+        knop.textContent = t('Verstuur aanvraag', 'Enviar solicitud')
+      }
+    })
+  }
+</script>

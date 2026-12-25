@@ -4,11 +4,13 @@
 // equipo alrededor y las columnas de enlaces.
 import NeonNawar from './NeonNawar.astro'
 import { EQUIPO } from '../../lib/equipo'
+import { RUTAS_EMPRESA, type Idioma } from '../../lib/empresasV2'
 import { ic, ACCESO, LOGO_OSCURO, FORMACION_V2, BASE_V2, LISTA_A1A2 } from '../../lib/homeV2'
 
-/** `nl`: el pie de las páginas para empresas, en neerlandés. */
-const { nl = false } = Astro.props as { nl?: boolean }
-const EMPRESAS = `${BASE_V2}/bedrijven`
+/** `empresa`: el pie de las páginas para empresas, en ese idioma. */
+const { empresa } = Astro.props as { empresa?: Idioma }
+const nl = empresa === 'nl'
+const R = RUTAS_EMPRESA[empresa ?? 'es']
 const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
 // Las caras que flotan alrededor del logo del pie (posición en %).
 const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
@@ -26,8 +28,8 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
 <!-- Pie -->
 <footer class="u-pie">
   <div class="u-pie-arriba">
-    <small>{nl ? 'Je team begint bij nul' : 'Aunque empieces desde cero,'}</small>
-    <h2>{nl ? 'en leert hier echt Nederlands.' : 'aquí aprendes holandés de verdad.'}</h2>
+    <small>{empresa ? (nl ? 'Je team begint bij nul' : 'Aunque tu equipo empiece desde cero,') : 'Aunque empieces desde cero,'}</small>
+    <h2>{empresa ? (nl ? 'en leert hier echt Nederlands.' : 'aquí aprende holandés de verdad.') : 'aquí aprendes holandés de verdad.'}</h2>
     <div class="u-marca" id="u-marca" aria-hidden="true">
       <NeonNawar />
       {CARAS.map((c) => (
@@ -47,22 +49,22 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
           <a href="mailto:info@holandesnawar.com" aria-label={nl ? 'E-mail' : 'Correo'} set:html={ic.correo} />
         </div>
       </div>
-      {nl ? (
+      {empresa ? (
         <Fragment>
           <div>
-            <h4>Bedrijven</h4>
-            <ul><li><a href={EMPRESAS}>Opleiding</a></li><li><a href={`${EMPRESAS}/subsidies`}>Subsidies</a></li><li><a href={`${EMPRESAS}/contact`}>Contact</a></li></ul>
+            <h4>{nl ? 'Bedrijven' : 'Empresas'}</h4>
+            <ul><li><a href={R.inicio}>{nl ? 'Opleiding' : 'Formación'}</a></li><li><a href={R.subsidios}>{nl ? 'Subsidies' : 'Subsidios'}</a></li><li><a href={R.contacto}>{nl ? 'Contact' : 'Contacto'}</a></li></ul>
           </div>
           <div>
-            <h4>School</h4>
-            <ul><li><a href={`${BASE_V2}/`}>Website in het Spaans</a></li><li><a href={ACCESO}>Inloggen</a></li></ul>
+            <h4>{nl ? 'School' : 'Escuela'}</h4>
+            <ul><li><a href={`${BASE_V2}/`}>{nl ? 'Website in het Spaans' : 'Web de la escuela'}</a></li><li><a href={ACCESO}>{nl ? 'Inloggen' : 'Acceso alumnos'}</a></li></ul>
           </div>
         </Fragment>
       ) : (
         <Fragment>
           <div>
             <h4>Escuela</h4>
-            <ul><li><a href={`${BASE_V2}/nuestra-vision`}>Nuestra visión</a></li><li><a href={EMPRESAS}>Empresas</a></li><li><a href={`${BASE_V2}/blog`}>Blog</a></li><li><a href={`${BASE_V2}/contacto`}>Contacto</a></li></ul>
+            <ul><li><a href={`${BASE_V2}/nuestra-vision`}>Nuestra visión</a></li><li><a href={R.inicio}>Empresas</a></li><li><a href={`${BASE_V2}/blog`}>Blog</a></li><li><a href={`${BASE_V2}/contacto`}>Contacto</a></li></ul>
           </div>
           <div>
             <h4>Formación</h4>
