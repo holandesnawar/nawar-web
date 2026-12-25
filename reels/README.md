@@ -162,6 +162,7 @@ La palabra montada va en una tarjeta marino, cada pieza en blanco / celeste.
   propio audio y luego `sayAfter`).
 - `bgPhoto`: foto de fondo (en `public/`), quieta, en gris y con el degradado azul de la marca
   encima. `brand/bg-navidad.jpg` es un árbol de Navidad desenfocado (bokeh) dibujado para este reel.
+- Para que Yair diga «Nawar» en español (y no «Nouar» en inglés), escríbelo «Naguar» solo en el texto de voz (`say`, `sayAfter`); en pantalla sigue «Nawar».
 - `outro: false`: sin cierre de «Síguenos»; el vídeo acaba en la tarjeta del mensaje.
 - `music` / `musicLevel`: otra pista de `public/music/` y su volumen relativo (1 = el de siempre).
   `music/navidad.mp3`: música navideña original generada con ElevenLabs Music (90 s, instrumental).
