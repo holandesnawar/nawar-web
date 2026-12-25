@@ -142,3 +142,8 @@ What is still weak:
 5) Scene 6 shows only the switch to English; «someone translates for you» is left to the voice.
 6) White captions on the cream cardigan are better but still not high contrast, because the colour is fixed by the client.
 7) In 6 the centred caption sits just under left-aligned type, and the lower 500px are empty navy. The fixed caption height forces this; the platform's own interface will cover part of it.
+
+## Decisión del cliente (25-12-2026)
+
+Elegida la **propuesta A** para los dos anuncios, **sin la pantalla azul** de «Shall we speak English?»: ese momento va también
+sobre la imagen real, con letra y línea. Nada de pantallas de color a página completa.
