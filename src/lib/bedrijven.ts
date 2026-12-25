@@ -26,6 +26,9 @@ export function waLink(tekst: string): string {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(tekst)}`
 }
 
+/** Web nueva: el dossier se pide por WhatsApp (sin formulario ni PDF público). */
+export const WA_DOSSIER = waLink('Hallo! Ik wil graag het dossier voor werkgevers ontvangen.')
+
 export const ICONO: Record<string, string> = {
   wa: 'M7.9 20A9 9 0 1 0 4 16.1L2 22z',
   pijl: 'M5 12h14M12 5l7 7-7 7',

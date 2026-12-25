@@ -262,7 +262,11 @@ la de verdad (Black Friday no: no hace falta).
   sale el menú del móvil.
 - **Cierre de empresas en claro** (`.bz-einde`): en azul noche y pegado al pie
   «se sentían dos footers». No poner una sección oscura justo antes del pie.
-  Botón principal, pedir propuesta; el dossier, de segundo (aún no hay PDF).
+  Botón principal, pedir propuesta; el dossier, de segundo.
+- **Dossier de empresas por WhatsApp** (25/12): sin formulario ni correo («el mail
+  cualquiera lo puede recibir»); botón con el mensaje escrito (`WA_DOSSIER`).
+  El PDF (3 hojas) lo tiene el usuario y **no se sube a la web**. La
+  `/bedrijven` de verdad sigue con su formulario hasta el cambio.
 - Contenido de los bloques azules a 80 px del borde.
 - **Nuestra visión** con los bloques de la publicada: botón en el vídeo y tras la
   frase; Rida **sin foto** (título a la izquierda, texto a la derecha). El vídeo
