@@ -4,6 +4,8 @@
 // etiqueta de systeme.io y el mismo «guia» para la escuela. El texto sale de
 // esas páginas y de la propia guía; si cambia allí, cambiarlo aquí.
 
+import { BASE_V2, FORMACION_V2 } from './homeV2'
+
 export interface Recurso {
   slug: string
   /** El nombre corto (migas, portada de la tarjeta). */
@@ -20,6 +22,8 @@ export interface Recurso {
   /** Color de la trama de la tarjeta. */
   color: string
   oscuro: string
+  /** La página de captación (/guia/<slug>): los textos de la de siempre. */
+  landing: { titulo: [string, string]; entrada: string; puntos: string[]; llevasTitulo: [string, string] }
   envio: {
     tag: string
     tagNuevo?: string
@@ -50,7 +54,13 @@ export const RECURSOS: Recurso[] = [
     portadaAlt: 'Portada de la guía gratuita: las bases del neerlandés para hispanohablantes',
     color: '#2474e5',
     oscuro: '#160e70',
-    envio: { tag: 'Guía Bases', tagNuevo: 'Nuevo Bases', guia: 'bases', gracias: '/guia/bases-neerlandes/gracias' },
+    landing: {
+      titulo: ['Las bases', 'del neerlandés'],
+      entrada: 'Deja tu correo y recibe <strong>gratis</strong> esta guía de <strong>15 páginas</strong> para empezar desde cero: los artículos, los pronombres, los verbos en presente y el vocabulario que de verdad se usa. Todo explicado desde el español, para que <strong>te defiendas en tu primer mes aquí</strong>.',
+      puntos: ['Desde cero, sin experiencia previa', 'Explicado desde el español', 'Con ejemplos y frases del día a día'],
+      llevasTitulo: ['Qué trae', 'la guía'],
+    },
+    envio: { tag: 'Guía Bases', tagNuevo: 'Nuevo Bases', guia: 'bases', gracias: `${BASE_V2}/guia/bases-neerlandes/gracias` },
   },
   {
     slug: 'hebben-zijn',
@@ -71,6 +81,48 @@ export const RECURSOS: Recurso[] = [
     portadaAlt: 'Portada de la guía gratuita Hebben of Zijn',
     color: '#4da3ff',
     oscuro: '#1d0084',
+    landing: {
+      titulo: ['Hebben', 'of zijn?'],
+      entrada: 'Deja tu correo y recibe <strong>gratis</strong> esta guía de <strong>más de 25 páginas</strong> con explicaciones claras, ejemplos reales, frases espejo, comparaciones con el español y trucos para que <strong>nunca más dudes</strong> cuándo usar <strong>hebben</strong> o <strong>zijn</strong>.',
+      puntos: ['Ideal para niveles A0-A1', 'Explicado en español', 'Con frases útiles y visuales'],
+      llevasTitulo: ['Qué trae', 'la guía'],
+    },
     envio: { tag: 'Hebben / Zijn', guia: 'hebben' },
+  },
+]
+
+// Las páginas de captación (25/12/2026), con las mismas direcciones que las de
+// verdad. Las que acaban en «-a» son las de los ANUNCIOS: misma página, pero el
+// contacto llega con «Anuncio» en «Cómo conociste Nawar» y siempre se va a una
+// página de gracias, que es donde Meta cuenta el lead.
+const [bases, hebben] = RECURSOS
+export const GUIAS: { ruta: string; r: Recurso; gracias?: string; anuncio?: boolean }[] = [
+  { ruta: 'bases-neerlandes', r: bases, gracias: bases.envio.gracias },
+  { ruta: 'bases-neerlandes-a', r: bases, gracias: bases.envio.gracias, anuncio: true },
+  { ruta: 'hebben-zijn', r: hebben },
+  { ruta: 'hebben-zijn-a', r: hebben, gracias: `${BASE_V2}/guia/hebben-zijn-a/gracias`, anuncio: true },
+]
+/** Los gracias: el de las bases lo comparten la normal y la de anuncios. */
+export const GRACIAS_GUIA = [
+  {
+    ruta: 'bases-neerlandes',
+    marca: 'lead-bases-neerlandes-a',
+    lead: 'Guía Bases del neerlandés',
+    descripcion: 'Te hemos enviado la guía de las bases del neerlandés a tu correo.',
+    titulo: 'Y si más adelante quieres el camino entero',
+    texto: 'Tenemos una formación de neerlandés A0-A1 hecha para hispanohablantes: el programa completo explicado desde el español, con clase en directo cada semana y acompañamiento mientras dura. Lo dejamos aquí por si te interesa mirarlo.',
+    // Como /agendar en la de siempre: al proceso de admisión, con el vídeo.
+    boton: 'Matricularme',
+    href: `${BASE_V2}/proceso-de-admision`,
+  },
+  {
+    ruta: 'hebben-zijn-a',
+    marca: 'lead-hebben-zijn-a',
+    lead: 'Guía Hebben / Zijn',
+    descripcion: 'Te hemos enviado la guía Hebben of Zijn a tu correo.',
+    titulo: '¿Quieres ir más allá de la guía?',
+    texto: 'La Formación Nawar A0-A1 es el camino entero, explicado desde el español, con clase en vivo cada semana.',
+    boton: 'Ver la formación',
+    href: FORMACION_V2,
   },
 ]
