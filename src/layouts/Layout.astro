@@ -182,7 +182,9 @@ const META_PIXEL_NOSCRIPT = `<img height="1" width="1" style="display:none" alt=
     {META_PIXEL && !consentimiento && <noscript set:html={META_PIXEL_NOSCRIPT} />}
 
     <!-- Fonts: Inter + Poppins -->
-    {fuentesLocales ? (
+    {consentimiento === 'v2' ? (
+      <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    ) : fuentesLocales ? (
       <>
         {/* Las que pinta la cabecera, pedidas desde el principio: así el
             título no espera y el formulario no salta al llegar la letra
