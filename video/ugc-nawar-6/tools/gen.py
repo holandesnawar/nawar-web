@@ -343,38 +343,13 @@ def hallo():
 
 # ============================================================================== the closing overlay
 def outro():
-    """The CTA (review v3: «deja solo el botón y subtítulos»): she stays full frame, nothing behind, no shade, no logo; the
-    captions stay in their place and under them only the button «Haz clic en el botón», with the arrow inside: in right after
-    «Si», pressed on «clic», the arrow bounces from «abajo». Inside the Meta/TikTok safe zone (y 1456–1580, x 140–940)."""
+    """The CTA: she stays full frame, nothing behind, no shade, no logo; the captions in their place and under them only the
+    button (tools/cta_button.py), pressed on her «clic» and again on her last words."""
+    import cta_button as B
     P = "o"; t0 = ED["outro"]; d = round(TOTAL - t0, 3)
-    c = dict(CLIC=round(at("clic", t0) - t0, 3), ABA=round(at("abajo", t0) - t0, 3), FORM=round(at("formulario", t0) - t0, 3),
-             END=round(ED["speech_end"] - t0, 3))
-    css = """
-    #o-btnrow { top: 1456px; }
-    #o-btn { position: relative; width: 760px; height: 124px; border-radius: 999px; background: «ACTION»; overflow: hidden;
-      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.95), 0 10px 30px rgba(10,6,40,0.38);
-      display: flex; align-items: center; justify-content: center; gap: 24px;
-      font-weight: 800; font-size: 50px; line-height: 1; letter-spacing: -0.015em; color: #FFFFFF; white-space: nowrap; }
-    #o-btn span { padding-top: 3px; }
-    #o-arr { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 50%; background: #FFFFFF; color: «ACTION»; display: flex; align-items: center; justify-content: center; }
-    #o-arr svg { display: block; width: 42px; height: 42px; }
-    #o-shine { position: absolute; left: -220px; top: 0; width: 160px; height: 124px;
-      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }
-"""
-    body = f"""    <div id="o-btnrow" class="o-row"><div id="o-btn"><div id="o-shine" data-layout-allow-overflow></div><span>Haz clic en el botón</span><div id="o-arr"><div id="o-arr-in">{ICON['down']}</div></div></div></div>"""
-    js = """
-      tl.fromTo(q("btnrow"), { opacity: 0, y: 40, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.7)" }, 0.25);
-      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 0.93, duration: 0.09, ease: "power2.out" }, { scale: 1.04, duration: 0.16, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.out" }],
-        immediateRender: false }, «CLIC» - 0.02);
-      tl.fromTo(q("arr-in"), { y: 0 }, { keyframes: [{ y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" },
-        { y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" }, { y: 7, duration: 0.28, ease: "sine.inOut" },
-        { y: 0, duration: 0.28, ease: "sine.inOut" }], immediateRender: false }, «ABA» - 0.05);
-      tl.fromTo(q("shine"), { x: 0 }, { x: 1240, duration: 0.8, ease: "power2.inOut" }, «FORM»);
-      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 1.05, duration: 0.22, ease: "sine.inOut" }, { scale: 1, duration: 0.26, ease: "sine.inOut" }],
-        immediateRender: false }, «END» - 0.55);
-"""
-    sfx = [(0.25, "pop", 0.09), (c["CLIC"] - 0.02, "click-soft", 0.22)]
-    return comp("outro", d, P, css, body, js, c), t0, d, sfx
+    clic = round(at("clic", t0) - t0 - 0.02, 3); last = round(at("atendera", t0) - t0 - 0.02, 3)
+    sfx = [(0.12, "pop", 0.09), (clic, "click-soft", 0.22), (last, "click-soft", 0.14)]
+    return comp("outro", d, P, B.CSS, B.BODY, B.js(clic, last)), t0, d, sfx
 
 
 # ============================================================================== captions

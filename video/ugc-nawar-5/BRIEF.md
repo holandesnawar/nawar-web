@@ -25,12 +25,10 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
 ## Decisiones
 
 - **Vídeo 1** = gancho A + forma 1; **vídeo 2** = gancho C (la 3.ª de sus tres tomas: desde el primer fotograma tiene la
-  mano junto a la boca) + forma 2. **Final común**: la 1.ª toma de «La vida que viniste a buscar existe…» (la más enfática,
-  sin arranque en falso) + el único CTA. El gancho B queda de reserva.
+  mano junto a la boca) + forma 2. **Final común**: la 2.ª toma de «La vida que viniste a buscar existe…», que enlaza en la
+  misma grabación con el único CTA (desde la v4). El gancho B queda de reserva.
 - Se respeta su ritmo: nada acelerado, pausas de 0,25–0,33 s entre tramos. Entre «…se habla en neerlandés.» y «Si
-  quieres…» hay un **respiro de 0,20 s** (su último fotograma congelado + el ruido de sala de justo después, en bucle): la
-  frase clave aterriza. Antes de «La vida que viniste a buscar» hay 0,1 s más de
-  aire (la toma empieza en 101,30 s, después del clic de 101,15). Se quitan los arranques en falso («Cuando llegaste
+  quieres…» queda **su propia pausa y su propio movimiento**: nada congelado. Se quitan los arranques en falso («Cuando llegaste
   tenías--», «La vi--», «el que--») y las tomas repetidas. Los subtítulos dicen lo que ella dice, no el guion: «nunca te
   va a tocar hablar a ti», «el botón de abajo», y en el vídeo 1 «Pero hay parte de esa vida que todavía te cuesta» y «…y
   lo escuchen».
@@ -39,15 +37,25 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
 - **v3 (24-12-2026)**: `renders/nawar-ad5-v3-video1.mp4`. El vídeo 2 pasa a ser un anuncio distinto con proyecto propio:
   `../ugc-nawar-6`. Aquí queda solo como variante antigua.
 
+- **v4 (25-12-2026)**: `renders/nawar-ad5-v4-video1.mp4`.
+  - «En el 0:41 el vídeo se queda pillado»: era un fotograma congelado 0,27 s (el antiguo respiro antes del CTA). Fuera; se usa
+    la 2.ª toma. También se quita el último fotograma sostenido del final. Regla: **ningún fotograma congelado**.
+  - El stock de 24/25 fps repetía un fotograma de cada cinco (tironcitos): ahora cada fotograma sale una vez (`ONE_TO_ONE`).
+  - «La etiqueta inicial y el color del botón son muy básicos y feos»: titular sin caja y botón nuevos, con un único acento
+    naranja holandés #FF5A1F. Tres propuestas y un director de arte; descartados el cartel de calle azul y el botón todo naranja.
+
 ## Estilo (nuevo)
 
 - **Logo nuevo** únicamente (`principal para-fondo-oscuro` en el final) y la paleta del kit: azul marino #1D0084,
   azul fondo #160E70, azul acción #2474E5, celeste #4DA3FF / #8CC4FF, blanco #F7FAFF. Nada de amarillo ni de negro.
 - **Apertura** (confirmada por el cliente el 24-12-2026: «ese era el efecto exactamente, quédate con esa copia»; es la
   apertura de la casa para los próximos anuncios): el efecto exacto de la referencia del cliente (grabación de pantalla del 24-12-2026): toda la imagen, con
-  subtítulo y chip, sale de golpe de ×1,30 a ×1 en ~0,11 s con desenfoque radial, y luego queda normal. Lo hace
-  `tools/open_zoom.py` sobre el render. Sin sonido (la referencia no lleva). El chip «Para hispanohablantes en Holanda»
-  está desde el fotograma 0. Descartados: el golpe a ×1,5 a los 0,7 s (v1) y abrir ampliado y bajar despacio.
+  subtítulo y titular, sale de golpe de ×1,30 a ×1 en ~0,11 s con desenfoque radial, y luego queda normal. Lo hace
+  `tools/open_zoom.py` sobre el render. Sin sonido (la referencia no lleva). El titular
+  se lee desde el fotograma 0. Descartados: el golpe a ×1,5 a los 0,7 s (v1) y abrir ampliado y bajar despacio.
+- **Titular del gancho** (v4): «Españoles y latinos en / **Holanda**» directamente sobre la pared, las dos líneas al mismo ancho
+  (x 133–947, y 185–435, siempre por encima del pelo); la tilde de la ñ es un trazo naranja. Las letras entran en naranja y se
+  llenan de blanco; salen justo antes del primer corte.
 - **Cada corte dentro de ella cambia de encuadre** (×1–×1,1), exactamente en el corte; sin golpes de zoom en palabras.
 - **Los cortes que ya trae la grabación** (`tools/align/take_cuts.json`) coinciden con los nuestros: en la v1 quedaban
   1–4 fotogramas del plano anterior tras algunos cortes (el «mini corte» de 0:30).
@@ -70,8 +78,9 @@ Guion del cliente: documento «AD 12-26/01-27», AD 1 «La vida que viniste a bu
   fotograma vacío): «En el colegio · Solo asientes», «En el trabajo · Te las callas» y, en «traduzca», la fila azul
   acción «Te traducen · o te cambian al inglés»; las dos primeras se atenúan; en «inglés» sale la etiqueta 🇳🇱 → 🇬🇧
   sobre la esquina de la fila (no tapa texto). «Nunca te toca hablar a ti» ya no está en el panel: lo dice ella.
-- **Final (CTA)** (v3): solo ella a pantalla completa, los subtítulos en su sitio y debajo el botón «Haz clic en el botón»
-  con la flecha dentro. Sin degradado, sin logo («deja solo el botón y subtítulos»; el difuminado no gustó en ningún
+- **Final (CTA)**: solo ella a pantalla completa, los subtítulos en su sitio y debajo el botón «Haz clic en el botón»
+  (`tools/cta_button.py`, el mismo en los dos anuncios): barra tinta #0F0A36 con una pieza naranja que lleva la flecha; en
+  «clic» se pulsa y el naranja llena todo el botón; se vuelve a pulsar en «atenderá» y acaba en naranja. Sin degradado, sin logo («deja solo el botón y subtítulos»; el difuminado no gustó en ningún
   vídeo). El logo nuevo va en el panel «Lo que vives hoy».
 - **Subtítulos siempre**: blancos, Poppins 800, palabra a palabra en páginas de ≤3 palabras (4 si son cortas) que nunca
   cruzan un corte ni terminan en «a», «en», «la», «o», «que»…; cada plano nuevo entra ya con su subtítulo; sombra azul

@@ -43,7 +43,7 @@ El mensaje vive siempre en el mismo sitio, la zona libre encima de las cabezas. 
 | 38,5–39,7 | «EL MUNDO le escuche.» | Ella. |
 | 39,7–42,1 | «La vida que viniste a buscar EXISTE,» | Una mujer riéndose en una terraza (entra el bajo de la música). |
 | 42,1–43,8 | «pero se habla en NEERLANDÉS.» | Ella; vuelven los tres puntos del principio y ahora el mensaje se envía: «Hallo! ✓✓». |
-| 43,8–50,8 | CTA | Solo ella, los subtítulos y el botón «Haz clic en el botón». |
+| 43,3–49,9 | CTA | Solo ella, los subtítulos y el botón «Haz clic en el botón» (tinta y naranja; se llena de naranja en «clic»). |
 
 ## Cambios sobre el guion inicial
 
@@ -62,3 +62,8 @@ Además de lo de arriba: sin sombra gris detrás de ella en ningún plano (los s
 el CTA); los subtítulos cambian en el fotograma exacto de los cortes que trae la grabación (26,1 y 48,07) y el último se queda
 hasta el final; los mensajes tienen aire por encima del pelo; el stock de 24/25 fps enseña cada fotograma una sola vez (o
 interpolado en la mujer que ríe y en la que calla), así que ya no da tirones.
+
+## v2 (25-12-2026)
+
+- Sin fotogramas congelados: la frase final usa la 2.ª toma, que enlaza sola con «Si quieres…», y se quita el plano sostenido del final.
+- Botón nuevo, igual que en el vídeo 1 (`tools/cta_button.py`): el azul «me parece muy básico y feo».

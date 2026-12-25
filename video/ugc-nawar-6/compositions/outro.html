@@ -24,35 +24,61 @@
     .o-flag svg { display: block; width: 52px; height: 52px; }
     .o-caret { display: inline-block; width: 5px; height: 1.02em; margin-left: 5px; border-radius: 3px; background: #2474E5; vertical-align: -0.17em; }
 
-    #o-btnrow { top: 1456px; }
-    #o-btn { position: relative; width: 760px; height: 124px; border-radius: 999px; background: #2474E5; overflow: hidden;
-      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.95), 0 10px 30px rgba(10,6,40,0.38);
-      display: flex; align-items: center; justify-content: center; gap: 24px;
-      font-weight: 800; font-size: 50px; line-height: 1; letter-spacing: -0.015em; color: #FFFFFF; white-space: nowrap; }
-    #o-btn span { padding-top: 3px; }
-    #o-arr { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 50%; background: #FFFFFF; color: #2474E5; display: flex; align-items: center; justify-content: center; }
-    #o-arr svg { display: block; width: 42px; height: 42px; }
-    #o-shine { position: absolute; left: -220px; top: 0; width: 160px; height: 124px;
-      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }
+    #o-btn { --w: 824px; --g: 12px; --h: 0; --x: calc((824px - var(--w)) / 2); position: absolute; left: 128px; top: 1444px; width: 824px; height: 148px; transform-origin: 50% 50%; }
+    #o-sh, #o-edge { position: absolute; top: 0; bottom: 0; left: var(--x); right: var(--x); border-radius: 42px; }
+    #o-sh { box-shadow: 0 2px 3px rgba(18,10,45,0.30), 0 9px 16px -6px rgba(18,10,45,0.36), 0 20px 30px -14px rgba(18,10,45,0.38); }
+    #o-edge { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.18); }
+    #o-face { position: absolute; inset: 0; background: #0F0A36; clip-path: inset(0 var(--x) round 42px); }
+    #o-tile { position: absolute; inset: 0; background: #FF5A1F;
+      clip-path: inset(var(--g) calc(var(--x) + var(--g)) var(--g) calc(var(--x) + var(--w) - var(--g) - 124px - var(--h) * (var(--w) - 124px - 2 * var(--g))) round calc(42px - var(--g))); }
+    .o-txt { position: absolute; left: 55px; top: 0; height: 148px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 60px; letter-spacing: -0.021em; line-height: 148px; white-space: nowrap;
+      transform: translateX(var(--x)); color: #FFFFFF; }
+    #o-tile .o-txt { color: #0F0A36; }
+    .o-txt i { display: inline-block; overflow: hidden; font-style: normal; height: 96px; line-height: 96px; vertical-align: middle; margin-right: 0.225em; }
+    .o-txt i:last-child { margin-right: 0; }
+    .o-txt span { display: inline-block; }
+    #o-arr { position: absolute; left: 0; top: 0; width: 124px; height: 124px; overflow: hidden; transform: translate(calc(var(--x) + var(--w) - 136px), 12px); }
+    #o-arr svg { position: absolute; left: 28px; top: 28px; overflow: visible; display: block; }
 
   </style>
-  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-duration="7">
-    <div id="o-btnrow" class="o-row"><div id="o-btn"><div id="o-shine" data-layout-allow-overflow></div><span>Haz clic en el botón</span><div id="o-arr"><div id="o-arr-in"><svg viewBox="0 0 48 48"><path d="M24 8 V38 M12 27 L24 39 L36 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6"/></svg></div></div></div></div>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-duration="6.566">
+    <div id="o-btn"><div id="o-sh"></div>
+      <div id="o-face"><div class="o-txt" id="o-t1"><i><span>Haz</span></i><i><span>clic</span></i><i><span>en</span></i><i><span>el</span></i><i><span>botón</span></i></div><div id="o-tile"><div class="o-txt" id="o-t2" aria-hidden="true"><i><span>Haz</span></i><i><span>clic</span></i><i><span>en</span></i><i><span>el</span></i><i><span>botón</span></i></div></div>
+        <div id="o-arr"><svg width="68" height="68" viewBox="0 0 68 68" fill="none" stroke="#0F0A36" stroke-width="10"><g id="o-a1"><path d="M34 4V60 M9 35.5 L34 60.5 L59 35.5"/></g><g id="o-a2"><path d="M34 4V60 M9 35.5 L34 60.5 L59 35.5"/></g></svg></div></div>
+      <div id="o-edge"></div></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       const q = (id) => document.getElementById("o-" + id);
 
-      tl.fromTo(q("btnrow"), { opacity: 0, y: 40, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.7)" }, 0.25);
-      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 0.93, duration: 0.09, ease: "power2.out" }, { scale: 1.04, duration: 0.16, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.out" }],
-        immediateRender: false }, 1.721 - 0.02);
-      tl.fromTo(q("arr-in"), { y: 0 }, { keyframes: [{ y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" },
-        { y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" }, { y: 7, duration: 0.28, ease: "sine.inOut" },
-        { y: 0, duration: 0.28, ease: "sine.inOut" }], immediateRender: false }, 2.561 - 0.05);
-      tl.fromTo(q("shine"), { x: 0 }, { x: 1240, duration: 0.8, ease: "power2.inOut" }, 3.441);
-      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 1.05, duration: 0.22, ease: "sine.inOut" }, { scale: 1, duration: 0.26, ease: "sine.inOut" }],
-        immediateRender: false }, 6.241 - 0.55);
+      const words = document.querySelectorAll("#o-t1 span"), B = q("btn"), F = { immediateRender: false };
+      tl.fromTo(B, { scale: 0 }, { scale: 1, duration: 0.34, ease: "back.out(1.5)" }, 0.12);
+      tl.fromTo(B, { "--w": "148px" }, { "--w": "824px", duration: 0.52, ease: "expo.inOut" }, 0.320);
+      tl.fromTo(q("a1"), { y: -96 }, { y: 0, duration: 0.34, ease: "expo.out" }, 0.240);
+      tl.set(q("a2"), { y: -96 }, 0);
+      tl.fromTo(words, { yPercent: 108 }, { yPercent: 0, duration: 0.40, ease: "expo.out", stagger: 0.04 }, 0.580);
+      tl.set(q("t2"), { autoAlpha: 0 }, 0);
+      tl.set(q("t2"), { autoAlpha: 1 }, 1.120);
+      tl.fromTo(B, { scale: 1, y: 0 }, { scale: 0.955, y: 5, duration: 0.10, ease: "power2.out", ...F }, 1.667);
+      tl.fromTo(B, { scale: 0.955, y: 5 }, { scale: 1, y: 0, duration: 0.42, ease: "back.out(2.2)", ...F }, 1.807);
+      tl.fromTo(B, { "--h": 0, "--g": "12px" }, { "--h": 1, "--g": "-1px", duration: 0.30, ease: "power2.inOut", ...F }, 1.667);
+      tl.fromTo(q("edge"), { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "none", ...F }, 1.717);
+      tl.fromTo(q("a1"), { y: 0 }, { y: 96, duration: 0.20, ease: "power2.in", ...F }, 1.687);
+      tl.fromTo(q("a2"), { y: -96 }, { y: 0, duration: 0.36, ease: "expo.out", ...F }, 1.867);
+      tl.set(q("a1"), { y: 0 }, 2.287); tl.set(q("a2"), { y: -96 }, 2.287);
+      tl.fromTo(B, { "--h": 1, "--g": "-1px" }, { "--h": 0, "--g": "12px", duration: 0.46, ease: "power3.inOut", ...F }, 2.717);
+      tl.fromTo(q("edge"), { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "none", ...F }, 2.837);
+      tl.fromTo(q("a1"), { y: 0 }, { y: 96, duration: 0.20, ease: "power2.in", ...F }, 3.647);
+      tl.fromTo(q("a2"), { y: -96 }, { y: 0, duration: 0.36, ease: "expo.out", ...F }, 3.827);
+      tl.set(q("a1"), { y: 0 }, 4.247); tl.set(q("a2"), { y: -96 }, 4.247);
+      tl.fromTo(B, { scale: 1, y: 0 }, { scale: 0.955, y: 5, duration: 0.10, ease: "power2.out", ...F }, 5.627);
+      tl.fromTo(B, { scale: 0.955, y: 5 }, { scale: 1, y: 0, duration: 0.42, ease: "back.out(2.2)", ...F }, 5.767);
+      tl.fromTo(B, { "--h": 0, "--g": "12px" }, { "--h": 1, "--g": "-1px", duration: 0.30, ease: "power2.inOut", ...F }, 5.627);
+      tl.fromTo(q("edge"), { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "none", ...F }, 5.677);
+      tl.fromTo(q("a1"), { y: 0 }, { y: 96, duration: 0.20, ease: "power2.in", ...F }, 5.647);
+      tl.fromTo(q("a2"), { y: -96 }, { y: 0, duration: 0.36, ease: "expo.out", ...F }, 5.827);
+      tl.set(q("a1"), { y: 0 }, 6.247); tl.set(q("a2"), { y: -96 }, 6.247);
 
       window.__timelines["outro"] = tl;
     })();

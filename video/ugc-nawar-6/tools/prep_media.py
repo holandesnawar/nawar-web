@@ -14,6 +14,7 @@ import json, os, re, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW, OUT = os.path.join(ROOT, ".raw"), os.path.join(ROOT, "assets", "video")
+GAINS = "volume=volume=2dB:enable='between(t,107.2,110.87)'"   # take 2 of the punchline, softer than the rest (its edges are silent)
 V_START = 0.066            # the source's video start_time (audio starts at 0)
 BASE_GRADE = "eq=contrast=1.04:saturation=0.97:gamma=0.99"
 LOOK = "eq=contrast=1.02:saturation=0.96,colorbalance=bs=0.015:bh=0.012:rh=-0.008"     # the shared finish: clean, a hair cool
@@ -48,7 +49,7 @@ def take():
     ln = (f"loudnorm=I=-16:TP=-1.5:LRA=11:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
           f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}")
     run("ffmpeg", "-v", "error", "-y", "-i", src,
-        "-vf", f"setpts=PTS-STARTPTS,{BASE_GRADE},format=yuv420p", "-af", pre + "," + ln + ",aresample=48000",
+        "-vf", f"setpts=PTS-STARTPTS,{BASE_GRADE},format=yuv420p", "-af", pre + "," + ln + ",aresample=48000," + GAINS,
         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-g", "15", "-r", "30", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
         "-movflags", "+faststart", dst)
     print("  take.mp4", subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,start_time,duration", "-of", "csv=p=0", dst],

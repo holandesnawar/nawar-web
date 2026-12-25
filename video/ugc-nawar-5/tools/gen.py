@@ -6,7 +6,7 @@
   index.html                  her (one take, cut to the chosen pieces), her framing, the music bed, the sound effects
   compositions/stock-*.html   a stock clip full frame while she describes a situation (her voice goes on)
   compositions/pains.html     «porque mientras exista alguien que te traduzca…»: the three situations as rows
-  compositions/hook.html      the audience chip of the hook (glass, top)
+  compositions/hook.html      the hook headline «Españoles y latinos en Holanda», set on the wall
   compositions/outro.html     the CTA: only the button «Haz clic en el botón» under her captions (no shade, no logo)
   compositions/captions.html  white captions word by word (≤3 words a page), always on, always white; the key words in CAPITALS
 """
@@ -22,6 +22,7 @@ LOOK = [1.0, 1.08, 1.02, 1.1, 1.0, 1.07, 1.03, 1.1]   # her framing per stretch:
                                         # of the recording) always changes it by ≥ 6 %, which hides the jump; no punch-ins
 CTA_LOOK = [(1.0, 0), (1.08, 0)]         # (scale, y) on the CTA: her plain full frame; ×1.08 after the recording's own jump cut
 OPEN_STILLS = 4
+TILDE = (333, 192)                       # centre of the drawn tilde over the n of «Españoles»
 
 
 # ============================================================================== stock clips
@@ -107,61 +108,57 @@ def pains(ins):
     return comp("pains", d, P, css, body, js, c), sfx
 
 
-# ============================================================================== the hook chip
+# ============================================================================== the hook headline
 def hook():
-    P = "h"; sh1 = ED["shots"][0]; t0 = 0.0          # on screen from frame 0: who this is for, before she finishes the hook
+    """Who this is for, as a masthead set straight on the wall above her (review v4; the glass chip with the flag is gone):
+    «Españoles y latinos en / Holanda», both lines cut to the same left and right edges; the tilde of the ñ is drawn as its
+    own orange stroke (the same orange as the CTA button). Runs from LEAD s into its own entrance, so frame 0 already reads."""
+    P = "h"; sh1 = ED["shots"][0]; t0 = 0.0; LEAD = 0.35
     end = min([i["start"] for i in ED["inserts"]] + [sh1["start"] + sh1["duration"]]); d = round(end - t0, 3)
     css = """
-    #h-row { top: 206px; }
-    #h-chip { display: flex; align-items: center; gap: 18px; height: 90px; padding: 0 38px 0 20px; border-radius: 999px;
-      background: rgba(22,14,112,0.66); box-shadow: inset 0 0 0 1.5px rgba(247,250,255,0.30); backdrop-filter: blur(16px);
-      font-family: "Inter", sans-serif; font-weight: 600; font-size: 37px; line-height: 1; color: «WHITE»; white-space: nowrap; }
-    #h-chip b { font-weight: 700; color: «SKY2»; }
-    #h-chip .h-flag { width: 52px; height: 52px; flex: 0 0 52px; }
-    #h-chip .h-flag svg { width: 52px; height: 52px; }
+    #h-all { position: absolute; left: 0; top: 0; width: 1080px; height: 600px; color: #FFFFFF;
+      filter: drop-shadow(0 1px 3px rgba(24,18,28,0.42)) drop-shadow(0 6px 20px rgba(24,18,28,0.26)); }
+    .h-ln { position: absolute; white-space: nowrap; line-height: 1; overflow: hidden; }
+    .h-ln span { display: inline-block; }
+    #h-l1 { left: 122px; top: 178px; height: 104px; padding: 12px 6px 0; font-weight: 700; font-size: 76px; letter-spacing: -0.0235em; }
+    #h-n { font-style: normal; }
+    #h-l2 { left: 122px; top: 260px; width: 860px; height: 178px; font-weight: 800; font-size: 205px; letter-spacing: -0.055em; }
+    #h-l2 span { position: relative; line-height: 206px; margin-top: -31px; }
+    #h-l2 b { display: block; font-weight: 800; }
+    #h-l2 b + b { position: absolute; left: 0; top: 0; }
+    #h-l2 .h-or { color: #FF5A1F; }
+    #h-tilde { position: absolute; left: 0; top: 0; overflow: visible; }
 """
-    body = f"""    <div id="h-row" class="h-row"><div id="h-chip"><div class="h-flag">{FLAG_NL}</div><span>Para hispanohablantes en <b>Holanda</b></span></div></div>"""
+    l1 = " ".join(f'<span class="h-w">{w}</span>' for w in ["Espa<i id=\"h-n\">n</i>oles", "y", "latinos", "en"])      # the ñ is an n + #h-tp
+    l2 = "".join(f'<span class="h-c"><b class="h-or" aria-hidden="true">{c}</b><b class="h-wh">{c}</b></span>' for c in "Holanda")
+    x, y = TILDE
+    body = f"""    <div id="h-all"><div class="h-ln" id="h-l1">{l1}</div><div class="h-ln" id="h-l2">{l2}</div>
+      <svg id="h-tilde" width="1080" height="500" fill="none" stroke="#FF5A1F" stroke-width="11.5"><path id="h-tp" pathLength="100" d="M{x-22} {y+5}C{x-16} {y-8} {x-8} {y-7} {x} {y}S{x+16} {y+8} {x+22} {y-5}"/></svg></div>"""
     js = """
-      tl.fromTo(q("chip"), { opacity: 1, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 0);
-      tl.to(q("chip"), { opacity: 0, y: -10, duration: 0.2, ease: "power2.in" }, «D» - 0.22);
+      const a = gsap.timeline({ paused: true }), W = document.querySelectorAll(".h-w"), C = document.querySelectorAll(".h-c"), WH = document.querySelectorAll(".h-wh"), OR = document.querySelectorAll(".h-or"), F = { immediateRender: false };
+      a.fromTo(W, { yPercent: 118 }, { yPercent: 0, duration: 0.42, ease: "expo.out", stagger: 0.045 }, 0);
+      a.fromTo(C, { yPercent: 104 }, { yPercent: 0, duration: 0.62, ease: "expo.out", stagger: 0.035 }, 0.06);
+      a.fromTo(WH, { clipPath: "inset(100% -10% 0% -10%)" }, { clipPath: "inset(0% -10% 0% -10%)", duration: 0.34, ease: "power3.inOut", stagger: 0.03 }, 0.24);
+      a.set(OR, { autoAlpha: 0 }, 0.84);
+      a.fromTo(q("tp"), { strokeDasharray: "100 104", strokeDashoffset: 102 }, { strokeDashoffset: 0, duration: 0.28, ease: "power2.inOut" }, 0.12);
+      a.fromTo(q("tilde"), { y: 0 }, { y: -96, duration: 0.24, ease: "power3.in", ...F }, «E» + 0.09);      // with its word
+      a.fromTo(q("tilde"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06, ease: "none", ...F }, «E» + 0.20);
+      a.fromTo(C, { yPercent: 0 }, { yPercent: -106, duration: 0.28, ease: "power3.in", stagger: 0.014, ...F }, «E»);
+      a.fromTo(W, { yPercent: 0 }, { yPercent: -130, duration: 0.24, ease: "power3.in", stagger: 0.02, ...F }, «E» + 0.04);
+      tl.fromTo(a, { time: «LEAD» }, { time: «LEAD» + «D», duration: «D», ease: "none" }, 0);
 """
-    return comp("hook", d, P, css, body, js), t0, d, []
+    return comp("hook", d, P, css, body, js, dict(LEAD=LEAD, E=round(d + LEAD - 0.40, 3))), t0, d, []
 
 
 # ============================================================================== the closing overlay
 def outro():
-    """The CTA (review v3: «deja solo el botón y subtítulos»): she stays full frame, nothing behind, no shade, no logo; the
-    captions stay in their place and under them only the button «Haz clic en el botón», with the arrow inside: in right after
-    «Si», pressed on «clic», the arrow bounces from «abajo». Inside the Meta/TikTok safe zone (y 1456–1580, x 140–940)."""
+    """The CTA: she stays full frame, nothing behind, no shade, no logo; the captions in their place and under them only the
+    button (tools/cta_button.py), pressed on her «clic» and again on her last words."""
+    import cta_button as B
     P = "o"; t0 = ED["outro"]; d = round(TOTAL - t0, 3)
-    c = dict(CLIC=round(at("clic", t0) - t0, 3), ABA=round(at("abajo", t0) - t0, 3), FORM=round(at("formulario", t0) - t0, 3),
-             END=round(ED["speech_end"] - t0, 3))
-    css = """
-    #o-btnrow { top: 1456px; }
-    #o-btn { position: relative; width: 760px; height: 124px; border-radius: 999px; background: «ACTION»; overflow: hidden;
-      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.95), 0 10px 30px rgba(10,6,40,0.38);
-      display: flex; align-items: center; justify-content: center; gap: 24px;
-      font-weight: 800; font-size: 50px; line-height: 1; letter-spacing: -0.015em; color: #FFFFFF; white-space: nowrap; }
-    #o-btn span { padding-top: 3px; }
-    #o-arr { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 50%; background: #FFFFFF; color: «ACTION»; display: flex; align-items: center; justify-content: center; }
-    #o-arr svg { display: block; width: 42px; height: 42px; }
-    #o-shine { position: absolute; left: -220px; top: 0; width: 160px; height: 124px;
-      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }
-"""
-    body = f"""    <div id="o-btnrow" class="o-row"><div id="o-btn"><div id="o-shine" data-layout-allow-overflow></div><span>Haz clic en el botón</span><div id="o-arr"><div id="o-arr-in">{ICON['down']}</div></div></div></div>"""
-    js = """
-      tl.fromTo(q("btnrow"), { opacity: 0, y: 40, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.7)" }, 0.25);
-      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 0.93, duration: 0.09, ease: "power2.out" }, { scale: 1.04, duration: 0.16, ease: "power2.out" }, { scale: 1, duration: 0.2, ease: "power2.out" }],
-        immediateRender: false }, «CLIC» - 0.02);
-      tl.fromTo(q("arr-in"), { y: 0 }, { keyframes: [{ y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" },
-        { y: 7, duration: 0.28, ease: "sine.inOut" }, { y: -3, duration: 0.28, ease: "sine.inOut" }, { y: 7, duration: 0.28, ease: "sine.inOut" },
-        { y: 0, duration: 0.28, ease: "sine.inOut" }], immediateRender: false }, «ABA» - 0.05);
-      tl.fromTo(q("shine"), { x: 0 }, { x: 1240, duration: 0.8, ease: "power2.inOut" }, «FORM»);
-      tl.fromTo(q("btn"), { scale: 1 }, { keyframes: [{ scale: 1.05, duration: 0.22, ease: "sine.inOut" }, { scale: 1, duration: 0.26, ease: "sine.inOut" }],
-        immediateRender: false }, «END» - 0.55);
-"""
-    sfx = [(0.25, "pop", 0.09), (c["CLIC"] - 0.02, "click-soft", 0.22)]
-    return comp("outro", d, P, css, body, js, c), t0, d, sfx
+    clic = round(at("clic", t0) - t0 - 0.02, 3); last = round(at("atendera", t0) - t0 - 0.02, 3)
+    sfx = [(0.12, "pop", 0.09), (clic, "click-soft", 0.22), (last, "click-soft", 0.14)]
+    return comp("outro", d, P, B.CSS, B.BODY, B.js(clic, last)), t0, d, sfx
 
 
 # ============================================================================== captions

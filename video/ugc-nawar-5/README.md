@@ -21,9 +21,9 @@ El gancho B («Si sientes que en Holanda vives a medias por el idioma…») qued
 | `tools/align/scribe_test1.json` | Las palabras de la grabación (ElevenLabs Scribe) |
 | `tools/align/take_cuts.json` | Los cortes que ya trae la grabación (jump cuts de `test1.mp4`, fotograma exacto): `edit.py` lleva los bordes de sus planos a ellos y `gen.py` cambia de encuadre en los que quedan dentro de un plano |
 | `tools/prep_media.py` | `take.mp4` (la grabación con la voz limpia a −16 LUFS y los dos flujos empezando en 0, sin perder la sincronía) y los 7 vídeos de stock recortados a 9:16 |
-| `tools/edit.py` | `VARIANT=1\|2` → `edit.json` (y una copia en `tools/edit-v<N>.json`): tramos (con `SEG_ADJ` sobre takes.json y el respiro `BEAT` antes del CTA), todo en fotograma exacto, palabras con su tiempo, ventanas de stock y del panel ajustadas a los jump cuts de la toma (`freeze`, `jumps`) |
+| `tools/edit.py` | `VARIANT=1\|2` → `edit.json` (y una copia en `tools/edit-v<N>.json`): tramos (con `SEG_ADJ` sobre takes.json), todo en fotograma exacto, palabras con su tiempo, ventanas de stock y del panel ajustadas a los jump cuts de la toma (`freeze`, `jumps`) |
 | `tools/build_audio.py` | La música («Dreaming of You», Mixkit #952, piano suave) desde 62,0 s, ~21 LU bajo la voz, con una ligera subida en el final |
-| `tools/gen.py` | `index.html` y `compositions/*` de la variante: encuadres, stock, panel, chip del gancho, overlay final, subtítulos, efectos |
+| `tools/gen.py` | `index.html` y `compositions/*` de la variante: encuadres, stock, panel, titular del gancho, overlay final, subtítulos, efectos |
 | `tools/common.py` | Sistema de diseño nuevo (paleta del logo nuevo, Poppins + Inter, tarjetas de cristal, iconos) |
 | `tools/open_zoom.py` | El zoom de apertura sobre el render terminado (×1,30 → ×1 en ~0,11 s con desenfoque radial), copiado de la referencia del cliente |
 | `tools/build.sh` | Todo seguido para un vídeo: edit → música → html → check → render → zoom → máster |
@@ -35,7 +35,7 @@ El gancho B («Si sientes que en Holanda vives a medias por el idioma…») qued
 
 ```bash
 bash tools/fetch_assets.sh                     # toma, música, stock, fuentes, gsap, efectos, logo → .raw/ y assets/
-bash tools/build.sh 1                         # vídeo 1 → renders/nawar-ad5-v3-video1.mp4
+bash tools/build.sh 1                         # vídeo 1 → renders/nawar-ad5-v4-video1.mp4
 ```
 
 `index.html` y `compositions/` son siempre de la última variante generada (ahora: vídeo 1). El render necesita más de

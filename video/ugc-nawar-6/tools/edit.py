@@ -18,15 +18,17 @@ import json, math, os, re, sys, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V0 = 0.066                  # source video start_time: take.mp4 time = source time − V0
 FPS = 30
-TAIL = 0.40                 # her last frame held this long under the closing overlay (≈0.75 s after her last word)
-BEAT = 0.20                 # a short held beat between the punchline and the CTA (her last frame of «…neerlandés.», still,
-                            # + room tone): end-vida must stop at 105.167 (then her hand goes to her hair) and «Si» starts
-                            # 0.08 s into end-cta, so without it the pause would be ~0.1 s; with it, ~0.3 s, her own pace.
-ROOM_TONE = (105.233, 105.400)   # source seconds right after end-vida: quiet (−44…−51 dB), looped under the beat
+TAIL = 0.0                  # no held frame at the end: the take itself runs 0.36 s past her last word (review v4: a still
+                            # picture reads as lag, here and at the old «beat» before the CTA)
+BEAT = 0.0                  # no held beat before the CTA either: see end-vida
+ROOM_TONE = (105.233, 105.400)
 # per-segment trims on top of tools/align/takes.json (source seconds, frame boundaries)
 SEG_ADJ = {
-    "end-vida": {"from": 101.299},   # 0.10 s more air before «La vida…» (101.30–101.40 is quiet, after the 101.15 click);
-                                     # the picture there is the stock clip, so it only lengthens the pause (review v1)
+    # the punchline is her TAKE 2, which runs straight into the CTA in one recording: her own pause (≈0.35 s) and her own
+    # movement between «neerlandés.» and «Si quieres», nothing frozen or padded. The shot changes on the recording's own jump
+    # cut (take frame 3326). Take 2 is 2 dB softer: prep_media.py lifts it (GAINS).
+    "end-vida": {"from": 107.299, "to": 110.933},
+    "end-cta": {"from": 110.933},
 }
 
 NAME = "Te callas (gancho C + forma 2)"

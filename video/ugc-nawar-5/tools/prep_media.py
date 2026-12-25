@@ -14,11 +14,13 @@ import json, os, re, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW, OUT = os.path.join(ROOT, ".raw"), os.path.join(ROOT, "assets", "video")
+GAINS = "volume=volume=2dB:enable='between(t,107.2,110.87)'"   # take 2 of the punchline, softer than the rest (its edges are silent)
 V_START = 0.066            # the source's video start_time (audio starts at 0)
 BASE_GRADE = "eq=contrast=1.04:saturation=0.97:gamma=0.99"
-# name: (mixkit id, from s, length s, crop x or None (native 9:16), extra grade)
+# name: (mixkit id, from s, length s, crop x or None (native 9:16), extra grade). 24 and 25 fps sources (OneToOne) show each
+# source frame once (1.25× / 1.2×): converting them with repeated frames made every clip stutter (review v4).
 STOCK = {
-    "stock-arrive":   ("4725", 4.7, 3.4, 1500, ""),                                          # new home: she smiles at the door
+    "stock-arrive":   ("4725", 4.7, 4.0, 1500, ""),                                          # new home: she smiles at the door
     "stock-family":   ("39767", 1.0, 5.0, None, "eq=brightness=0.06:gamma=1.22:saturation=1.08,colortemperature=temperature=5400"),
     "stock-workhard": ("1436", 5.0, 5.0, 1100, ""),                                          # bricklayer: face + hands on the bricks
     "stock-school":   ("8717", 1.0, 5.0, 1300, ""),                                          # mum + daughter, school bag
@@ -28,6 +30,7 @@ STOCK = {
     "stock-life":     ("41875", 7.0, 4.4, 1620, "eq=saturation=0.94,colortemperature=temperature=7200,unsharp=5:5:0.6"),
                                                                                              # cycling under the trees (cooler, sharper)
 }
+ONE_TO_ONE = {"stock-arrive", "stock-family", "stock-workhard", "stock-school", "stock-meeting", "stock-life"}
 
 
 def run(*a, **k):
@@ -43,7 +46,7 @@ def take():
     ln = (f"loudnorm=I=-16:TP=-1.5:LRA=11:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
           f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}")
     run("ffmpeg", "-v", "error", "-y", "-i", src,
-        "-vf", f"setpts=PTS-STARTPTS,{BASE_GRADE},format=yuv420p", "-af", pre + "," + ln + ",aresample=48000",
+        "-vf", f"setpts=PTS-STARTPTS,{BASE_GRADE},format=yuv420p", "-af", pre + "," + ln + ",aresample=48000," + GAINS,
         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-g", "15", "-r", "30", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
         "-movflags", "+faststart", dst)
     print("  take.mp4", subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,start_time,duration", "-of", "csv=p=0", dst],
@@ -53,9 +56,9 @@ def take():
 def stock():
     for name, (mid, ss, dur, cx, extra) in STOCK.items():
         crop = f"crop=1215:2160:{cx}:0,scale=1080:1920:flags=lanczos," if cx is not None else "scale=1080:1920:flags=lanczos,"
-        vf = crop + "fps=30," + BASE_GRADE + ("," + extra if extra else "") + ",format=yuv420p"
+        vf = crop + ("setpts=N/(30*TB)," if name in ONE_TO_ONE else "fps=30,") + BASE_GRADE + ("," + extra if extra else "") + ",format=yuv420p"
         run("ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(dur), "-i", os.path.join(RAW, "stock", f"mixkit-{mid}.mp4"),
-            "-vf", vf, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-g", "15", "-movflags", "+faststart",
+            "-vf", vf, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-g", "15", "-r", "30", "-movflags", "+faststart",
             os.path.join(OUT, name + ".mp4"))
         print("  " + name, mid)
 
