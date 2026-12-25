@@ -264,8 +264,8 @@ la de verdad (Black Friday no: no hace falta).
   «se sentían dos footers». No poner una sección oscura justo antes del pie.
   Botón principal, pedir propuesta; el dossier, de segundo.
 - **Cabecera de empresas con el contador** a la derecha (`.bz-teller`, 25/12, como
-  UDIA), en vez del mockup y del bloque aparte. Cabeceras y cierres de empresas y
-  subsidies a pantalla completa. Al pasar el ratón por un botón con degradado, otro
+  UDIA), en vez del mockup y del bloque aparte. Cabeceras de empresas y subsidies
+  a pantalla completa; el cierre, compacto (a pantalla entera, «demasiado grande»). Al pasar el ratón por un botón con degradado, otro
   degradado (`--boton-hover`): a un color liso la transición pasa por blanco.
 - **Dossier de empresas por WhatsApp** (25/12): sin formulario ni correo («el mail
   cualquiera lo puede recibir»); botón con el mensaje escrito (`WA_DOSSIER`).
