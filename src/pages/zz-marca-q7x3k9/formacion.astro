@@ -4,13 +4,11 @@ import BarraV2 from '../../components/home-v2/BarraV2.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
 import PlanV2 from '../../components/home-v2/PlanV2.astro'
 import FormSolicitud from '../../components/formacion-v2/FormSolicitud.astro'
-import SemanaEscuela from '../../components/home-v2/SemanaEscuela.astro'
 import PreguntasV2 from '../../components/home-v2/PreguntasV2.astro'
 import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
 import { ic, DOSSIER_PDF, DOSSIER_PAGINAS } from '../../lib/homeV2'
 import {
-  SITUACIONES, EN_DIRECTO, SABRAS, resaltar,
-  COMPARA, PERFILES, PASOS_ADMISION, DUDAS as TODAS,
+  SITUACIONES, EN_DIRECTO, PERFILES, NO_ES, PASOS_ADMISION, DUDAS as TODAS,
 } from '../../lib/formacionV2'
 import '../../styles/home-v2.css'
 import '../../styles/formacion-v2.css'
@@ -18,8 +16,8 @@ import '../../styles/formacion-v2.css'
 export const prerender = true
 
 // PRUEBA INTERNA (rehecha el 22/12/2026): la página de la formación con la
-// marca nueva. Cabecera de noche con el formulario de verdad (sin la calle
-// de casas desde el 23/12: «no tiene nada que ver con una formación»); el
+// marca nueva. Cabecera clara con cifras y el formulario de verdad (27/12,
+// como la de UDIA; la azul no gustó); el
 // directo; el plan con recorrido fijo, como en /formacion (PlanV2), plegado en el
 // móvil (26/12); lo que sabrás hacer; la diferencia; para quién; la admisión y preguntas. Los fondos
 // se alternan y no hay filas de tarjetas iguales. Sin indexar (regla /zz-).
@@ -40,6 +38,15 @@ const FICHA = [
   ['Dudas', 'Te contesta un profesor', 'Las dejas por escrito en la escuela. También tienes la comunidad de alumnos.'],
   ['Certificado', 'De la escuela y con tu nombre', 'Lo recibes al terminar.'],
 ]
+// Lo que sabrás hacer, con su foto y lo que dirías (la frase, de SITUACIONES).
+// Lo que no tiene foto va en la pieza azul. Es SABRAS (la lista del dossier) contada en corto.
+const FOTOS = [
+  { s: SITUACIONES[4], t: 'Vas al médico', d: 'Pides la cita y explicas qué te pasa.' },
+  { s: SITUACIONES[1], t: 'Haces la compra', d: 'Preguntas, pides y pagas sin pasarte al inglés.' },
+  { s: SITUACIONES[2], t: 'Te presentas', d: 'Hablas de ti, de tu familia y de tu trabajo.' },
+  { s: SITUACIONES[0], t: 'Hablas con el colegio', d: 'Entiendes los horarios, las fechas y las citas.' },
+]
+const ADEMAS = ['Lees mensajes y avisos cortos', 'Das tus datos y deletreas tu nombre', 'Charlas un rato con un vecino']
 const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
 ---
 
@@ -50,22 +57,23 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
   description="Neerlandés de cero a A1 para hispanohablantes, en 16 semanas y explicado en español. Masterclass y grupos de conversación en directo cada semana, consultas con el equipo y certificado."
 >
   <div class="u">
-    <BarraV2 oscura cta="#solicitud-a" />
+    <BarraV2 cta="#solicitud-a" />
 
     <main>
       <!-- Cabecera: el texto y el formulario -->
-      <section class="fo-hero">
+      <section class="fo-hero fo-clara">
         <div class="u-in fo-hero-in">
           <div class="fo-hero-txt">
-            <p class="fo-sobre">Formación Holandés Nawar A0-A1</p>
-            <h1 class="u-h1">Aprende holandés desde cero y deja de depender de otros.</h1>
-            <p class="fo-lead">16 semanas, explicado en español, con clases en directo cada semana y un equipo que te acompaña hasta que vas al médico, haces tus gestiones y hablas con la gente <strong>sin depender de nadie.</strong></p>
-            <ul class="fo-pruebas">
-              <li><b>En español</b><span>Cada regla, desde tu idioma</span></li>
-              <li><b>En directo</b><span>Masterclass y conversación</span></li>
-              <li><b>Certificado</b><span>De la escuela, al terminar</span></li>
-            </ul>
+            <ul class="fo-chips"><li>Formación A0-A1</li><li>Online</li><li>En español</li></ul>
+            <h1 class="u-h1">Aprende holandés desde cero <span class="g">y deja de depender de otros.</span></h1>
+            <p class="fo-lead">Con clases en directo cada semana y un equipo que te acompaña hasta que vas al médico, haces tus gestiones y hablas con la gente <strong>por tu cuenta.</strong></p>
           </div>
+          <ul class="fo-cifras">
+            <li><b>16 <small>semanas</small></b><span>de cero al nivel A1</span></li>
+            <li><b>+360</b><span>lecciones explicadas en español</span></li>
+            <li><b>3 <small>h</small></b><span>en directo cada semana</span></li>
+            <li><b>20–30 <small>min</small></b><span>al día, a tu ritmo</span></li>
+          </ul>
           <div class="fo-hero-form">
             <FormSolicitud suf="a" eyebrow="Admisión abierta" titulo="Solicita información" lead="Déjanos tus datos y te enseñamos la formación por dentro. Después te contactamos para ver si encaja contigo." />
             <!-- Reseña real (24/12), con permiso para el texto y la foto. Frase
@@ -124,46 +132,107 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
         </div>
       </section>
 
-      <!-- Al terminar: lo que sabrás hacer -->
-      <section class="fo-blanca">
+      <!-- Al terminar (27/12): con fotos; la lista de frases era «muy seca». -->
+      <section class="fo-blanca" id="al-terminar">
         <div class="u-in">
           <div class="fo-dos">
             <h2 class="u-h2">Lo que sabrás hacer <span class="g">al terminar.</span></h2>
             <p class="fo-lado">El nivel A1: lo que necesitas para desenvolverte en el día a día <strong>por tu cuenta.</strong></p>
           </div>
-          <ol class="fo-sabras">
-            {SABRAS.map((x) => <li class="rv" set:html={resaltar(x)} />)}
-          </ol>
+          <ul class="fo-fotos">
+            {FOTOS.map((x) => (
+              <li>
+                <img src={`/img/home-v2/situaciones/${x.s.foto}.webp`} alt="" style={`object-position:${x.s.pos}`} loading="lazy" decoding="async" />
+                <div>
+                  <p class="nl"><span lang="nl">«{x.s.nl}»</span> {x.s.es}</p>
+                  <h3>{x.t}</h3>
+                  <p>{x.d}</p>
+                </div>
+              </li>
+            ))}
+            <li class="azul">
+              <div>
+                <h3>Y además</h3>
+                <ul>{ADEMAS.map((x) => <li><Fragment set:html={ic.check} />{x}</li>)}</ul>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <!-- La diferencia (la comparativa de la home actual) -->
+      <!-- La diferencia (27/12): cuatro piezas de la escuela en vez de la tabla.
+           Al pie de cada una, cómo es en los cursos de siempre. -->
       <section class="u-sec u-in" id="diferencia">
         <h2 class="u-h2 fo-t">El método que nadie <span class="g">te había ofrecido.</span></h2>
-        <div class="fo-dif rv">
-          <div class="fo-dif-cab"><span></span><b>Holandés Nawar</b><b>Los cursos de siempre</b></div>
-          {COMPARA.map((c) => (
-            <div class="fo-dif-fila">
-              <h3>{c.t}</h3>
-              <p class="si"><small>Holandés Nawar</small>{c.nawar}</p>
-              <p class="no"><small>Los cursos de siempre</small>{c.otros}</p>
+        <div class="fo-met">
+          <article class="noche ancha">
+            <div class="txt">
+              <h3>Todo, desde el español.</h3>
+              <p>Cada regla tiene un paralelo con tu idioma.</p>
+              <p class="otros"><b>En los cursos de siempre</b>Las explicaciones están pensadas para quien habla inglés.</p>
             </div>
-          ))}
+            <div class="vis v-lec"><img src="/img/home-v2/leccion-pantalla.webp" alt="Una lección de la escuela: el vídeo, el temario y la presentación" width="716" height="394" loading="lazy" decoding="async" /></div>
+          </article>
+          <article class="celeste">
+            <div class="vis v-habla" aria-hidden="true">
+              <p lang="nl">Wat doe je in het weekend?</p>
+              <p lang="nl">Ik ga naar de markt.</p>
+              <p lang="nl">Leuk! Met wie?</p>
+              <p lang="nl">Met mijn zus.</p>
+              <span><Fragment set:html={ic.habla} /><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="txt">
+              <h3>Hablas desde el principio.</h3>
+              <p>En grupo, con otros hispanohablantes.</p>
+              <p class="otros"><b>En los cursos de siempre</b>Primero estudias; hablar queda para más adelante.</p>
+            </div>
+          </article>
+          <article class="blanca">
+            <div class="vis v-duda" aria-hidden="true">
+              <p><b>¿Por qué a veces veo «hij werkt» y otras «werk jij»?</b></p>
+              <p class="resp"><small><Fragment set:html={ic.check} />Respondida por la escuela</small>Con <i lang="nl">jij</i> el verbo pierde la -t cuando va delante: <i lang="nl">jij werkt</i>, pero <i lang="nl">werk jij?</i> Con <i lang="nl">hij</i> se queda siempre.</p>
+            </div>
+            <div class="txt">
+              <h3>Un profesor te contesta.</h3>
+              <p>Te corrige y te explica el porqué.</p>
+              <p class="otros"><b>En los cursos de siempre</b>Repites frases y nadie te dice qué falla.</p>
+            </div>
+          </article>
+          <article class="marino ancha">
+            <div class="txt">
+              <h3>No estudias a solas.</h3>
+              <p>Compartes idioma, dudas y avances con el resto de alumnos.</p>
+              <p class="otros"><b>En los cursos de siempre</b>No hay con quién practicar.</p>
+            </div>
+            <div class="vis v-com" aria-hidden="true">
+              <p>¿Cómo se dice «tengo ganas de…»?</p>
+              <p class="yo">Con <i lang="nl">zin hebben in</i>: <b lang="nl">Ik heb zin in koffie.</b></p>
+              <p><span lang="nl">Ik woon sinds een jaar in Utrecht.</span> ¿Está bien dicho?</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- ¿Te reconoces? -->
-      <section class="u-sec u-in">
-        <h2 class="u-h2 fo-t">¿Te reconoces?</h2>
-        <div class="fo-perfiles">
-          {PERFILES.map((x) => (
-            <article class="rv">
-              <p class="q">«{x.q}»</p>
-              <p class="r">{x.r}</p>
-            </article>
-          ))}
+      <!-- ¿Te reconoces? (27/12): eliges tu frase y al lado sale la respuesta. -->
+      <section class="fo-caso" id="te-reconoces">
+        <div class="u-in">
+          <h2 class="u-h2">¿Te reconoces? <span class="g">Elige tu caso.</span></h2>
+          <ul id="fo-casos">
+            {PERFILES.map((x, k) => (
+              <li class={k ? '' : 'on'}>
+                <button type="button" aria-expanded={k ? 'false' : 'true'} aria-controls={`caso-${k}`}>«{x.q}»</button>
+                <div class="resp" id={`caso-${k}`}>
+                  <p>{x.r}</p>
+                  <a href="#solicitud-a" class="u-btn blanco" data-ir-form>Solicitar información <Fragment set:html={ic.flecha} /></a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="fo-noes">
+            <b>No es para ti si…</b>
+            {NO_ES.map((x) => <span><Fragment set:html={ic.cruz} />{x}</span>)}
+          </div>
         </div>
-        <p class="fo-noes"><b>No es para ti si</b> ya tienes un nivel A2 o superior, buscas resultados sin práctica o no puedes dedicarle al menos dos horas a la semana.</p>
       </section>
 
       <!-- Cómo empezar: la admisión en tres pasos -->
@@ -221,9 +290,16 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
   })
   ;[caja, document.getElementById('fo-cierre'), document.querySelector('.u footer')].forEach((x) => x && io.observe(x))
 
+  // «¿Te reconoces?»: una abierta cada vez.
+  const casos = document.querySelectorAll<HTMLElement>('#fo-casos > li')
+  casos.forEach((li) => li.querySelector('button')!.addEventListener('click', () => casos.forEach((o) => {
+    o.classList.toggle('on', o === li)
+    o.querySelector('button')!.setAttribute('aria-expanded', String(o === li))
+  })))
+
   // Sobre una sección oscura, el botón se pone claro al instante. Se mira una
   // línea de 1 px a la altura de su centro (se recoloca si cambia el alto).
-  const oscuras = document.querySelectorAll('.pl, #fo-cierre, .u footer')
+  const oscuras = document.querySelectorAll('.pl, .fo-caso, #fo-cierre, .u footer')
   let linea: IntersectionObserver | undefined
   const mirar = () => {
     if (!pegado.offsetHeight) return
