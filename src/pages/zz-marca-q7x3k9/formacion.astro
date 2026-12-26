@@ -8,7 +8,7 @@ import PreguntasV2 from '../../components/home-v2/PreguntasV2.astro'
 import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
 import { ic } from '../../lib/homeV2'
 import {
-  SITUACIONES, PROFES_MODULO, PROFESORES, lista, PERFILES, NO_ES, PASOS_ADMISION, DUDAS as TODAS,
+  SITUACIONES, PERFILES, NO_ES, PASOS_ADMISION, DUDAS as TODAS,
 } from '../../lib/formacionV2'
 import '../../styles/home-v2.css'
 import '../../styles/formacion-v2.css'
@@ -53,9 +53,7 @@ const SEMANA = [
   { t: 'Hablas en grupo', c: 'Dos horas, con un monitor', d: 'Conversación con otros alumnos desde la primera semana. Aquí no se explica teoría: se habla.' },
   { t: 'Resuelves dudas', c: 'Cuando te atasques', d: 'Las dejas por escrito en la escuela y te contesta un profesor.' },
 ]
-// Qué módulos da cada uno, para la ficha.
-const da = (n: string) => PROFES_MODULO.flatMap((q, i) => (q.includes(n.split(' ')[0]) ? [i] : []))
-const INDICE = [['vistazo', 'De un vistazo'], ['al-terminar', 'Al terminar'], ['semana', 'Una semana'], ['temario', 'Temario'], ['profesores', 'Profesores'], ['diferencia', 'El método'], ['preguntas', 'Preguntas']]
+const INDICE = [['vistazo', 'De un vistazo'], ['al-terminar', 'Al terminar'], ['semana', 'Una semana'], ['temario', 'Temario'], ['diferencia', 'El método'], ['preguntas', 'Preguntas']]
 const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
 ---
 
@@ -160,21 +158,6 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
       </section>
 
       <PlanV2 />
-
-      <section class="u-sec u-in fo-profes" id="profesores">
-        <h2 class="u-h2 fo-t">Tus profesores <span class="g">y quien creó el método.</span></h2>
-        <ul>
-          {PROFESORES.map((x) => (
-            <li>
-              <img src={x.foto} alt={x.nombre} width="600" height="800" loading="lazy" decoding="async" />
-              <h3>{x.nombre}</h3>
-              <b>{x.rol}</b>
-              {da(x.nombre).length > 0 && <p><strong>Te enseña los módulos {lista(da(x.nombre))}.</strong></p>}
-              {x.bio && <p>{x.bio.replace(/\*\*/g, '')}</p>}
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <!-- La diferencia (27/12): cuatro piezas de la escuela en vez de la tabla.
            Al pie de cada una, cómo es en los cursos de siempre. -->
