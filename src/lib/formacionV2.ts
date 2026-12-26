@@ -71,6 +71,23 @@ export const FASES = [
   },
 ]
 
+/** Los módulos en español y lo que se ve en cada uno (27/12). Del 1 al 7 salen
+ *  de las lecciones de la escuela (learnhouse, lib/exercises-app/courseData.ts).
+ *  ⚠️ Del 8 al 10 no hay lecciones escritas: salen del nombre, confirmarlos. */
+export const MODULOS: Record<string, { t: string; d: string }> = {
+  'Over jou': { t: 'Sobre ti', d: 'Presentarte, deletrear tu nombre, los números y los verbos en presente.' },
+  'Familie & vrienden': { t: 'Familia y amigos', d: 'Presentar a los tuyos, los días y los meses, cuándo va «de» y cuándo «het», y contar tu rutina.' },
+  'Eten en drinken': { t: 'Comida y bebida', d: 'Pedir en un café, hacer la compra, preguntar lo que necesitas y unir frases.' },
+  'Het werk': { t: 'El trabajo', d: 'Tu profesión, la hora y los horarios, decir que puedes, quieres o tienes que hacer algo, y escribir un correo.' },
+  "Hobby's & vrije tijd": { t: 'Tiempo libre', d: 'Contar qué te gusta hacer, el plural, y describir y comparar cosas.' },
+  'Thuis & wonen': { t: 'La casa', d: 'Tus habitaciones y tus muebles, dónde está cada cosa, decir que no y contar qué estás haciendo.' },
+  'Gezondheid': { t: 'La salud', d: 'El cuerpo, decir dónde te duele y desde cuándo, y la consulta del médico.' },
+  'Vervoer & reizen': { t: 'Transporte y viajes', d: 'El tren, el autobús y los horarios.' },
+  'De stad & afspraken': { t: 'La ciudad y las citas', d: 'Preguntar cómo llegar, y pedir, cambiar o confirmar una cita.' },
+  'Dagelijks leven': { t: 'La vida diaria', d: 'Situaciones de cada día, de principio a fin, juntando todo lo anterior.' },
+  'Repaso final': { t: 'Repaso de todo el nivel', d: 'Con refuerzo de lo que más te cuesta.' },
+}
+
 /** Competencias al terminar (de /formacion), para el dossier. Las palabras entre [ ] se resaltan. */
 export const SABRAS = [
   '[Presentarte] y hablar de ti, de tu familia y de tu trabajo.',
@@ -115,4 +132,6 @@ export const DUDAS: Duda[] = [
   { q: '¿Qué nivel necesito para el inburgering?', a: 'Depende de cuándo recibiste tu permiso de residencia: antes del 1 de enero de 2022, el nivel A2; desde esa fecha, el B1. En los dos casos se empieza por la base, el A1, que es justo lo que cubre la Formación A0-A1.', chips: [] },
   { q: '¿Holandés o neerlandés?', a: 'Es el mismo idioma. «Neerlandés» es su nombre oficial (Nederlands) y «holandés» es como se le suele llamar en español, por la región de Holanda. Se habla en los Países Bajos y en Flandes, en Bélgica.', chips: [] },
   { q: '¿Y si no es para mí?', a: 'Tienes 15 días de garantía. Si en ese tiempo ves que la formación no es para ti, te devolvemos el dinero.', chips: [] },
+  { q: '¿Cuánto dura y hasta cuándo tengo acceso?', a: 'Son 16 semanas, unos cuatro meses, y tienes acceso durante 6. Así, si una semana no puedes o necesitas ir más despacio, no pierdes nada.', chips: ['16 semanas', '6 meses de acceso'] },
+  { q: '¿Qué certificado recibo?', a: 'Un certificado de la escuela con tu nombre, cuando completas la formación. Acredita tu nivel A1 y el trabajo que has hecho. No sustituye a los exámenes oficiales, como el de inburgering.', chips: [] },
 ]

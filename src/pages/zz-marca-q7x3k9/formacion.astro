@@ -6,21 +6,21 @@ import PlanV2 from '../../components/home-v2/PlanV2.astro'
 import FormSolicitud from '../../components/formacion-v2/FormSolicitud.astro'
 import PreguntasV2 from '../../components/home-v2/PreguntasV2.astro'
 import SalidaPopup from '../../components/home-v2/SalidaPopup.astro'
-import { ic, DOSSIER_PDF, DOSSIER_PAGINAS } from '../../lib/homeV2'
+import { ic } from '../../lib/homeV2'
 import {
-  SITUACIONES, EN_DIRECTO, PERFILES, NO_ES, PASOS_ADMISION, DUDAS as TODAS,
+  SITUACIONES, PERFILES, NO_ES, PASOS_ADMISION, DUDAS as TODAS,
 } from '../../lib/formacionV2'
+import { EQUIPO } from '../../lib/equipo'
 import '../../styles/home-v2.css'
 import '../../styles/formacion-v2.css'
 
 export const prerender = true
 
 // PRUEBA INTERNA (rehecha el 22/12/2026): la página de la formación con la
-// marca nueva. Cabecera clara con cifras y el formulario de verdad (27/12,
-// como la de UDIA; la azul no gustó); el
-// directo; el plan con recorrido fijo, como en /formacion (PlanV2), plegado en el
-// móvil (26/12); lo que sabrás hacer; la diferencia; para quién; la admisión y preguntas. Los fondos
-// se alternan y no hay filas de tarjetas iguales. Sin indexar (regla /zz-).
+// marca nueva. Desde el 27/12, el orden de la página de curso de UDIA: cabecera
+// con formulario, índice pegado, de un vistazo, al terminar, una semana,
+// temario que se abre por etapas (PlanV2), el método, para quién, la admisión y
+// preguntas de la formación. Abajo, una barra fija con el botón. Sin indexar.
 //
 // ⚠️ El formulario ENVÍA DE VERDAD (lib/solicitudV2.ts, copia del de
 // /formacion): crea el lead en la escuela y pasa al vídeo. Al probar en local,
@@ -47,7 +47,17 @@ const FOTOS = [
   { s: SITUACIONES[0], t: 'Hablas con el colegio', d: 'Entiendes los horarios, las fechas y las citas.' },
 ]
 const ADEMAS = ['Lees mensajes y avisos cortos', 'Das tus datos y deletreas tu nombre', 'Charlas un rato con un vecino']
-const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
+// Cómo es una semana (27/12). Con el monitor se habla: no decir que corrige.
+const SEMANA = [
+  { t: 'Haces las lecciones', c: '20 o 30 minutos al día', d: 'Vídeos cortos en español y ejercicios que se corrigen al momento. Cuando quieras, también desde el móvil.' },
+  { t: 'Vas a la masterclass', c: 'Una hora, con un profesor', d: 'Un tema concreto, en directo, para usarlo esa misma semana. Si no puedes, queda grabada.' },
+  { t: 'Hablas en grupo', c: 'Dos horas, con un monitor', d: 'Conversación con otros alumnos desde la primera semana. Aquí no se explica teoría: se habla.' },
+  { t: 'Resuelves dudas', c: 'Cuando te atasques', d: 'Las dejas por escrito en la escuela y te contesta un profesor.' },
+]
+// Las bios son las del usuario (lib/equipo.ts); ** es negrita.
+const PROFES = ['Paul', 'Bas', 'Luna', 'Rida'].map((n) => EQUIPO.find((x) => x.nombre.startsWith(n))!)
+const INDICE = [['vistazo', 'De un vistazo'], ['al-terminar', 'Al terminar'], ['semana', 'Una semana'], ['temario', 'Temario'], ['profesores', 'Profesores'], ['diferencia', 'El método'], ['preguntas', 'Preguntas']]
+const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
 ---
 
 <Layout
@@ -65,15 +75,22 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
         <div class="u-in fo-hero-in">
           <div class="fo-hero-txt">
             <ul class="fo-chips"><li>Formación A0-A1</li><li>Online</li><li>En español</li></ul>
-            <h1 class="u-h1">Aprende holandés desde cero <span class="g">y deja de depender de otros.</span></h1>
+            <h1 class="u-h1">Aprende holandés desde cero <span class="g">y deja de depender de&nbsp;otros.</span></h1>
             <p class="fo-lead">Con clases en directo cada semana y un equipo que te acompaña hasta que vas al médico, haces tus gestiones y hablas con la gente <strong>por tu cuenta.</strong></p>
           </div>
+          <div class="fo-prueba">
           <ul class="fo-cifras">
             <li><b>16 <small>semanas</small></b><span>de cero al nivel A1</span></li>
             <li><b>+360</b><span>lecciones explicadas en español</span></li>
             <li><b>3 <small>h</small></b><span>en directo cada semana</span></li>
             <li><b>20–30 <small>min</small></b><span>al día, a tu ritmo</span></li>
           </ul>
+          <ul class="fo-checks">
+            <li><Fragment set:html={ic.check} />Empiezas desde cero: no hace falta saber nada de neerlandés.</li>
+            <li><Fragment set:html={ic.check} />Las lecciones las haces cuando quieras y la masterclass queda grabada: lo compaginas con tu trabajo.</li>
+            <li><Fragment set:html={ic.check} />Al completar la formación, recibes el certificado de la escuela.</li>
+          </ul>
+          </div>
           <div class="fo-hero-form">
             <FormSolicitud suf="a" eyebrow="Admisión abierta" titulo="Solicita información" lead="Déjanos tus datos y te enseñamos la formación por dentro. Después te contactamos para ver si encaja contigo." />
             <!-- Reseña real (24/12), con permiso para el texto y la foto. Frase
@@ -89,46 +106,24 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
         </div>
       </section>
 
-      <!-- En directo cada semana -->
-      <section class="u-sec u-in" id="en-directo">
-        <h2 class="u-h2 fo-t">Lo aprendes en la escuela y <span class="g">lo pones en práctica hablando.</span></h2>
-        <div class="fo-vivo">
-          {EN_DIRECTO.map((x, k) => (
-            <article class="rv">
-              <p class="fo-veces"><b>{k + 1}</b><span>{k === 0 ? 'vez' : 'veces'}<br />por semana</span></p>
-              <div>
-                <h3>{x.t}</h3>
-                <p>{x.d}</p>
-              </div>
-              <ul>{x.puntos.map((pt) => <li><Fragment set:html={ic.check} />{pt}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-        <p class="fo-nota">Entras desde la escuela con un clic, <strong>sin instalar nada.</strong></p>
-      </section>
+      <!-- El índice, pegado bajo el menú (solo ordenador: en el móvil nada de sticky) -->
+      <nav class="fo-indice" aria-label="En esta página"><div class="u-in">{INDICE.map(([id, x]) => <a href={`#${id}`}>{x}</a>)}</div></nav>
 
-      <!-- El paquete entero, con el mockup de siempre (23/12) -->
-      <section class="fo-blanca fo-pack" id="incluye">
-        <div class="u-in">
-          <h2 class="u-h2">Todo esto <span class="g">es tu formación.</span></h2>
-          <img src="/img/home-v2/escuela-todo.webp" alt="La formación por dentro: las lecciones, los ejercicios en el móvil, las consultas, la comunidad y el certificado" width="1400" height="861" loading="lazy" decoding="async" />
+      <section class="u-sec u-in fo-vistazo" id="vistazo">
+        <h2 class="u-h2 fo-t">La formación, <span class="g">de un vistazo.</span></h2>
+        <div class="fo-vis">
           <dl class="fo-ficha">{FICHA.map(([k, t, d]) => <div><dt>{k}</dt><dd><b>{t}</b>{d}</dd></div>)}</dl>
-        </div>
-      </section>
-
-      <PlanV2 />
-
-      <!-- El dossier en PDF (sale de ./dossier.astro con scripts/dossier.cjs) -->
-      <section class="u-sec u-in fo-dossier" id="dossier">
-        <a href={DOSSIER_PDF} download class="fo-dos-hojas" tabindex="-1" aria-hidden="true">
-          <img src="/dossier/pagina-7.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
-          <img src="/dossier/pagina-1.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
-        </a>
-        <div>
-          <h2 class="u-h2">Toda la formación, <span class="g">en un dossier.</span></h2>
-          <p>Qué incluye, el plan de estudios etapa a etapa, el equipo y cómo entrar. Para leerlo con calma o enseñárselo a quien quieras.</p>
-          <a href={DOSSIER_PDF} download class="u-btn">Descargar el dossier <Fragment set:html={ic.descarga} /></a>
-          <small>PDF · {DOSSIER_PAGINAS} páginas</small>
+          <div>
+            <aside class="fo-horas">
+              <p>En directo contigo, cada semana</p>
+              <strong>3<small>horas</small></strong>
+              <ul>
+                <li>Masterclass con un profesor<b>1 h</b></li>
+                <li>Conversación con un monitor<b>2 h</b></li>
+                <li>En las 16 semanas<b>48 h</b></li>
+              </ul>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -158,6 +153,27 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
             </li>
           </ul>
         </div>
+      </section>
+
+      <section class="u-sec u-in fo-semana" id="semana">
+        <h2 class="u-h2 fo-t">Así es <span class="g">una semana.</span></h2>
+        <ol>{SEMANA.map((x, i) => <li><i>{i + 1}</i><h3>{x.t}</h3><b>{x.c}</b><p>{x.d}</p></li>)}</ol>
+      </section>
+
+      <PlanV2 />
+
+      <section class="u-sec u-in fo-profes" id="profesores">
+        <h2 class="u-h2 fo-t">Tus profesores <span class="g">y quien creó el método.</span></h2>
+        <ul>
+          {PROFES.map((x) => (
+            <li>
+              <img src={x.foto} alt={x.nombre} width="600" height="800" loading="lazy" decoding="async" />
+              <h3>{x.nombre}</h3>
+              <b>{x.rol}</b>
+              <p>{x.bio.replace(/\*\*/g, '')}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <!-- La diferencia (27/12): cuatro piezas de la escuela en vez de la tabla.
@@ -242,7 +258,7 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
             <h2 class="u-h2">Tu admisión empieza <span class="g">en 30 segundos.</span></h2>
             <div class="fo-lado">
               <p>Te enseñamos la formación por dentro y hablamos contigo para ver si encaja. <strong>Sin compromiso.</strong></p>
-              <a href="#solicitud-a" class="u-btn" data-ir-form id="fo-cierre">Solicitar información <Fragment set:html={ic.flecha} /></a>
+              <a href="#solicitud-a" class="u-btn" data-ir-form>Solicitar información <Fragment set:html={ic.flecha} /></a>
             </div>
           </div>
           <ol class="fo-pasos">
@@ -254,12 +270,15 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
       </section>
 
       <!-- Preguntas -->
-      <PreguntasV2 dudas={DUDAS} />
+      <PreguntasV2 dudas={DUDAS} id="preguntas" titulo={['Preguntas sobre', 'la formación.']} />
     </main>
 
     <SalidaPopup />
-    <!-- El botón pegado: sale al pasar el formulario y se va en el cierre y el pie. -->
-    <a href="#solicitud-a" class="u-btn fo-pegado" id="fo-pegado" data-ir-form aria-hidden="true" tabindex="-1">Solicitar información <Fragment set:html={ic.flecha} /></a>
+    <!-- La barra fija (27/12, como la de UDIA): sale al pasar el formulario y se va en el pie. -->
+    <div class="fo-pegado" id="fo-pegado" inert>
+      <p><span>Formación Holandés Nawar</span><b>De cero al A1 en 16 semanas</b></p>
+      <a href="#solicitud-a" class="u-btn blanco" data-ir-form>Solicitar información</a>
+    </div>
 
     <PieV2 />
   </div>
@@ -285,10 +304,9 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
     es.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)))
     const ver = visibles.size === 0 && caja.getBoundingClientRect().bottom < 0
     pegado.classList.toggle('visible', ver)
-    pegado.setAttribute('aria-hidden', String(!ver))
-    pegado.tabIndex = ver ? 0 : -1
+    pegado.inert = !ver
   })
-  ;[caja, document.getElementById('fo-cierre'), document.querySelector('.u footer')].forEach((x) => x && io.observe(x))
+  ;[caja, document.querySelector('.u footer')].forEach((x) => x && io.observe(x))
 
   // «¿Te reconoces?»: una abierta cada vez.
   const casos = document.querySelectorAll<HTMLElement>('#fo-casos > li')
@@ -297,21 +315,10 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
     o.querySelector('button')!.setAttribute('aria-expanded', String(o === li))
   })))
 
-  // Sobre una sección oscura, el botón se pone claro al instante. Se mira una
-  // línea de 1 px a la altura de su centro (se recoloca si cambia el alto).
-  const oscuras = document.querySelectorAll('.pl, .fo-caso, #fo-cierre, .u footer')
-  let linea: IntersectionObserver | undefined
-  const mirar = () => {
-    if (!pegado.offsetHeight) return
-    const y = Math.round(pegado.offsetTop + pegado.offsetHeight / 2)
-    const debajo = new Set<Element>()
-    linea?.disconnect()
-    linea = new IntersectionObserver((es) => {
-      es.forEach((e) => (e.isIntersecting ? debajo.add(e.target) : debajo.delete(e.target)))
-      pegado.classList.toggle('blanco', debajo.size > 0)
-    }, { rootMargin: `-${y}px 0px -${innerHeight - y - 1}px 0px` })
-    oscuras.forEach((x) => linea!.observe(x))
-  }
-  mirar()
-  addEventListener('resize', mirar)
+  // El índice marca la sección que se está leyendo.
+  const indice = document.querySelectorAll<HTMLAnchorElement>('.fo-indice a')
+  const leer = new IntersectionObserver((es) => es.forEach((e) => {
+    indice.forEach((a) => { if (a.hash === `#${e.target.id}`) a.classList.toggle('on', e.isIntersecting) })
+  }), { rootMargin: '-40% 0px -59% 0px' })
+  indice.forEach((a) => leer.observe(document.querySelector(a.hash)!))
 </script>

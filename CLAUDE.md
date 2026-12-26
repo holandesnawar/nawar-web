@@ -363,6 +363,18 @@ la de verdad (Black Friday no: no hace falta).
   cambia desde `formacion-v2.css`: `FormSolicitud` lo comparte la `/formacion` de verdad.
 - `img/home-v2/leccion.webp`: la del portátil con el logo nuevo.
 
+### La formación, como la página de curso de UDIA (27/12/2026)
+- Orden: cabecera (formulario fijo a la derecha, cuatro cifras **del mismo ancho** y tres checks) →
+  índice pegado (`.fo-indice`, solo ordenador) → de un vistazo (`FICHA` + bloque de las 3 horas) → al
+  terminar → una semana (`SEMANA`) → temario → profesores → el método → ¿te reconoces? → admisión →
+  preguntas de la formación. Abajo, **barra fija** con el botón (`.fo-pegado`), en claro y en oscuro.
+- **Temario** (`PlanV2`, `<details>`): etapas de color que se abren con sus módulos. Textos en
+  `MODULOS` (`formacionV2.ts`): del 1 al 7 salen de las lecciones de la escuela; **del 8 al 10,
+  deducidos**. Caras de Paul, Bas y Luna en las cuatro etapas porque no consta el reparto: cuando
+  lo diga el usuario, se cambia `PROFES` ahí. El dossier va al pie, en una fila.
+- **Fuera el mockup del paquete** («no tanto mockup, mejor caras»): en su sitio, Tus profesores.
+- Bloques blancos con filete fino (`rgba(18,10,77,.09)`) y esquinas de 26-30 px, como UDIA.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
