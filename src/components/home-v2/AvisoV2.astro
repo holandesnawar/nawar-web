@@ -1,11 +1,12 @@
 ---
 /**
  * El aviso de cookies de la web nueva (22/12/2026). Mismo formato que el de
- * siempre (AvisoCookies.astro: barra abajo, Ajustes / Rechazar / Aceptar) y
+ * siempre (AvisoCookies.astro: barra abajo, botones a la derecha) y
  * misma clave (`nawar.cookies`), con los colores nuevos y cuatro cosas más:
  *  - va en TODAS las páginas nuevas, también en el embudo;
  *  - Metricool entra en Analítica (antes se cargaba siempre);
- *  - «Rechazar» pesa lo mismo que «Aceptar»;
+ *  - de entrada, solo Ajustes y Aceptar (26/12, decisión del usuario); «Rechazar»
+ *    sale al abrir Ajustes, de un toque y con el mismo peso;
  *  - si alguien cambia a «no», se paran Google y Meta y se borran sus cookies.
  * Lo pone el Layout con `consentimiento="v2"`. Se reabre con cualquier
  * elemento que lleve `data-cookies` (el botón de la página de cookies; en el pie no, 23/12).
@@ -42,7 +43,7 @@ const T = {
       <div class="ck-botones">
         <button type="button" class="ck-ver">{T.ajustes}</button>
         <button type="button" class="ck-guardar" hidden>{T.guardar}</button>
-        <button type="button" class="ck-no ck-lleno">{T.rechazar}</button>
+        <button type="button" class="ck-no ck-lleno" hidden>{T.rechazar}</button>
         <button type="button" class="ck-si ck-lleno">{T.aceptar}</button>
       </div>
     </div>
@@ -113,6 +114,7 @@ const T = {
       q('.ck-ajustes').hidden = !ajustes
       q('.ck-ver').hidden = ajustes
       q('.ck-guardar').hidden = !ajustes
+      q('.ck-no').hidden = !ajustes
       el.hidden = false
     }
     q('.ck-ver').onclick = function () { abrir(true); casillas[0].focus() }
@@ -140,6 +142,8 @@ const T = {
   .ck-botones { display: flex; flex: none; gap: 6px; }
   .ck button { min-height: 36px; padding: 0 13px; border: 0; border-radius: 9px; background: none; color: #2a10a8; font: 600 13.5px/1 Inter, system-ui, sans-serif; cursor: pointer; }
   .ck button:hover { background: #eaf0fb; }
+  .ck button.ck-ver { background: #eaf0fb; }
+  .ck button.ck-ver:hover { background: #dbe6fb; }
   .ck button.ck-lleno { background: #2a10a8; color: #fff; }
   .ck button.ck-lleno:hover { background: #160070; }
   .ck :is(button, a, input):focus-visible { outline: 2px solid #2474e5; outline-offset: 2px; }
@@ -154,6 +158,6 @@ const T = {
     .ck-ajustes { padding: 6px 14px; }
     .ck-botones { justify-content: space-between; gap: 6px; }
     .ck button { min-height: 40px; padding: 0 12px; }
-    .ck button.ck-lleno { flex: 1; }
+    .ck button:is(.ck-lleno, .ck-ver) { flex: 1; }
   }
 </style>
