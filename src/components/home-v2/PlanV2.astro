@@ -4,7 +4,7 @@
 // azules del logo. Antes era la sección de noche con el recorrido fijo.
 import CertificadoActual from './CertificadoActual.astro'
 import { FASES, MODULOS, PROFES_MODULO, PROFESORES, lista } from '../../lib/formacionV2'
-import { ic, DOSSIER_PDF, DOSSIER_PAGINAS } from '../../lib/homeV2'
+import { ic } from '../../lib/homeV2'
 const COLOR = ['#e6f0ff', '#d3e5ff', '#bdd8ff', '#a5caff']
 const cara = (n: string) => PROFESORES.find((x) => x.nombre.startsWith(n))!.foto
 let n = 0
@@ -63,13 +63,6 @@ const etapas = FASES.map((f, i) => {
         </div>
       </div>
     </details>
-
-    <!-- El dossier en PDF (sale de pages/…/dossier.astro con scripts/dossier.cjs) -->
-    <a href={DOSSIER_PDF} download class="pl-dossier" id="dossier">
-      <img src="/dossier/pagina-1.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
-      <span><b>Llévate toda la formación en un dossier</b>Para leerlo con calma o enseñárselo a quien quieras. PDF, {DOSSIER_PAGINAS} páginas.</span>
-      <span class="u-btn">Descargar <Fragment set:html={ic.descarga} /></span>
-    </a>
   </div>
 </section>
 
@@ -115,10 +108,6 @@ const etapas = FASES.map((f, i) => {
   .pl-cert .pl-obj { margin-bottom: 14px; }
   .pl-cert p:last-child { margin: 0; font-size: 17px; line-height: 27px; }
 
-  .pl-dossier { display: grid; grid-template-columns: 190px 1fr auto; gap: 32px; align-items: center; margin-top: 44px; padding-top: 44px; border-top: 1px solid rgba(29, 0, 132, 0.14); scroll-margin-top: 160px; }
-  .pl-dossier img { display: block; width: 100%; height: auto; border-radius: 10px; }
-  .pl-dossier > span:not(.u-btn) { font-size: 17px; line-height: 26px; color: var(--tinta); }
-  .pl-dossier b { display: block; margin-bottom: 4px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
   @media (max-width: 1000px) { .pl-den { padding-left: 36px; } .pl-cert { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     /* En el móvil, las caras van en cada módulo. */
@@ -143,10 +132,6 @@ const etapas = FASES.map((f, i) => {
     .pl-den li .pl-con { margin-top: 10px; font-size: 15px; }
     .pl-con .pl-caras img { width: 38px; height: 38px; }
     .pl-cert { gap: 24px; }
-    .pl-dossier { grid-template-columns: 104px 1fr; gap: 16px; margin-top: 28px; padding-top: 28px; }
-    .pl-dossier > span:not(.u-btn) { font-size: 15px; line-height: 22px; }
-    .pl-dossier b { font-size: 18px; }
-    .pl-dossier .u-btn { grid-column: 1 / -1; }
   }
 </style>
 

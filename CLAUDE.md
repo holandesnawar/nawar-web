@@ -372,9 +372,11 @@ la de verdad (Black Friday no: no hace falta).
   (`PROFES_MODULO`, reparto del usuario: 1-2 Luna y Bas · 3 los dos y Paul · 4-5 Paul y Bas · 6-8 Marcia y
   Margreet · 9-10 Margreet y Luna; el 0 y el repaso, sin nadie). Textos en `MODULOS`: del 1 al 7 salen
   de las lecciones de la escuela; **el 0 y del 8 al 10, deducidos**. El título, sin hablar de módulos
-  ni de A1 (lo pidió). El dossier va al pie, en una fila.
+  ni de A1 (lo pidió).
 - **Marcia van der Werf y Margreet** (falta su apellido y las bios) están en `PROFESORES`
   (`formacionV2.ts`), no en `lib/equipo.ts`: esa lista sale también en la web de siempre.
+- **El dossier de la formación, quitado por ahora** (26/12, lo pidió el usuario) de la home y del
+  temario. La plantilla, el guion y el PDF siguen en el repo por si vuelve. El de empresas, igual.
 - **Fuera el mockup del paquete** («mejor caras») y **fuera también «Tus profesores»** («no me gusta esa
   sección»): las caras salen solo en el temario.
 - Bloques blancos con filete fino (`rgba(18,10,77,.09)`) y esquinas de 26-30 px, como UDIA.
