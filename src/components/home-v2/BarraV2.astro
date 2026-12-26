@@ -22,9 +22,10 @@ const ENLACES = empresa
   : [['Inicio', inicio], ['Formación', FORMACION_V2], ['Nuestra visión', `${BASE_V2}/nuestra-vision`], ['Recursos', `${BASE_V2}/recursos`], ['Blog', `${BASE_V2}/blog`], ['Contacto', `${BASE_V2}/contacto`]]
 // Las formaciones, para el desplegable de ordenador y el menú del móvil (26/12,
 // como UDIA). La chapa es el nivel al que llegas.
+// Las portadas (`img`) las hizo el usuario (26/12). En el móvil, la chapa del nivel.
 const CURSOS = [
-  { chapa: 'A1', sobre: 'Formación A0-A1', t: 'Holandés desde cero', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
-  { chapa: 'A2', sobre: 'Próximamente', t: 'Formación A1-A2', d: 'Para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
+  { chapa: 'A1', img: '/img/home-v2/portada-principiantes.webp', nombre: 'Principiantes', sobre: 'Formación A0-A1', t: 'Holandés desde cero', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
+  { chapa: 'A2', img: '/img/home-v2/portada-intermedio.webp', nombre: 'Intermedio', sobre: 'Próximamente', t: 'Formación A1-A2', d: 'Para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
 ]
 const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Matricularme'
 ---
@@ -50,7 +51,7 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ma
       <div class="u-in u-mega-in">
         {CURSOS.map((c) => (
           <a href={c.href} class="u-mega-curso">
-            <span class:list={['u-chapa', { pronto: c.pronto }]} aria-hidden="true">{c.chapa}</span>
+            <img src={c.img} alt={c.nombre} width="1000" height="480" loading="lazy" decoding="async" class:list={{ pronto: c.pronto }} />
             <small>{c.sobre}</small>
             <b>{c.t} <Fragment set:html={ic.flecha} /></b>
             <span class="d">{c.d}</span>
