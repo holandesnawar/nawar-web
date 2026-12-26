@@ -3,15 +3,15 @@
 // que se abre con sus módulos. Con <details>, que funciona sin código. Solo
 // azules del logo. Antes era la sección de noche con el recorrido fijo.
 import CertificadoActual from './CertificadoActual.astro'
-import { FASES, MODULOS, PROFES_MODULO, PROFESORES, lista } from '../../lib/formacionV2'
+import { FASES, MODULOS, PROFES_MODULO, PROFESORES } from '../../lib/formacionV2'
 import { ic } from '../../lib/homeV2'
-const COLOR = ['#e6f0ff', '#d3e5ff', '#bdd8ff', '#a5caff']
+const COLOR = ['#edf4ff', '#e0ecff', '#d2e4ff', '#c4dcff']
 const cara = (n: string) => PROFESORES.find((x) => x.nombre.startsWith(n))!.foto
 let n = 0
 const etapas = FASES.map((f, i) => {
   const mods = f.modulos.map((m) => {
     const num = m === 'Repaso final' ? -1 : n++
-    return { ...MODULOS[m], nl: m, n: num, quien: PROFES_MODULO[num] ?? [] }
+    return { ...MODULOS[m], n: num, quien: PROFES_MODULO[num] ?? [] }
   })
   return { ...f, c: COLOR[i], mods, quien: [...new Set(mods.flatMap((m) => m.quien))] }
 })
@@ -21,7 +21,7 @@ const etapas = FASES.map((f, i) => {
   <div class="u-in">
     <div class="fo-dos">
       <h2 class="u-h2">Del primer «hallo» <span class="g">a hablar sin pedir ayuda.</span></h2>
-      <p class="fo-lado">Cada etapa parte de situaciones que vives aquí: el café, el trabajo, el médico. <strong>Ábrelas y mira qué aprendes y con quién.</strong></p>
+      <p class="fo-lado">Cada etapa parte de situaciones que vives aquí: el café, el trabajo, el médico. <strong>Abre cada una y mira lo que vas a aprender.</strong></p>
     </div>
     {etapas.map((f, i) => (
       <details class="pl-et" name="temario" style={`--c:${f.c}`} open={i === 0}>
@@ -37,9 +37,9 @@ const etapas = FASES.map((f, i) => {
           <ol>
             {f.mods.map((m) => (
               <li>
-                <small>{m.n < 0 ? 'Para cerrar' : `Módulo ${m.n}`}</small>
-                <div><b>{m.t}{m.n > 0 && <em lang="nl">{m.nl}</em>}</b><p>{m.d}</p></div>
-                {m.quien.length > 0 && <p class="pl-con"><span class="pl-caras">{m.quien.map((x) => <img src={cara(x)} alt="" width="44" height="44" loading="lazy" decoding="async" />)}</span>{lista(m.quien)}</p>}
+                <small>{m.n < 0 ? 'Final' : `M${m.n}`}</small>
+                <div><b>{m.t}</b><p>{m.d}</p></div>
+                {m.quien.length > 0 && <span class="pl-caras">{m.quien.map((x) => <img src={cara(x)} alt="" width="44" height="44" loading="lazy" decoding="async" />)}</span>}
               </li>
             ))}
           </ol>
@@ -71,11 +71,14 @@ const etapas = FASES.map((f, i) => {
   .pl-et summary { display: grid; grid-template-columns: 92px 1fr auto 130px 48px; gap: 24px; align-items: center; padding: 30px 36px; list-style: none; cursor: pointer; border-radius: 28px; }
   .pl-et summary::-webkit-details-marker { display: none; }
   .pl-et summary:focus-visible { outline: 2px solid var(--clave); outline-offset: 3px; }
-  .pl-n { font-size: 60px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: var(--clave); }
+  /* Con la etapa abierta, las caras ya salen en cada módulo. */
+  .pl-et[open] summary .pl-caras { visibility: hidden; }
+  .pl-n { font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: var(--clave); }
   .pl-n svg { display: block; width: 48px; height: 48px; }
-  .pl-et h3 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; }
-  .pl-et summary p { margin: 4px 0 0; font-size: 17px; line-height: 25px; }
-  .pl-cuanto { font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .pl-et h3 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 600; letter-spacing: -0.032em; }
+  .pl-et summary p { margin: 3px 0 0; font-size: 16px; line-height: 24px; color: #403d6e; }
+  .pl-cuanto { font-size: 15px; font-weight: 500; color: #403d6e; white-space: nowrap; }
+  .pl-et.noche summary p, .pl-et.noche .pl-cuanto { color: #cfe5ff; }
   .pl-mas { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #fff; transition: background 0.2s; }
   .pl-mas::before, .pl-mas::after { content: ''; position: absolute; left: 17px; top: 23px; width: 14px; height: 2px; border-radius: 2px; background: var(--clave); transition: transform 0.25s, background 0.2s; }
   .pl-mas::after { transform: rotate(90deg); }
@@ -86,18 +89,15 @@ const etapas = FASES.map((f, i) => {
   .pl-caras img { width: 52px; height: 52px; border: 3px solid var(--c); border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--clave); }
   .pl-caras img + img { margin-left: -14px; }
   .pl-den { padding: 2px 36px 38px 152px; }
-  .pl-obj { max-width: 760px; margin: 0 0 28px; font-size: 21px; line-height: 31px; font-weight: 600; letter-spacing: -0.015em; }
+  .pl-obj { max-width: 760px; margin: 0 0 28px; font-size: 20px; line-height: 29px; font-weight: 600; letter-spacing: -0.02em; }
   .pl-den ol { list-style: none; margin: 0; padding: 0; }
-  .pl-den li { display: grid; grid-template-columns: 124px 1fr 216px; gap: 12px 24px; align-items: center; padding: 18px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); }
-  .pl-den small { font-size: 15px; line-height: 27px; font-weight: 600; color: var(--clave); }
-  .pl-den li b { font-size: 19px; line-height: 27px; font-weight: 600; letter-spacing: -0.015em; }
-  .pl-den em { margin-left: 10px; font-style: normal; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--clave); }
-  .pl-den li p { margin: 2px 0 0; font-size: 17px; line-height: 26px; }
-  .pl-den small { align-self: start; }
-  .pl-den li .pl-con { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15.5px; line-height: 21px; font-weight: 500; }
-  .pl-con .pl-caras { flex: none; }
-  .pl-con .pl-caras img { width: 44px; height: 44px; }
-  .pl-hito { display: flex; gap: 12px; margin: 0; padding-top: 20px; border-top: 1px solid rgba(29, 0, 132, 0.16); font-size: 17px; line-height: 26px; }
+  .pl-den li { display: grid; grid-template-columns: 60px minmax(0, 720px) 1fr; gap: 12px 20px; align-items: center; padding: 22px 0; border-top: 1px solid rgba(29, 0, 132, 0.12); }
+  .pl-den small { align-self: start; font-size: 15px; line-height: 26px; font-weight: 600; color: var(--clave); }
+  .pl-den li b { display: block; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.018em; }
+  .pl-den li p { margin: 4px 0 0; font-size: 16px; line-height: 25px; color: #403d6e; text-wrap: pretty; }
+  .pl-den li .pl-caras { justify-self: end; }
+  .pl-den li .pl-caras img { width: 44px; height: 44px; }
+  .pl-hito { display: flex; gap: 12px; margin: 0; padding-top: 20px; border-top: 1px solid rgba(29, 0, 132, 0.12); font-size: 16px; line-height: 25px; }
   .pl-hito svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--clave); }
   .pl-hito b { font-weight: 600; }
   .pl-et.noche { background: var(--noche); color: #fff; }
@@ -118,19 +118,17 @@ const etapas = FASES.map((f, i) => {
     .pl-n { align-self: start; font-size: 38px; }
     .pl-n svg { width: 32px; height: 32px; }
     .pl-et h3 { font-size: 22px; }
-    .pl-et summary p { font-size: 15.5px; line-height: 22px; }
+    .pl-et summary p { font-size: 15px; line-height: 22px; }
     .pl-cuanto { grid-column: 2; grid-row: 2; margin-top: -8px; font-size: 14.5px; }
     .pl-mas { grid-column: 3; grid-row: 1; width: 36px; height: 36px; }
     .pl-mas::before, .pl-mas::after { left: 12px; top: 17px; width: 12px; }
     .pl-den { padding: 2px 18px 22px; }
     .pl-obj { margin-bottom: 20px; font-size: 18px; line-height: 27px; }
-    .pl-den li { grid-template-columns: 1fr; gap: 0; padding: 14px 0; }
-    .pl-den small { font-size: 14px; line-height: 21px; }
-    .pl-den li b { font-size: 18px; }
-    .pl-den em { font-size: 15px; }
-    .pl-den li p, .pl-hito { font-size: 16px; line-height: 24px; }
-    .pl-den li .pl-con { margin-top: 10px; font-size: 15px; }
-    .pl-con .pl-caras img { width: 38px; height: 38px; }
+    .pl-den li { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 18px 0; }
+    .pl-den li > div { grid-column: 1 / -1; grid-row: 2; }
+    .pl-den small { align-self: center; font-size: 14px; }
+    .pl-den li p, .pl-hito { font-size: 15.5px; line-height: 24px; }
+    .pl-den li .pl-caras img { width: 36px; height: 36px; border-width: 2px; }
     .pl-cert { gap: 24px; }
   }
 </style>
