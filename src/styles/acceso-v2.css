@@ -1,0 +1,80 @@
+/* La entrada de la escuela y sus pantallas (26/12/2026). SOLO DISEÑO. */
+.ac { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100dvh; padding: 12px; background: #fff; }
+.ac .ac-panel { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 28px; background: radial-gradient(circle at 88% 8%, #2474e5 0%, transparent 52%), linear-gradient(165deg, #2a10a8 0%, #160e70 60%, #0f0858 100%); }
+.ac .ac-panel .n { position: absolute; right: -16%; bottom: -14%; width: 88%; opacity: 0.1; }
+.ac .ac-panel .logo { position: relative; width: min(46%, 302px); height: auto; }
+.ac .ac-lado { display: grid; align-items: center; padding: 40px 48px; }
+.ac .ac-in { width: 100%; max-width: 440px; margin: 0 auto; }
+.ac h1 { margin: 0 0 40px; font-size: 42px; line-height: 1.14; font-weight: 600; letter-spacing: -0.04em; color: var(--tinta); }
+.ac h1 span { display: block; color: var(--clave); }
+.ac label { display: block; font-size: 14.5px; line-height: 21px; font-weight: 600; color: var(--tinta); }
+.ac input { width: 100%; height: 42px; padding: 0; border: 0; border-bottom: 1px solid #c3cee6; border-radius: 0; background: none; color: var(--tinta); font: inherit; font-size: 16px; outline: none; transition: border-color 0.15s; }
+.ac input::placeholder { color: #6d6c96; }
+.ac input:focus { border-color: var(--clave); }
+.ac .dos { margin-top: 26px; }
+.ac .ac-olvido { display: block; width: fit-content; margin: 12px 0 0 auto; font-size: 14.5px; line-height: 21px; font-weight: 500; color: var(--clave); }
+.ac .ac-olvido:hover, .ac .ac-ayuda a { text-decoration: underline; text-underline-offset: 3px; }
+.ac .ac-clave { position: relative; }
+.ac .ac-clave input { padding-right: 48px; }
+.ac .ac-clave button { position: absolute; right: -11px; top: -1px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--clave); cursor: pointer; }
+.ac .ac-clave button svg { width: 20px; height: 20px; }
+.ac .ac-clave button .raya { opacity: 0; }
+.ac .ac-clave button[aria-pressed='true'] .raya { opacity: 1; }
+.ac form .u-btn { width: 100%; height: 52px; margin-top: 26px; font-size: 16px; }
+.ac .ac-ayuda { margin: 20px 0 0; font-size: 15.5px; text-align: center; color: var(--tinta); }
+.ac .ac-ayuda a { font-weight: 600; color: var(--clave); }
+.ac .ac-nuevo { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 40px; padding-top: 24px; border-top: 1px solid #dfe6f5; font-size: 16px; line-height: 24px; color: var(--tinta); }
+.ac .ac-nuevo b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.ac .ac-nuevo svg { flex: none; width: 20px; height: 20px; color: var(--clave); transition: transform 0.2s; }
+.ac .ac-nuevo:hover svg { transform: translateX(3px); }
+@media (max-width: 900px) {
+  .ac { display: block; padding: 20px 24px 0; }
+  .ac .ac-panel { height: 128px; border-radius: 18px; }
+  .ac .ac-panel .n { right: -8%; bottom: -70%; width: 62%; }
+  .ac .ac-panel .logo { width: 148px; }
+  .ac .ac-lado { padding: 28px 0; }
+  .ac h1 { margin-bottom: 26px; font-size: 27px; }
+  .ac .dos { margin-top: 20px; }
+  .ac form .u-btn { height: 48px; margin-top: 22px; }
+  .ac .ac-olvido, .ac .ac-ayuda { font-size: 13.5px; }
+  .ac .ac-ayuda { margin-top: 14px; }
+  .ac .ac-nuevo { gap: 12px; margin-top: 22px; padding-top: 16px; font-size: 13.5px; line-height: 20px; }
+  .ac .ac-nuevo b { font-size: 14px; }
+  .ac .ac-nuevo svg { width: 16px; height: 16px; }
+}
+
+/* Pantallas de alrededor: contraseñas, cuenta nueva, avisos. */
+.ac h1:has(+ .ac-texto) { margin-bottom: 16px; }
+.ac .ac-texto { margin: 0 0 34px; font-size: 17px; line-height: 27px; color: var(--tinta); text-wrap: pretty; }
+.ac .ac-texto + .ac-texto { margin-top: -18px; }
+.ac .ac-icono { display: block; margin: 0 0 20px; color: var(--azul); }
+.ac .ac-icono svg { display: block; width: 38px; height: 38px; }
+.ac .ac-boton { width: 100%; height: 52px; }
+.ac .ac-otro { display: block; width: fit-content; margin: 20px auto 0; padding: 0; border: 0; background: none; font: inherit; font-size: 15.5px; font-weight: 600; color: var(--clave); cursor: pointer; }
+.ac .ac-otro:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ac .ac-volver { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 30px; font-size: 15px; font-weight: 500; color: var(--clave); }
+.ac .ac-volver svg { width: 16px; height: 16px; transform: rotate(180deg); }
+.ac input[readonly] { color: var(--tinta); border-bottom-style: dashed; }
+.ac .ac-reglas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; list-style: none; margin: 14px 0 0; padding: 0; font-size: 14px; line-height: 21px; color: var(--tinta); }
+.ac .ac-reglas li { display: flex; align-items: center; gap: 8px; }
+.ac .ac-reglas li::before { content: ''; flex: none; width: 13px; height: 13px; border: 1px solid #8c9bc4; border-radius: 50%; transition: background 0.15s, border-color 0.15s; }
+.ac .ac-reglas li.ok { font-weight: 600; color: var(--clave); }
+.ac .ac-reglas li.ok::before { background: var(--clave); border-color: var(--clave); }
+.ac .ac-error { margin: 12px 0 0; font-size: 14px; line-height: 21px; font-weight: 500; color: #b3261e; }
+.ac .ac-cuentas { margin: 0 0 32px; }
+.ac .ac-cuentas div { display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px solid #dfe6f5; font-size: 17px; }
+.ac .ac-cuentas div:last-child { border-bottom: 1px solid #dfe6f5; }
+.ac .ac-cuentas dd { margin: 0; font-weight: 600; }
+.ac [hidden] { display: none; }
+@media (max-width: 900px) {
+  .ac .ac-texto { margin-bottom: 26px; font-size: 16px; line-height: 25px; }
+  .ac h1:has(+ .ac-texto) { margin-bottom: 12px; }
+  .ac .ac-icono { margin-bottom: 14px; }
+  .ac .ac-icono svg { width: 30px; height: 30px; }
+  .ac .ac-boton { height: 48px; }
+  .ac .ac-otro, .ac .ac-volver { font-size: 14px; }
+  .ac .ac-otro { margin-top: 16px; }
+  .ac .ac-volver { margin-bottom: 20px; }
+  .ac .ac-reglas { font-size: 13.5px; }
+}
+.ac .ac-reglas li:last-child { grid-column: 1 / -1; }

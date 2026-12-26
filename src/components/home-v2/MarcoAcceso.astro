@@ -1,0 +1,33 @@
+---
+// El marco de la entrada de la escuela: el panel azul con el logo y, al lado (o
+// debajo, en el móvil), lo que toque. SOLO DISEÑO: ver pages/…/acceso.astro.
+import Layout from '../../layouts/Layout.astro'
+import { BASE_V2, LOGO_OSCURO } from '../../lib/homeV2'
+import '../../styles/home-v2.css'
+import '../../styles/acceso-v2.css'
+interface Props { titulo: string }
+const { titulo } = Astro.props
+---
+
+<Layout title={`${titulo} | Holandés Nawar`} description="La entrada de tu escuela de holandés." noindex={true} consentimiento="v2">
+  <div class="u ac">
+    <a href={`${BASE_V2}/`} class="ac-panel" aria-label="Volver a la web de Holandés Nawar">
+      <img src="/img/home-v2/logo-n-oscuro.svg" alt="" class="n" />
+      <img src={LOGO_OSCURO} alt="Holandés Nawar" class="logo" width="302" height="80" />
+    </a>
+    <main class="ac-lado"><div class="ac-in"><slot /></div></main>
+  </div>
+</Layout>
+
+<script>
+  // El ojo de cada contraseña.
+  document.querySelectorAll<HTMLButtonElement>('.ac-clave button').forEach((ojo) => {
+    const clave = ojo.parentElement!.querySelector('input')!
+    ojo.addEventListener('click', () => {
+      const ver = clave.type === 'password'
+      clave.type = ver ? 'text' : 'password'
+      ojo.setAttribute('aria-pressed', String(ver))
+      ojo.setAttribute('aria-label', ver ? 'Ocultar la contraseña' : 'Mostrar la contraseña')
+    })
+  })
+</script>
