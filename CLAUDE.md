@@ -260,7 +260,7 @@ la de verdad (Black Friday no: no hace falta).
 ### Séptima vuelta (24/12/2026)
 - **Blog** como el de UDIA: «El blog de Nawar» en una línea (excepción a los dos
   renglones), temas y buscador debajo de la cabecera, lo último en su tarjeta.
-- **«Empresas»** en el menú y el pie. Son siete enlaces: por debajo de 1120 px
+- **«Empresas»** solo en el pie (26/12: en el menú «no es necesario»). Por debajo de 1120 px
   sale el menú del móvil.
 - **Cierre de empresas en claro** (`.bz-einde`): en azul noche y pegado al pie
   «se sentían dos footers». No poner una sección oscura justo antes del pie.
@@ -278,7 +278,7 @@ la de verdad (Black Friday no: no hace falta).
   (`components/home-v2/empresas/`), con cada texto y su traducción juntos
   (`t('nl', 'es')`); ayudas y rutas en `lib/empresasV2.ts`. Se cambia en las dos a
   la vez. Globo en la barra (`BarraV2 empresa="es" pagina="…"`) a la misma página en
-  el otro idioma. «Empresas» del menú en español lleva a `/empresa`. El dossier solo
+  el otro idioma. «Empresas» del pie en español lleva a `/empresa`. El dossier solo
   existe en neerlandés y la página lo dice.
 - **Letra**: Inter se sirve desde la propia web en las páginas nuevas (`home-v2.css`
   importa `fuentes-locales.css`; el Layout no llama a Google Fonts con
@@ -328,15 +328,21 @@ la de verdad (Black Friday no: no hace falta).
 - **«Ya sabes más holandés de lo que crees», fuera de la formación** («no me gusta, el color
   no lo usamos y no aporta nada»), y **«Vives aquí, pero otros hablan por ti», fuera de la
   home**: repetía «Por qué existe Nawar». Ya no existen `DOLORES` ni `FRASES`.
-- **En titulares y descripciones, «holandés»**; en textos, «neerlandés». Excepción: el
-  nombre de la guía («Las bases del neerlandés»), que es el de su portada.
+- **En titulares, «holandés»**; en textos, «neerlandés». Excepciones: el nombre de la guía
+  («Las bases del neerlandés») y **Nuestra visión, con los titulares de la de siempre**.
+- **El título y la descripción de Google son los de la página de siempre** (lo pidió el
+  usuario, para no perder posiciones): home, formación, visión, contacto, blog y guías. Las
+  páginas sin pareja van con «holandés». No cambiarlos sin que lo pida.
 - **Plan en el móvil**: las cuatro etapas plegadas (`.pl-abrir`), sin la barra de píldoras.
 - **Directo**: una hora a la semana con un profesor (masterclass) y dos de conversación con
   un **monitor**. No decir que en los grupos hay un profe ni que corrige.
 - **Logo nuevo en el certificado y en el paquete**: `img/home-v2/{certificado,escuela-todo}.webp`,
   copias retocadas; las de siempre siguen con el viejo porque las usa la web de verdad.
 - **Privacidad**: servicios, grabaciones, borrado y menores salen de la política publicada en la
-  escuela (`apps/web/app/auth/privacidad`). Quedan dos plazos en `<mark>` por decidir.
+  escuela (`apps/web/app/auth/privacidad`). Plazos decididos por el
+  usuario: 2 años las solicitudes sin matrícula y 1 año los mensajes. Sin `<mark>` pendientes.
+- **Cabecera de Nuestra visión**: título, texto y botón en columna a la izquierda, como la de
+  siempre (a dos columnas no gustó).
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
