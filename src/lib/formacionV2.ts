@@ -6,6 +6,8 @@
 // Nada inventado: ni opiniones, ni testimonios, ni cifras sin fuente.
 import { ic } from './homeV2'
 
+import { EQUIPO, type MiembroEquipo } from './equipo'
+
 /** Antes / después (de /formacion). Nivel A1: nada de prometer trabajos ni exámenes. */
 export const CAMBIO = [
   { ico: ic.medico, t: 'En el médico', hoy: 'Alguien entra contigo para explicar qué te pasa.', con: 'Pides la cita y explicas qué te pasa con tus palabras.' },
@@ -46,7 +48,7 @@ export const FASES = [
     objetivo: 'Pasas de cero a mantener tu primera conversación: quién eres, tu familia, tu día y lo que quieres tomar.',
     temas: ['Saludar, presentarte y dar tus datos', 'Los verbos en presente y el orden de la frase', 'Números, precios, días, meses y la hora', 'Tu familia, tu rutina y tus planes', 'Pedir en un café y moverte por el supermercado', 'La pronunciación que más cuesta: vocales largas, ei, ij, ui'],
     hito: 'Te presentas y mantienes tu primera conversación en un grupo de conversación.',
-    modulos: ['Over jou', 'Familie & vrienden', 'Eten en drinken'],
+    modulos: ['Introductie', 'Over jou', 'Familie & vrienden', 'Eten en drinken'],
   },
   {
     n: '02', nombre: 'Tu vida aquí', sub: 'Trabajo, tiempo libre y casa', semanas: 'Semanas 5-10',
@@ -75,6 +77,7 @@ export const FASES = [
  *  de las lecciones de la escuela (learnhouse, lib/exercises-app/courseData.ts).
  *  ⚠️ Del 8 al 10 no hay lecciones escritas: salen del nombre, confirmarlos. */
 export const MODULOS: Record<string, { t: string; d: string }> = {
+  'Introductie': { t: 'Introducción', d: 'El vídeo de bienvenida, para saber cómo funciona todo antes de empezar.' },
   'Over jou': { t: 'Sobre ti', d: 'Presentarte, deletrear tu nombre, los números y los verbos en presente.' },
   'Familie & vrienden': { t: 'Familia y amigos', d: 'Presentar a los tuyos, los días y los meses, cuándo va «de» y cuándo «het», y contar tu rutina.' },
   'Eten en drinken': { t: 'Comida y bebida', d: 'Pedir en un café, hacer la compra, preguntar lo que necesitas y unir frases.' },
@@ -87,6 +90,22 @@ export const MODULOS: Record<string, { t: string; d: string }> = {
   'Dagelijks leven': { t: 'La vida diaria', d: 'Situaciones de cada día, de principio a fin, juntando todo lo anterior.' },
   'Repaso final': { t: 'Repaso de todo el nivel', d: 'Con refuerzo de lo que más te cuesta.' },
 }
+
+/** Quién enseña cada módulo, por número (usuario, 26/12). El 0 y el repaso, sin nadie. */
+export const PROFES_MODULO: string[][] = [
+  [], ['Luna', 'Bas'], ['Luna', 'Bas'], ['Luna', 'Bas', 'Paul'], ['Paul', 'Bas'], ['Paul', 'Bas'],
+  ['Marcia', 'Margreet'], ['Marcia', 'Margreet'], ['Marcia', 'Margreet'], ['Margreet', 'Luna'], ['Margreet', 'Luna'],
+]
+/** «1, 2 y 3» */
+export const lista = (a: (string | number)[]) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : String(a[0] ?? '')
+/** Los profesores de la formación. Marcia y Margreet van aquí y no en EQUIPO porque
+ *  esa lista también sale en la web de siempre. De Margreet falta el apellido. */
+export const PROFESORES: MiembroEquipo[] = [
+  ...['Luna', 'Bas', 'Paul'].map((n) => EQUIPO.find((x) => x.nombre.startsWith(n))!),
+  { nombre: 'Marcia van der Werf', rol: 'Profesora', foto: '/img/equipo/marcia.webp', bio: '' },
+  { nombre: 'Margreet', rol: 'Profesora', foto: '/img/equipo/margreet.webp', bio: '' },
+  EQUIPO.find((x) => x.nombre.startsWith('Rida'))!,
+]
 
 /** Competencias al terminar (de /formacion), para el dossier. Las palabras entre [ ] se resaltan. */
 export const SABRAS = [

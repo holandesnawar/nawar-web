@@ -3,31 +3,32 @@
 // que se abre con sus módulos. Con <details>, que funciona sin código. Solo
 // azules del logo. Antes era la sección de noche con el recorrido fijo.
 import CertificadoActual from './CertificadoActual.astro'
-import { FASES, MODULOS } from '../../lib/formacionV2'
+import { FASES, MODULOS, PROFES_MODULO, PROFESORES, lista } from '../../lib/formacionV2'
 import { ic, DOSSIER_PDF, DOSSIER_PAGINAS } from '../../lib/homeV2'
-import { EQUIPO } from '../../lib/equipo'
-// Quién enseña cada etapa. ⚠️ Solo consta que los tres se encargan de los
-// módulos (lib/equipo.ts): cuando el usuario diga el reparto, cambiarlo aquí.
-const PROFES = [['Paul', 'Bas', 'Luna'], ['Paul', 'Bas', 'Luna'], ['Paul', 'Bas', 'Luna'], ['Paul', 'Bas', 'Luna']]
-const cara = (n: string) => EQUIPO.find((x) => x.nombre.startsWith(n))!
-const lista = (a: string[]) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0]
 const COLOR = ['#e6f0ff', '#d3e5ff', '#bdd8ff', '#a5caff']
+const cara = (n: string) => PROFESORES.find((x) => x.nombre.startsWith(n))!.foto
 let n = 0
-const etapas = FASES.map((f, i) => ({ ...f, c: COLOR[i], mods: f.modulos.map((m) => ({ ...MODULOS[m], nl: m, n: m === 'Repaso final' ? '' : ++n })) }))
+const etapas = FASES.map((f, i) => {
+  const mods = f.modulos.map((m) => {
+    const num = m === 'Repaso final' ? -1 : n++
+    return { ...MODULOS[m], nl: m, n: num, quien: PROFES_MODULO[num] ?? [] }
+  })
+  return { ...f, c: COLOR[i], mods, quien: [...new Set(mods.flatMap((m) => m.quien))] }
+})
 ---
 
 <section class="fo-blanca pl" id="temario">
   <div class="u-in">
     <div class="fo-dos">
-      <h2 class="u-h2">Diez módulos, <span class="g">de cero al A1.</span></h2>
-      <p class="fo-lado">Empiezas diciendo cómo te llamas y terminas <strong>resolviendo tu día a día sin ayuda.</strong> Abre cada etapa y mira qué hay dentro.</p>
+      <h2 class="u-h2">Del primer «hallo» <span class="g">a hablar sin pedir ayuda.</span></h2>
+      <p class="fo-lado">Cada etapa parte de situaciones que vives aquí: el café, el trabajo, el médico. <strong>Ábrelas y mira qué aprendes y con quién.</strong></p>
     </div>
     {etapas.map((f, i) => (
       <details class="pl-et" name="temario" style={`--c:${f.c}`} open={i === 0}>
         <summary>
           <b class="pl-n">{i + 1}</b>
           <div><h3>{f.nombre}</h3><p>{f.sub}</p></div>
-          <span class="pl-caras">{PROFES[i].map((x) => <img src={cara(x).foto} alt="" width="52" height="52" loading="lazy" decoding="async" />)}</span>
+          <span class="pl-caras">{f.quien.map((x) => <img src={cara(x)} alt="" width="52" height="52" loading="lazy" decoding="async" />)}</span>
           <span class="pl-cuanto">{f.semanas}</span>
           <i class="pl-mas" aria-hidden="true"></i>
         </summary>
@@ -36,12 +37,12 @@ const etapas = FASES.map((f, i) => ({ ...f, c: COLOR[i], mods: f.modulos.map((m)
           <ol>
             {f.mods.map((m) => (
               <li>
-                <small>{m.n ? `Módulo ${m.n}` : 'Para cerrar'}</small>
-                <div><b>{m.t}{m.n && <em lang="nl">{m.nl}</em>}</b><p>{m.d}</p></div>
+                <small>{m.n < 0 ? 'Para cerrar' : `Módulo ${m.n}`}</small>
+                <div><b>{m.t}{m.n > 0 && <em lang="nl">{m.nl}</em>}</b><p>{m.d}</p></div>
+                {m.quien.length > 0 && <p class="pl-con"><span class="pl-caras">{m.quien.map((x) => <img src={cara(x)} alt="" width="44" height="44" loading="lazy" decoding="async" />)}</span>{lista(m.quien)}</p>}
               </li>
             ))}
           </ol>
-          <p class="pl-con"><span class="pl-caras">{PROFES[i].map((x) => <img src={cara(x).foto} alt="" width="52" height="52" loading="lazy" decoding="async" />)}</span><span><b>{lista(PROFES[i])}</b>{PROFES[i].length > 1 ? 'Tus profesores en esta etapa' : cara(PROFES[i][0]).rol}</span></p>
           <p class="pl-hito"><Fragment set:html={ic.diana} /><span><b>Al acabar la etapa:</b> {f.hito}</span></p>
         </div>
       </details>
@@ -91,15 +92,18 @@ const etapas = FASES.map((f, i) => ({ ...f, c: COLOR[i], mods: f.modulos.map((m)
   .pl-caras { display: flex; }
   .pl-caras img { width: 52px; height: 52px; border: 3px solid var(--c); border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--clave); }
   .pl-caras img + img { margin-left: -14px; }
-  .pl-con { display: none; }
   .pl-den { padding: 2px 36px 38px 152px; }
   .pl-obj { max-width: 760px; margin: 0 0 28px; font-size: 21px; line-height: 31px; font-weight: 600; letter-spacing: -0.015em; }
   .pl-den ol { list-style: none; margin: 0; padding: 0; }
-  .pl-den li { display: grid; grid-template-columns: 124px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); }
+  .pl-den li { display: grid; grid-template-columns: 124px 1fr 216px; gap: 12px 24px; align-items: center; padding: 18px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); }
   .pl-den small { font-size: 15px; line-height: 27px; font-weight: 600; color: var(--clave); }
   .pl-den li b { font-size: 19px; line-height: 27px; font-weight: 600; letter-spacing: -0.015em; }
   .pl-den em { margin-left: 10px; font-style: normal; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--clave); }
   .pl-den li p { margin: 2px 0 0; font-size: 17px; line-height: 26px; }
+  .pl-den small { align-self: start; }
+  .pl-den li .pl-con { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15.5px; line-height: 21px; font-weight: 500; }
+  .pl-con .pl-caras { flex: none; }
+  .pl-con .pl-caras img { width: 44px; height: 44px; }
   .pl-hito { display: flex; gap: 12px; margin: 0; padding-top: 20px; border-top: 1px solid rgba(29, 0, 132, 0.16); font-size: 17px; line-height: 26px; }
   .pl-hito svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--clave); }
   .pl-hito b { font-weight: 600; }
@@ -117,11 +121,8 @@ const etapas = FASES.map((f, i) => ({ ...f, c: COLOR[i], mods: f.modulos.map((m)
   .pl-dossier b { display: block; margin-bottom: 4px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
   @media (max-width: 1000px) { .pl-den { padding-left: 36px; } .pl-cert { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
-    /* En el móvil, las caras van dentro, con su nombre. */
+    /* En el móvil, las caras van en cada módulo. */
     .pl-et summary .pl-caras, .pl-et summary > span:empty { display: none; }
-    .pl-con { display: flex; align-items: center; gap: 12px; margin: 0; padding: 16px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); font-size: 15px; line-height: 21px; }
-    .pl-con b { display: block; font-size: 16.5px; font-weight: 600; }
-    .pl-con .pl-caras img { width: 46px; height: 46px; }
     .pl-et, .pl-et summary { border-radius: 20px; }
     .pl-et { margin-top: 10px; }
     .pl-et summary { grid-template-columns: 34px 1fr 36px; gap: 12px; padding: 20px 18px; }
@@ -139,6 +140,8 @@ const etapas = FASES.map((f, i) => ({ ...f, c: COLOR[i], mods: f.modulos.map((m)
     .pl-den li b { font-size: 18px; }
     .pl-den em { font-size: 15px; }
     .pl-den li p, .pl-hito { font-size: 16px; line-height: 24px; }
+    .pl-den li .pl-con { margin-top: 10px; font-size: 15px; }
+    .pl-con .pl-caras img { width: 38px; height: 38px; }
     .pl-cert { gap: 24px; }
     .pl-dossier { grid-template-columns: 104px 1fr; gap: 16px; margin-top: 28px; padding-top: 28px; }
     .pl-dossier > span:not(.u-btn) { font-size: 15px; line-height: 22px; }
