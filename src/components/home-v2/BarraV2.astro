@@ -3,7 +3,7 @@
 // (/zz-marca-q7x3k9) y los recursos. Lleva también el aparecer al bajar
 // (.rv) de toda la página.
 import { RUTAS_EMPRESA, type Idioma, type PaginaEmpresa } from '../../lib/empresasV2'
-import { ic, ACCESO, LOGO, LOGO_OSCURO, BASE_V2, FORMACION_V2, SOLICITUD_V2 } from '../../lib/homeV2'
+import { ic, ACCESO, LOGO, LOGO_OSCURO, BASE_V2, FORMACION_V2, SOLICITUD_V2, LISTA_A1A2 } from '../../lib/homeV2'
 /** `oscura`: la página empieza en azul noche; la barra va encima, con el logo
  *  y los enlaces en blanco, y al bajar vuelve a ser la clara de siempre.
  *  `cta`: a dónde lleva «Matricularme» (la formación baja a su formulario). */
@@ -20,6 +20,12 @@ const inicio = empresa ? R.inicio : `${BASE_V2}/`
 const ENLACES = empresa
   ? [[nl ? 'Opleiding' : 'Formación', R.inicio], [nl ? 'Subsidies' : 'Subsidios', R.subsidios], [nl ? 'Contact' : 'Contacto', R.contacto]]
   : [['Inicio', inicio], ['Formación', FORMACION_V2], ['Nuestra visión', `${BASE_V2}/nuestra-vision`], ['Empresas', R.inicio], ['Recursos', `${BASE_V2}/recursos`], ['Blog', `${BASE_V2}/blog`], ['Contacto', `${BASE_V2}/contacto`]]
+// Las formaciones, para el desplegable de ordenador y el menú del móvil (26/12,
+// como UDIA). La chapa es el nivel al que llegas.
+const CURSOS = [
+  { chapa: 'A1', sobre: 'Formación A0-A1', t: 'Holandés desde cero', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
+  { chapa: 'A2', sobre: 'Próximamente', t: 'Formación A1-A2', d: 'Para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
+]
 const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Matricularme'
 ---
 
@@ -28,7 +34,9 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ma
   <div class="u-in u-nav-in">
     <a href={inicio} class="u-logo" aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" class="claro" />{oscura && <img src={LOGO_OSCURO} alt="" width="151" height="40" class="sobre" />}</a>
     <nav class="u-menu" aria-label={nl ? 'Hoofdmenu' : 'Principal'}>
-      {ENLACES.map(([t, href]) => <a href={href}>{t}</a>)}
+      {ENLACES.map(([t, href]) => !empresa && t === 'Formación'
+        ? <span class="u-mega-ancla" id="u-mega-ancla"><a href={href}>{t}</a><button type="button" id="u-mega-btn" aria-expanded="false" aria-controls="u-mega" aria-label="Ver las formaciones" set:html={ic.der} /></span>
+        : <a href={href}>{t}</a>)}
     </nav>
     <div class="u-nav-der">
       {empresa ? <a href={cambio.href} hreflang={otro} lang={otro} class="acceso idioma"><Fragment set:html={ic.globo} /> {cambio.texto}</a> : <a href={ACCESO} class="acceso">Acceso alumnos <Fragment set:html={ic.diag} /></a>}
@@ -37,19 +45,55 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ma
     {empresa && <a href={cambio.href} hreflang={otro} lang={otro} class="u-idioma-movil" aria-label={cambio.texto}><Fragment set:html={ic.globo} /> {otro.toUpperCase()}</a>}
     <button class="u-hamb" id="u-hamb" aria-label={nl ? 'Menu openen' : 'Abrir el menú'} aria-expanded="false" set:html={ic.menu} />
   </div>
-</header>
-
-<!-- Menú del móvil (24/12): el de la web de siempre (pantalla entera que cae
-     desde arriba, enlaces al centro) con los colores nuevos. Va fuera de la
-     barra: su fondo difuminado haría que «fixed» se midiera desde ella. -->
-<div class="u-capa" id="u-capa" hidden>
-  <nav class="u-capa-in" aria-label="Menu">
-    {ENLACES.map(([t, href], i) => <a href={href} style={`--i:${i}`}>{t}</a>)}
-    <div class="u-capa-btns" style={`--i:${ENLACES.length}`}>
-      {empresa ? <a href={cambio.href} hreflang={otro} lang={otro} class="u-capa-acceso"><Fragment set:html={ic.globo} /> {cambio.texto}</a> : <a href={ACCESO} class="u-capa-acceso">Acceso alumnos</a>}
-      <a href={cta} class="u-capa-cta">{ctaTexto} <Fragment set:html={ic.flecha} /></a>
+  {!empresa && (
+    <div class="u-mega" id="u-mega" hidden>
+      <div class="u-in u-mega-in">
+        {CURSOS.map((c) => (
+          <a href={c.href} class="u-mega-curso">
+            <span class:list={['u-chapa', { pronto: c.pronto }]} aria-hidden="true">{c.chapa}</span>
+            <small>{c.sobre}</small>
+            <b>{c.t} <Fragment set:html={ic.flecha} /></b>
+            <span class="d">{c.d}</span>
+          </a>
+        ))}
+        <div class="u-mega-duda">
+          <b>¿No sabes por dónde empezar?</b>
+          <p>Cuéntanos de dónde partes y lo vemos contigo en una llamada de 30 minutos.</p>
+          <a href={SOLICITUD_V2} class="u-btn blanco">Cuéntanos tu caso <Fragment set:html={ic.flecha} /></a>
+        </div>
+      </div>
     </div>
-    <button type="button" class="u-capa-cerrar" id="u-capa-cerrar" aria-label={nl ? 'Menu sluiten' : 'Cerrar el menú'} style={`--i:${ENLACES.length + 1}`} set:html={ic.cruz} />
+  )}
+</header>
+{!empresa && <div class="u-mega-velo" id="u-mega-velo" aria-hidden="true"></div>}
+
+<!-- Menú del móvil (26/12), como el de UDIA: en claro, las formaciones lo
+     primero y cada enlace en su fila. Va fuera de la barra: su fondo difuminado
+     haría que «fixed» se midiera desde ella. -->
+<div class="u-capa" id="u-capa" role="dialog" aria-modal="true" aria-label={nl ? 'Menu' : 'Menú'} hidden>
+  <div class="u-capa-arriba">
+    <a href={inicio} class="u-logo" aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" /></a>
+    <button type="button" class="u-capa-cerrar" id="u-capa-cerrar" aria-label={nl ? 'Menu sluiten' : 'Cerrar el menú'} set:html={ic.cruz} />
+  </div>
+  <nav class="u-capa-in" aria-label={nl ? 'Menu' : 'Menú'}>
+    {!empresa && (
+      <div class="u-capa-cursos">
+        {CURSOS.map((c) => (
+          <a href={c.href}>
+            <span class:list={['u-chapa', { pronto: c.pronto }]} aria-hidden="true">{c.chapa}</span>
+            <span class="txt"><small>{c.sobre}</small><b>{c.t}</b></span>
+            <Fragment set:html={ic.flecha} />
+          </a>
+        ))}
+      </div>
+    )}
+    <div class="u-capa-filas">
+      {ENLACES.filter(([t]) => empresa || t !== 'Formación').map(([t, href]) => <a href={href}>{t} <Fragment set:html={ic.flecha} /></a>)}
+    </div>
+    <div class="u-capa-btns">
+      <a href={cta} class="u-btn">{ctaTexto}</a>
+      {empresa ? <a href={cambio.href} hreflang={otro} lang={otro} class="u-capa-acceso"><Fragment set:html={ic.globo} /> {cambio.texto}</a> : <a href={ACCESO} class="u-capa-acceso">Acceso alumnos <Fragment set:html={ic.diag} /></a>}
+    </div>
   </nav>
 </div>
 
@@ -65,17 +109,46 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ma
     var abrir = function () {
       capa.hidden = false; capa.classList.remove('cierra'); capa.classList.add('abre')
       hamb.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden'
+      document.getElementById('u-capa-cerrar').focus({ preventScroll: true })
     }
     var cerrar = function () {
       capa.classList.remove('abre'); capa.classList.add('cierra')
       hamb.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''
-      setTimeout(function () { if (capa.classList.contains('cierra')) capa.hidden = true }, 420)
+      setTimeout(function () { if (capa.classList.contains('cierra')) capa.hidden = true }, 200)
     }
     hamb.addEventListener('click', abrir)
     document.getElementById('u-capa-cerrar').addEventListener('click', cerrar)
     capa.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar() })
     window.addEventListener('resize', function () { if (window.innerWidth > 1120 && !capa.hidden) cerrar() })
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !capa.hidden) cerrar() })
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !capa.hidden) { cerrar(); hamb.focus() } })
+
+    // El desplegable de formaciones (ordenador): al pasar el ratón por
+    // «Formación» o con su flecha; se va al salir, al bajar o con Escape.
+    var mega = document.getElementById('u-mega')
+    if (mega) {
+      var ancla = document.getElementById('u-mega-ancla'), btn = document.getElementById('u-mega-btn'), velo = document.getElementById('u-mega-velo')
+      var reloj = 0
+      var ver = function (si) {
+        clearTimeout(reloj)
+        if (si === !mega.hidden) return
+        mega.hidden = !si
+        nav.classList.toggle('con-mega', si); velo.classList.toggle('si', si)
+        btn.setAttribute('aria-expanded', String(si))
+        if (si) nav.classList.add('pegada'); else alBajar()
+      }
+      var luego = function (si, ms) { clearTimeout(reloj); reloj = setTimeout(function () { ver(si) }, ms) }
+      var raton = function (f) { return function (e) { if (e.pointerType === 'mouse') f() } }
+      ancla.addEventListener('pointerenter', raton(function () { luego(true, 90) }))
+      ancla.addEventListener('pointerleave', raton(function () { luego(false, 220) }))
+      mega.addEventListener('pointerenter', raton(function () { clearTimeout(reloj) }))
+      mega.addEventListener('pointerleave', raton(function () { luego(false, 220) }))
+      btn.addEventListener('click', function () { ver(mega.hidden) })
+      velo.addEventListener('click', function () { ver(false) })
+      window.addEventListener('scroll', function () { if (!mega.hidden) ver(false) }, { passive: true })
+      window.addEventListener('resize', function () { ver(false) })
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mega.hidden) { ver(false); btn.focus() } })
+      nav.addEventListener('focusout', function (e) { if (!mega.hidden && e.relatedTarget && !nav.contains(e.relatedTarget)) ver(false) })
+    }
 
     // Aparecer al bajar.
     var io = new IntersectionObserver(function (es) {

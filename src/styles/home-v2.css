@@ -87,7 +87,7 @@
 .u-nav.pegada { background: rgba(244, 247, 254, 0.88); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); box-shadow: 0 1px 0 rgba(29, 0, 132, 0.08); }
 .u-nav-in { display: flex; align-items: center; height: 76px; gap: 40px; }
 .u-logo img { height: 40px; width: auto; }
-.u-menu { display: flex; gap: 30px; margin: 0 auto; font-size: 14px; font-weight: 500; color: var(--tinta-2); }
+.u-menu { display: flex; align-items: center; gap: 30px; margin: 0 auto; font-size: 14px; font-weight: 500; color: var(--tinta-2); }
 .u-menu a:hover { color: var(--tinta); }
 .u-nav-der { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; }
 .u-nav-der .acceso { display: inline-flex; align-items: center; gap: 4px; color: var(--tinta-2); }
@@ -900,27 +900,58 @@
   .h-a1a2 svg { margin-left: auto; }
 }
 
-/* ══ 24/12/2026: menú del móvil como el de la web de siempre ══════════════ */
-.u-capa { position: fixed; inset: 0; z-index: 100; display: flex; color: #fff; background: radial-gradient(ellipse 90% 55% at 50% -5%, rgba(77, 163, 255, 0.32), transparent 65%), radial-gradient(circle at 100% 100%, #2a10a8, transparent 55%), var(--noche); }
+/* ══ 26/12/2026: menú del móvil y desplegable de formaciones, como UDIA ══ */
+.u-capa { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; background: #fff; color: var(--tinta); }
 .u-capa[hidden] { display: none; }
-.u-capa.abre { animation: u-capa-cae 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.u-capa.cierra { animation: u-capa-sube 0.42s cubic-bezier(0.33, 0, 0.67, 0) forwards; }
-@keyframes u-capa-cae { from { clip-path: circle(0% at 50% 0%); } to { clip-path: circle(160% at 50% 0%); } }
-@keyframes u-capa-sube { from { clip-path: circle(160% at 50% 0%); } to { clip-path: circle(0% at 50% 0%); } }
-.u-capa-in { margin: auto; width: 100%; max-width: 420px; padding: 24px 32px; display: flex; flex-direction: column; align-items: stretch; text-align: center; }
-.u-capa-in > * { opacity: 0; }
-.u-capa.abre .u-capa-in > * { animation: u-capa-enlace 0.55s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--i) * 0.065s) forwards; }
-@keyframes u-capa-enlace { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.u-capa-in > a { display: block; padding: 13px 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
-.u-capa-in > a:hover { color: #8cc4ff; }
-.u-capa-btns { display: grid; gap: 12px; margin-top: 22px; }
-.u-capa-acceso, .u-capa-cta { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 14px; font-size: 16px; font-weight: 600; }
-.u-capa-acceso { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
-.u-capa-cta { background: var(--hoja); color: #fff; }
-.u-capa-cta svg { width: 16px; height: 16px; }
-.u-capa-cerrar { align-self: center; display: grid; place-items: center; width: 48px; height: 48px; margin-top: 28px; border: 0; background: none; color: #fff; cursor: pointer; }
-.u-capa-cerrar svg { width: 26px; height: 26px; }
-@media (prefers-reduced-motion: reduce) { .u-capa.abre, .u-capa.cierra { animation-duration: 0.01s; } .u-capa-in > * { opacity: 1; } }
+.u-capa.abre { animation: u-capa-entra 0.22s ease-out; }
+.u-capa.cierra { opacity: 0; transition: opacity 0.18s ease-in; }
+.u-capa.abre .u-capa-in { animation: u-capa-sube 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes u-capa-entra { from { opacity: 0; } }
+@keyframes u-capa-sube { from { opacity: 0; transform: translateY(-10px); } }
+.u-capa-arriba { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; background: #fff; }
+.u-capa-cerrar { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--tinta); cursor: pointer; }
+.u-capa-cerrar svg { width: 24px; height: 24px; }
+.u-capa-in { padding: 12px 24px calc(32px + env(safe-area-inset-bottom)); }
+.u-capa-cursos { display: grid; gap: 14px; padding-bottom: 22px; }
+.u-capa-cursos a { display: flex; align-items: center; gap: 16px; }
+.u-capa-cursos .txt { flex: 1; min-width: 0; }
+.u-capa-cursos small { display: block; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.u-capa-cursos b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.u-capa-in a > svg { flex: none; width: 19px; height: 19px; color: var(--clave); }
+.u-capa-filas a { display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-top: 1px solid #dfe6f5; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.u-capa-filas a:last-child { border-bottom: 1px solid #dfe6f5; }
+.u-capa-btns { display: grid; gap: 10px; margin-top: 22px; }
+.u-capa-btns > a { width: 100%; height: 54px; }
+.u-capa-acceso { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; background: #eaf0fb; font-size: 16px; font-weight: 600; }
+/* La chapa: el nivel al que llegas. */
+.u-chapa { flex: none; display: grid; place-items: center; width: 76px; height: 56px; border-radius: 12px; background: radial-gradient(circle at 85% 0%, #2474e5, transparent 62%), linear-gradient(160deg, #2a10a8, #160070); color: #fff; font-size: 25px; font-weight: 600; letter-spacing: -0.04em; }
+.u-chapa.pronto { background: linear-gradient(160deg, #d6e9ff, #8cc4ff); color: var(--marino); }
+
+.u-mega-ancla { display: inline-flex; align-items: center; }
+.u-mega-ancla button { display: grid; place-items: center; width: 22px; height: 28px; margin-right: -8px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.u-mega-ancla svg { width: 13px; height: 13px; transform: rotate(90deg); transition: transform 0.2s; }
+.u-mega-ancla button[aria-expanded='true'] svg { transform: rotate(-90deg); }
+.u-nav.con-mega { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.u-mega { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-top: 1px solid #e3e9f6; border-radius: 0 0 28px 28px; animation: u-mega 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+.u-mega[hidden] { display: none; }
+@keyframes u-mega { from { opacity: 0; transform: translateY(-8px); } }
+.u-mega-in { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; padding-top: 28px; padding-bottom: 36px; }
+.u-mega .u-chapa { width: 100%; height: 170px; margin-bottom: 18px; border-radius: 18px; font-size: 76px; letter-spacing: -0.06em; }
+.u-mega-curso { display: block; color: var(--tinta); }
+.u-mega-curso small { display: block; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.u-mega-curso b { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 6px; font-size: 21px; line-height: 28px; font-weight: 600; letter-spacing: -0.025em; }
+.u-mega-curso b svg { width: 18px; height: 18px; color: var(--clave); transition: transform 0.2s; }
+.u-mega-curso:hover b { color: var(--clave); }
+.u-mega-curso:hover b svg { transform: translateX(3px); }
+.u-mega-curso .d { display: block; font-size: 15px; line-height: 23px; text-wrap: pretty; }
+.u-mega-duda { display: flex; flex-direction: column; padding: 28px; border-radius: 18px; background: linear-gradient(180deg, #0f0858, var(--noche)); color: #fff; }
+.u-mega-duda b { font-size: 25px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+.u-mega-duda p { margin: 12px 0 24px; font-size: 16px; line-height: 25px; }
+.u-mega-duda .u-btn { margin-top: auto; }
+.u-mega-velo { position: fixed; inset: 0; z-index: 59; background: rgba(15, 8, 88, 0.32); opacity: 0; pointer-events: none; transition: opacity 0.24s; }
+.u-mega-velo.si { opacity: 1; pointer-events: auto; }
+@media (max-width: 1120px) { .u-mega, .u-mega-velo { display: none; } }
+@media (prefers-reduced-motion: reduce) { .u-capa.abre, .u-capa.abre .u-capa-in, .u-mega { animation: none; } }
 
 /* ══ 22/12/2026 (cuarta vuelta): menos tarjetas, más tamaño ═══════════════ */
 /* El texto de lectura, en azul marino casi negro (nada de gris). */
@@ -1138,8 +1169,10 @@
 /* El cambio de idioma de las páginas de empresas (25/12): globo + el otro idioma. */
 .u-nav-der .acceso.idioma { gap: 7px; }
 .u-nav-der .acceso.idioma svg { width: 17px; height: 17px; }
-.u-capa-acceso svg { width: 19px; height: 19px; }
 .u-idioma-movil { display: none; align-items: center; gap: 6px; height: 44px; margin-left: auto; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--tinta); }
 .u-idioma-movil svg { width: 19px; height: 19px; }
 .u-nav.oscura:not(.pegada) .u-idioma-movil { color: #fff; }
 @media (max-width: 1120px) { .u-idioma-movil { display: inline-flex; } .u-idioma-movil + .u-hamb { margin-left: 0; } .u-nav-in:has(.u-idioma-movil) { gap: 10px; } }
+
+/* Portada en móviles de menos de 390 px: «hispanohablantes.» se salía. */
+@media (max-width: 389px) { .u-h1:has(> .b) { font-size: calc((100vw - 48px) / 8.3); } }
