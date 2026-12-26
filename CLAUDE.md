@@ -353,6 +353,8 @@ la de verdad (Black Friday no: no hace falta).
   **«¿Te reconoces?»** (`.fo-caso`, azul noche: eliges tu frase y sale la respuesta).
 - **Nuestra visión**: vídeo → mensaje de Rida → la frase, que cierra la página, con el ancho, alto
   de línea y color de la de siempre y sobre blanco. Fuera la sección final (repetía la frase).
+- **La calle, como detalle** en la home y el blog: a todo lo ancho pero a media altura
+  (`.calle-doble`, dos seguidas). A tamaño entero ocupaba media sección.
 - **Vídeo de la fachada**: el original del usuario es 720p; en ordenador va
   `nawar-fachada-1080.mp4` (reescalado) y en el móvil el ligero. Con uno en 1080p o 4K se vería
   mejor. **Sin pantalla de carga en la web**: retrasa la entrada y no arregla la nitidez.

@@ -65,9 +65,19 @@ const caja = entera ? `0 40 ${ANCHO} ${ALTO - 40}` : `${x0 - 6} ${SUELO - alto} 
     .calle.entera svg { width: 1000px; max-width: none; animation: calle-pasea 46s ease-in-out infinite alternate; }
     @keyframes calle-pasea { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 1000px)); } }
   }
+  /* Más baja, como detalle (27/12): dos seguidas a la mitad de tamaño. */
+  .calle-doble { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .calle-doble .calle { margin-right: -1px; }
+  @media (max-width: 760px) {
+    .calle-doble { grid-template-columns: 1fr; }
+    .calle-doble .calle { margin-right: 0; }
+    .calle-doble .calle:last-of-type { display: none; }
+    .calle-doble .calle.entera svg { width: 640px; animation-name: calle-pasea-doble; }
+    @keyframes calle-pasea-doble { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 640px)); } }
+  }
   @media (prefers-reduced-motion: reduce) {
     .calle .vid { transition: none; }
-    .calle .ondas, .calle.entera svg { animation: none; }
+    .calle .ondas, .calle.entera svg, .calle-doble .calle.entera svg { animation: none; }
   }
 </style>
 
