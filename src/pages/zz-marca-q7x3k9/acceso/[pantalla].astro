@@ -1,0 +1,119 @@
+---
+// Las pantallas de alrededor del inicio de sesión (26/12/2026). ⚠️ SOLO DISEÑO:
+// no se envía ni se guarda nada; las de verdad están en la escuela (learnhouse,
+// app/auth/{forgot,reset,crear-cuenta,verify-email,bienvenido}). Los requisitos de
+// la contraseña son los de allí (PasswordStrengthIndicator).
+import MarcoAcceso from '../../../components/home-v2/MarcoAcceso.astro'
+import CampoClave from '../../../components/home-v2/CampoClave.astro'
+import { ic, BASE_V2 } from '../../../lib/homeV2'
+export const prerender = true
+
+const A = `${BASE_V2}/acceso`
+type Aviso = { icono: string; t: [string, string]; p: string[]; boton: [string, string]; otro?: [string, string]; cuentas?: [string, string][] }
+type Pantalla = { titulo: string; tipo: 'olvidada' | 'nueva' | 'crear' | 'aviso'; aviso: Aviso }
+const PANTALLAS: Record<string, Pantalla> = {
+  'contrasena-olvidada': { titulo: '¿Olvidaste tu contraseña?', tipo: 'olvidada', aviso: {
+    icono: ic.correo, t: ['Mira', 'tu correo.'],
+    p: ['Si tienes cuenta con {correo}, te llegará un enlace para poner una contraseña nueva.', '¿No lo ves? Mira en spam o en promociones. Suele tardar un minuto.'],
+    boton: ['Volver a iniciar sesión', A], otro: ['Probar con otro correo', '#'] } },
+  'contrasena-nueva': { titulo: 'Contraseña nueva', tipo: 'nueva', aviso: {
+    icono: ic.check, t: ['Contraseña', 'cambiada.'], p: ['Ya puedes entrar en tu escuela con la nueva.'], boton: ['Iniciar sesión', A] } },
+  'crear-cuenta': { titulo: 'Crea tu cuenta', tipo: 'crear', aviso: {
+    icono: ic.check, t: ['Tu cuenta', 'está creada.'], p: ['Hemos guardado tu contraseña. Ya puedes entrar en tu escuela.'], boton: ['Entrar en la escuela', A] } },
+  'enlace-usado': { titulo: 'Ya creaste tu contraseña', tipo: 'aviso', aviso: {
+    icono: ic.check, t: ['Ya creaste', 'tu contraseña.'], p: ['Entra con tu correo y la contraseña que pusiste.'],
+    boton: ['Iniciar sesión', A], otro: ['¿No la recuerdas? Pon una nueva', `${A}/contrasena-nueva`] } },
+  'enlace-caducado': { titulo: 'Este enlace ya no vale', tipo: 'aviso', aviso: {
+    icono: ic.correo, t: ['Este enlace', 'ya no vale.'], p: ['Si ya creaste tu contraseña, entra con ella. Si no la recuerdas, te mandamos un enlace nuevo.'],
+    boton: ['Pedir un enlace nuevo', `${A}/contrasena-olvidada`], otro: ['Iniciar sesión', A] } },
+  'correo-verificado': { titulo: 'Correo verificado', tipo: 'aviso', aviso: {
+    icono: ic.check, t: ['Tu correo', 'está verificado.'], p: ['Ya puedes entrar en tu escuela.'], boton: ['Iniciar sesión', A] } },
+  'correo-sin-verificar': { titulo: 'No hemos podido verificar tu correo', tipo: 'aviso', aviso: {
+    icono: ic.correo, t: ['No hemos podido', 'verificar tu correo.'], p: ['Inicia sesión y pide que te mandemos otro correo de verificación.'], boton: ['Iniciar sesión', A] } },
+  'bienvenida': { titulo: 'Te damos la bienvenida', tipo: 'aviso', aviso: {
+    icono: ic.correo, t: ['Ya formas parte', 'de la escuela.'],
+    p: ['Tu compra está confirmada. Te acabamos de mandar un correo con un enlace para crear tu contraseña.', '¿No lo ves? Mira en spam o en promociones. Suele tardar un minuto.'],
+    boton: ['Ya he creado mi contraseña', A] } },
+  'plaza-reservada': { titulo: 'Tu plaza está reservada', tipo: 'aviso', aviso: {
+    icono: ic.check, t: ['Tu plaza', 'está reservada.'],
+    p: ['Hemos recibido tu pago. Cuando pagues el resto, te llegará un correo para crear tu contraseña y entrar en la escuela.'],
+    cuentas: [['Has pagado', '100 €'], ['Te queda', '335 €']], // importes de ejemplo
+    boton: ['Volver a la web', `${BASE_V2}/`] } },
+}
+export function getStaticPaths() {
+  return ['contrasena-olvidada', 'contrasena-nueva', 'crear-cuenta', 'enlace-usado', 'enlace-caducado', 'correo-verificado', 'correo-sin-verificar', 'bienvenida', 'plaza-reservada']
+    .map((pantalla) => ({ params: { pantalla } }))
+}
+const { titulo, tipo, aviso } = PANTALLAS[Astro.params.pantalla!]
+const conClave = tipo === 'nueva' || tipo === 'crear'
+const REGLAS = [['largo', '8 caracteres'], ['mayus', 'Una mayúscula'], ['minus', 'Una minúscula'], ['num', 'Un número'], ['simb', 'Un símbolo (! ? # %)']]
+---
+
+<MarcoAcceso titulo={titulo}>
+  {tipo !== 'aviso' && (
+    <div id="ac-paso">
+      {tipo !== 'crear' && <a href={A} class="ac-volver"><Fragment set:html={ic.flecha} /> Volver a iniciar sesión</a>}
+      {tipo === 'olvidada' && <h1>¿Olvidaste tu<span>contraseña?</span></h1>}
+      {tipo === 'nueva' && <h1>Pon una<span>contraseña nueva.</span></h1>}
+      {tipo === 'crear' && <h1>Crea<span>tu cuenta.</span></h1>}
+      <p class="ac-texto">
+        {tipo === 'olvidada' ? 'Escribe el correo con el que entras y te mandamos un enlace para poner una nueva.'
+          : tipo === 'nueva' ? 'Elige una nueva y vuelve a entrar con ella.'
+          : 'Elige una contraseña y ya puedes entrar en tu escuela.'}
+      </p>
+      <form id="ac-form" novalidate>
+        <label for="ac-correo">Correo electrónico</label>
+        <input id="ac-correo" type="email" inputmode="email" placeholder="tu@correo.com" autocomplete="off" value={conClave ? 'tu@correo.com' : ''} readonly={conClave} />
+        {conClave && (
+          <>
+            <CampoClave id="ac-clave" etiqueta={tipo === 'nueva' ? 'Contraseña nueva' : 'Contraseña'} />
+            <ul class="ac-reglas" aria-label="Tu contraseña necesita">{REGLAS.map(([k, t]) => <li data-regla={k}>{t}</li>)}</ul>
+            <CampoClave id="ac-clave2" etiqueta="Repite la contraseña" />
+          </>
+        )}
+        <p class="ac-error" id="ac-error" role="alert" hidden></p>
+        <button type="submit" class="u-btn">{tipo === 'olvidada' ? 'Enviar enlace' : tipo === 'nueva' ? 'Guardar contraseña' : 'Crear cuenta y entrar'} <Fragment set:html={ic.flecha} /></button>
+      </form>
+    </div>
+  )}
+  <div id="ac-hecho" hidden={tipo !== 'aviso'}>
+    <i class="ac-icono" set:html={aviso.icono} />
+    <h1 tabindex="-1" style="outline:none">{aviso.t[0]}<span>{aviso.t[1]}</span></h1>
+    {aviso.p.map((x) => <p class="ac-texto">{x.split('{correo}').map((y, i) => <>{i > 0 && <b class="ac-su">tu correo</b>}{y}</>)}</p>)}
+    {aviso.cuentas && <dl class="ac-cuentas">{aviso.cuentas.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    <a href={aviso.boton[1]} class="u-btn ac-boton">{aviso.boton[0]} <Fragment set:html={ic.flecha} /></a>
+    {aviso.otro && <a href={aviso.otro[1]} class="ac-otro">{aviso.otro[0]}</a>}
+  </div>
+  <p class="ac-ayuda">¿Necesitas ayuda? <a href={`${BASE_V2}/contacto`}>Escríbenos</a></p>
+</MarcoAcceso>
+
+<script>
+  // Solo para ver los pasos: no se envía ni se guarda nada.
+  const form = document.getElementById('ac-form') as HTMLFormElement | null
+  if (form) {
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement | null
+    const paso = el('ac-paso')!, hecho = el('ac-hecho')!, error = el('ac-error')!
+    const correo = el('ac-correo')!, clave = el('ac-clave'), clave2 = el('ac-clave2')
+    const decir = (t: string, campo?: HTMLInputElement) => { error.textContent = t; error.hidden = !t; campo?.focus() }
+    const REGLAS: Record<string, RegExp> = { largo: /^.{8,}$/, mayus: /[A-Z]/, minus: /[a-z]/, num: /[0-9]/, simb: /[!@#$%^&*()_+\-=[\]{}|;':",./<>?]/ }
+    const cumple = () => Object.values(REGLAS).every((r) => r.test(clave!.value))
+    clave?.addEventListener('input', () => {
+      document.querySelectorAll<HTMLElement>('[data-regla]').forEach((li) => li.classList.toggle('ok', REGLAS[li.dataset.regla!].test(clave.value)))
+    })
+    form.addEventListener('input', () => decir(''))
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo.value.trim())) return decir('Revisa el correo: parece que falta algo.', correo)
+      if (clave && !cumple()) return decir('A la contraseña le falta algo. Mira la lista de arriba.', clave)
+      if (clave && clave2 && clave.value !== clave2.value) return decir('Las dos contraseñas no son iguales.', clave2)
+      const su = document.querySelector('.ac-su')
+      if (su) su.textContent = correo.value.trim()
+      paso.hidden = true; hecho.hidden = false
+      hecho.querySelector('h1')!.focus()
+      scrollTo(0, 0)
+    })
+    document.querySelector('.ac-otro[href="#"]')?.addEventListener('click', (e) => {
+      e.preventDefault(); hecho.hidden = true; paso.hidden = false; correo.select()
+    })
+  }
+</script>

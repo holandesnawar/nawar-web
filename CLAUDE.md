@@ -311,6 +311,11 @@ la de verdad (Black Friday no: no hace falta).
 - **`/zz-marca-q7x3k9/acceso`**: SOLO DISEÑO de la entrada de la escuela; no comprueba nada
   y «Entrar» lleva a la de siempre. La de verdad está en learnhouse
   (`apps/web/app/auth/login`) y no se toca sin que el usuario lo pida.
+- **Las pantallas de alrededor** (`acceso/[pantalla].astro`, también SOLO DISEÑO, con
+  `MarcoAcceso`, `CampoClave` y `acceso-v2.css`): `contrasena-olvidada`, `contrasena-nueva`,
+  `crear-cuenta`, `enlace-usado`, `enlace-caducado`, `correo-verificado`,
+  `correo-sin-verificar`, `bienvenida` y `plaza-reservada` (importes de ejemplo). Al enviar
+  se ve el paso siguiente, pero no se envía nada.
 - Aviso de cookies aún más pequeño (letra 12,5 px, una frase).
 
 - **Campos de formulario**: 48 px de alto, letra 16 px (con menos, el iPhone hace zoom) y
