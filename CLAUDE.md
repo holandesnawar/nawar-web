@@ -286,7 +286,7 @@ la de verdad (Black Friday no: no hace falta).
 - Contenido de los bloques azules a 80 px del borde.
 - **Nuestra visión** con los bloques de la publicada: botón en el vídeo y tras la
   frase; Rida **sin foto** (título a la izquierda, texto a la derecha). El vídeo
-  es el de la fachada (`public/video/nawar-fachada.mp4`, lo pasó el usuario): se
+  es el de la fachada (lo pasó el usuario): se
   ve una vez y se queda en el rótulo. En el móvil va arriba, no a pantalla
   entera, o el rótulo sale cortado. El final claro se queda (separa del pie).
 
@@ -356,9 +356,8 @@ la de verdad (Black Friday no: no hace falta).
   la sección final (repetía la frase).
 - **La calle, como detalle** en la home y el blog: a todo lo ancho pero a media altura
   (`.calle-doble`, dos seguidas). A tamaño entero ocupaba media sección.
-- **Vídeo de la fachada**: el original del usuario es 720p; en ordenador va
-  `nawar-fachada-1080.mp4` (reescalado) y en el móvil el ligero. Con uno en 1080p o 4K se vería
-  mejor. **Sin pantalla de carga en la web**: retrasa la entrada y no arregla la nitidez.
+- **Vídeo de la fachada**: el 2K del usuario tal cual (`nawar-fachada-2k.mp4`, no recomprimirlo) en
+  ordenador y `nawar-fachada-movil.mp4` (720p, sacado de él) en el móvil. **Sin pantalla de carga en la web**: retrasa la entrada y no arregla la nitidez.
 - **Cabecera de la formación en claro**, como la de UDIA (`.fo-clara`): etiquetas, titular, cuatro
   cifras y el formulario en blanco con la reseña dentro. La azul de noche no gustó. El aspecto se
   cambia desde `formacion-v2.css`: `FormSolicitud` lo comparte la `/formacion` de verdad.
@@ -367,7 +366,7 @@ la de verdad (Black Friday no: no hace falta).
 ### La formación, como la página de curso de UDIA (27/12/2026)
 - Orden: cabecera (formulario fijo a la derecha, cuatro cifras **del mismo ancho** y tres checks) →
   índice pegado (`.fo-indice`, solo ordenador) → de un vistazo (`FICHA` + bloque de las 3 horas) → al
-  terminar → una semana (`SEMANA`) → temario → profesores → el método → ¿te reconoces? → admisión →
+  terminar → una semana (`SEMANA`) → temario → el método → ¿te reconoces? → admisión →
   preguntas de la formación. Abajo, **barra fija** con el botón (`.fo-pegado`), en claro y en oscuro.
 - **Temario** (`PlanV2`, `<details>`): etapas de color que se abren con sus módulos y quién los da
   (`PROFES_MODULO`, reparto del usuario: 1-2 Luna y Bas · 3 los dos y Paul · 4-5 Paul y Bas · 6-8 Marcia y
@@ -376,7 +375,8 @@ la de verdad (Black Friday no: no hace falta).
   ni de A1 (lo pidió). El dossier va al pie, en una fila.
 - **Marcia van der Werf y Margreet** (falta su apellido y las bios) están en `PROFESORES`
   (`formacionV2.ts`), no en `lib/equipo.ts`: esa lista sale también en la web de siempre.
-- **Fuera el mockup del paquete** («no tanto mockup, mejor caras»): en su sitio, Tus profesores.
+- **Fuera el mockup del paquete** («mejor caras») y **fuera también «Tus profesores»** («no me gusta esa
+  sección»): las caras salen solo en el temario.
 - Bloques blancos con filete fino (`rgba(18,10,77,.09)`) y esquinas de 26-30 px, como UDIA.
 
 ### «Principiantes» en vez de «A0-A1» (26/12/2026)
