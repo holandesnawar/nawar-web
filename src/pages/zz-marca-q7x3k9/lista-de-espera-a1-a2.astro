@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import BarraV2 from '../../components/home-v2/BarraV2.astro'
-import CalleNawar from '../../components/home-v2/CalleNawar.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
 import { ic, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
 import '../../styles/home-v2.css'
@@ -10,7 +9,16 @@ import '../../styles/formacion-v2.css'
 // PRUEBA INTERNA (23/12/2026): lista de espera de la formación A1-A2. Envía a
 // /api/waitlist (systeme.io) con la etiqueta «Lista de espera A1-A2». Solo
 // datos que sabemos: continúa la A0-A1 hasta el A2 y aún no tiene fecha.
+// 26/12: con el mismo estilo que la de principiantes (cabecera clara y ficha).
+// La calle a oscuras no gustó aquí: no volver a ponerla.
 export const prerender = true
+const FICHA = [
+  ['Empiezas', 'Con una base', 'Has terminado la formación para principiantes o ya te defiendes en lo básico.'],
+  ['Llegas', 'Al nivel A2', 'Es el nivel siguiente: más temas, frases más largas y conversaciones con más soltura.'],
+  ['Método', 'El mismo, desde el español', 'Todo explicado en tu idioma, como en la formación para principiantes.'],
+  ['Inburgering', 'Es el nivel que piden en algunos casos', 'Si tu permiso de residencia es de antes del 1 de enero de 2022, necesitas el A2.'],
+  ['Cuándo', 'Aún sin fecha', 'Quien está en la lista se entera en cuanto abra.'],
+]
 ---
 
 <Layout
@@ -20,55 +28,55 @@ export const prerender = true
   description="Apúntate a la lista de espera de la formación A1-A2 de Holandés Nawar y te avisamos en cuanto abra."
 >
   <div class="u">
-    <BarraV2 oscura />
+    <BarraV2 />
     <main>
-      <!-- La calle siguiente, todavía a oscuras: se enciende al apuntarse. -->
-      <section class="fo-hero l-hero">
-        <div class="u-in">
-          <p class="fo-sobre">Holandés intermedio · Próximamente</p>
-          <h1 class="u-h1">La calle siguiente todavía está a oscuras.</h1>
-          <p class="fo-lead">La continuación de la formación para principiantes, del A1 al A2. Aún no tiene fecha: apúntate <strong>y te avisamos por correo en cuanto se enciendan las luces.</strong></p>
-          <a href="#r-form" class="u-btn blanco">Apuntarme a la lista <Fragment set:html={ic.flecha} /></a>
+      <section class="fo-hero fo-clara">
+        <div class="u-in fo-hero-in">
+          <div class="fo-hero-txt">
+            <ul class="fo-chips"><li>Intermedio</li><li>Próximamente</li><li>En español</li></ul>
+            <h1 class="u-h1">Ya te defiendes en holandés. <span class="g">Ahora, habla con más&nbsp;soltura.</span></h1>
+            <p class="fo-lead">Es la continuación de la formación para principiantes, del A1 al A2. Todavía no está abierta: apúntate <strong>y te avisamos por correo.</strong></p>
+          </div>
+          <div class="fo-prueba">
+            <ul class="fo-checks" style="margin-top:0">
+              <li><Fragment set:html={ic.check} />Para quien termina la formación para principiantes y quiere seguir.</li>
+              <li><Fragment set:html={ic.check} />Para quien ya tiene una base de neerlandés y quiere llegar al A2.</li>
+              <li><Fragment set:html={ic.check} />Con el mismo método: explicado en español.</li>
+            </ul>
+          </div>
+          <div class="fo-hero-form">
+            <form class="r-form l-form" id="r-form" novalidate>
+              <h2>Apúntate a la lista</h2>
+              <p>Gratis y sin compromiso. Solo te escribimos para avisarte.</p>
+              <input id="r-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" aria-label="Nombre" required />
+              <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="correo@ejemplo.com" aria-label="Correo electrónico" required />
+              <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <p class="r-error" id="r-error" hidden></p>
+              <button type="submit" class="u-btn">Avisadme cuando abra <Fragment set:html={ic.flecha} /></button>
+              <p class="r-legal">Al continuar aceptas la <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank">política de privacidad</a>.</p>
+            </form>
+            <div class="r-hecho" id="r-hecho" hidden>
+              <i set:html={ic.check} />
+              <h2>¡Estás en la lista!</h2>
+              <p>Te escribimos en cuanto abra la formación de holandés intermedio. Si no ves nuestros correos, mira en la carpeta de spam.</p>
+            </div>
+          </div>
         </div>
-        <CalleNawar apagada id="l-calle" />
       </section>
 
-      <section class="u-in r-guia">
-        <div class="r-texto">
-          <h2 class="u-h3">Qué es</h2>
-          <p class="r-parrafo">El siguiente paso después de la formación para principiantes: el mismo método, explicado en español, para pasar del A1 al A2.</p>
-
-          <h2 class="u-h3">Para quién es</h2>
-          <ul class="r-checks">
-            <li><i set:html={ic.check} />Quien termina la formación para principiantes y quiere seguir.</li>
-            <li><i set:html={ic.check} />Quien ya tiene una base de neerlandés y quiere llegar al A2.</li>
-            <li><i set:html={ic.check} />Quien necesita el A2 para el inburgering (permisos de antes del 1 de enero de 2022).</li>
-          </ul>
-
-          <h2 class="u-h3">¿Empiezas de cero?</h2>
-          <p class="r-parrafo">No hace falta esperar: la formación para principiantes está abierta y te lleva de cero a defenderte en tu día a día en 16 semanas.</p>
-          <p><a href={FORMACION_V2} class="u-btn-texto" style="padding-left:0">Ver la formación para principiantes <Fragment set:html={ic.flecha} /></a></p>
-        </div>
-
-        <aside class="r-form-caja">
-          <form class="r-form" id="r-form" novalidate>
-            <h2>Apúntate a la lista</h2>
-            <p>Gratis y sin compromiso. Solo te escribimos para avisarte.</p>
-            <label for="r-nombre">Nombre</label>
-            <input id="r-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required />
-            <label for="r-correo">Correo electrónico</label>
-            <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
-            <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <p class="r-error" id="r-error" hidden></p>
-            <button type="submit" class="u-btn">Avisadme cuando abra <Fragment set:html={ic.flecha} /></button>
-            <p class="r-legal">Al hacer clic, confirmas que has leído y aceptas la <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank">política de privacidad</a>.</p>
-          </form>
-          <div class="r-hecho" id="r-hecho" hidden>
-            <i set:html={ic.check} />
-            <h2>¡Estás en la lista!</h2>
-            <p>Te escribimos en cuanto abra la formación de holandés intermedio. Si no ves nuestros correos, mira en la carpeta de spam.</p>
+      <section class="u-sec u-in fo-vistazo">
+        <h2 class="u-h2 fo-t">La formación, <span class="g">de un vistazo.</span></h2>
+        <div class="fo-vis">
+          <dl class="fo-ficha">{FICHA.map(([k, x, d]) => <div><dt>{k}</dt><dd><b>{x}</b>{d}</dd></div>)}</dl>
+          <div>
+            <aside class="fo-horas l-cero">
+              <p>¿Empiezas de cero?</p>
+              <h3>Tu formación ya está abierta.</h3>
+              <p class="l-d">Holandés para principiantes: de cero a defenderte en tu día a día en 16 semanas.</p>
+              <a href={FORMACION_V2} class="u-btn blanco">Ver la formación <Fragment set:html={ic.flecha} /></a>
+            </aside>
           </div>
-        </aside>
+        </div>
       </section>
     </main>
     <PieV2 />
@@ -103,9 +111,6 @@ export const prerender = true
       if (!res.ok) throw new Error()
       form.hidden = true
       if (hecho) hecho.hidden = false
-      const calle = document.getElementById('l-calle')
-      calle?.classList.add('on')
-      calle?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     } catch {
       boton.disabled = false
       decir('No se ha podido enviar. Inténtalo de nuevo en un momento.')

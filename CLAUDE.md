@@ -378,6 +378,8 @@ la de verdad (Black Friday no: no hace falta).
   (`formacionV2.ts`), no en `lib/equipo.ts`: esa lista sale también en la web de siempre.
 - **Títulos en una sola línea en ordenador siempre que quepan** (lo pidió el usuario, 26/12), con sus dos
   colores seguidos; en el móvil, un color por línea.
+- **La lista de espera de intermedio** lleva el mismo estilo que la de principiantes (cabecera clara con el
+  formulario y ficha «de un vistazo»). La calle a oscuras, fuera de ahí.
 - **Una semana** (`.fo-semana`): título en una línea, cuatro pasos con color (azul, **verde**, lila y
   crema: aquí el usuario pidió más colores que los del logo) y un trozo de la escuela en cada uno.
 - **El método** (`METODO`, `.fo-met`): dos bloques, «Un curso de siempre» y «Con Nawar». Las cuatro
