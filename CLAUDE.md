@@ -346,6 +346,18 @@ la de verdad (Black Friday no: no hace falta).
 - **Cabecera de Nuestra visión**: título, texto y botón en columna a la izquierda, como la de
   siempre (a dos columnas no gustó).
 
+### Formación y visión, otra vuelta (27/12/2026)
+- «Muy secas», rehechas en la formación: **«Lo que sabrás hacer»** (`.fo-fotos`: fotos con la frase
+  en neerlandés; en el móvil se pasan con el dedo), **«El método…»** (`.fo-met`: cuatro piezas con
+  un trozo de la escuela y, al pie, «En los cursos de siempre»; ya no hay tabla ni `COMPARA`) y
+  **«¿Te reconoces?»** (`.fo-caso`, azul noche: eliges tu frase y sale la respuesta).
+- **Nuestra visión**: vídeo → mensaje de Rida → la frase, que cierra la página, con el ancho, alto
+  de línea y color de la de siempre y sobre blanco. Fuera la sección final (repetía la frase).
+- **Cabecera de la formación en claro**, como la de UDIA (`.fo-clara`): etiquetas, titular, cuatro
+  cifras y el formulario en blanco con la reseña dentro. La azul de noche no gustó. El aspecto se
+  cambia desde `formacion-v2.css`: `FormSolicitud` lo comparte la `/formacion` de verdad.
+- `img/home-v2/leccion.webp`: la del portátil con el logo nuevo.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,

@@ -71,7 +71,7 @@ export const FASES = [
   },
 ]
 
-/** Competencias al terminar (de /formacion). Las palabras entre [ ] se resaltan. */
+/** Competencias al terminar (de /formacion), para el dossier. Las palabras entre [ ] se resaltan. */
 export const SABRAS = [
   '[Presentarte] y hablar de ti, de tu familia y de tu trabajo.',
   'Pedir [cita con el médico] y explicar qué te pasa con frases sencillas.',
@@ -81,15 +81,6 @@ export const SABRAS = [
   'Dar [tus datos]: deletrear tu nombre, tu dirección y tu teléfono.',
   'Mantener [una conversación corta] con un vecino o un compañero.',
   'Seguir avanzando [por tu cuenta], porque ya entiendes cómo funciona el idioma.',
-]
-export const resaltar = (t: string) => t.replace(/\[([^\]]+)\]/g, '<b>$1</b>')
-
-/** La comparativa de la home actual (landing.json → comparison). */
-export const COMPARA = [
-  { ico: ic.globo, t: 'Punto de partida', nawar: 'Todo explicado desde el español. Cada regla tiene un paralelo con tu idioma materno.', otros: 'Diseñado para angloparlantes. Si partes del español, muchas explicaciones no tienen sentido.' },
-  { ico: ic.habla, t: 'Práctica oral', nawar: 'Hablas desde la primera clase en un entorno seguro con otros hispanohablantes.', otros: 'La mayoría de cursos dejan la conversación para niveles avanzados: primero «estudias», luego practicas.' },
-  { ico: ic.chat, t: 'Feedback real', nawar: 'Un profesor real corrige tus errores y te explica el porqué, no solo el qué.', otros: 'Repites frases sin que nadie te escuche: nadie te corrige el acento ni te dice qué falla.' },
-  { ico: ic.gente, t: 'Comunidad', nawar: 'Aprendes con personas que comparten tu idioma, tu cultura y tus referencias.', otros: 'Estudias solo. No hay con quién practicar ni compartir avances.' },
 ]
 
 /** «¿Te reconoces?» (de /formacion): lo que PIENSA quien llega. No son

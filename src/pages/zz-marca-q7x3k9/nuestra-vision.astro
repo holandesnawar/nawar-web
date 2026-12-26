@@ -35,11 +35,6 @@ const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Par
           </div>
       </section>
 
-      <section class="u-sec u-in">
-        <p class="v-frase" id="v-frase">{FRASE.split(' ').map((w) => <span>{w} </span>)}</p>
-        <p class="v-frase-btn"><a href={FORMACION_V2} class="u-btn">Quiero formarme con Nawar <Fragment set:html={ic.flecha} /></a></p>
-      </section>
-
       <section class="v-ceo">
         <div class="u-in v-ceo-in rv">
           <div class="v-ceo-izq">
@@ -57,9 +52,13 @@ const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Par
         </div>
       </section>
 
-      <section class="u-in v-final rv">
-        <h2 class="u-h2">El neerlandés no es imposible. <span class="b">Solo necesitabas el método adecuado.</span></h2>
-        <a href={FORMACION_V2} class="u-btn">Ver la formación <Fragment set:html={ic.flecha} /></a>
+      <!-- Cierra la página (27/12): la frase ya acaba en «solo necesitabas el método
+           adecuado», que era lo que repetía la sección final. -->
+      <section class="v-creemos">
+        <div class="u-in">
+          <p class="v-frase" id="v-frase">{FRASE.split(' ').map((w) => <span>{w} </span>)}</p>
+          <p class="v-frase-btn"><a href={FORMACION_V2} class="u-btn">Quiero formarme con Nawar <Fragment set:html={ic.flecha} /></a></p>
+        </div>
       </section>
     </main>
     <PieV2 />
@@ -67,20 +66,11 @@ const FRASE = 'Creemos que aprender neerlandés no debería ser una barrera. Par
 </Layout>
 
 <script>
-  // La frase se enciende palabra a palabra al bajar.
-  const caja = document.getElementById('v-frase')
-  const pal = caja ? Array.from(caja.querySelectorAll('span')) : []
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (quieto) pal.forEach((p) => p.classList.add('on'))
-  else if (caja) {
-    const pintar = () => {
-      const r = caja.getBoundingClientRect()
-      const h = innerHeight
-      const p = Math.min(1, Math.max(0, (h * 0.85 - r.top) / (r.height + h * 0.35)))
-      const n = Math.round(p * pal.length)
-      pal.forEach((s, i) => s.classList.toggle('on', i < n))
-    }
-    addEventListener('scroll', pintar, { passive: true })
-    pintar()
-  }
+  // La frase se enciende línea a línea al bajar, como en la de siempre.
+  const pal = document.querySelectorAll('#v-frase span')
+  const obs = new IntersectionObserver(
+    (es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)),
+    { rootMargin: '0px 0px -20% 0px' },
+  )
+  pal.forEach((p) => obs.observe(p))
 </script>
