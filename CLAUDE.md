@@ -313,6 +313,10 @@ la de verdad (Black Friday no: no hace falta).
   (`apps/web/app/auth/login`) y no se toca sin que el usuario lo pida.
 - Aviso de cookies aún más pequeño (letra 12,5 px, una frase).
 
+- **Campos de formulario**: 48 px de alto, letra 16 px (con menos, el iPhone hace zoom) y
+  botón de 52 px, en todos («algo grandes» los de antes). En contacto y guías, enlaces a
+  16 px y títulos y párrafos con más interlineado (`.r-*`, `.k-vias`).
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
