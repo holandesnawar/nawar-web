@@ -353,6 +353,9 @@ la de verdad (Black Friday no: no hace falta).
   **«¿Te reconoces?»** (`.fo-caso`, azul noche: eliges tu frase y sale la respuesta).
 - **Nuestra visión**: vídeo → mensaje de Rida → la frase, que cierra la página, con el ancho, alto
   de línea y color de la de siempre y sobre blanco. Fuera la sección final (repetía la frase).
+- **Vídeo de la fachada**: el original del usuario es 720p; en ordenador va
+  `nawar-fachada-1080.mp4` (reescalado) y en el móvil el ligero. Con uno en 1080p o 4K se vería
+  mejor. **Sin pantalla de carga en la web**: retrasa la entrada y no arregla la nitidez.
 - **Cabecera de la formación en claro**, como la de UDIA (`.fo-clara`): etiquetas, titular, cuatro
   cifras y el formulario en blanco con la reseña dentro. La azul de noche no gustó. El aspecto se
   cambia desde `formacion-v2.css`: `FormSolicitud` lo comparte la `/formacion` de verdad.
