@@ -351,8 +351,9 @@ la de verdad (Black Friday no: no hace falta).
   en neerlandés; en el móvil se pasan con el dedo), **«El método…»** (`.fo-met`: cuatro piezas con
   un trozo de la escuela y, al pie, «En los cursos de siempre»; ya no hay tabla ni `COMPARA`) y
   **«¿Te reconoces?»** (`.fo-caso`, azul noche: eliges tu frase y sale la respuesta).
-- **Nuestra visión**: vídeo → mensaje de Rida → la frase, que cierra la página, con el ancho, alto
-  de línea y color de la de siempre y sobre blanco. Fuera la sección final (repetía la frase).
+- **Nuestra visión**, en este orden (lo fijó el usuario, **no moverlo**): vídeo → la frase → «Nuestra
+  historia» (Rida). La frase, con el ancho, alto de línea y color de la de siempre y sobre blanco. Fuera
+  la sección final (repetía la frase).
 - **La calle, como detalle** en la home y el blog: a todo lo ancho pero a media altura
   (`.calle-doble`, dos seguidas). A tamaño entero ocupaba media sección.
 - **Vídeo de la fachada**: el original del usuario es 720p; en ordenador va
