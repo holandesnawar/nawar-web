@@ -341,6 +341,8 @@ la de verdad (Black Friday no: no hace falta).
 - **Privacidad**: servicios, grabaciones, borrado y menores salen de la política publicada en la
   escuela (`apps/web/app/auth/privacidad`). Plazos decididos por el
   usuario: 2 años las solicitudes sin matrícula y 1 año los mensajes. Sin `<mark>` pendientes.
+- **Portada**: fuera la pastilla «+360 lecciones» y el rótulo «Así es la escuela» (no gustaban);
+  se quedan los cinco puntos.
 - **Cabecera de Nuestra visión**: título, texto y botón en columna a la izquierda, como la de
   siempre (a dos columnas no gustó).
 
