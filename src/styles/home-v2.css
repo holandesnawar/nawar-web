@@ -1194,3 +1194,14 @@
   .r-texto .u-h3 { font-size: 24px; }
   .r-texto .u-h3:not(:first-child) { margin-top: 64px; }
 }
+
+/* 26/12: el formulario de contacto, más ancho. En el móvil va sin caja, con los
+   campos de lado a lado como el resto de la página. */
+.k-guia { grid-template-columns: minmax(0, 1fr) clamp(420px, 44%, 500px); }
+.k-guia .r-form h2 { margin-bottom: 24px; }
+@media (max-width: 1200px) and (min-width: 1001px) { .r-alta:has(+ .k-guia) .r-titulo { font-size: 52px; } .r-alta:has(+ .k-guia) .r-entrada { max-width: 440px; } }
+@media (max-width: 1000px) {
+  .r-alta:has(+ .k-guia) { min-height: 0; padding-bottom: 40px; }
+  .k-guia { grid-template-columns: minmax(0, 1fr); }
+  .k-guia .r-form-caja { margin-top: 0; padding: 36px 0 24px; border-radius: 0; background: none; box-shadow: none; }
+}
