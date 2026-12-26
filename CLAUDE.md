@@ -376,6 +376,13 @@ la de verdad (Black Friday no: no hace falta).
 - **Fuera el mockup del paquete** («no tanto mockup, mejor caras»): en su sitio, Tus profesores.
 - Bloques blancos con filete fino (`rgba(18,10,77,.09)`) y esquinas de 26-30 px, como UDIA.
 
+### «Principiantes» en vez de «A0-A1» (26/12/2026)
+- En la web nueva la formación se llama **«Holandés para principiantes»** y la siguiente **«Holandés
+  intermedio»** (con «del A1 al A2» al lado: el A2 oficial no es intermedio). El A1 se dice solo como
+  nivel al que llegas. Sigue «A0-A1» en contratos, certificado, títulos de Google, URLs y etiquetas de
+  systeme.io.
+- Portadas del menú: `img/home-v2/portada-{principiantes,intermedio}.webp`, hechas por el usuario.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
