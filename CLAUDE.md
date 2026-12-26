@@ -324,6 +324,20 @@ la de verdad (Black Friday no: no hace falta).
 - **Contacto** (`.k-guia`): formulario más ancho; en el móvil sin caja, campos de lado a
   lado. La portada del acceso, en el móvil, con los 24 px de la página.
 
+### Repaso (26/12/2026)
+- **«Ya sabes más holandés de lo que crees», fuera de la formación** («no me gusta, el color
+  no lo usamos y no aporta nada»), y **«Vives aquí, pero otros hablan por ti», fuera de la
+  home**: repetía «Por qué existe Nawar». Ya no existen `DOLORES` ni `FRASES`.
+- **En titulares y descripciones, «holandés»**; en textos, «neerlandés». Excepción: el
+  nombre de la guía («Las bases del neerlandés»), que es el de su portada.
+- **Plan en el móvil**: las cuatro etapas plegadas (`.pl-abrir`), sin la barra de píldoras.
+- **Directo**: una hora a la semana con un profesor (masterclass) y dos de conversación con
+  un **monitor**. No decir que en los grupos hay un profe ni que corrige.
+- **Logo nuevo en el certificado y en el paquete**: `img/home-v2/{certificado,escuela-todo}.webp`,
+  copias retocadas; las de siempre siguen con el viejo porque las usa la web de verdad.
+- **Privacidad**: servicios, grabaciones, borrado y menores salen de la política publicada en la
+  escuela (`apps/web/app/auth/privacidad`). Quedan dos plazos en `<mark>` por decidir.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,

@@ -45,6 +45,7 @@ const pasos = [
                 <p class="pl-chips"><span>Etapa {f.n}</span><span><Fragment set:html={ic.reloj} />{f.semanas}</span></p>
                 <h3>{f.nombre}</h3>
                 <p class="pl-sub">{f.sub}</p>
+                <button type="button" class="pl-abrir" aria-expanded="false" aria-label={`Etapa ${f.n}, ${f.nombre}: ver lo que trabajas`}><i aria-hidden="true"></i></button>
               </div>
               <ol class="pl-mods">
                 {f.modulos.map((m, k) => (
@@ -129,6 +130,7 @@ const pasos = [
   .pl-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .pl-tres p { margin: 0; font-size: 16px; line-height: 24px; }
 
+  .pl-abrir { display: none; }
   .pl-barra { display: none; }
   @media (max-width: 1080px) {
     .pl-dos { grid-template-columns: minmax(0, 1fr); }
@@ -160,6 +162,24 @@ const pasos = [
     .pl-fase ul { grid-template-columns: 1fr; }
     .pl-hito { font-size: 16px; }
     .pl-tres { grid-template-columns: 1fr; gap: 18px; }
+    /* En el móvil las etapas van plegadas (26/12): se tocan y se abren. Con todo
+       a la vista en una pantalla, la barra de píldoras sobra. */
+    .pl-barra { display: none; }
+    .pl-fase { padding: 26px 0; }
+    .pl-fase:first-child { padding-top: 26px; border-top: 1px solid var(--li); }
+    .pl-fase:last-child { padding-top: 44px; }
+    .pl-arriba { margin: 0; }
+    .pl-arriba > div { position: relative; padding-right: 48px; }
+    .pl-chips { margin-bottom: 10px; }
+    .pl-arriba h3 { font-size: 28px; }
+    .pl-abrir { display: block; position: absolute; inset: -26px 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+    .pl-abrir i { position: absolute; right: 2px; top: 50%; width: 20px; height: 20px; margin-top: -10px; }
+    .pl-abrir i::before, .pl-abrir i::after { content: ''; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; background: var(--c); transition: transform 0.25s; }
+    .pl-abrir i::after { transform: rotate(90deg); }
+    .pl-fase.abierta .pl-abrir i::after { transform: none; }
+    .pl-fase:not(.abierta) :is(.pl-mods, .pl-obj, .pl-rot, .pl-hito, ul) { display: none; }
+    .pl-fase.abierta .pl-arriba { margin-bottom: 28px; }
+    .pl-fase.abierta { padding-bottom: 40px; }
   }
 </style>
 
@@ -188,6 +208,11 @@ const pasos = [
   marcar(fases[0].dataset.fase || '')
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar((e.target as HTMLElement).dataset.fase || '') }), { rootMargin: '-40% 0px -59% 0px' })
   fases.forEach((f) => io.observe(f))
+
+  // En el móvil, cada etapa se abre y se cierra al tocarla.
+  document.querySelectorAll<HTMLButtonElement>('.pl-abrir').forEach((b) => b.addEventListener('click', () => {
+    b.setAttribute('aria-expanded', String(b.closest('.pl-fase')!.classList.toggle('abierta')))
+  }))
 
   // La barra del móvil: al llegar arriba, la copia fija ocupa su mismo sitio.
   const barra = document.getElementById('pl-barra') as HTMLElement
