@@ -77,18 +77,18 @@ export const FASES = [
  *  de las lecciones de la escuela (learnhouse, lib/exercises-app/courseData.ts).
  *  ⚠️ Del 8 al 10 no hay lecciones escritas: salen del nombre, confirmarlos. */
 export const MODULOS: Record<string, { t: string; d: string }> = {
-  'Introductie': { t: 'Introducción', d: 'El vídeo de bienvenida, para saber cómo funciona todo antes de empezar.' },
-  'Over jou': { t: 'Sobre ti', d: 'Presentarte, deletrear tu nombre, los números y los verbos en presente.' },
-  'Familie & vrienden': { t: 'Familia y amigos', d: 'Presentar a los tuyos, los días y los meses, cuándo va «de» y cuándo «het», y contar tu rutina.' },
-  'Eten en drinken': { t: 'Comida y bebida', d: 'Pedir en un café, hacer la compra, preguntar lo que necesitas y unir frases.' },
-  'Het werk': { t: 'El trabajo', d: 'Tu profesión, la hora y los horarios, decir que puedes, quieres o tienes que hacer algo, y escribir un correo.' },
-  "Hobby's & vrije tijd": { t: 'Tiempo libre', d: 'Contar qué te gusta hacer, el plural, y describir y comparar cosas.' },
-  'Thuis & wonen': { t: 'La casa', d: 'Tus habitaciones y tus muebles, dónde está cada cosa, decir que no y contar qué estás haciendo.' },
-  'Gezondheid': { t: 'La salud', d: 'El cuerpo, decir dónde te duele y desde cuándo, y la consulta del médico.' },
-  'Vervoer & reizen': { t: 'Transporte y viajes', d: 'El tren, el autobús y los horarios.' },
-  'De stad & afspraken': { t: 'La ciudad y las citas', d: 'Preguntar cómo llegar, y pedir, cambiar o confirmar una cita.' },
-  'Dagelijks leven': { t: 'La vida diaria', d: 'Situaciones de cada día, de principio a fin, juntando todo lo anterior.' },
-  'Repaso final': { t: 'Repaso de todo el nivel', d: 'Con refuerzo de lo que más te cuesta.' },
+  'Introductie': { t: 'Bienvenida y primeros pasos', d: 'Un vídeo para saber cómo funciona la escuela y por dónde empezar.' },
+  'Over jou': { t: 'Presentarte y dar tus datos', d: 'Saludas, dices cómo te llamas, de dónde eres y dónde vives, y deletreas tu nombre. Para eso ves los verbos en presente, los números del 0 al 100 y la diferencia entre vocales cortas y largas.' },
+  'Familie & vrienden': { t: 'Hablar de tu familia y de tu día a día', d: 'Presentas a los tuyos y cuentas tu rutina y tus planes, con los días y los meses. Aquí entiendes cómo se ordena la frase, cuándo va «de» y cuándo «het», y los sonidos ei, ij y ui.' },
+  'Eten en drinken': { t: 'Pedir en un café y hacer la compra', d: 'Pides, preguntas lo que necesitas y dices qué cantidad quieres y qué te gusta. También aprendes a unir frases con «en», «maar», «of» y «want», para dejar de hablar con palabras sueltas.' },
+  'Het werk': { t: 'Contar a qué te dedicas y escribir un correo', d: 'Hablas de tu profesión, de la hora y de tus horarios, y escribes un correo formal y otro informal. Con «hebben» y «zijn», y los verbos para decir que puedes, quieres o tienes que hacer algo.' },
+  "Hobby's & vrije tijd": { t: 'Hablar de lo que te gusta', d: 'Cuentas tus aficiones y tu tiempo libre, describes cosas y las comparas entre sí. Para eso ves el plural, los adjetivos y cómo señalar: este, ese, estos y esos.' },
+  'Thuis & wonen': { t: 'Describir tu casa y lo que pasa en ella', d: 'Nombras tus habitaciones y tus muebles y explicas dónde está cada cosa. Aprendes a decir que no con «niet» y «geen», que no se usan igual, y a contar lo que estás haciendo ahora mismo.' },
+  'Gezondheid': { t: 'Explicar en el médico qué te pasa', d: 'Dices qué te duele, cómo te sientes y desde cuándo, y practicas una consulta completa. Con el vocabulario del cuerpo y la diferencia entre la s y la z.' },
+  'Vervoer & reizen': { t: 'Moverte en tren y en autobús', d: 'Entiendes los horarios y preguntas lo que necesitas para llegar a tu destino.' },
+  'De stad & afspraken': { t: 'Orientarte y pedir una cita', d: 'Preguntas cómo llegar a un sitio, y pides, cambias y confirmas una cita por tu cuenta.' },
+  'Dagelijks leven': { t: 'Juntarlo todo en situaciones reales', d: 'Resuelves situaciones de la vida diaria de principio a fin, con lo aprendido en los nueve módulos anteriores.' },
+  'Repaso final': { t: 'Repaso de todo el nivel', d: 'Un repaso guiado, con refuerzo de lo que más te cuesta y la revisión final de tu progreso.' },
 }
 
 /** Quién enseña cada módulo, por número (usuario, 26/12). El 0 y el repaso, sin nadie. */

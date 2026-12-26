@@ -372,7 +372,8 @@ la de verdad (Black Friday no: no hace falta).
   (`PROFES_MODULO`, reparto del usuario: 1-2 Luna y Bas · 3 los dos y Paul · 4-5 Paul y Bas · 6-8 Marcia y
   Margreet · 9-10 Margreet y Luna; el 0 y el repaso, sin nadie). Textos en `MODULOS`: del 1 al 7 salen
   de las lecciones de la escuela; **el 0 y del 8 al 10, deducidos**. El título, sin hablar de módulos
-  ni de A1 (lo pidió).
+  ni de A1 (lo pidió). Cada módulo: título con lo que consigues, dos frases desarrolladas y **solo la foto
+  del profesor, sin nombre**; letra suave y apretada (la versión anterior «se ve barata»).
 - **Marcia van der Werf y Margreet** (falta su apellido y las bios) están en `PROFESORES`
   (`formacionV2.ts`), no en `lib/equipo.ts`: esa lista sale también en la web de siempre.
 - **El dossier de la formación, quitado por ahora** (26/12, lo pidió el usuario) de la home y del
