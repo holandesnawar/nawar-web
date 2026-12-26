@@ -334,8 +334,8 @@ la de verdad (Black Friday no: no hace falta).
   usuario, para no perder posiciones): home, formación, visión, contacto, blog y guías. Las
   páginas sin pareja van con «holandés». No cambiarlos sin que lo pida.
 - **Plan en el móvil**: las cuatro etapas plegadas (`.pl-abrir`), sin la barra de píldoras.
-- **Directo**: una hora a la semana con un profesor (masterclass) y dos de conversación con
-  un **monitor**. No decir que en los grupos hay un profe ni que corrige.
+- **Directo**: una hora a la semana con un profesor (masterclass) y dos de conversación
+  en **grupos pequeños**. No escribir «monitor» («baja calidad») ni prometer un profe en los grupos.
 - **Logo nuevo en el certificado y en el paquete**: `img/home-v2/{certificado,escuela-todo}.webp`,
   copias retocadas; las de siempre siguen con el viejo porque las usa la web de verdad.
 - **Privacidad**: servicios, grabaciones, borrado y menores salen de la política publicada en la
@@ -376,6 +376,12 @@ la de verdad (Black Friday no: no hace falta).
   del profesor, sin nombre**; letra suave y apretada (la versión anterior «se ve barata»).
 - **Marcia van der Werf y Margreet** (falta su apellido y las bios) están en `PROFESORES`
   (`formacionV2.ts`), no en `lib/equipo.ts`: esa lista sale también en la web de siempre.
+- **Títulos en una sola línea en ordenador siempre que quepan** (lo pidió el usuario, 26/12), con sus dos
+  colores seguidos; en el móvil, un color por línea.
+- **Una semana** (`.fo-semana`): título en una línea, cuatro pasos con color (azul, **verde**, lila y
+  crema: aquí el usuario pidió más colores que los del logo) y un trozo de la escuela en cada uno.
+- **El método** (`METODO`, `.fo-met`): dos bloques, «Un curso de siempre» y «Con Nawar». Las cuatro
+  piezas con capturas («El método que nadie te había ofrecido») eran «un caos»: no volver a ellas.
 - **El dossier de la formación, quitado por ahora** (26/12, lo pidió el usuario) de la home y del
   temario. La plantilla, el guion y el PDF siguen en el repo por si vuelve. El de empresas, igual.
 - **Fuera el mockup del paquete** («mejor caras») y **fuera también «Tus profesores»** («no me gusta esa
@@ -384,8 +390,8 @@ la de verdad (Black Friday no: no hace falta).
 
 ### «Principiantes» en vez de «A0-A1» (26/12/2026)
 - En la web nueva la formación se llama **«Holandés para principiantes»** y la siguiente **«Holandés
-  intermedio»** (con «del A1 al A2» al lado: el A2 oficial no es intermedio). El A1 se dice solo como
-  nivel al que llegas. Sigue «A0-A1» en contratos, certificado, títulos de Google, URLs y etiquetas de
+  intermedio»** (con «del A1 al A2» al lado: el A2 oficial no es intermedio). **Nunca «de cero al A1»**
+  (26/12): «de cero a defenderte en tu día a día». El A1 queda solo en preguntas, certificado y Google. Sigue «A0-A1» en contratos, certificado, títulos de Google, URLs y etiquetas de
   systeme.io.
 - Portadas del menú: `img/home-v2/portada-{principiantes,intermedio}.webp`, hechas por el usuario.
 

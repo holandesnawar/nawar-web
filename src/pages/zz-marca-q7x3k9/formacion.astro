@@ -29,9 +29,9 @@ export const prerender = true
 // La ficha del curso, de un vistazo (26/12, como la de UDIA): debajo del mockup,
 // en vez de la lista con iconos. Todo sale de las preguntas y las condiciones.
 const FICHA = [
-  ['Duración', '16 semanas', 'De cero al A1. Tienes acceso durante 6 meses, por si necesitas ir más despacio.'],
+  ['Duración', '16 semanas', 'De cero a defenderte en tu día a día. Tienes acceso durante 6 meses, por si necesitas ir más despacio.'],
   ['Lecciones', '+360, en diez módulos', 'Explicadas en español, con ejercicios que se corrigen al momento.'],
-  ['En directo', 'Una hora con un profesor y dos de conversación con un monitor, cada semana', 'Si no puedes ir a la masterclass, queda grabada.'],
+  ['En directo', 'Tres horas cada semana: una masterclass y dos de conversación en grupos pequeños', 'Si no puedes ir a la masterclass, queda grabada.'],
   ['Dedicación', '20 o 30 minutos al día', 'Las lecciones las haces cuando te venga mejor, también desde el móvil.'],
   ['Qué necesitas', 'Nada, empiezas desde cero', 'No hace falta saber neerlandés: todo se explica en español.'],
   ['Dudas', 'Te contesta un profesor', 'Las dejas por escrito en la escuela. También tienes la comunidad de alumnos.'],
@@ -46,12 +46,13 @@ const FOTOS = [
   { s: SITUACIONES[0], t: 'Hablas con el colegio', d: 'Entiendes los horarios, las fechas y las citas.' },
 ]
 const ADEMAS = ['Lees mensajes y avisos cortos', 'Das tus datos y deletreas tu nombre', 'Charlas un rato con un vecino']
-// Cómo es una semana (27/12). Con el monitor se habla: no decir que corrige.
-const SEMANA = [
-  { t: 'Haces las lecciones', c: '20 o 30 minutos al día', d: 'Vídeos cortos en español y ejercicios que se corrigen al momento. Cuando quieras, también desde el móvil.' },
-  { t: 'Vas a la masterclass', c: 'Una hora, con un profesor', d: 'Un tema concreto, en directo, para usarlo esa misma semana. Si no puedes, queda grabada.' },
-  { t: 'Hablas en grupo', c: 'Dos horas, con un monitor', d: 'Conversación con otros alumnos desde la primera semana. Aquí no se explica teoría: se habla.' },
-  { t: 'Resuelves dudas', c: 'Cuando te atasques', d: 'Las dejas por escrito en la escuela y te contesta un profesor.' },
+// El método (26/12): lo de siempre frente a Nawar, en dos bloques. Las cuatro piezas
+// con capturas eran «un caos».
+const METODO = [
+  ['Explicaciones pensadas para quien habla inglés.', 'Todo explicado desde el español', 'Cada regla, comparada con tu idioma.'],
+  ['Primero estudias. Hablar queda para más adelante.', 'Hablas desde la primera semana', 'En grupo, con otros hispanohablantes.'],
+  ['Repites frases y nadie te dice qué falla.', 'Un profesor te contesta', 'Te corrige y te explica el porqué.'],
+  ['Practicas a solas, si es que practicas.', 'Tienes con quién practicar', 'Compartes dudas y avances con el resto de alumnos.'],
 ]
 const INDICE = [['vistazo', 'De un vistazo'], ['al-terminar', 'Al terminar'], ['semana', 'Una semana'], ['temario', 'Temario'], ['diferencia', 'El método'], ['preguntas', 'Preguntas']]
 const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
@@ -77,7 +78,7 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
           </div>
           <div class="fo-prueba">
           <ul class="fo-cifras">
-            <li><b>16 <small>semanas</small></b><span>de cero al nivel A1</span></li>
+            <li><b>16 <small>semanas</small></b><span>de cero a defenderte</span></li>
             <li><b>+360</b><span>lecciones explicadas en español</span></li>
             <li><b>3 <small>h</small></b><span>en directo cada semana</span></li>
             <li><b>20–30 <small>min</small></b><span>al día, a tu ritmo</span></li>
@@ -116,7 +117,7 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
               <strong>3<small>horas</small></strong>
               <ul>
                 <li>Masterclass con un profesor<b>1 h</b></li>
-                <li>Conversación con un monitor<b>2 h</b></li>
+                <li>Conversación en grupos pequeños<b>2 h</b></li>
                 <li>En las 16 semanas<b>48 h</b></li>
               </ul>
             </aside>
@@ -129,7 +130,7 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
         <div class="u-in">
           <div class="fo-dos">
             <h2 class="u-h2">Lo que sabrás hacer <span class="g">al terminar.</span></h2>
-            <p class="fo-lado">El nivel A1: lo que necesitas para desenvolverte en el día a día <strong>por tu cuenta.</strong></p>
+            <p class="fo-lado">Lo que necesitas para desenvolverte en el día a día <strong>por tu cuenta.</strong></p>
           </div>
           <ul class="fo-fotos">
             {FOTOS.map((x) => (
@@ -152,63 +153,54 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
         </div>
       </section>
 
+      <!-- Una semana (26/12): cada paso con su color y un trozo de la escuela.
+           De los grupos no se dice «monitor» (baja la calidad) ni que un profesor corrige. -->
       <section class="u-sec u-in fo-semana" id="semana">
         <h2 class="u-h2 fo-t">Así es <span class="g">una semana.</span></h2>
-        <ol>{SEMANA.map((x, i) => <li><i>{i + 1}</i><h3>{x.t}</h3><b>{x.c}</b><p>{x.d}</p></li>)}</ol>
+        <ol>
+          <li class="azul">
+            <div class="vis s-eje" aria-hidden="true"><small>Escucha y elige</small><p lang="nl">Dit is mijn zoon.</p><p lang="nl" class="bien">Dit is mijn zus. <Fragment set:html={ic.check} /></p></div>
+            <b>20 o 30 minutos al día</b>
+            <h3>Haces las lecciones</h3>
+            <p>Vídeos cortos en español y ejercicios que se corrigen al momento. Cuando quieras, también desde el móvil.</p>
+          </li>
+          <li class="verde">
+            <div class="vis s-dir" aria-hidden="true"><img src="/img/equipo/luna.webp" alt="" width="600" height="800" loading="lazy" decoding="async" /><small>En directo</small></div>
+            <b>Una hora, con un profesor</b>
+            <h3>Vas a la masterclass</h3>
+            <p>Un tema concreto, para usarlo esa misma semana. Si no puedes venir, queda grabada.</p>
+          </li>
+          <li class="lila">
+            <div class="vis s-hab" aria-hidden="true"><p lang="nl">Wat doe je in het weekend?</p><p lang="nl" class="yo">Ik ga naar de markt.</p><p lang="nl">Leuk! Met wie?</p></div>
+            <b>Dos horas, en grupos pequeños</b>
+            <h3>Hablas con otros</h3>
+            <p>Conversación en neerlandés desde la primera semana. Aquí no se explica teoría: se habla.</p>
+          </li>
+          <li class="crema">
+            <div class="vis s-dud" aria-hidden="true"><p>¿Por qué es «hij werkt», pero «werk jij»?</p><p class="resp"><small><Fragment set:html={ic.check} />Respondida</small>Con «jij» detrás, el verbo pierde la -t.</p></div>
+            <b>Cuando te atasques</b>
+            <h3>Resuelves tus dudas</h3>
+            <p>Las dejas por escrito en la escuela y te contesta un profesor.</p>
+          </li>
+        </ol>
       </section>
 
       <PlanV2 />
 
-      <!-- La diferencia (27/12): cuatro piezas de la escuela en vez de la tabla.
-           Al pie de cada una, cómo es en los cursos de siempre. -->
       <section class="u-sec u-in" id="diferencia">
-        <h2 class="u-h2 fo-t">El método que nadie <span class="g">te había ofrecido.</span></h2>
+        <div class="fo-dos">
+          <h2 class="u-h2">Un método pensado <span class="g">desde el español.</span></h2>
+          <p class="fo-lado">Rida lo creó porque es hispanohablante y <strong>pasó por lo mismo que tú.</strong></p>
+        </div>
         <div class="fo-met">
-          <article class="noche ancha">
-            <div class="txt">
-              <h3>Todo, desde el español.</h3>
-              <p>Cada regla tiene un paralelo con tu idioma.</p>
-              <p class="otros"><b>En los cursos de siempre</b>Las explicaciones están pensadas para quien habla inglés.</p>
-            </div>
-            <div class="vis v-lec"><img src="/img/home-v2/leccion-pantalla.webp" alt="Una lección de la escuela: el vídeo, el temario y la presentación" width="716" height="394" loading="lazy" decoding="async" /></div>
-          </article>
-          <article class="celeste">
-            <div class="vis v-habla" aria-hidden="true">
-              <p lang="nl">Wat doe je in het weekend?</p>
-              <p lang="nl">Ik ga naar de markt.</p>
-              <p lang="nl">Leuk! Met wie?</p>
-              <p lang="nl">Met mijn zus.</p>
-              <span><Fragment set:html={ic.habla} /><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="txt">
-              <h3>Hablas desde el principio.</h3>
-              <p>En grupo, con otros hispanohablantes.</p>
-              <p class="otros"><b>En los cursos de siempre</b>Primero estudias; hablar queda para más adelante.</p>
-            </div>
-          </article>
-          <article class="blanca">
-            <div class="vis v-duda" aria-hidden="true">
-              <p><b>¿Por qué a veces veo «hij werkt» y otras «werk jij»?</b></p>
-              <p class="resp"><small><Fragment set:html={ic.check} />Respondida por la escuela</small>Con <i lang="nl">jij</i> el verbo pierde la -t cuando va delante: <i lang="nl">jij werkt</i>, pero <i lang="nl">werk jij?</i> Con <i lang="nl">hij</i> se queda siempre.</p>
-            </div>
-            <div class="txt">
-              <h3>Un profesor te contesta.</h3>
-              <p>Te corrige y te explica el porqué.</p>
-              <p class="otros"><b>En los cursos de siempre</b>Repites frases y nadie te dice qué falla.</p>
-            </div>
-          </article>
-          <article class="marino ancha">
-            <div class="txt">
-              <h3>No estudias a solas.</h3>
-              <p>Compartes idioma, dudas y avances con el resto de alumnos.</p>
-              <p class="otros"><b>En los cursos de siempre</b>No hay con quién practicar.</p>
-            </div>
-            <div class="vis v-com" aria-hidden="true">
-              <p>¿Cómo se dice «tengo ganas de…»?</p>
-              <p class="yo">Con <i lang="nl">zin hebben in</i>: <b lang="nl">Ik heb zin in koffie.</b></p>
-              <p><span lang="nl">Ik woon sinds een jaar in Utrecht.</span> ¿Está bien dicho?</p>
-            </div>
-          </article>
+          <div class="siempre">
+            <h3>Un curso de siempre</h3>
+            <ul>{METODO.map(([no]) => <li><Fragment set:html={ic.cruz} /><span>{no}</span></li>)}</ul>
+          </div>
+          <div class="nawar">
+            <h3><img src="/img/home-v2/logo-n-oscuro.svg" alt="" width="34" height="34" />Con Nawar</h3>
+            <ul>{METODO.map(([, si, d]) => <li><Fragment set:html={ic.check} /><span><b>{si}</b>{d}</span></li>)}</ul>
+          </div>
         </div>
       </section>
 
@@ -259,7 +251,7 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
     <SalidaPopup />
     <!-- La barra fija (27/12, como la de UDIA): sale al pasar el formulario y se va en el pie. -->
     <div class="fo-pegado" id="fo-pegado" inert>
-      <p><span>Holandés para principiantes</span><b>De cero al A1 en 16 semanas</b></p>
+      <p><span>Holandés para principiantes</span><b>De cero a defenderte en 16 semanas</b></p>
       <a href="#solicitud-a" class="u-btn blanco" data-ir-form>Solicitar información</a>
     </div>
 

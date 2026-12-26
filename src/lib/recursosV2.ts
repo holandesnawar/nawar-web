@@ -110,7 +110,7 @@ export const GRACIAS_GUIA = [
     lead: 'Guía Bases del neerlandés',
     descripcion: 'Te hemos enviado la guía de las bases del neerlandés a tu correo.',
     titulo: 'Y si más adelante quieres el camino entero',
-    texto: 'Tenemos una formación para principiantes, de cero al A1, hecha para hispanohablantes: el programa completo explicado desde el español, con clase en directo cada semana y acompañamiento mientras dura. Lo dejamos aquí por si te interesa mirarlo.',
+    texto: 'Tenemos una formación para principiantes, desde cero, hecha para hispanohablantes: el programa completo explicado desde el español, con clase en directo cada semana y acompañamiento mientras dura. Lo dejamos aquí por si te interesa mirarlo.',
     // Como /agendar en la de siempre: al proceso de admisión, con el vídeo.
     boton: 'Matricularme',
     href: `${BASE_V2}/proceso-de-admision`,
