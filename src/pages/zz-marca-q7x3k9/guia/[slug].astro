@@ -18,9 +18,13 @@ export function getStaticPaths() {
 }
 const { r, gracias = '', anuncio = false } = Astro.props as (typeof GUIAS)[number]
 const L = r.landing
+// El título y la descripción de Google, los mismos que la guía de siempre.
+const SEO = Astro.params.slug!.startsWith('hebben')
+  ? ['Hebben of Zijn? — Guía gratuita | Holandés Nawar', 'Descarga nuestra guía gratuita y descubre cuándo usar hebben y cuándo usar zijn en neerlandés. Explicaciones claras, ejemplos reales y comparaciones con el español para hispanohablantes.']
+  : ['Las bases del neerlandés — Guía gratuita | Holandés Nawar', 'Descarga gratis la guía de las bases del neerlandés para hispanohablantes: 15 páginas y 6 capítulos desde cero con los artículos de, het y een, los pronombres, los verbos zijn y hebben en presente, vocabulario esencial y la estructura de la frase. Explicado desde el español.']
 ---
 
-<Layout noindex={true} consentimiento="v2" title={`${L.titulo.join(' ')}: guía gratuita | Holandés Nawar`} description={r.descripcion}>
+<Layout noindex={true} consentimiento="v2" title={SEO[0]} description={SEO[1]}>
   <div class="u">
     <BarraV2 oscura />
     <main>
