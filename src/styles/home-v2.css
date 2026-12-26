@@ -958,14 +958,6 @@
 .u .u-lead { color: var(--tinta); }
 
 /* Home · el problema: foto y tres frases */
-.h-suena { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 80px; align-items: stretch; }
-.h-suena figure { position: relative; margin: 0; min-height: 560px; border-radius: 28px; overflow: hidden; }
-.h-suena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
-.h-suena .u-h2 { margin-bottom: 40px; }
-.h-suena article { padding: 26px 0; border-top: 1px solid rgba(29, 0, 132, 0.18); }
-.h-suena article:last-child { padding-bottom: 0; }
-.h-suena h3 { margin: 0 0 6px; font-size: 25px; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: var(--marino); }
-.h-suena p { margin: 0; font-size: 17px; line-height: 27px; color: var(--tinta); }
 
 /* Home · para quién */
 .h-quien-t { max-width: 860px; }
@@ -1037,17 +1029,12 @@
 .v-ceo blockquote p { font-size: 19px; line-height: 31px; color: rgba(255, 255, 255, 0.92); }
 
 @media (max-width: 1000px) {
-  .h-suena, .h-mat-cab { grid-template-columns: 1fr; gap: 40px; }
-  .h-suena figure { min-height: 0; aspect-ratio: 4 / 3; }
+  .h-mat-cab { grid-template-columns: 1fr; gap: 40px; }
   .v-ceo-in { grid-template-columns: 1fr; gap: 36px; }
   .v-ceo-izq img { max-width: 340px; }
 }
 @media (max-width: 960px) { .v-hero { margin-top: -64px; } }
 @media (max-width: 760px) {
-  .h-suena figure { margin: 0 -24px; border-radius: 0; }
-  .h-suena .u-h2 { margin-bottom: 28px; }
-  .h-suena article { padding: 22px 0; }
-  .h-suena h3 { font-size: 22px; }
   .h-quien { grid-template-columns: 1fr; margin: 36px 0 84px; }
   .h-quien article { padding: 24px 0 28px; }
   .h-quien h3 { font-size: 25px; }
@@ -1069,11 +1056,10 @@
 .u-nav.oscura:not(.pegada) :is(.u-menu, .u-menu a:hover, .acceso, .acceso:hover, .u-hamb) { color: #fff; }
 .u-nav.oscura:not(.pegada) .u-btn { background: #fff; color: var(--marino) !important; }
 
-.h-suena { margin-bottom: 120px; }
 .u main > .u-sec:has(.v-frase) { padding-bottom: 120px; }
 @media (min-width: 1001px) { .r-doc p { font-size: 25px; } .r-doc { height: 330px; top: 45px; } }
 @media (max-width: 1000px) { .r-alta { padding-bottom: 76px; } .r-sube .r-form-caja { margin-top: -44px; } }
-@media (max-width: 760px) { .h-suena { margin-bottom: 84px; } .u main > .u-sec:has(.v-frase) { padding-bottom: 84px; } }
+@media (max-width: 760px) { .u main > .u-sec:has(.v-frase) { padding-bottom: 84px; } }
 
 /* La guía: el formulario junto al título y fijo al bajar (solo ordenador). El
    fondo de la cabecera va de lado a lado desde dentro de la rejilla. */
@@ -1203,3 +1189,6 @@
   .k-guia { grid-template-columns: minmax(0, 1fr); }
   .k-guia .r-form-caja { margin-top: 0; padding: 36px 0 24px; border-radius: 0; background: none; box-shadow: none; }
 }
+/* La cabecera, sin nada en medio, no se pega a «Por qué existe Nawar». */
+.u section:has(+ .h-pq) { padding-bottom: 72px; }
+@media (max-width: 760px) { .u section:has(+ .h-pq) { padding-bottom: 52px; } }

@@ -19,41 +19,22 @@ export const prerender = true
 
 // PRUEBA INTERNA (rehecha el 22/12/2026): la página de la formación con la
 // marca nueva. Cabecera de noche con el formulario de verdad (sin la calle
-// de casas desde el 23/12: «no tiene nada que ver con una formación»); el método en tres
-// frases (24/12); situaciones con foto; la semana;
-// el directo; el plan con recorrido fijo, como en /formacion (PlanV2); lo que
-// sabrás hacer; la diferencia; para quién; la admisión y preguntas. Los fondos
+// de casas desde el 23/12: «no tiene nada que ver con una formación»); el
+// directo; el plan con recorrido fijo, como en /formacion (PlanV2), plegado en el
+// móvil (26/12); lo que sabrás hacer; la diferencia; para quién; la admisión y preguntas. Los fondos
 // se alternan y no hay filas de tarjetas iguales. Sin indexar (regla /zz-).
 //
 // ⚠️ El formulario ENVÍA DE VERDAD (lib/solicitudV2.ts, copia del de
 // /formacion): crea el lead en la escuela y pasa al vídeo. Al probar en local,
 // interceptar /api/.
 
-// Las tres frases del método, cada palabra con la suya. <u> = lo que se marca.
-const FRASES = [
-  {
-    t: 'El hambre se tiene',
-    d: 'En inglés se dice «I am hungry», con el verbo «to be». En holandés tienes hambre, igual que en español.',
-    pares: [{ nl: 'Ik <u>heb</u>', es: '<u>Tengo</u>', clave: true }, { nl: 'honger', es: 'hambre' }],
-  },
-  {
-    t: 'También hay diminutivos',
-    d: 'Donde tú dices «-ito» o «-ita», en holandés va «-je». Una casa es «huis»; una casita, «huisje».',
-    pares: [{ nl: 'Een', es: 'Una' }, { nl: 'kop<u>je</u>', es: 'tac<u>ita</u>', clave: true }, { nl: 'koffie', es: 'de café' }],
-  },
-  {
-    t: 'Y lo que es distinto, te lo explicamos',
-    d: 'Aquí el verbo va en segundo lugar. Si empiezas por «mañana», el «yo» pasa detrás. Con eso ya ordenas muchas frases.',
-    pares: [{ nl: 'Morgen', es: 'Mañana' }, { nl: '<u>ga</u>', es: '<u>voy</u>', clave: true }, { nl: 'ik', es: 'yo' }, { nl: 'naar huis', es: 'a casa' }],
-  },
-]
 // Las preguntas del método; las generales van en la home.
 // La ficha del curso, de un vistazo (26/12, como la de UDIA): debajo del mockup,
 // en vez de la lista con iconos. Todo sale de las preguntas y las condiciones.
 const FICHA = [
   ['Duración', '16 semanas', 'De cero al A1. Tienes acceso durante 6 meses, por si necesitas ir más despacio.'],
   ['Lecciones', '+360, en diez módulos', 'Explicadas en español, con ejercicios que se corrigen al momento.'],
-  ['En directo', 'Una masterclass y dos grupos de conversación cada semana', 'Si no puedes ir a la masterclass, queda grabada.'],
+  ['En directo', 'Una hora con un profesor y dos de conversación con un monitor, cada semana', 'Si no puedes ir a la masterclass, queda grabada.'],
   ['Dedicación', '20 o 30 minutos al día', 'Las lecciones las haces cuando te venga mejor, también desde el móvil.'],
   ['Qué necesitas', 'Nada, empiezas desde cero', 'No hace falta saber neerlandés: todo se explica en español.'],
   ['Dudas', 'Te contesta un profesor', 'Las dejas por escrito en la escuela. También tienes la comunidad de alumnos.'],
@@ -66,7 +47,7 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
   noindex={true}
   consentimiento="v2"
   title="Formación Nawar A0-A1 · Holandés desde cero para hispanohablantes"
-  description="Neerlandés de cero a A1 para hispanohablantes, en 16 semanas y explicado en español. Masterclass y grupos de conversación en directo cada semana, consultas con profesores y certificado."
+  description="Holandés de cero a A1 para hispanohablantes, en 16 semanas y explicado en español. Masterclass y grupos de conversación en directo cada semana, consultas con profesores y certificado."
 >
   <div class="u">
     <BarraV2 oscura cta="#solicitud-a" />
@@ -100,80 +81,6 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
         </div>
       </section>
 
-      <!-- La prueba del método: tres frases de verdad, palabra por palabra.
-           (Antes, «lo que cambia»: repetía «Por qué existe Nawar» de la home.) -->
-      <section class="fo-blanca" id="metodo">
-        <div class="u-in">
-          <div class="fo-dos">
-            <h2 class="u-h2">Ya sabes más holandés <span class="g">de lo que crees.</span></h2>
-            <p class="fo-lado">Si te lo explican desde el inglés, todo parece nuevo. Desde el español, muchas cosas ya las tienes. <strong>Míralo en tres frases.</strong></p>
-          </div>
-          <ol class="fo-frases" id="fo-frases">
-            {FRASES.map((x) => (
-              <li>
-                <p class="frase">
-                  {x.pares.map((p) => <span class={p.clave ? 'par clave' : 'par'}><b lang="nl" set:html={p.nl} /><em set:html={p.es} /></span>)}
-                </p>
-                <div>
-                  <h3>{x.t}</h3>
-                  <p>{x.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p class="fo-remate">Así es toda la formación: <strong>partimos de lo que ya sabes y te explicamos lo que cambia.</strong></p>
-        </div>
-      </section>
-
-      <!-- Situaciones con foto, en el orden de los módulos -->
-      <section class="u-sec u-in">
-        <div class="u-cab">
-          <div>
-            <h2 class="u-h2">Para qué te va a servir. <span class="b">En tu vida de aquí.</span></h2>
-            <p class="u-lead">Cada módulo trabaja situaciones reales. <strong>Lo que aprendes el lunes lo usas el martes.</strong></p>
-          </div>
-        </div>
-        <div class="u-sit">
-          <ul class="u-sit-lista" id="u-sit">
-            {SITUACIONES.map((s, i) => (
-              <li class={i === 0 ? 'activo' : ''}>
-                <button type="button" data-i={i}>
-                  <span class="n">0{i + 1}</span>
-                  <span class="t">{s.t}</span>
-                  <span class="f" set:html={ic.flecha} />
-                  <span class="d">{s.d}</span>
-                </button>
-                <span class="barra" />
-              </li>
-            ))}
-          </ul>
-          <div class="u-sit-tarj" id="u-sit-tarj">
-            {SITUACIONES.map((s, i) => (
-              <div class={`cara ${i === 0 ? 'activa' : ''}`}>
-                <img src={`/img/home-v2/situaciones/${s.foto}.webp`} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={`object-position:${s.pos}`} />
-                <span class="chip">{s.mod}</span>
-                <div class="abajo">
-                  <small>Lo que vas a poder decir</small>
-                  <p lang="nl">{s.nl}</p>
-                  <em>{s.es}</em>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <!-- Así es una semana (la de /formacion) -->
-      <section class="u-banda-blanca" id="escuela">
-        <div class="u-in">
-          <SemanaEscuela>
-            <p class="u-eti">Cómo se aprende</p>
-            <h2 class="u-h2">Así es una semana <span class="g">en Nawar.</span></h2>
-            <p class="u-lead">No se trata solo de ver vídeos. Cada semana tiene cuatro partes claras, <strong>y en ninguna estás solo.</strong></p>
-          </SemanaEscuela>
-        </div>
-      </section>
-
       <!-- En directo cada semana -->
       <section class="u-sec u-in" id="en-directo">
         <h2 class="u-h2 fo-t">Lo aprendes en la escuela y <span class="g">lo pones en práctica hablando.</span></h2>
@@ -196,7 +103,7 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
       <section class="fo-blanca fo-pack" id="incluye">
         <div class="u-in">
           <h2 class="u-h2">Todo esto <span class="g">es tu formación.</span></h2>
-          <img src="/img/black-friday/escuela-todo.webp" alt="La formación por dentro: las lecciones, los ejercicios en el móvil, las consultas, la comunidad y el certificado" width="1400" height="861" loading="lazy" decoding="async" />
+          <img src="/img/home-v2/escuela-todo.webp" alt="La formación por dentro: las lecciones, los ejercicios en el móvil, las consultas, la comunidad y el certificado" width="1400" height="861" loading="lazy" decoding="async" />
           <dl class="fo-ficha">{FICHA.map(([k, t, d]) => <div><dt>{k}</dt><dd><b>{t}</b>{d}</dd></div>)}</dl>
         </div>
       </section>
@@ -289,33 +196,6 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
   </div>
 </Layout>
 
-<script is:inline>
-  (function () {
-    // Situaciones: pasa sola cada 6 s hasta que se toca una.
-    var lista = document.getElementById('u-sit')
-    var items = lista.querySelectorAll('li')
-    var caras = document.querySelectorAll('#u-sit-tarj .cara')
-    var actual = 0, reloj = null
-    var poner = function (i) {
-      actual = i
-      items.forEach(function (li, j) { li.classList.toggle('activo', j === i) })
-      caras.forEach(function (c, j) { c.classList.toggle('activa', j === i) })
-    }
-    var arrancar = function () { reloj = setInterval(function () { poner((actual + 1) % items.length) }, 6000) }
-    var visible = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting && !reloj && !lista.classList.contains('quieta')) { poner(actual); arrancar() }
-        if (!e.isIntersecting && reloj) { clearInterval(reloj); reloj = null }
-      })
-    })
-    visible.observe(lista)
-    lista.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return
-      clearInterval(reloj); reloj = null; lista.classList.add('quieta'); poner(+b.dataset.i)
-    })
-  })()
-</script>
-
 <script>
   import { engancharSolicitud } from '../../lib/solicitudV2'
   engancharSolicitud()
@@ -340,12 +220,6 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
     pegado.tabIndex = ver ? 0 : -1
   })
   ;[caja, document.getElementById('fo-cierre'), document.querySelector('.u footer')].forEach((x) => x && io.observe(x))
-
-  // Las frases: lo que se marca se subraya al llegar a cada una.
-  const frases = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('vista'); frases.unobserve(e.target) }
-  }), { rootMargin: '0px 0px -25% 0px' })
-  document.querySelectorAll('#fo-frases li').forEach((x) => frases.observe(x))
 
   // Sobre una sección oscura, el botón se pone claro al instante. Se mira una
   // línea de 1 px a la altura de su centro (se recoloca si cambia el alto).

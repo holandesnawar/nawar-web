@@ -6,16 +6,6 @@
 // Nada inventado: ni opiniones, ni testimonios, ni cifras sin fuente.
 import { ic } from './homeV2'
 
-/** Los dolores (de /formacion). En la home salen los tres primeros. */
-export const DOLORES = [
-  { ico: ic.medico, t: 'Al médico, siempre acompañado', d: 'Alguien tiene que entrar contigo para explicar qué te pasa y entender lo que te dicen. Hasta para pedir cita.' },
-  { ico: ic.carta, t: 'Llega una carta y ya no estás tranquilo', d: 'La gemeente, el seguro, el colegio. Foto al traductor del móvil y a cruzar los dedos para no equivocarte.' },
-  { ico: ic.familia, t: 'Tu pareja o tus hijos hablan por ti', d: 'En la tienda, en la reunión del colegio, al teléfono. Te ayudan con todo el cariño, pero tú quieres poder hacerlo solo.' },
-  { ico: ic.charla, t: 'Fuera de la conversación', d: 'Con los vecinos, en el trabajo, en un cumpleaños. Sonríes, asientes y esperas a que alguien te lo cuente después.' },
-  { ico: ic.compra, t: 'Lo básico, en inglés o por señas', d: 'La compra, el tren, una pregunta en la ventanilla. Sales del paso, pero así nunca terminas de sentirte de aquí.' },
-  { ico: ic.candado, t: 'Puertas que ni te planteas abrir', d: 'Un trabajo mejor, amigos holandeses, algo tuyo. Todo pasa por el idioma, y el idioma se queda para «algún día».' },
-]
-
 /** Antes / después (de /formacion). Nivel A1: nada de prometer trabajos ni exámenes. */
 export const CAMBIO = [
   { ico: ic.medico, t: 'En el médico', hoy: 'Alguien entra contigo para explicar qué te pasa.', con: 'Pides la cita y explicas qué te pasa con tus palabras.' },
@@ -42,9 +32,9 @@ export const EN_DIRECTO = [
     puntos: ['Un tema por sesión, de principio a fin', 'Preguntas en directo, o antes desde Consultas', 'Queda grabada si no puedes venir'],
   },
   {
-    ico: ic.charla, cuando: 'Dos veces por semana · en grupo', t: 'Grupos de conversación',
-    d: 'Sesiones para hablar en neerlandés con otros alumnos y un profe que te guía. Aquí no se explica teoría: se habla.',
-    puntos: ['Hablas desde la primera semana', 'Un profe que te guía y te corrige', 'Sin miedo a equivocarte: es para eso'],
+    ico: ic.charla, cuando: 'Dos veces por semana · con un monitor', t: 'Grupos de conversación',
+    d: 'Sesiones para hablar en neerlandés con otros alumnos y un monitor que guía la conversación. Aquí no se explica teoría: se habla.',
+    puntos: ['Hablas desde la primera semana', 'Grupos guiados: siempre hay un monitor', 'Sin miedo a equivocarte: es para eso'],
   },
 ]
 
@@ -127,10 +117,10 @@ export const DUDAS: Duda[] = [
   { q: '¿Necesito conocimientos previos?', a: 'No. La formación está pensada para hispanohablantes desde nivel 0. Usamos estructuras claras y comparaciones con el español, incluso si nunca has estudiado otro idioma.', chips: [] },
   { q: '¿Cómo es la matrícula?', a: 'Dejas tus datos, ves cómo es la formación por dentro y hablamos contigo en una llamada de 30 minutos: de dónde partes, qué quieres conseguir y si la formación encaja contigo.', chips: ['Tu punto de partida', 'Tu objetivo', 'Cómo es la formación', 'Las condiciones'] },
   { q: '¿Cuánto tiempo tengo que dedicarle?', a: 'Con 20 o 30 minutos al día avanzas bien. Las lecciones las haces cuando te viene mejor; lo único con horario son las clases en directo de cada semana.', chips: ['20-30 minutos al día', 'Clases en directo cada semana', 'A tu ritmo', 'Desde el móvil'] },
-  { q: '¿Cómo son las clases en directo? ¿Y si no puedo ir?', a: 'Cada semana hay una masterclass en directo con un profesor, sobre un tema concreto que pones en práctica esa misma semana, y dos grupos de conversación para hablar en neerlandés con otros alumnos desde el principio. Si un día no puedes ir a la masterclass, queda grabada y la ves después.', chips: [] },
+  { q: '¿Cómo son las clases en directo? ¿Y si no puedo ir?', a: 'Cada semana hay una masterclass en directo con un profesor, sobre un tema concreto que pones en práctica esa misma semana, y dos grupos de conversación, guiados por un monitor, para hablar en neerlandés con otros alumnos desde el principio. Si un día no puedes ir a la masterclass, queda grabada y la ves después.', chips: [] },
   { q: '¿Qué soporte tengo si me surgen dudas?', a: 'Tienes el sistema de consultas de la escuela: dejas tu duda por escrito y te la responde un profesor. Además, asistencia directa por correo y WhatsApp, y la comunidad de alumnos para resolver dudas y practicar con otros hispanohablantes.', chips: [] },
-  { q: '¿Es difícil el neerlandés para un hispanohablante?', a: 'Tiene sonidos nuevos (la g, la ui, la ij) y un orden de las palabras distinto al del español, pero mucho vocabulario se parece al español o al inglés. Lo que lo hace difícil suele ser aprenderlo con explicaciones pensadas para angloparlantes. Explicado desde el español, cada regla se apoya en lo que ya sabes.', chips: [] },
-  { q: '¿Por qué aprender neerlandés si ya hablo inglés?', a: 'Hablar neerlandés es clave para acceder a empleos de calidad, estudios universitarios y beneficios migratorios. El inglés ayuda a defenderse, pero quien de verdad destaca es quien domina el neerlandés.', chips: [] },
+  { q: '¿Es difícil el holandés para un hispanohablante?', a: 'Tiene sonidos nuevos (la g, la ui, la ij) y un orden de las palabras distinto al del español, pero mucho vocabulario se parece al español o al inglés. Lo que lo hace difícil suele ser aprenderlo con explicaciones pensadas para angloparlantes. Explicado desde el español, cada regla se apoya en lo que ya sabes.', chips: [] },
+  { q: '¿Por qué aprender holandés si ya hablo inglés?', a: 'Hablar neerlandés es clave para acceder a empleos de calidad, estudios universitarios y beneficios migratorios. El inglés ayuda a defenderse, pero quien de verdad destaca es quien domina el neerlandés.', chips: [] },
   { q: '¿Qué nivel necesito para el inburgering?', a: 'Depende de cuándo recibiste tu permiso de residencia: antes del 1 de enero de 2022, el nivel A2; desde esa fecha, el B1. En los dos casos se empieza por la base, el A1, que es justo lo que cubre la Formación A0-A1.', chips: [] },
   { q: '¿Holandés o neerlandés?', a: 'Es el mismo idioma. «Neerlandés» es su nombre oficial (Nederlands) y «holandés» es como se le suele llamar en español, por la región de Holanda. Se habla en los Países Bajos y en Flandes, en Bélgica.', chips: [] },
   { q: '¿Y si no es para mí?', a: 'Tienes 15 días de garantía. Si en ese tiempo ves que la formación no es para ti, te devolvemos el dinero.', chips: [] },
