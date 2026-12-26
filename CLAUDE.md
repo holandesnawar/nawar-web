@@ -369,10 +369,13 @@ la de verdad (Black Friday no: no hace falta).
   índice pegado (`.fo-indice`, solo ordenador) → de un vistazo (`FICHA` + bloque de las 3 horas) → al
   terminar → una semana (`SEMANA`) → temario → profesores → el método → ¿te reconoces? → admisión →
   preguntas de la formación. Abajo, **barra fija** con el botón (`.fo-pegado`), en claro y en oscuro.
-- **Temario** (`PlanV2`, `<details>`): etapas de color que se abren con sus módulos. Textos en
-  `MODULOS` (`formacionV2.ts`): del 1 al 7 salen de las lecciones de la escuela; **del 8 al 10,
-  deducidos**. Caras de Paul, Bas y Luna en las cuatro etapas porque no consta el reparto: cuando
-  lo diga el usuario, se cambia `PROFES` ahí. El dossier va al pie, en una fila.
+- **Temario** (`PlanV2`, `<details>`): etapas de color que se abren con sus módulos y quién los da
+  (`PROFES_MODULO`, reparto del usuario: 1-2 Luna y Bas · 3 los dos y Paul · 4-5 Paul y Bas · 6-8 Marcia y
+  Margreet · 9-10 Margreet y Luna; el 0 y el repaso, sin nadie). Textos en `MODULOS`: del 1 al 7 salen
+  de las lecciones de la escuela; **el 0 y del 8 al 10, deducidos**. El título, sin hablar de módulos
+  ni de A1 (lo pidió). El dossier va al pie, en una fila.
+- **Marcia van der Werf y Margreet** (falta su apellido y las bios) están en `PROFESORES`
+  (`formacionV2.ts`), no en `lib/equipo.ts`: esa lista sale también en la web de siempre.
 - **Fuera el mockup del paquete** («no tanto mockup, mejor caras»): en su sitio, Tus profesores.
 - Bloques blancos con filete fino (`rgba(18,10,77,.09)`) y esquinas de 26-30 px, como UDIA.
 
