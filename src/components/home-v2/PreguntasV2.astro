@@ -7,15 +7,15 @@
 import { ic, BASE_V2 } from '../../lib/homeV2'
 import type { Duda } from '../../lib/formacionV2'
 
-interface Props { dudas: Duda[]; nl?: boolean }
-const { dudas, nl = false } = Astro.props
+interface Props { dudas: Duda[]; nl?: boolean; id?: string; titulo?: [string, string] }
+const { dudas, nl = false, id, titulo = ['Lo que nos preguntan', 'antes de empezar.'] } = Astro.props
 ---
 
-<section class="u-sec u-in">
+<section class="u-sec u-in" id={id}>
   <div class="u-cab">
     <div>
       <p class="u-eti">{nl ? 'Veelgestelde vragen' : 'Preguntas frecuentes'}</p>
-      {nl ? <h2 class="u-h2">Goed om te weten</h2> : <h2 class="u-h2">Lo que nos preguntan <span class="b">antes de empezar.</span></h2>}
+      {nl ? <h2 class="u-h2">Goed om te weten</h2> : <h2 class="u-h2">{titulo[0]} <span class="b">{titulo[1]}</span></h2>}
     </div>
   </div>
   <div class="u-faq">

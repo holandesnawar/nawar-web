@@ -1,252 +1,159 @@
 ---
-// El plan de estudios (22/12/2026), como en /formacion: el recorrido fijo a la
-// izquierda en ordenador, las píldoras de etapas fijas arriba en el móvil y las
-// etapas una debajo de otra. Con la marca nueva: sin tarjetas, a todo lo ancho,
-// y cada etapa con la lista de sus módulos (sin casitas desde el 23/12).
-// ⚠️ Móvil: nada de position: sticky ni de código en el scroll (en el iPhone
-// tiembla): fijo + IntersectionObserver, igual que en /formacion.
+// El temario (27/12/2026), como el de UDIA: cada etapa es una franja de color
+// que se abre con sus módulos. Con <details>, que funciona sin código. Solo
+// azules del logo. Antes era la sección de noche con el recorrido fijo.
 import CertificadoActual from './CertificadoActual.astro'
-import { FASES } from '../../lib/formacionV2'
-import { ic } from '../../lib/homeV2'
-const COLOR = ['#8cc4ff', '#8cc4ff', '#8cc4ff', '#8cc4ff'] // solo el celeste del logo (23/12)
-// El número de cada módulo; el «Repaso final» no lleva.
-const MOD = (i: number, k: number) => { const n = [1, 4, 7, 10][i] + k; return n > 10 ? '' : 'Módulo ' + n }
-const pasos = [
-  ...FASES.map((f, i) => ({ id: f.n, n: f.n, t: f.nombre, s: f.semanas, c: COLOR[i] })),
-  { id: 'cert', n: '✓', t: 'Certificado', s: 'Al terminar', c: '#8cc4ff' },
-]
+import { FASES, MODULOS } from '../../lib/formacionV2'
+import { ic, DOSSIER_PDF, DOSSIER_PAGINAS } from '../../lib/homeV2'
+import { EQUIPO } from '../../lib/equipo'
+// Quién enseña cada etapa. ⚠️ Solo consta que los tres se encargan de los
+// módulos (lib/equipo.ts): cuando el usuario diga el reparto, cambiarlo aquí.
+const PROFES = [['Paul', 'Bas', 'Luna'], ['Paul', 'Bas', 'Luna'], ['Paul', 'Bas', 'Luna'], ['Paul', 'Bas', 'Luna']]
+const cara = (n: string) => EQUIPO.find((x) => x.nombre.startsWith(n))!
+const lista = (a: string[]) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0]
+const COLOR = ['#e6f0ff', '#d3e5ff', '#bdd8ff', '#a5caff']
+let n = 0
+const etapas = FASES.map((f, i) => ({ ...f, c: COLOR[i], mods: f.modulos.map((m) => ({ ...MODULOS[m], nl: m, n: m === 'Repaso final' ? '' : ++n })) }))
 ---
 
-<section class="pl" id="plan">
+<section class="fo-blanca pl" id="temario">
   <div class="u-in">
-    <div class="pl-cab">
-      <p class="u-eti">4 etapas · 16 semanas · certificado</p>
-      <h2 class="u-h2">Plan de estudios: <span class="g">de cero a independiente.</span></h2>
-      <p>Entender, hablar, resolver y consolidar. Diez módulos en cuatro etapas, <strong>con un hito concreto al final de cada una.</strong></p>
+    <div class="fo-dos">
+      <h2 class="u-h2">Diez módulos, <span class="g">de cero al A1.</span></h2>
+      <p class="fo-lado">Empiezas diciendo cómo te llamas y terminas <strong>resolviendo tu día a día sin ayuda.</strong> Abre cada etapa y mira qué hay dentro.</p>
     </div>
-
-    <div class="pl-barra" id="pl-barra">
-      <div class="pl-pills">{pasos.map((p) => <a href={`#etapa-${p.id}`} data-fase={p.id} style={`--c:${p.c}`}><b>{p.n}</b>{p.t}</a>)}</div>
-      <div class="pl-raya"><span></span></div>
-    </div>
-
-    <div class="pl-dos">
-      <aside class="pl-nav" aria-label="Etapas del plan de estudios">
-        <p class="pl-paso"><span>Recorrido</span><b id="pl-paso">Etapa 1 / 4</b></p>
-        <div class="pl-raya"><span></span></div>
-        <ol>{pasos.map((p) => <li><a href={`#etapa-${p.id}`} data-fase={p.id} style={`--c:${p.c}`}><i>{p.n}</i><span><b>{p.t}</b><small>{p.s}</small></span></a></li>)}</ol>
-      </aside>
-
-      <div id="pl-fases">
-        {FASES.map((f, i) => (
-          <article class="pl-fase" id={`etapa-${f.n}`} data-fase={f.n} style={`--c:${COLOR[i]}`}>
-            <div class="pl-arriba">
-              <div>
-                <p class="pl-chips"><span>Etapa {f.n}</span><span><Fragment set:html={ic.reloj} />{f.semanas}</span></p>
-                <h3>{f.nombre}</h3>
-                <p class="pl-sub">{f.sub}</p>
-                <button type="button" class="pl-abrir" aria-expanded="false" aria-label={`Etapa ${f.n}, ${f.nombre}: ver lo que trabajas`}><i aria-hidden="true"></i></button>
-              </div>
-              <ol class="pl-mods">
-                {f.modulos.map((m, k) => (
-                  <li><small>{MOD(i, k) || 'Y para cerrar'}</small><b lang={MOD(i, k) ? 'nl' : undefined}>{m}</b></li>
-                ))}
-              </ol>
-            </div>
-            <p class="pl-obj"><small>Objetivo</small>{f.objetivo}</p>
-            <p class="pl-rot">Lo que trabajas</p>
-            <ul>{f.temas.map((t) => <li>{t}</li>)}</ul>
-            <p class="pl-hito"><Fragment set:html={ic.diana} /><span><b>Hito al terminar:</b> {f.hito}</span></p>
-          </article>
-        ))}
-        <article class="pl-fase" id="etapa-cert" data-fase="cert" style="--c:#8cc4ff">
-          <p class="pl-chips"><span>Certificación</span><span><Fragment set:html={ic.medalla} />Al completar la formación</span></p>
-          <h3>Tu certificado de finalización</h3>
-          <div class="pl-cert"><CertificadoActual /></div>
-          <div class="pl-tres">
-            <p><small>Cómo se consigue</small>Completando la formación.</p>
-            <p><small>Qué acredita</small>Tu nivel A1 y el trabajo que has hecho, con tu nombre.</p>
-            <p><small>Y después</small>Te contamos el siguiente paso para seguir hacia el A2.</p>
-          </div>
-        </article>
+    {etapas.map((f, i) => (
+      <details class="pl-et" name="temario" style={`--c:${f.c}`} open={i === 0}>
+        <summary>
+          <b class="pl-n">{i + 1}</b>
+          <div><h3>{f.nombre}</h3><p>{f.sub}</p></div>
+          <span class="pl-caras">{PROFES[i].map((x) => <img src={cara(x).foto} alt="" width="52" height="52" loading="lazy" decoding="async" />)}</span>
+          <span class="pl-cuanto">{f.semanas}</span>
+          <i class="pl-mas" aria-hidden="true"></i>
+        </summary>
+        <div class="pl-den">
+          <p class="pl-obj">{f.objetivo}</p>
+          <ol>
+            {f.mods.map((m) => (
+              <li>
+                <small>{m.n ? `Módulo ${m.n}` : 'Para cerrar'}</small>
+                <div><b>{m.t}{m.n && <em lang="nl">{m.nl}</em>}</b><p>{m.d}</p></div>
+              </li>
+            ))}
+          </ol>
+          <p class="pl-con"><span class="pl-caras">{PROFES[i].map((x) => <img src={cara(x).foto} alt="" width="52" height="52" loading="lazy" decoding="async" />)}</span><span><b>{lista(PROFES[i])}</b>{PROFES[i].length > 1 ? 'Tus profesores en esta etapa' : cara(PROFES[i][0]).rol}</span></p>
+          <p class="pl-hito"><Fragment set:html={ic.diana} /><span><b>Al acabar la etapa:</b> {f.hito}</span></p>
+        </div>
+      </details>
+    ))}
+    <details class="pl-et noche" name="temario">
+      <summary>
+        <b class="pl-n"><Fragment set:html={ic.medalla} /></b>
+        <div><h3>Tu certificado</h3><p>De la escuela y con tu nombre</p></div>
+        <span></span>
+        <span class="pl-cuanto">Al terminar</span>
+        <i class="pl-mas" aria-hidden="true"></i>
+      </summary>
+      <div class="pl-den pl-cert">
+        <CertificadoActual />
+        <div>
+          <p class="pl-obj">Acredita tu nivel A1 y el trabajo que has hecho.</p>
+          <p>Lo recibes al completar la formación. Después te contamos el siguiente paso, por si quieres seguir hacia el A2.</p>
+        </div>
       </div>
-    </div>
-  </div>
-  <!-- La copia fija del móvil: ocupa el sitio exacto de la barra al llegar arriba. -->
-  <div class="pl-barra pl-fija" id="pl-fija" aria-hidden="true">
-    <div class="pl-pills">{pasos.map((p) => <a href={`#etapa-${p.id}`} data-fase={p.id} style={`--c:${p.c}`} tabindex="-1"><b>{p.n}</b>{p.t}</a>)}</div>
-    <div class="pl-raya"><span></span></div>
+    </details>
+
+    <!-- El dossier en PDF (sale de pages/…/dossier.astro con scripts/dossier.cjs) -->
+    <a href={DOSSIER_PDF} download class="pl-dossier" id="dossier">
+      <img src="/dossier/pagina-1.webp" alt="" loading="lazy" decoding="async" width="960" height="540" />
+      <span><b>Llévate toda la formación en un dossier</b>Para leerlo con calma o enseñárselo a quien quieras. PDF, {DOSSIER_PAGINAS} páginas.</span>
+      <span class="u-btn">Descargar <Fragment set:html={ic.descarga} /></span>
+    </a>
   </div>
 </section>
 
 <style is:global>
-  .u .pl { --bl: rgba(255, 255, 255, 0.86); --li: rgba(140, 196, 255, 0.2); background: var(--noche); color: #fff; padding: 120px 0 110px; }
-  .pl .u-eti { background: #025dc7; color: #e0f2ff; }
-  .u .pl .u-h2 { color: #fff; }
-  .u .pl .u-h2 .g { color: #8cc4ff; }
-  .pl-cab { max-width: 780px; margin-bottom: 72px; }
-  .pl-cab > p:last-child { margin: 22px 0 0; font-size: 19px; line-height: 30px; color: var(--bl); }
-  .pl-cab strong { color: #fff; font-weight: 600; }
-  .pl-dos { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 72px; align-items: start; }
-  .pl-raya { height: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-  .pl-raya span { display: block; height: 100%; background: linear-gradient(90deg, #4da3ff, #8cc4ff); transform-origin: left; transform: scaleX(0.2); transition: transform 0.45s ease; }
+  .pl-et { margin-top: 12px; border-radius: 28px; background: var(--c); color: var(--tinta); }
+  .pl-et summary { display: grid; grid-template-columns: 92px 1fr auto 130px 48px; gap: 24px; align-items: center; padding: 30px 36px; list-style: none; cursor: pointer; border-radius: 28px; }
+  .pl-et summary::-webkit-details-marker { display: none; }
+  .pl-et summary:focus-visible { outline: 2px solid var(--clave); outline-offset: 3px; }
+  .pl-n { font-size: 60px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: var(--clave); }
+  .pl-n svg { display: block; width: 48px; height: 48px; }
+  .pl-et h3 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; }
+  .pl-et summary p { margin: 4px 0 0; font-size: 17px; line-height: 25px; }
+  .pl-cuanto { font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .pl-mas { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #fff; transition: background 0.2s; }
+  .pl-mas::before, .pl-mas::after { content: ''; position: absolute; left: 17px; top: 23px; width: 14px; height: 2px; border-radius: 2px; background: var(--clave); transition: transform 0.25s, background 0.2s; }
+  .pl-mas::after { transform: rotate(90deg); }
+  .pl-et[open] .pl-mas { background: var(--clave); }
+  .pl-et[open] .pl-mas::before { background: #fff; transform: rotate(45deg); }
+  .pl-et[open] .pl-mas::after { background: #fff; transform: rotate(-45deg); }
+  .pl-caras { display: flex; }
+  .pl-caras img { width: 52px; height: 52px; border: 3px solid var(--c); border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--clave); }
+  .pl-caras img + img { margin-left: -14px; }
+  .pl-con { display: none; }
+  .pl-den { padding: 2px 36px 38px 152px; }
+  .pl-obj { max-width: 760px; margin: 0 0 28px; font-size: 21px; line-height: 31px; font-weight: 600; letter-spacing: -0.015em; }
+  .pl-den ol { list-style: none; margin: 0; padding: 0; }
+  .pl-den li { display: grid; grid-template-columns: 124px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); }
+  .pl-den small { font-size: 15px; line-height: 27px; font-weight: 600; color: var(--clave); }
+  .pl-den li b { font-size: 19px; line-height: 27px; font-weight: 600; letter-spacing: -0.015em; }
+  .pl-den em { margin-left: 10px; font-style: normal; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--clave); }
+  .pl-den li p { margin: 2px 0 0; font-size: 17px; line-height: 26px; }
+  .pl-hito { display: flex; gap: 12px; margin: 0; padding-top: 20px; border-top: 1px solid rgba(29, 0, 132, 0.16); font-size: 17px; line-height: 26px; }
+  .pl-hito svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--clave); }
+  .pl-hito b { font-weight: 600; }
+  .pl-et.noche { background: var(--noche); color: #fff; }
+  .pl-et.noche .pl-n { color: #8cc4ff; }
+  .pl-et.noche[open] .pl-mas { background: #8cc4ff; }
+  .pl-et.noche[open] .pl-mas::before, .pl-et.noche[open] .pl-mas::after { background: var(--noche); }
+  .pl-cert { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; }
+  .pl-cert .pl-obj { margin-bottom: 14px; }
+  .pl-cert p:last-child { margin: 0; font-size: 17px; line-height: 27px; }
 
-  .pl-nav { position: sticky; top: 116px; }
-  .pl-paso { display: flex; justify-content: space-between; margin: 0 0 12px; font-size: 14px; color: var(--bl); }
-  .pl-paso b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .pl-nav ol { list-style: none; margin: 18px 0 0; padding: 0; }
-  .pl-nav a { display: flex; gap: 14px; align-items: center; padding: 11px 0; }
-  .pl-nav i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.28); font-style: normal; font-size: 12px; font-weight: 700; color: var(--bl); transition: 0.25s; }
-  .pl-nav a b { display: block; font-size: 15.5px; font-weight: 600; color: var(--bl); }
-  .pl-nav a small { font-size: 13px; color: rgba(255, 255, 255, 0.7); }
-  .pl-nav a.hecho i { border-color: var(--c); color: var(--c); }
-  .pl-nav a.activo i { background: var(--c); border-color: var(--c); color: #0a1656; }
-  .pl-nav a.activo b, .pl-nav a:hover b { color: #fff; }
-
-  .pl-fase { padding: 56px 0 72px; border-top: 1px solid var(--li); }
-  .pl-fase:first-child { padding-top: 0; border-top: 0; }
-  .pl-fase:last-child { padding-bottom: 0; }
-  .pl-arriba { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 32px; align-items: end; margin-bottom: 34px; }
-  .pl-mods { list-style: none; margin: 0; padding: 0; }
-  .pl-mods li { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--li); }
-  .pl-mods li:first-child { border-top: 0; }
-  .pl-mods small { font-size: 14px; color: var(--bl); }
-  .pl-mods b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-  .pl-chips { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; font-size: 14.5px; font-weight: 600; color: var(--bl); }
-  .pl-chips span { display: inline-flex; align-items: center; gap: 7px; }
-  .pl-chips span:first-child { color: var(--c); }
-  .pl-chips svg { width: 15px; height: 15px; }
-  .pl-fase h3 { margin: 0; font-size: 46px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
-  .pl-sub { margin: 12px 0 0; font-size: 19px; line-height: 28px; color: var(--bl); }
-  .pl-obj { margin: 0 0 34px; padding-left: 22px; border-left: 3px solid var(--c); font-size: 21px; line-height: 32px; letter-spacing: -0.01em; }
-  .pl-obj small, .pl-rot, .pl-tres small { display: block; margin: 0 0 6px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--c); }
-  .pl-rot { margin-bottom: 14px; }
-  .pl-fase ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
-  .pl-fase ul li { padding: 13px 0; border-top: 1px solid var(--li); font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, 0.94); }
-  .pl-hito { display: flex; gap: 14px; margin: 26px 0 0; padding: 20px 0 0; border-top: 1px solid var(--li); font-size: 17px; line-height: 26px; }
-  .pl-hito svg { flex: none; width: 24px; height: 24px; color: var(--c); }
-  .pl-hito b { font-weight: 600; color: var(--c); }
-  .pl-cert { max-width: 640px; margin: 34px 0 36px; }
-  .pl-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .pl-tres p { margin: 0; font-size: 16px; line-height: 24px; }
-
-  .pl-abrir { display: none; }
-  .pl-barra { display: none; }
-  @media (max-width: 1080px) {
-    .pl-dos { grid-template-columns: minmax(0, 1fr); }
-    .pl-nav { display: none; }
-    .pl-barra { display: block; margin: 0 -56px 44px; background: var(--noche); }
-    .pl-barra.oculta { visibility: hidden; }
-    .pl-fija { position: fixed; top: 64px; left: 0; right: 0; z-index: 50; margin: 0; padding-top: 12px; visibility: hidden; }
-    .pl-fija.visible { visibility: visible; }
-    .pl-pills { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 0 56px 14px; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .pl-pills::-webkit-scrollbar { display: none; }
-    .pl-pills a { flex: none; display: inline-flex; gap: 8px; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); font-size: 14px; font-weight: 600; white-space: nowrap; }
-    .pl-pills b { color: var(--c); font-size: 12px; }
-    .pl-pills a.activo { background: var(--c); border-color: var(--c); color: #0a1656; }
-    .pl-pills a.activo b { color: #0a1656; }
-  }
+  .pl-dossier { display: grid; grid-template-columns: 190px 1fr auto; gap: 32px; align-items: center; margin-top: 44px; padding-top: 44px; border-top: 1px solid rgba(29, 0, 132, 0.14); scroll-margin-top: 160px; }
+  .pl-dossier img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .pl-dossier > span:not(.u-btn) { font-size: 17px; line-height: 26px; color: var(--tinta); }
+  .pl-dossier b { display: block; margin-bottom: 4px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
+  @media (max-width: 1000px) { .pl-den { padding-left: 36px; } .pl-cert { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
-    .u .pl { padding: 84px 0 84px; }
-    .pl-cab { margin-bottom: 36px; }
-    .pl-cab > p:last-child { font-size: 17px; line-height: 27px; }
-    .pl-barra { margin: 0 -24px 36px; }
-    .pl-fija { margin: 0; }
-    .pl-pills { padding: 0 24px 14px; }
-    .pl-fase { padding: 48px 0 52px; }
-    .pl-arriba { grid-template-columns: 1fr; gap: 26px; margin-bottom: 30px; }
-    .pl-mods li:first-child { border-top: 1px solid var(--li); }
-    .pl-fase h3 { font-size: 36px; }
-    .pl-sub { font-size: 17px; line-height: 26px; margin-top: 8px; }
-    .pl-obj { font-size: 18px; line-height: 28px; padding-left: 18px; }
-    .pl-fase ul { grid-template-columns: 1fr; }
-    .pl-hito { font-size: 16px; }
-    .pl-tres { grid-template-columns: 1fr; gap: 18px; }
-    /* En el móvil las etapas van plegadas (26/12): se tocan y se abren. Con todo
-       a la vista en una pantalla, la barra de píldoras sobra. */
-    .pl-barra { display: none; }
-    .pl-fase { padding: 26px 0; }
-    .pl-fase:first-child { padding-top: 26px; border-top: 1px solid var(--li); }
-    .pl-fase:last-child { padding-top: 44px; }
-    .pl-arriba { margin: 0; }
-    .pl-arriba > div { position: relative; padding-right: 48px; }
-    .pl-chips { margin-bottom: 10px; }
-    .pl-arriba h3 { font-size: 28px; }
-    .pl-abrir { display: block; position: absolute; inset: -26px 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-    .pl-abrir i { position: absolute; right: 2px; top: 50%; width: 20px; height: 20px; margin-top: -10px; }
-    .pl-abrir i::before, .pl-abrir i::after { content: ''; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; background: var(--c); transition: transform 0.25s; }
-    .pl-abrir i::after { transform: rotate(90deg); }
-    .pl-fase.abierta .pl-abrir i::after { transform: none; }
-    .pl-fase:not(.abierta) :is(.pl-mods, .pl-obj, .pl-rot, .pl-hito, ul) { display: none; }
-    .pl-fase.abierta .pl-arriba { margin-bottom: 28px; }
-    .pl-fase.abierta { padding-bottom: 40px; }
+    /* En el móvil, las caras van dentro, con su nombre. */
+    .pl-et summary .pl-caras, .pl-et summary > span:empty { display: none; }
+    .pl-con { display: flex; align-items: center; gap: 12px; margin: 0; padding: 16px 0; border-top: 1px solid rgba(29, 0, 132, 0.16); font-size: 15px; line-height: 21px; }
+    .pl-con b { display: block; font-size: 16.5px; font-weight: 600; }
+    .pl-con .pl-caras img { width: 46px; height: 46px; }
+    .pl-et, .pl-et summary { border-radius: 20px; }
+    .pl-et { margin-top: 10px; }
+    .pl-et summary { grid-template-columns: 34px 1fr 36px; gap: 12px; padding: 20px 18px; }
+    .pl-n { align-self: start; font-size: 38px; }
+    .pl-n svg { width: 32px; height: 32px; }
+    .pl-et h3 { font-size: 22px; }
+    .pl-et summary p { font-size: 15.5px; line-height: 22px; }
+    .pl-cuanto { grid-column: 2; grid-row: 2; margin-top: -8px; font-size: 14.5px; }
+    .pl-mas { grid-column: 3; grid-row: 1; width: 36px; height: 36px; }
+    .pl-mas::before, .pl-mas::after { left: 12px; top: 17px; width: 12px; }
+    .pl-den { padding: 2px 18px 22px; }
+    .pl-obj { margin-bottom: 20px; font-size: 18px; line-height: 27px; }
+    .pl-den li { grid-template-columns: 1fr; gap: 0; padding: 14px 0; }
+    .pl-den small { font-size: 14px; line-height: 21px; }
+    .pl-den li b { font-size: 18px; }
+    .pl-den em { font-size: 15px; }
+    .pl-den li p, .pl-hito { font-size: 16px; line-height: 24px; }
+    .pl-cert { gap: 24px; }
+    .pl-dossier { grid-template-columns: 104px 1fr; gap: 16px; margin-top: 28px; padding-top: 28px; }
+    .pl-dossier > span:not(.u-btn) { font-size: 15px; line-height: 22px; }
+    .pl-dossier b { font-size: 18px; }
+    .pl-dossier .u-btn { grid-column: 1 / -1; }
   }
 </style>
 
 <script>
-  const fases = Array.from(document.querySelectorAll<HTMLElement>('.pl-fase'))
-  const enlaces = Array.from(document.querySelectorAll<HTMLAnchorElement>('.pl a[data-fase]'))
-  const rayas = Array.from(document.querySelectorAll<HTMLElement>('.pl-raya span'))
-  const paso = document.getElementById('pl-paso') as HTMLElement
-  let activa = ''
-  const marcar = (id: string) => {
-    if (!id || id === activa) return
-    activa = id
-    const k = fases.findIndex((f) => f.dataset.fase === id)
-    enlaces.forEach((a) => {
-      const j = fases.findIndex((f) => f.dataset.fase === a.dataset.fase)
-      a.classList.toggle('activo', j === k)
-      a.classList.toggle('hecho', j < k)
-    })
-    paso.textContent = id === 'cert' ? 'Certificado' : `Etapa ${k + 1} / ${fases.length - 1}`
-    rayas.forEach((r) => (r.style.transform = `scaleX(${(k + 1) / fases.length})`))
-    document.querySelectorAll<HTMLElement>('.pl-pills').forEach((fila) => {
-      const p = fila.querySelector<HTMLElement>(`[data-fase="${id}"]`)
-      if (p) fila.scrollLeft = p.offsetLeft - (fila.clientWidth - p.offsetWidth) / 2
-    })
-  }
-  marcar(fases[0].dataset.fase || '')
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar((e.target as HTMLElement).dataset.fase || '') }), { rootMargin: '-40% 0px -59% 0px' })
-  fases.forEach((f) => io.observe(f))
-
-  // En el móvil, cada etapa se abre y se cierra al tocarla.
-  document.querySelectorAll<HTMLButtonElement>('.pl-abrir').forEach((b) => b.addEventListener('click', () => {
-    b.setAttribute('aria-expanded', String(b.closest('.pl-fase')!.classList.toggle('abierta')))
-  }))
-
-  // La barra del móvil: al llegar arriba, la copia fija ocupa su mismo sitio.
-  const barra = document.getElementById('pl-barra') as HTMLElement
-  const fija = document.getElementById('pl-fija') as HTMLElement
-  const plan = document.querySelector('.pl-dos') as HTMLElement
-  const ALTO_MENU = 64
-  // Cada observador dice lo suyo con SU medida, y de ahí sale si va fijada. (Antes
-  // se volvía a medir con otra línea: al salir despacio se quedaba pegada, 23/12.)
-  const linea = ALTO_MENU + 12
-  let arriba = false, dentro = false, fijada = false
-  const colocar = () => {
-    const ahora = arriba && dentro
-    if (ahora === fijada) return
-    fijada = ahora
-    const [de, a] = (ahora ? [barra, fija] : [fija, barra]).map((x) => x.querySelector('.pl-pills') as HTMLElement)
-    a.scrollLeft = de.scrollLeft
-    fija.classList.toggle('visible', ahora)
-    barra.classList.toggle('oculta', ahora)
-  }
-  new IntersectionObserver((es) => {
-    const e = es[es.length - 1]
-    arriba = e.boundingClientRect.height > 0 && e.intersectionRatio < 1 && e.boundingClientRect.top <= linea + 1
-    colocar()
-  }, { rootMargin: `-${linea}px 0px 0px 0px`, threshold: [0, 1] }).observe(barra)
-  // La línea de abajo de la barra fija: si el plan ya no la cruza, se suelta.
-  const io2 = new IntersectionObserver((es) => { dentro = es[es.length - 1].isIntersecting; colocar() }, { rootMargin: `-${linea + 58}px 0px 0px 0px` })
-  io2.observe(plan)
-
-  enlaces.forEach((a) => a.addEventListener('click', (e) => {
-    const d = document.getElementById((a.getAttribute('href') || '').slice(1))
-    if (!d) return
-    e.preventDefault()
-    const hueco = matchMedia('(max-width: 1080px)').matches ? 64 + 68 - 20 : 90
-    const relleno = d === fases[0] ? 30 : 0
-    window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - hueco - relleno, behavior: 'smooth' })
+  const etapas = document.querySelectorAll<HTMLDetailsElement>('.pl-et')
+  // En el móvil empieza todo plegado: se ven las etapas de una vez.
+  if (matchMedia('(max-width: 760px)').matches) etapas.forEach((d) => (d.open = false))
+  // Al abrir una se cierra la de arriba: si la abierta se ha ido por encima, se trae.
+  etapas.forEach((d) => d.addEventListener('toggle', () => {
+    const y = d.getBoundingClientRect().top
+    if (d.open && y < 140) window.scrollTo({ top: scrollY + y - 150, behavior: 'instant' })
   }))
 </script>
