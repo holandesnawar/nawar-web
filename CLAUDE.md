@@ -316,6 +316,8 @@ la de verdad (Black Friday no: no hace falta).
 - **Campos de formulario**: 48 px de alto, letra 16 px (con menos, el iPhone hace zoom) y
   botón de 52 px, en todos («algo grandes» los de antes). En contacto y guías, enlaces a
   16 px y títulos y párrafos con más interlineado (`.r-*`, `.k-vias`).
+- **Contacto** (`.k-guia`): formulario más ancho; en el móvil sin caja, campos de lado a
+  lado. La portada del acceso, en el móvil, con los 24 px de la página.
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
