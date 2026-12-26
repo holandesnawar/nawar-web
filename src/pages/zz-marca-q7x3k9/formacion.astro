@@ -48,14 +48,16 @@ const FRASES = [
   },
 ]
 // Las preguntas del método; las generales van en la home.
-// Lo que se ve en el mockup, con palabras.
-const PACK = [
-  { ico: ic.libro, t: '+360 lecciones', d: 'Diez módulos explicados en español.' },
-  { ico: ic.movil, t: 'Ejercicios', d: 'Se corrigen al momento, también en el móvil.' },
-  { ico: ic.directo, t: 'Clases en directo', d: 'Una masterclass y dos grupos de conversación cada semana.' },
-  { ico: ic.chat, t: 'Consultas', d: 'Preguntas por escrito y te contesta un profesor.' },
-  { ico: ic.gente, t: 'Comunidad', d: 'Otros hispanohablantes que están en lo mismo que tú.' },
-  { ico: ic.medalla, t: 'Certificado', d: 'De la escuela y con tu nombre, al terminar.' },
+// La ficha del curso, de un vistazo (26/12, como la de UDIA): debajo del mockup,
+// en vez de la lista con iconos. Todo sale de las preguntas y las condiciones.
+const FICHA = [
+  ['Duración', '16 semanas', 'De cero al A1. Tienes acceso durante 6 meses, por si necesitas ir más despacio.'],
+  ['Lecciones', '+360, en diez módulos', 'Explicadas en español, con ejercicios que se corrigen al momento.'],
+  ['En directo', 'Una masterclass y dos grupos de conversación cada semana', 'Si no puedes ir a la masterclass, queda grabada.'],
+  ['Dedicación', '20 o 30 minutos al día', 'Las lecciones las haces cuando te venga mejor, también desde el móvil.'],
+  ['Qué necesitas', 'Nada, empiezas desde cero', 'No hace falta saber neerlandés: todo se explica en español.'],
+  ['Dudas', 'Te contesta un profesor', 'Las dejas por escrito en la escuela. También tienes la comunidad de alumnos.'],
+  ['Certificado', 'De la escuela y con tu nombre', 'Lo recibes al terminar.'],
 ]
 const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
 ---
@@ -195,7 +197,7 @@ const DUDAS = [2, 3, 4, 5, 1, 8, 10].map((i) => TODAS[i])
         <div class="u-in">
           <h2 class="u-h2">Todo esto <span class="g">es tu formación.</span></h2>
           <img src="/img/black-friday/escuela-todo.webp" alt="La formación por dentro: las lecciones, los ejercicios en el móvil, las consultas, la comunidad y el certificado" width="1400" height="861" loading="lazy" decoding="async" />
-          <ul>{PACK.map((x) => <li><Fragment set:html={x.ico} /><div><b>{x.t}</b><span>{x.d}</span></div></li>)}</ul>
+          <dl class="fo-ficha">{FICHA.map(([k, t, d]) => <div><dt>{k}</dt><dd><b>{t}</b>{d}</dd></div>)}</dl>
         </div>
       </section>
 

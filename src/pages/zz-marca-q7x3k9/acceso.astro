@@ -1,0 +1,93 @@
+---
+// PRUEBA INTERNA (26/12/2026): cómo quedaría la entrada de la escuela con la
+// marca nueva, mirando la de campus.udia.es. ⚠️ SOLO DISEÑO: la de verdad vive en
+// la escuela (repo learnhouse, app/auth/login). Aquí no se comprueba ni se envía
+// nada: «Entrar» lleva a la entrada de siempre. No está enlazada en el menú.
+import Layout from '../../layouts/Layout.astro'
+import { ic, ACCESO, BASE_V2, FORMACION_V2, LOGO_OSCURO } from '../../lib/homeV2'
+import { ESCUELA_URL } from '../../lib/escuela'
+import '../../styles/home-v2.css'
+export const prerender = true
+const OJO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="raya" d="M4 4l16 16"/></svg>'
+---
+
+<Layout title="Acceso alumnos | Holandés Nawar" description="Entra en tu escuela de holandés." noindex={true} consentimiento="v2">
+  <div class="u ac">
+    <a href={`${BASE_V2}/`} class="ac-panel" aria-label="Volver a la web de Holandés Nawar">
+      <img src="/img/home-v2/logo-n-oscuro.svg" alt="" class="n" />
+      <img src={LOGO_OSCURO} alt="Holandés Nawar" class="logo" width="302" height="80" />
+    </a>
+    <main class="ac-lado">
+      <div class="ac-in">
+        <h1>Hola de nuevo.<span>Entra en tu escuela.</span></h1>
+        <form id="ac-form" data-ir={ACCESO}>
+          <label for="ac-correo">Correo electrónico</label>
+          <input id="ac-correo" type="email" inputmode="email" placeholder="tu@correo.com" autocomplete="off" />
+          <div class="ac-fila"><label for="ac-clave">Contraseña</label><a href={`${ESCUELA_URL}/forgot`}>¿La has olvidado?</a></div>
+          <div class="ac-clave">
+            <input id="ac-clave" type="password" placeholder="••••••••" autocomplete="off" />
+            <button type="button" id="ac-ojo" aria-label="Mostrar la contraseña" aria-pressed="false" set:html={OJO} />
+          </div>
+          <button type="submit" class="u-btn">Entrar <Fragment set:html={ic.flecha} /></button>
+        </form>
+        <p class="ac-ayuda">¿No puedes entrar? <a href={`${BASE_V2}/contacto`}>Escríbenos</a></p>
+        <a href={FORMACION_V2} class="ac-nuevo">
+          <span><b>¿Todavía no estudias con nosotros?</b>Mira cómo es la formación por dentro.</span>
+          <Fragment set:html={ic.flecha} />
+        </a>
+      </div>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('ac-form') as HTMLFormElement
+  const clave = document.getElementById('ac-clave') as HTMLInputElement
+  const ojo = document.getElementById('ac-ojo')!
+  ojo.addEventListener('click', () => {
+    const ver = clave.type === 'password'
+    clave.type = ver ? 'text' : 'password'
+    ojo.setAttribute('aria-pressed', String(ver))
+    ojo.setAttribute('aria-label', ver ? 'Ocultar la contraseña' : 'Mostrar la contraseña')
+  })
+  form.addEventListener('submit', (e) => { e.preventDefault(); location.href = form.dataset.ir! })
+</script>
+
+<style>
+  .ac { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100dvh; padding: 12px; background: #fff; }
+  .ac-panel { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 28px; background: radial-gradient(circle at 88% 8%, #2474e5 0%, transparent 52%), linear-gradient(165deg, #2a10a8 0%, #160e70 60%, #0f0858 100%); }
+  .ac-panel .n { position: absolute; right: -16%; bottom: -14%; width: 88%; opacity: 0.1; }
+  .ac-panel .logo { position: relative; width: min(46%, 302px); height: auto; }
+  .ac-lado { display: grid; align-items: center; padding: 40px 48px; }
+  .ac-in { width: 100%; max-width: 440px; margin: 0 auto; }
+  h1 { margin: 0 0 44px; font-size: 44px; line-height: 1.08; font-weight: 600; letter-spacing: -0.04em; color: var(--tinta); }
+  h1 span { display: block; color: var(--clave); }
+  label { display: block; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+  input { width: 100%; height: 50px; padding: 0; border: 0; border-bottom: 1px solid #c3cee6; border-radius: 0; background: none; color: var(--tinta); font: inherit; font-size: 18px; outline: none; transition: border-color 0.15s; }
+  input::placeholder { color: #6d6c96; }
+  input:focus { border-color: var(--clave); }
+  .ac-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 30px; }
+  .ac-fila a { font-size: 15px; font-weight: 500; color: var(--clave); }
+  .ac-fila a:hover, .ac-ayuda a { text-decoration: underline; text-underline-offset: 3px; }
+  .ac-clave { position: relative; }
+  .ac-clave input { padding-right: 48px; }
+  .ac-clave button { position: absolute; right: -10px; top: 3px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--clave); cursor: pointer; }
+  .ac-clave button :global(svg) { width: 22px; height: 22px; }
+  .ac-clave button :global(.raya) { opacity: 0; }
+  .ac-clave button[aria-pressed='true'] :global(.raya) { opacity: 1; }
+  form .u-btn { width: 100%; height: 56px; margin-top: 36px; font-size: 17px; }
+  .ac-ayuda { margin: 20px 0 0; font-size: 15.5px; text-align: center; color: var(--tinta); }
+  .ac-ayuda a { font-weight: 600; color: var(--clave); }
+  .ac-nuevo { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 40px; padding-top: 24px; border-top: 1px solid #dfe6f5; font-size: 16px; line-height: 24px; color: var(--tinta); }
+  .ac-nuevo b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .ac-nuevo :global(svg) { flex: none; width: 20px; height: 20px; color: var(--clave); transition: transform 0.2s; }
+  .ac-nuevo:hover :global(svg) { transform: translateX(3px); }
+  @media (max-width: 900px) {
+    .ac { display: block; padding: 8px 8px 0; }
+    .ac-panel { height: 210px; border-radius: 22px; }
+    .ac-panel .n { right: -8%; bottom: -70%; width: 62%; }
+    .ac-panel .logo { width: 176px; }
+    .ac-lado { padding: 36px 16px 32px; }
+    h1 { margin-bottom: 32px; font-size: 34px; }
+  }
+</style>

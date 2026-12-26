@@ -301,6 +301,18 @@ la de verdad (Black Friday no: no hace falta).
   Entre la cabecera de noche y el pie va «Qué trae la guía» en claro. ⚠️ Al publicar:
   quitar el noindex solo a las dos normales y poner a las `-a` la canónica a la normal.
 
+### Octava vuelta (26/12/2026): menú y acceso como UDIA
+- **Menú del móvil** (`.u-capa`): en claro, logo y X en el sitio de la barra, las
+  formaciones primero (`CURSOS` en `BarraV2`, con la chapa del nivel), una fila por enlace
+  y los botones al final. En **ordenador**, «Formación» abre un desplegable
+  (`.u-mega`) al pasar el ratón o con su flecha; el clic en el texto va a la página.
+- **«Todo esto es tu formación»** lleva debajo la ficha del curso (`FICHA`: duración,
+  directo, dedicación…), en vez de la lista con iconos.
+- **`/zz-marca-q7x3k9/acceso`**: SOLO DISEÑO de la entrada de la escuela; no comprueba nada
+  y «Entrar» lleva a la de siempre. La de verdad está en learnhouse
+  (`apps/web/app/auth/login`) y no se toca sin que el usuario lo pida.
+- Aviso de cookies aún más pequeño (letra 12,5 px, una frase).
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
