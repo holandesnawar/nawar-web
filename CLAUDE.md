@@ -199,7 +199,9 @@ la de verdad (Black Friday no: no hace falta).
 - **Aviso de cookies** (`AvisoV2.astro`, `consentimiento="v2"` en el Layout): en
   TODAS las páginas de la web nueva, también el embudo. Sin permiso no cargan
   Google, Meta ni Metricool, y el servidor tampoco avisa a Meta
-  (`lib/consentimientoV2.ts`). «Rechazar» pesa igual que «Aceptar»; se reabre
+  (`lib/consentimientoV2.ts`). De entrada solo «Ajustes» y
+  «Aceptar» (26/12, decisión del usuario, avisado de que la autoridad neerlandesa pide el
+  rechazo en la primera pantalla); «Rechazar» está dentro de Ajustes. Se reabre
   desde la página de cookies con `data-cookies`. Una página nueva debe llevar esa prop.
   ⚠️ Compilador de Astro: dos `{…}` seguidas dentro del `<body>` del Layout, y la
   segunda sale como texto en TODA la web. Por eso se decide en el frontmatter.
