@@ -16,6 +16,7 @@ import { encenderCasas, paso as marcar } from './embudoV2'
  *  cuenta en el embudo ni coge los datos del vídeo. */
 const MODOS = {
   web: { embudo: 'web', solicitud: 'Formación Nawar web', contenido: 'Formación Nawar web' },
+  anuncio: { embudo: 'anuncio', solicitud: 'Formación Nawar FB', contenido: 'Formación Nawar FB' },
   admision: { embudo: 'admision', solicitud: 'Solicitud de plaza (agendar)', contenido: 'Proceso de admisión' },
   llamada: { embudo: false, solicitud: 'Solicitud de plaza (agendar)', contenido: '' },
 } as const
