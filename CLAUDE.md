@@ -384,6 +384,8 @@ la de verdad (Black Friday no: no hace falta).
   Excepción: el de la cabecera de la formación va en **tres** líneas en ordenador (27/12, lo pidió).
 - **La lista de espera de intermedio** lleva el mismo estilo que la de principiantes (cabecera clara con el
   formulario y ficha «de un vistazo»). La calle a oscuras, fuera de ahí.
+  27/12, como la de UDIA: formulario ancho (520 px) con teléfono obligatorio, «Me apunto» y «Así funciona la lista
+  de espera» (gratis, sin compromiso). El teléfono viaja a systeme.io en el mismo `/api/waitlist`.
 - **El botón de la portada** dice «Ver formación» y va solo (27/12): el otro enlace llevaba al mismo sitio.
 - **El botón del menú** dice «Hablar con un asesor» (27/12), no «Matricularme»; lleva al formulario de la
   formación. En el pie, la formación es solo «Principiantes».
@@ -424,6 +426,7 @@ la de verdad (Black Friday no: no hace falta).
 - «Lo que sabrás hacer» (`.fo-sab`): tres bloques de color por etapa, como UDIA, con una frase en
   neerlandés. Las fotos con fondo azul, fuera. El temario, en los mismos pasteles (azul, lila, verde,
   crema, rosa; `--c`/`--ac` en `formacion-v2.css`), no en azules: «cansa un poco azul todo el rato».
+- El **certificado se inclina en 3D** siguiendo al ratón (`CertificadoActual`; lo pidió el usuario). En el móvil, quieto.
 - Temario de la **0 (Introducción) a la 5 (Tu certificado)**. El **examen final no se nombra** en la web hasta
   que exista en la escuela (decidido con el usuario).
 

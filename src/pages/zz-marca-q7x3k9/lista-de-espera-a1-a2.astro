@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import BarraV2 from '../../components/home-v2/BarraV2.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
 import { ic, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
+import { PREFIJOS } from '../../lib/admision'
 import '../../styles/home-v2.css'
 import '../../styles/formacion-v2.css'
 
@@ -10,6 +11,8 @@ import '../../styles/formacion-v2.css'
 // /api/waitlist (systeme.io) con la etiqueta «Lista de espera A1-A2». Solo
 // datos que sabemos: continúa la A0-A1 hasta el A2 y aún no tiene fecha.
 // 26/12: con el mismo estilo que la de principiantes (cabecera clara y ficha).
+// 27/12: como la lista de espera de UDIA (formulario más ancho, con teléfono, y
+// «Así funciona» al lado). El teléfono va a systeme.io con el contacto.
 // La calle a oscuras no gustó aquí: no volver a ponerla.
 export const prerender = true
 const FICHA = [
@@ -30,30 +33,44 @@ const FICHA = [
   <div class="u">
     <BarraV2 />
     <main>
-      <section class="fo-hero fo-clara">
+      <section class="fo-hero fo-clara l-espera">
         <div class="u-in fo-hero-in">
           <div class="fo-hero-txt">
             <ul class="fo-chips"><li>Intermedio</li><li>Próximamente</li><li>En español</li></ul>
             <h1 class="u-h1">Ya te defiendes en holandés. <span class="g">Ahora, habla con más&nbsp;soltura.</span></h1>
-            <p class="fo-lead">Es la continuación de la formación para principiantes, del A1 al A2. Todavía no está abierta: apúntate <strong>y te avisamos por correo.</strong></p>
+            <p class="fo-lead">Es la continuación de la formación para principiantes, del A1 al A2. Apúntate <strong>y serás de los primeros en saber cuándo abre.</strong></p>
           </div>
           <div class="fo-prueba">
-            <ul class="fo-checks" style="margin-top:0">
-              <li><Fragment set:html={ic.check} />Para quien termina la formación para principiantes y quiere seguir.</li>
-              <li><Fragment set:html={ic.check} />Para quien ya tiene una base de neerlandés y quiere llegar al A2.</li>
-              <li><Fragment set:html={ic.check} />Con el mismo método: explicado en español.</li>
+            <h2>Así funciona la lista de espera</h2>
+            <ul>
+              <li><Fragment set:html={ic.check} />Te avisamos por correo cuando abra la matrícula.</li>
+              <li><Fragment set:html={ic.check} />Te contamos las fechas y el precio, y tú decides.</li>
+              <li><Fragment set:html={ic.check} />Apuntarte es gratis y no te compromete a nada.</li>
             </ul>
           </div>
           <div class="fo-hero-form">
             <form class="r-form l-form" id="r-form" novalidate>
-              <h2>Apúntate a la lista</h2>
-              <p>Gratis y sin compromiso. Solo te escribimos para avisarte.</p>
-              <input id="r-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" aria-label="Nombre" required />
-              <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="correo@ejemplo.com" aria-label="Correo electrónico" required />
+              <h2>Apúntate a la lista de espera</h2>
+              <p>Esta formación aún no está abierta. Te avisamos en cuanto abra la matrícula.</p>
+              <label for="r-nombre">Nombre completo</label>
+              <input id="r-nombre" name="nombre" autocomplete="name" placeholder="¿Cómo te llamas?" required />
+              <label for="r-correo">Correo electrónico</label>
+              <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
+              <label for="r-tel">Teléfono</label>
+              <div class="l-tel">
+                <span class="l-pref">
+                  <span id="r-pref-ver" aria-hidden="true">🇳🇱 +31</span><Fragment set:html={ic.der} />
+                  <select id="r-pref" aria-label="Prefijo del país">
+                    {PREFIJOS.map((p) => <option value={p.prefijo} data-bandera={p.bandera}>{p.bandera} {p.pais} ({p.prefijo})</option>)}
+                  </select>
+                </span>
+                <input id="r-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="6 12345678" required />
+              </div>
               <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <p class="r-error" id="r-error" hidden></p>
-              <button type="submit" class="u-btn">Avisadme cuando abra <Fragment set:html={ic.flecha} /></button>
-              <p class="r-legal">Al continuar aceptas la <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank">política de privacidad</a>.</p>
+              <p class="r-error" id="r-error" role="alert" hidden></p>
+              <button type="submit" class="u-btn">Me apunto <Fragment set:html={ic.flecha} /></button>
+              <p class="l-nota">Apuntarte es gratis y no te compromete a nada.</p>
+              <p class="r-legal">Al apuntarte aceptas la <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank">política de privacidad</a>. Usamos tus datos solo para avisarte de esta formación.</p>
             </form>
             <div class="r-hecho" id="r-hecho" hidden>
               <i set:html={ic.hecho} />
@@ -86,11 +103,25 @@ const FICHA = [
 <script>
   import { contextoDelLead } from '../../lib/recorrido'
   import { leerUTM } from '../../lib/utm'
+  import { telefonoCompleto } from '../../lib/admision'
 
   const form = document.getElementById('r-form') as HTMLFormElement | null
   const error = document.getElementById('r-error') as HTMLElement | null
   const hecho = document.getElementById('r-hecho') as HTMLElement | null
   const decir = (t: string) => { if (error) { error.textContent = t; error.hidden = !t } }
+
+  // El prefijo: el del país por la zona horaria; se ve la bandera y el número.
+  const pref = document.getElementById('r-pref') as HTMLSelectElement
+  const pintar = () => {
+    document.getElementById('r-pref-ver')!.textContent = `${pref.selectedOptions[0]?.dataset.bandera ?? ''} ${pref.value}`
+  }
+  try {
+    const zona = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const suyo = ({ 'Europe/Brussels': '+32', 'Europe/Madrid': '+34', 'Atlantic/Canary': '+34' } as Record<string, string>)[zona]
+    if (suyo) pref.value = suyo
+  } catch {}
+  pintar()
+  pref.addEventListener('change', pintar)
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault()
@@ -99,6 +130,8 @@ const FICHA = [
     const email = v('correo').toLowerCase()
     if (name.length < 2) return decir('Escribe tu nombre.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
+    const phone = telefonoCompleto(pref.value, v('tel'))
+    if (phone.replace(/\D/g, '').length < 8) return decir('Revisa el teléfono: parece que faltan números.')
     decir('')
     const boton = form.querySelector('button') as HTMLButtonElement
     boton.disabled = true
@@ -106,7 +139,7 @@ const FICHA = [
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, tagName: 'Lista de espera A1-A2', website: v('website'), ...leerUTM(), ...contextoDelLead() }),
+        body: JSON.stringify({ name, email, phone, tagName: 'Lista de espera A1-A2', website: v('website'), ...leerUTM(), ...contextoDelLead() }),
       })
       if (!res.ok) throw new Error()
       form.hidden = true
