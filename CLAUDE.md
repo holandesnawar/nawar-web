@@ -382,6 +382,8 @@ la de verdad (Black Friday no: no hace falta).
   colores seguidos; en el móvil, un color por línea.
 - **La lista de espera de intermedio** lleva el mismo estilo que la de principiantes (cabecera clara con el
   formulario y ficha «de un vistazo»). La calle a oscuras, fuera de ahí.
+- **El botón del menú** dice «Hablar con un asesor» (27/12), no «Matricularme»; lleva al formulario de la
+  formación. En el pie, la formación es solo «Principiantes».
 - **Una semana** (`.fo-semana`): título en una línea, cuatro pasos con color (azul, **verde**, lila y
   crema: aquí el usuario pidió más colores que los del logo) y un trozo de la escuela en cada uno.
 - **El método** (`METODO`, `.fo-met`): dos bloques, «Un curso de siempre» y «Con Nawar». Las cuatro
