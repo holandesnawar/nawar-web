@@ -31,7 +31,7 @@ const BUSCA = [
     </div>
 
     <form class="sal-paso" data-paso="1" novalidate>
-      <h2 id="ase-t1">Habla con un asesor</h2>
+      <p class="sal-h" role="heading" aria-level="2" id="ase-t1">Habla con un asesor</p>
       <p class="sal-txt">Déjanos tu nombre y tu teléfono y te contactamos para resolver tus dudas.</p>
       <label class="sal-et" for="ase-nombre">Nombre</label>
       <input class="sal-in" id="ase-nombre" name="nombre" autocomplete="given-name" required />
@@ -55,7 +55,7 @@ const BUSCA = [
 
     <div class="sal-paso" data-paso="2" hidden>
       <p class="sal-guardado" id="ase-guardado" hidden><Fragment set:html={ic.check} /><span></span></p>
-      <h2 tabindex="-1">¿Qué buscas con la formación?</h2>
+      <p class="sal-h" role="heading" aria-level="2" tabindex="-1">¿Qué buscas con la formación?</p>
       <p class="sal-txt">Es la única pregunta. Así llegamos preparados.</p>
       {BUSCA.map(([t, frase]) => <button type="button" class="sal-op" data-busca={t} data-frase={frase}>{t} <Fragment set:html={ic.flecha} /></button>)}
       <button type="button" class="sal-atras sal-izq" data-busca="">Saltar esta pregunta</button>
@@ -63,7 +63,7 @@ const BUSCA = [
 
     <div class="sal-paso" data-paso="3" hidden>
       <i class="hecho" set:html={ic.hecho} />
-      <h2 tabindex="-1" id="ase-listo">Listo.</h2>
+      <p class="sal-h" role="heading" aria-level="2" tabindex="-1" id="ase-listo">Listo.</p>
       <p class="sal-txt" id="ase-fin"></p>
       <a class="sal-btn" id="ase-wa" href={`https://wa.me/${WHATSAPP_ASESOR}`} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <Fragment set:html={ic.flecha} /></a>
       <button type="button" class="sal-atras" data-cerrar>Cerrar</button>
@@ -87,7 +87,7 @@ const BUSCA = [
       rayas.forEach((r, i) => r.classList.toggle('on', i < n))
       // En el móvil no se salta al campo: abriría el teclado encima.
       const raton = window.matchMedia('(hover: hover)').matches
-      const foco = n === 1 ? (raton ? $('ase-nombre') : null) : pasos[n - 1].querySelector<HTMLElement>('h2')
+      const foco = n === 1 ? (raton ? $('ase-nombre') : null) : pasos[n - 1].querySelector<HTMLElement>('.sal-h')
       if (foco) setTimeout(() => foco.focus({ preventScroll: true }), 60)
     }
     const abrir = (boton: HTMLElement) => {

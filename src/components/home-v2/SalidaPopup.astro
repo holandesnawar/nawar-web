@@ -27,7 +27,7 @@ import '../../styles/ventana-v2.css'
     </div>
 
     <form class="sal-paso" data-paso="1" novalidate>
-      <h2 id="sal-t1">Antes de irte, ¿hablamos?</h2>
+      <p class="sal-h" role="heading" aria-level="2" id="sal-t1">Antes de irte, ¿hablamos?</p>
       <p class="sal-txt" id="sal-d1">Si te vas con dudas, déjanos tu nombre y tu teléfono y alguien del equipo te las resuelve. Sin compromiso.</p>
       <label class="sal-et" for="sal-nombre">Nombre</label>
       <input class="sal-in" id="sal-nombre" name="nombre" autocomplete="given-name" required />
@@ -49,7 +49,7 @@ import '../../styles/ventana-v2.css'
     </form>
 
     <form class="sal-paso" data-paso="2" novalidate hidden>
-      <h2>¿A qué correo te escribimos?</h2>
+      <p class="sal-h" role="heading" aria-level="2">¿A qué correo te escribimos?</p>
       <p class="sal-txt">Para mandarte la información de la formación. Nada de spam.</p>
       <label class="sal-et" for="sal-correo">Correo</label>
       <input class="sal-in" id="sal-correo" name="correo" type="email" inputmode="email" autocomplete="email" required />
@@ -62,7 +62,7 @@ import '../../styles/ventana-v2.css'
 
     <div class="sal-paso" data-paso="3" hidden>
       <i class="hecho" set:html={ic.hecho} />
-      <h2 id="sal-hecho">¡Hecho!</h2>
+      <p class="sal-h" role="heading" aria-level="2" id="sal-hecho">¡Hecho!</p>
       <p class="sal-txt">Te escribimos por WhatsApp muy pronto para resolver tus dudas. Mientras, puedes seguir mirando la web.</p>
       <button type="button" class="sal-btn" data-cerrar>Seguir mirando</button>
     </div>
@@ -72,6 +72,7 @@ import '../../styles/ventana-v2.css'
 <script>
   import { telefonoCompleto } from '../../lib/admision'
   import { contextoDelLead } from '../../lib/recorrido'
+  import { leerUTM } from '../../lib/utm'
 
   const caja = document.getElementById('sal') as HTMLElement | null
   if (caja) {
@@ -161,7 +162,7 @@ import '../../styles/ventana-v2.css'
         const aviso = fetch('/api/solicitud', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...payload, source: 'web', ...contextoDelLead() }),
+          body: JSON.stringify({ ...payload, source: 'web', ...contextoDelLead(), ...leerUTM() }),
         }).catch(() => null)
         const res = await fetch('/api/waitlist', {
           method: 'POST',

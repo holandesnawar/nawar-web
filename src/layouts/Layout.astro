@@ -38,7 +38,8 @@ const {
   ogType = 'website',
   fuentesLocales = false,
   lang = 'es',
-  consentimiento: pideConsentimiento = false,
+  // De serie se pregunta siempre (27/12/2026): lo dice la política de cookies.
+  consentimiento: pideConsentimiento = true,
   favicon,
 } = Astro.props
 
@@ -64,7 +65,7 @@ const FICHA = {
 // compilador de Astro pinta la segunda como texto (salían los dos avisos y Metricool sin permiso).
 const Aviso: any = consentimiento === 'v2' ? AvisoV2 : AvisoCookies
 const METRICOOL = 'https://tracker.metricool.com/c3po.jpg?hash=2df77e6320bc7d718f71d0b1461f5004'
-const METRICOOL_IMG = archivo || consentimiento === 'v2' ? '' : `<img src="${METRICOOL}" alt="" aria-hidden="true" width="1" height="1" style="display:none">`
+const METRICOOL_IMG = archivo || consentimiento ? '' : `<img src="${METRICOOL}" alt="" aria-hidden="true" width="1" height="1" style="display:none">`
 const siteURL = 'https://www.holandesnawar.com'
 
 /* Píxel de Meta (conjunto de datos "Hebben&Zijn").

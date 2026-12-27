@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 import CalleNawar from '../components/home-v2/CalleNawar.astro'
 import { EQUIPO } from '../lib/equipo'
@@ -6,7 +7,7 @@ import '../styles/home-v2.css'
 import BarraV2 from '../components/home-v2/BarraV2.astro'
 import PieV2 from '../components/home-v2/PieV2.astro'
 import PreguntasV2 from '../components/home-v2/PreguntasV2.astro'
-import { ic, FORMACION_V2, SOLICITUD_V2, LISTA_A1A2 } from '../lib/homeV2'
+import { ic, BASE_V2, FORMACION_V2, SOLICITUD_V2, LISTA_A1A2 } from '../lib/homeV2'
 import { CAMBIO, FASES, DUDAS as TODAS } from '../lib/formacionV2'
 
 export const prerender = true
@@ -57,6 +58,10 @@ const QUIEN = [
 // 23/12: en la home, las preguntas generales; las del método van en la
 // página de la formación.
 const DUDAS = [0, 1, 2, 3, 6, 7, 8, 9, 10].map((i) => TODAS[i])
+
+// Los tres últimos del blog (27/12): la portada de antes los enlazaba, y a Google le sirve.
+const ULTIMOS = (await getCollection('blog')).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()).slice(0, 3)
+const CAT: Record<string, string> = { inburgering: 'Inburgering', cultura: 'Cultura', vocabulario: 'Vocabulario', pronunciacion: 'Pronunciación' }
 
 const jsonld = [
   {
@@ -224,6 +229,22 @@ const jsonld = [
 
       <!-- Preguntas -->
       <PreguntasV2 dudas={DUDAS} />
+
+      <!-- Lo último del blog -->
+      <section class="u-in h-blog">
+        <div class="h-blog-cab">
+          <h2 class="u-h2">Lo último <span class="g">del blog.</span></h2>
+          <a href={`${BASE_V2}/blog`} class="u-link">Ver todos los artículos <Fragment set:html={ic.flecha} /></a>
+        </div>
+        <div class="b-lista">
+          {ULTIMOS.map((a) => (
+            <a href={`${BASE_V2}/blog/${a.slug}`} class="b-tarj">
+              <span class="b-img">{a.data.mainImage ? <img src={a.data.mainImage.src} alt="" loading="lazy" /> : <i />}</span>
+              <span class="b-cuerpo"><small>{a.data.category ? CAT[a.data.category] : 'Artículo'}</small><b>{a.data.title}</b></span>
+            </a>
+          ))}
+        </div>
+      </section>
 
     </main>
 

@@ -9,10 +9,10 @@ import '../styles/formacion-v2.css'
 
 // Web nueva (22/12/2026): la página 404 nueva («se me ocurrió renovar la
 // página 404»). La calle Nawar con los números 4, 0 y 4 en las puertas y nadie
-// en casa: las luces se encienden al tocar cada casa. La de verdad sigue siendo
-// src/pages/404.astro; al aprobarla, pasar esto allí (un 404
-// tampoco se indexa).
-export const prerender = true
+// en casa: las luces se encienden al tocar cada casa.
+// ⚠️ SIN `prerender = true`: [...slug].astro reescribe a /404 desde el servidor, y a una
+// página prerenderizada no se puede (daba un 500 en blanco en cada dirección inexistente).
+export const prerender = false
 ---
 
 <Layout
