@@ -1,4 +1,5 @@
 ---
+import SalidaPopup from './SalidaPopup.astro'
 // La barra de arriba de la web nueva en pruebas, compartida por la home
 // (/zz-marca-q7x3k9) y los recursos. Lleva también el aparecer al bajar
 // (.rv) de toda la página.
@@ -7,10 +8,11 @@ import { ic, ACCESO, LOGO, LOGO_OSCURO, BASE_V2, FORMACION_V2, SOLICITUD_V2, LIS
 /** `oscura`: la página empieza en azul noche; la barra va encima, con el logo
  *  y los enlaces en blanco, y al bajar vuelve a ser la clara de siempre.
  *  `cta`: a dónde lleva «Matricularme» (la formación baja a su formulario). */
-interface Props { oscura?: boolean; cta?: string; empresa?: Idioma; pagina?: PaginaEmpresa }
+interface Props { oscura?: boolean; cta?: string; salida?: boolean; empresa?: Idioma; pagina?: PaginaEmpresa }
+/** `salida`: en esta página, la ventana también sale sola al irse. */
 /** `empresa`: la barra de las páginas para empresas, en ese idioma, con el
  *  globo que lleva a la misma `pagina` en el otro. */
-const { oscura = false, empresa, pagina = 'inicio' } = Astro.props
+const { oscura = false, salida = false, empresa, pagina = 'inicio' } = Astro.props
 const nl = empresa === 'nl'
 const R = RUTAS_EMPRESA[empresa ?? 'es']
 const { cta = empresa ? R.contacto : SOLICITUD_V2 } = Astro.props
@@ -25,7 +27,7 @@ const ENLACES = empresa
 // Las portadas (`img`) las hizo el usuario (26/12). En el móvil, `mini`: un recorte de los
 // pétalos sin el nombre, que en pequeño no se lee.
 const CURSOS = [
-  { mini: '/img/home-v2/mini-principiantes.webp', img: '/img/home-v2/portada-principiantes.webp', nombre: 'Principiantes', sobre: 'Desde cero', t: 'Holandés para principiantes', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
+  { mini: '/img/home-v2/mini-principiantes.webp', img: '/img/home-v2/portada-principiantes.webp', nombre: 'Principiantes', sobre: 'Desde cero', t: 'Holandés principiante', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
   { mini: '/img/home-v2/mini-intermedio.webp', img: '/img/home-v2/portada-intermedio.webp', nombre: 'Intermedio', sobre: 'Próximamente', t: 'Holandés intermedio', d: 'Del A1 al A2, para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
 ]
 const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Hablar con un asesor'
@@ -94,11 +96,12 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ha
       {ENLACES.filter(([t]) => empresa || t !== 'Formación').map(([t, href]) => <a href={href}>{t} <Fragment set:html={ic.flecha} /></a>)}
     </div>
     <div class="u-capa-btns">
-      <a href={cta} class="u-btn">{ctaTexto}</a>
+      <a href={cta} class="u-btn" data-asesor={empresa ? undefined : ''}>{ctaTexto}</a>
       {empresa ? <a href={cambio.href} hreflang={otro} lang={otro} class="u-capa-acceso"><Fragment set:html={ic.globo} /> {cambio.texto}</a> : <a href={ACCESO} class="u-capa-acceso">Acceso alumnos <Fragment set:html={ic.diag} /></a>}
     </div>
   </nav>
 </div>
+{!empresa && <SalidaPopup salida={salida} />}
 
 <script is:inline>
   (function () {
@@ -121,9 +124,9 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ha
     }
     hamb.addEventListener('click', abrir)
     document.getElementById('u-capa-cerrar').addEventListener('click', cerrar)
-    capa.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar() })
+    capa.addEventListener('click', function (e) { if (e.target.closest('a:not([data-asesor])')) cerrar() })
     window.addEventListener('resize', function () { if (window.innerWidth > 1120 && !capa.hidden) cerrar() })
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !capa.hidden) { cerrar(); hamb.focus() } })
+    document.addEventListener('keydown', function (e) { var sal = document.getElementById('sal'); if (e.key === 'Escape' && !capa.hidden && (!sal || sal.hidden)) { cerrar(); hamb.focus() } })
 
     // El desplegable de formaciones (ordenador): al pasar el ratón por
     // «Formación» o con su flecha; se va al salir, al bajar o con Escape.

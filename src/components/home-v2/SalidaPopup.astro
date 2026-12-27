@@ -13,11 +13,16 @@ import { ic } from '../../lib/homeV2'
 // datos. Con ?salida=1 en la dirección sale al momento (para probarla).
 import { PREFIJOS } from '../../lib/admision'
 import { BASE_V2 } from '../../lib/homeV2'
+// 27/12: también la abre a mano cualquier enlace con `data-asesor` («Hablar con
+// un asesor» del menú del móvil), con su propio título y sin límite de veces.
+// La pone BarraV2 en todas las páginas; sola, solo sale donde `salida` es true.
+interface Props { salida?: boolean }
+const { salida = false } = Astro.props
 ---
 
-<div class="sal" id="sal" hidden>
+<div class="sal" id="sal" data-salida={salida ? '' : undefined} hidden>
   <div class="sal-fondo" data-cerrar></div>
-  <div class="sal-caja" role="dialog" aria-modal="true" aria-labelledby="sal-t1">
+  <div class="sal-caja" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sal-t1">
     <div class="sal-arriba">
       <div class="sal-pasos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       <button type="button" class="sal-x" data-cerrar aria-label="Cerrar">
@@ -27,7 +32,7 @@ import { BASE_V2 } from '../../lib/homeV2'
 
     <form class="sal-paso" data-paso="1" novalidate>
       <h2 id="sal-t1">Antes de irte, ¿hablamos?</h2>
-      <p class="sal-txt">Si te vas con dudas, déjanos tu nombre y tu teléfono y alguien del equipo te las resuelve. Sin compromiso.</p>
+      <p class="sal-txt" id="sal-d1">Si te vas con dudas, déjanos tu nombre y tu teléfono y alguien del equipo te las resuelve. Sin compromiso.</p>
       <label class="sal-et" for="sal-nombre">Nombre</label>
       <input class="sal-in" id="sal-nombre" name="nombre" autocomplete="given-name" required />
       <p class="sal-err" data-err="nombre">Escribe tu nombre.</p>
@@ -62,7 +67,7 @@ import { BASE_V2 } from '../../lib/homeV2'
     <div class="sal-paso" data-paso="3" hidden>
       <i class="hecho" set:html={ic.hecho} />
       <h2 id="sal-hecho">¡Hecho!</h2>
-      <p class="sal-txt">Te escribimos por WhatsApp muy pronto para resolver tus dudas. Mientras, puedes seguir mirando la formación.</p>
+      <p class="sal-txt">Te escribimos por WhatsApp muy pronto para resolver tus dudas. Mientras, puedes seguir mirando la web.</p>
       <button type="button" class="sal-btn" data-cerrar>Seguir mirando</button>
     </div>
   </div>
@@ -90,9 +95,10 @@ import { BASE_V2 } from '../../lib/homeV2'
       const campo = pasos[n - 1].querySelector<HTMLInputElement>('input:not(.sal-trampa)')
       if (campo && window.matchMedia('(hover: hover)').matches) setTimeout(() => campo.focus(), 60)
     }
-    let abierta = false
-    const abrir = () => {
-      if (abierta || !puede()) return
+    let abierta = false, reloj = 0
+    let origen: HTMLElement | null = null
+    const mostrar = () => {
+      clearTimeout(reloj)
       abierta = true
       poner(VISTO, String(Date.now()))
       caja.hidden = false
@@ -100,11 +106,23 @@ import { BASE_V2 } from '../../lib/homeV2'
       document.documentElement.style.overflow = 'hidden'
       ver(1)
     }
+    const abrir = () => { if (!abierta && puede()) mostrar() }
     const cerrar = () => {
       caja.classList.remove('abierta')
-      document.documentElement.style.overflow = ''
-      setTimeout(() => { caja.hidden = true }, 220)
+      // Si se abrió desde el menú del móvil, el menú sigue detrás: la página, quieta.
+      if (document.getElementById('u-capa')?.hidden !== false) document.documentElement.style.overflow = ''
+      reloj = window.setTimeout(() => { caja.hidden = true }, 260)
+      origen?.focus({ preventScroll: true })
+      origen = null
     }
+    document.querySelectorAll<HTMLElement>('[data-asesor]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault()
+      origen = a
+      document.getElementById('sal-t1')!.textContent = 'Habla con un asesor'
+      document.getElementById('sal-d1')!.textContent = 'Déjanos tu nombre y tu teléfono y te contactamos para resolver tus dudas.'
+      mostrar()
+      caja.querySelector<HTMLElement>('.sal-caja')!.focus({ preventScroll: true })
+    }))
     caja.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', cerrar))
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !caja.hidden) cerrar() })
 
@@ -179,9 +197,12 @@ import { BASE_V2 } from '../../lib/homeV2'
     })
 
     // Cuándo sale.
-    if (forzar) setTimeout(abrir, 400)
+    const sola = 'salida' in caja.dataset
+    if (forzar && sola) setTimeout(abrir, 400)
     const inicio = Date.now()
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (!sola) {
+      // En esta página solo se abre con el botón.
+    } else if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       document.addEventListener('mouseout', (e) => {
         if (e.relatedTarget || e.clientY > 0 || Date.now() - inicio < 8000) return
         abrir()
@@ -204,7 +225,7 @@ import { BASE_V2 } from '../../lib/homeV2'
   .sal { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 16px; }
   .sal[hidden] { display: none; }
   .sal-fondo { position: absolute; inset: 0; background: rgba(13, 9, 60, 0.38); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.22s ease; }
-  .sal-caja { position: relative; width: 100%; max-width: 420px; max-height: calc(100dvh - 32px); overflow-y: auto; background: #fff; border-radius: 22px; padding: 22px 26px 24px; box-shadow: 0 40px 90px -30px rgba(13, 9, 60, 0.55); font-family: Inter, system-ui, sans-serif; color: #120a4d; opacity: 0; transform: translateY(14px) scale(0.98); transition: opacity 0.22s ease, transform 0.22s ease; }
+  .sal-caja { position: relative; width: 100%; max-width: 420px; max-height: calc(100dvh - 32px); overflow-y: auto; background: #fff; border-radius: 22px; padding: 22px 26px 24px; box-shadow: 0 40px 90px -30px rgba(13, 9, 60, 0.55); font-family: Inter, system-ui, sans-serif; color: #120a4d; outline: none; opacity: 0; transform: translateY(14px) scale(0.98); transition: opacity 0.22s ease, transform 0.22s ease; }
   .sal.abierta .sal-fondo, .sal.abierta .sal-caja { opacity: 1; transform: none; }
   .sal-arriba { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .sal-pasos { display: flex; gap: 6px; }
@@ -230,13 +251,18 @@ import { BASE_V2 } from '../../lib/homeV2'
   .sal-btn:hover { background: linear-gradient(180deg, #3418c4 0%, #1d0084 100%); }
   .sal-btn:disabled { opacity: 0.6; cursor: wait; }
   .sal-atras { display: block; margin: 14px auto 0; border: 0; background: none; color: #4b4a74; font: inherit; font-size: 15px; cursor: pointer; }
-  .sal-legal { margin: 12px 0 0; font-size: 12px; line-height: 18px; color: #8c8bb0; }
+  .sal-legal { margin: 12px 0 0; font-size: 12px; line-height: 18px; color: #4b4a74; }
   .sal-legal a { color: #4b4a74; text-decoration: underline; }
   .sal-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  /* En el móvil sube desde abajo, a todo lo ancho, como la de UDIA. */
   @media (max-width: 560px) {
-    .sal-caja { padding: 18px 18px 20px; border-radius: 20px; }
-    .sal h2 { font-size: 21px; }
-    .sal-txt { font-size: 14.5px; line-height: 22px; }
+    .sal { padding: 0; place-items: end stretch; }
+    .sal-caja { max-width: none; max-height: calc(100dvh - 40px); padding: 20px 24px calc(24px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; opacity: 1; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+    .sal-arriba { margin-bottom: 14px; }
+    .sal-x { margin-right: -6px; background: none; }
+    .sal h2 { font-size: 26px; }
+    .sal-txt { font-size: 16px; line-height: 24px; margin-bottom: 22px; color: #120a4d; }
+    .sal-btn { height: 52px; margin-top: 24px; }
   }
   @media (prefers-reduced-motion: reduce) { .sal-fondo, .sal-caja { transition: none; } }
 </style>
