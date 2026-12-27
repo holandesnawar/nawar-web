@@ -2,11 +2,13 @@
 // El marco de la entrada de la escuela: el panel azul con el logo y, al lado (o
 // debajo, en el móvil), lo que toque. SOLO DISEÑO: ver pages/…/acceso.astro.
 import Layout from '../../layouts/Layout.astro'
+import EntradaEscuela from './EntradaEscuela.astro'
 import { BASE_V2, LOGO_OSCURO } from '../../lib/homeV2'
 import '../../styles/home-v2.css'
 import '../../styles/acceso-v2.css'
-interface Props { titulo: string }
-const { titulo } = Astro.props
+/** `entrada`: sale antes la pantalla de paso a la escuela (EntradaEscuela). */
+interface Props { titulo: string; entrada?: boolean }
+const { titulo, entrada = false } = Astro.props
 ---
 
 <Layout title={`${titulo} | Holandés Nawar`} description="La entrada de tu escuela de holandés." noindex={true} consentimiento="v2">
@@ -17,6 +19,7 @@ const { titulo } = Astro.props
     </a>
     <main class="ac-lado"><div class="ac-in"><slot /></div></main>
   </div>
+  {entrada && <EntradaEscuela alAbrir />}
 </Layout>
 
 <script>
