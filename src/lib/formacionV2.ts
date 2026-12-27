@@ -68,7 +68,7 @@ export const FASES = [
     n: '04', nombre: 'Consolidación', sub: 'Todo junto y afianzado', semanas: 'Semanas 14-16',
     objetivo: 'Juntas todo lo aprendido y lo usas con soltura en tu día a día. Aquí el nivel se asienta.',
     temas: ['Situaciones de la vida diaria, de principio a fin', 'Repaso guiado de todo el nivel', 'Refuerzo de lo que más te cuesta', 'Práctica oral en los grupos de conversación', 'Revisión final de tu progreso'],
-    hito: 'Te desenvuelves por tu cuenta y recibes tu certificado.',
+    hito: 'Te desenvuelves por tu cuenta en tu día a día.',
     modulos: ['Dagelijks leven', 'Repaso final'],
   },
 ]

@@ -38,13 +38,12 @@ const FICHA = [
   ['Dudas', 'Te contesta un profesor', 'Las dejas por escrito en la escuela. También tienes la comunidad de alumnos.'],
   ['Certificado', 'De la escuela y con tu nombre', 'Lo recibes al terminar.'],
 ]
-// Lo que sabrás hacer, con su foto y lo que dirías (la frase, de SITUACIONES).
-const FOTOS = [
-  { s: SITUACIONES[4], t: 'Vas al médico', d: 'Pides la cita y explicas qué te pasa.' },
-  { s: SITUACIONES[1], t: 'Haces la compra', d: 'Preguntas, pides y pagas sin pasarte al inglés.' },
-  { s: SITUACIONES[2], t: 'Te presentas', d: 'Hablas de ti, de tu familia y de tu trabajo.' },
-  { s: SITUACIONES[0], t: 'Hablas con el colegio', d: 'Entiendes los horarios, las fechas y las citas.' },
-  { s: SITUACIONES[3], t: 'Hablas con el casero', d: 'Explicas qué no funciona en casa cuando algo se rompe.' },
+// Lo que sabrás hacer (27/12): tres bloques como los de UDIA, uno por
+// etapa y con su mismo color en el temario, con una frase de verdad debajo. Las fotos con el fondo azul cansaban.
+const SABRAS_HACER = [
+  { c: 'lila', e: 'Etapa 1 · Semanas 1 a 4', t: 'Te presentas y haces la compra.', d: 'Tu primera conversación: quién eres, tu familia y lo que quieres tomar.', l: ['Das tus datos y deletreas tu nombre', 'Hablas de tu familia y de tu día', 'Pides y pagas en neerlandés'], s: SITUACIONES[1] },
+  { c: 'verde', e: 'Etapa 2 · Semanas 5 a 10', t: 'Hablas de tu trabajo y de tu casa.', d: 'Lo que te preguntan en cualquier conversación, sin pasarte al inglés.', l: ['Cuentas en qué trabajas', 'Escribes un correo sencillo', 'Avisas al casero si algo falla'], s: SITUACIONES[3] },
+  { c: 'crema', e: 'Etapas 3 y 4 · Semanas 11 a 16', t: 'Vas al médico por tu cuenta.', d: 'Resuelves lo que hoy te obliga a pedir ayuda a otra persona.', l: ['Explicas qué te duele', 'Entiendes los horarios del tren', 'Pides, cambias y confirmas una cita'], s: { nl: 'Ik heb pijn in mijn rug.', es: 'Me duele la espalda.' } },
 ]
 // El método (26/12): lo de siempre frente a Nawar, en dos bloques. Las cuatro piezas
 // con capturas eran «un caos».
@@ -130,22 +129,21 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
         </div>
       </section>
 
-      <!-- Al terminar (27/12): con fotos; la lista de frases era «muy seca». -->
+      <!-- Al terminar -->
       <section class="fo-blanca" id="al-terminar">
         <div class="u-in">
           <div class="fo-dos">
             <h2 class="u-h2">Lo que sabrás hacer <span class="g">al terminar.</span></h2>
             <p class="fo-lado">Lo que necesitas para desenvolverte en el día a día <strong>por tu cuenta.</strong></p>
           </div>
-          <ul class="fo-fotos">
-            {FOTOS.map((x) => (
-              <li>
-                <img src={`/img/home-v2/situaciones/${x.s.foto}.webp`} alt="" style={`object-position:${x.s.pos}`} loading="lazy" decoding="async" />
-                <div>
-                  <p class="nl"><span lang="nl">«{x.s.nl}»</span> {x.s.es}</p>
-                  <h3>{x.t}</h3>
-                  <p>{x.d}</p>
-                </div>
+          <ul class="fo-sab">
+            {SABRAS_HACER.map((x) => (
+              <li class={x.c}>
+                <small>{x.e}</small>
+                <h3>{x.t}</h3>
+                <p>{x.d}</p>
+                <ul>{x.l.map((y) => <li>{y}</li>)}</ul>
+                <p class="nl"><b lang="nl">«{x.s.nl}»</b>{x.s.es}</p>
               </li>
             ))}
           </ul>

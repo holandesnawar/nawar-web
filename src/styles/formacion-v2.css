@@ -134,23 +134,26 @@
 @media (min-width: 1081px) { .fo-horas { position: sticky; top: 160px; } .fo-vis > div { height: 100%; } }
 .fo-ficha { border: 1px solid rgba(18, 10, 77, 0.09); }
 
-/* Al terminar: fotos grandes con lo que dirías. */
-.fo-fotos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-.fo-fotos > li { position: relative; grid-column: span 4; height: 360px; overflow: hidden; border-radius: 24px; background: var(--noche); color: #fff; }
-.fo-fotos > li:nth-child(1) { grid-column: span 7; height: 440px; }
-.fo-fotos > li:nth-child(2) { grid-column: span 5; height: 440px; }
-.fo-fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-.fo-fotos > li:hover img { transform: scale(1.03); }
-.fo-fotos > li::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 14, 112, 0) 15%, rgba(22, 14, 112, 0.8) 58%, rgba(22, 14, 112, 0.96) 100%); }
-.fo-fotos > li > div { position: absolute; z-index: 1; left: 30px; right: 30px; bottom: 28px; }
-.fo-fotos h3 { margin: 0 0 4px; font-size: 32px; line-height: 1.12; font-weight: 600; letter-spacing: -0.035em; }
-.fo-fotos > li:nth-child(n + 3) h3 { font-size: 27px; }
-.fo-fotos p { margin: 0; font-size: 17px; line-height: 25px; }
-.fo-fotos .nl { margin-bottom: 14px; font-size: 15px; line-height: 22px; }
-.fo-fotos .nl span { display: block; font-size: 18px; line-height: 26px; font-weight: 600; color: #bfe0ff; }
+/* Los colores pastel de las secciones de bloques (al terminar, la semana y el temario). */
+:is(.fo-sab > li, .fo-semana ol > li, .pl-et) { --c: #dfebff; --ac: #2a10a8; }
+:is(.fo-sab > li, .fo-semana ol > li, .pl-et).verde { --c: #d6f2e3; --ac: #0b6b47; }
+:is(.fo-sab > li, .fo-semana ol > li, .pl-et).lila { --c: #e8e3ff; --ac: #4b22b8; }
+:is(.fo-sab > li, .fo-semana ol > li, .pl-et).crema { --c: #ffeeda; --ac: #8a4b00; }
+:is(.fo-sab > li, .fo-semana ol > li, .pl-et).rosa { --c: #ffe3ea; --ac: #a3224f; }
+
+/* Al terminar: tres bloques de color, uno por etapa. */
+.fo-sab { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fo-sab > li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; padding: 34px 30px 30px; border-radius: 30px; background: var(--c); color: var(--tinta); }
+.fo-sab small { font-size: 14.5px; line-height: 21px; font-weight: 600; color: var(--ac); }
+.fo-sab h3 { margin: 18px 0 12px; font-size: 30px; line-height: 1.12; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.fo-sab p { margin: 0; font-size: 16.5px; line-height: 25px; text-wrap: pretty; }
+.fo-sab ul { list-style: none; display: grid; align-content: start; gap: 10px; margin: 26px 0; padding: 24px 0 0; border-top: 1px solid rgba(18, 10, 77, 0.12); }
+.fo-sab ul li { position: relative; padding-left: 18px; font-size: 16.5px; line-height: 24px; font-weight: 500; }
+.fo-sab ul li::before { content: ''; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+.fo-sab .nl { padding: 16px 18px; border-radius: 16px; background: #fff; font-size: 15px; line-height: 22px; }
+.fo-sab .nl b { display: block; margin-bottom: 2px; font-size: 16.5px; line-height: 24px; font-weight: 600; letter-spacing: -0.015em; color: var(--ac); }
 
 /* El método: cuatro piezas, cada una con un trozo de la escuela. */
-@media (prefers-reduced-motion: reduce) { .fo-fotos img { transition: none; } }
 
 /* ¿Te reconoces?: la frase a la izquierda y la respuesta al lado. */
 
@@ -185,16 +188,9 @@
 }
 
 @media (max-width: 1080px) {
-  .fo-fotos > li, .fo-fotos > li:nth-child(n) { grid-column: span 6; height: 360px; }
-  .fo-fotos > li:last-child { grid-column: span 12; height: 300px; }
 }
 @media (max-width: 760px) {
   /* Las fotos se pasan con el dedo: apiladas eran dos pantallas y media. */
-  .fo-fotos { display: flex; gap: 12px; margin: 0 -24px; padding: 0 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .fo-fotos::-webkit-scrollbar { display: none; }
-  .fo-fotos > li, .fo-fotos > li:nth-child(n) { flex: none; width: 82%; height: 420px; scroll-snap-align: start; border-radius: 20px; }
-  .fo-fotos > li > div { left: 22px; right: 22px; bottom: 24px; }
-  .fo-fotos > li:nth-child(n) h3 { font-size: 26px; }
 }
 
 @media (max-width: 1220px) { .fo-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .u .fo-clara .u-h1 { font-size: 54px; } }
@@ -243,10 +239,7 @@
 /* Una semana (26/12): cuatro pasos, cada uno con su color y su trozo de escuela. */
 .fo-semana .g { display: inline; }
 .fo-semana ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; color: var(--tinta); }
-.fo-semana ol > li { --ac: var(--clave); padding: 14px 14px 30px; border-radius: 28px; background: #dfebff; }
-.fo-semana .verde { --ac: #0b6b47; background: #d6f2e3; }
-.fo-semana .lila { --ac: #4b22b8; background: #e8e3ff; }
-.fo-semana .crema { --ac: #8a4b00; background: #ffeeda; }
+.fo-semana ol > li { padding: 14px 14px 30px; border-radius: 28px; background: var(--c); }
 /* Un trozo de la escuela en cada paso (27/12): todos con la misma cabecera, sobre blanco. */
 .fo-semana .vis { display: flex; flex-direction: column; gap: 8px; height: 216px; margin-bottom: 24px; padding: 0 16px 16px; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(18, 10, 77, 0.05), 0 10px 26px -14px rgba(18, 10, 77, 0.22); font-size: 14px; line-height: 20px; }
 .fo-semana .vis :is(p, small) { margin: 0; }
@@ -361,3 +354,9 @@
   .fo-an-pie .u-in, .fo-an-pie nav { flex-direction: column; align-items: flex-start; }
 }
 @media (min-width: 1081px) and (max-width: 1220px) { .fo-semana .vis { height: 236px; padding-inline: 12px; } .fo-semana .v-h { margin-inline: -12px; padding-inline: 12px; } .s-hab em { display: none; } }
+@media (max-width: 960px) {
+  .fo-sab { grid-template-columns: 1fr; gap: 12px; }
+  .fo-sab > li { display: block; padding: 26px 22px 22px; border-radius: 24px; }
+  .fo-sab h3 { margin: 12px 0 10px; font-size: 26px; }
+  .fo-sab ul { margin: 20px 0; padding-top: 20px; }
+}
