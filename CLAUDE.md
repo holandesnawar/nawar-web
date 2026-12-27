@@ -380,6 +380,7 @@ la de verdad (Black Friday no: no hace falta).
   (`formacionV2.ts`), no en `lib/equipo.ts`: esa lista sale también en la web de siempre.
 - **Títulos en una sola línea en ordenador siempre que quepan** (lo pidió el usuario, 26/12), con sus dos
   colores seguidos; en el móvil, un color por línea.
+  Excepción: el de la cabecera de la formación va en **tres** líneas en ordenador (27/12, lo pidió).
 - **La lista de espera de intermedio** lleva el mismo estilo que la de principiantes (cabecera clara con el
   formulario y ficha «de un vistazo»). La calle a oscuras, fuera de ahí.
 - **El botón de la portada** dice «Ver formación» y va solo (27/12): el otro enlace llevaba al mismo sitio.
