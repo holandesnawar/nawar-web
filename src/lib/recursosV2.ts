@@ -107,7 +107,7 @@ export const RECURSOS: Recurso[] = [
     portadaAlt: 'Portada de la guía gratuita Hebben of Zijn',
     mockup: ['/img/home-v2/recursos/hebben.webp', 1136, 1076],
     previa: {
-      entrada: 'Así es por dentro. Estas son tres de las frases que más se confunden.',
+      entrada: 'Así es por dentro. Estas son algunas de las frases que más se confunden.',
       de: 'Frases confusas',
       filas: [['Tengo calor', 'Ik heb het warm', 'Ik ben warm'], ['Tengo hambre', 'Ik heb honger', 'Ik ben honger'], ['Estoy enfermo', 'Ik ben ziek', 'Ik heb ziek']],
       tapado: [['Estoy feliz', 'Ik ben blij', 'Ik heb blij']],

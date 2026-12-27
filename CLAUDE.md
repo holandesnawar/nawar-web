@@ -25,10 +25,8 @@
 
 ## Reglas fijadas con el usuario (no romperlas)
 
-1. **La home actual NO se toca** (`src/pages/index.astro` y sus componentes),
-   ni las guías de siempre (`/guia/...`). Todo lo nuevo de diseño va a la
-   **web de pruebas** (abajo) hasta que el usuario diga explícitamente que se
-   pasa a la de verdad.
+1. **La web nueva es la publicada desde el 27/12/2026** (ver abajo). Cada mezcla a `main` la
+   ve todo el mundo: probar antes en local y publicar solo cuando el usuario lo diga.
 2. **Nada de sonidos ni audio en la web** (ni frases que suenan, ni juegos). Se
    probó y no gustó: «se nota muy IA».
 3. **Nada inventado**: ni opiniones, ni testimonios, ni cifras sin fuente. Los
@@ -46,7 +44,7 @@
 8. **Vocabulario**: es «la escuela», nunca «academia». El idioma se llama
    «holandés» en titulares y SEO («holandés para hispanohablantes»);
    «neerlandés» se usa en textos.
-9. **Precios** (si salen): web 435 € pago único o Klarna; la garantía son
+9. **Precios**: en la web no sale ninguno (ver «Asesor por WhatsApp…»). La garantía son
    **15 días** (el desistimiento legal son 14, es otra cosa). Los enlaces de
    pago del panel de la escuela cobran 597 €: no mezclar.
 10. **Lead magnets y recursos se entregan desde systeme.io**, no desde el
@@ -58,10 +56,25 @@
 12. Contar los botones y enlaces en el **HTML servido** (`astro build` y mirar
     `.vercel/output/static`), no en el código.
 
-## La web nueva en pruebas: `/zz-marca-q7x3k9`
+## ⚠️ Publicada el 27/12/2026: qué hay y dónde
 
-www.holandesnawar.com/zz-marca-q7x3k9 — `noindex`, fuera del mapa del sitio
-(regla `/zz-`). Es la home nueva, hecha mirando udia.es sección a sección y con
+- Las páginas de `src/pages/zz-marca-q7x3k9/` pasaron a **`src/pages/`** (`BASE_V2` vale `''`).
+  Donde esta ficha diga `/zz-marca-q7x3k9/x`, es `/x`. Esa dirección redirige a la nueva. Ahí solo
+  quedan `acceso` (diseño) y `dossier` (plantilla del PDF).
+- **La web anterior está guardada en `src/pages/zz-web-anterior/`** (se ve en `/zz-web-anterior`), con su
+  logo en `marca/web-anterior/`. El Layout pone `noindex` y no mide nada en todo lo que empiece por `/zz-`.
+  **No borrarla** (lo pidió el usuario). Para volver atrás del todo: Vercel → Deployments → el de antes.
+- Siguen con el diseño antiguo, sin enlazar desde la web: las landings `formacion-nawar`, `formacion-a0-a1`…
+  (dos con precio), `matricula-formacion-nawar`, `lista-de-espera`, `bienvenido`, `ebook-a0-a1` y Black Friday.
+- **Google** (decidido por el usuario): se indexan home, `/formacion`, `/nuestra-vision`, `/blog` y sus artículos y
+  `/contacto`. **Nunca las guías, Recursos ni empresas.** Lista en `astro.config.mjs` (mapa del sitio) y `noindex` en
+  cada página; `robots.txt` no puede bloquear lo que lleva `noindex` ni `/formacion`. Las canónicas van sin barra
+  final (las pone el Layout). Los títulos y descripciones son los de antes: no cambiarlos.
+- Del blog no se tocan los artículos de inburgering (lo pidió el usuario).
+
+## La web nueva, cómo se hizo: `/zz-marca-q7x3k9`
+
+Hasta el 27/12 vivió ahí, en pruebas. Es la home nueva, hecha mirando udia.es sección a sección y con
 nuestra marca. Archivos:
 
 - `src/pages/zz-marca-q7x3k9/index.astro` — la home (datos arriba: `ANILLO`,
@@ -514,8 +527,8 @@ Sin casilla de privacidad (preferencia del usuario).
 de espera) y lleva vista previa, «Todo lo que incluye» y la otra guía. Todo eso sale de los PDF de verdad
 (docs.holandesnawar.com/dossier/…, el enlace está en el correo de systeme.io): si cambia la guía, cambiar `previa` e
 `indice`. Las `/guia/...` de captación siguen pidiendo solo nombre y correo. En el menú: «Recursos gratuitos».
-La imagen de cada guía ahí es `mockup` (`img/home-v2/recursos/`, del usuario, transparente y sin caja); las
-`/guia/...` siguen con `portada`.
+La imagen de cada guía es `mockup` (`img/home-v2/recursos/`, del usuario, transparente y con el logo nuevo), también en
+`/guia/...` (`portada` es la antigua: ya no se usa).
 
 ## La web de verdad (lo que hay en producción)
 
@@ -563,7 +576,7 @@ Dicho por el usuario tras el repaso de textos:
   pidió. Las guías sí dicen «de vez en cuando, consejos y novedades».
 - **Ayudas de 2027** en `lib/empresasV2.ts` (`NL_2027` para el neerlandés). ⚠️ Faltan los
   plazos de SLIM, Doorzaam y SOWIS: no estaban publicados.
-- Del blog solo se corrigió el alfabeto; los demás artículos se quedan como están.
+- Del blog se corrigió el alfabeto, los títulos de «Los 10 verbos» y tres descripciones para Google.
 - La lista de espera de intermedio avisa a la escuela (`lista-intermedio`): systeme.io no
   tiene hueco para su etiqueta.
 
@@ -582,9 +595,7 @@ app.holandesnawar.com**; la API de la escuela se alcanza por
 
 ## Pendiente (web)
 
-- El **cambio de logo en toda la web** (y luego en la escuela): el usuario lo
-  quiere; ir por partes y sin tocar la home actual hasta que lo diga.
 - Testimonios reales entre Equipo y «Para quién es», cuando los haya.
-- Pasar la web de pruebas a la home de verdad: solo con su visto bueno.
+- Las páginas que siguen con el diseño antiguo (arriba): decidir si se rehacen o se redirigen.
 - Si la portada de la guía hebben/zijn (en cloudfront) no carga, subirla a la
   web como la de las bases.
