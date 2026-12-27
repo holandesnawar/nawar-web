@@ -419,6 +419,7 @@ la de verdad (Black Friday no: no hace falta).
   puede ser el tope del plan. Sin confirmar.
 
 ### Pasteles en la formación (27/12/2026)
+- En «Resuelves tus dudas», sin logo ni «Tu profesor» en la respuesta («no se ve real»): la regla con sus dos frases.
 - «Lo que sabrás hacer» (`.fo-sab`): tres bloques de color por etapa, como UDIA, con una frase en
   neerlandés. Las fotos con fondo azul, fuera. El temario, en los mismos pasteles (azul, lila, verde,
   crema, rosa; `--c`/`--ac` en `formacion-v2.css`), no en azules: «cansa un poco azul todo el rato».
