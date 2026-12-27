@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { REDIRECCIONES } from '../../lib/redirecciones'
+import { REDIRECCIONES, RETIRADAS } from '../../lib/redirecciones'
 
 export const prerender = false
 
@@ -34,6 +34,7 @@ export const GET: APIRoute = async () => {
     .filter((r): r is string => !!r)
     .sort()
   const redirecciones = Object.entries(REDIRECCIONES).map(([desde, r]) => ({ desde, hacia: r.destination, status: r.status }))
+    .concat(Object.entries(RETIRADAS).map(([desde, hacia]) => ({ desde, hacia, status: 302 as const })))
   return new Response(JSON.stringify({ paginas, redirecciones, generado: new Date().toISOString() }), {
     status: 200,
     headers: {
