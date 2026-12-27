@@ -20,14 +20,20 @@ export const RUTAS_EMPRESA: Record<Idioma, Record<PaginaEmpresa, string>> = {
 export const waDossier = (lang: Idioma) =>
   lang === 'es' ? waLink('¡Hola! Me gustaría recibir el dossier para empresas.') : WA_DOSSIER
 
-/** Los datos son los de REGELINGEN (lib/bedrijven.ts); aquí, solo traducidos. */
+/** Los datos son los de REGELINGEN (lib/bedrijven.ts), traducidos, con lo de 2027.
+ *
+ *  2027 (mirado el 27/12/2026): RAS confirma 4.020 € por trayecto; Doorzaam baja el
+ *  presupuesto (NBBU lo confirma; los 1.000 €, solo Edu-Dutch, una escuela); SLIM
+ *  sigue hasta 2029 con el 60 % y 24.999 €, y SOWIS hasta 2029 con 3.000 € por
+ *  persona. ⚠️ SLIM, Doorzaam y SOWIS NO tenían publicadas sus fechas de 2027:
+ *  ponerlas aquí en cuanto salgan. */
 const AYUDAS: Record<string, Omit<Regeling, 'id'>> = {
   slim: {
     naam: 'SLIM-regeling (pymes)',
     voor: 'Pymes de todos los sectores. Las empresas grandes, solo junto con pymes (excepto en agricultura, hostelería y ocio).',
     situatie: 'Eres una pyme y quieres invertir en el desarrollo de tu gente',
     hoogte: '60 % de los costes, hasta 24.999 € por solicitud',
-    periode: 'Con plazos fijos. En 2026: del 7 de abril al 4 de mayo y del 19 de agosto al 7 de septiembre (agrupaciones de empresas: del 22 de junio al 20 de julio).',
+    periode: 'Con plazos fijos cada año. Los de 2027 aún no se han publicado: escríbenos y te avisamos cuando salgan.',
     gebruik: 'Aprendizaje y desarrollo en sentido amplio, también cursos de idioma dentro de un plan de formación.',
     let_op: 'SLIM pide un plan razonado de aprendizaje y desarrollo en tu organización. El presupuesto es limitado: ayuda pedirla pronto.',
   },
@@ -35,8 +41,8 @@ const AYUDAS: Record<string, Omit<Regeling, 'id'>> = {
     naam: 'Doorzaam (trabajo temporal)',
     voor: 'Agencias de trabajo temporal (uitzendbureaus) y empresas que contratan a través de ellas, para trabajadores temporales que aún no dominan el neerlandés.',
     situatie: 'Trabajas con personal de agencias temporales',
-    hoogte: 'Presupuesto para neerlandés de hasta 1.500 € (sin IVA) por trabajador temporal',
-    periode: 'Por rondas. En 2026: 12 de enero, 13 de abril y 7 de septiembre.',
+    hoogte: 'En 2027, hasta 1.000 € por trabajador temporal y año',
+    periode: 'Por rondas. Las de 2027 aún no se han publicado: escríbenos y te avisamos cuando salgan.',
     gebruik: 'Un curso de neerlandés, en grupo o individual.',
     let_op: 'Tu organización tiene que cotizar a SFU. Se reparte por orden de llegada: si una ronda se agota, toca esperar a la siguiente.',
   },
@@ -44,8 +50,8 @@ const AYUDAS: Record<string, Omit<Regeling, 'id'>> = {
     naam: 'RAS (limpieza y limpieza de cristales)',
     voor: 'Empresas de limpieza y de limpieza de cristales.',
     situatie: 'Te dedicas a la limpieza o a la limpieza de cristales',
-    hoogte: 'Hasta 3.950 € por participante y curso (2026)',
-    periode: 'Todo el año. El curso tiene que empezar dentro del año natural.',
+    hoogte: 'En 2027, hasta 4.020 € por participante y curso',
+    periode: 'Todo el año, mientras quede presupuesto. El curso tiene que empezar dentro de 2027.',
     gebruik: 'Cursos de idioma para hablar, leer y escribir mejor en neerlandés en el trabajo.',
     let_op: 'Pide la ayuda antes de empezar el curso o al empezarlo (en mijn.ras.nl). Si empiezas antes de pedirla, la pierdes.',
   },
@@ -90,10 +96,19 @@ const AYUDAS: Record<string, Omit<Regeling, 'id'>> = {
     voor: 'Empresas que contratan de forma estable a statushouders (refugiados con permiso de residencia).',
     situatie: 'Contratas a refugiados con permiso de residencia (statushouders)',
     hoogte: '3.000 € por persona, hasta 24.000 € por solicitud',
-    periode: 'En 2026: del 8 de junio al 30 de septiembre.',
+    periode: 'Sigue hasta 2029, con un plazo cada año. El de 2027 aún no se ha publicado: escríbenos y te avisamos cuando salga.',
     gebruik: 'Acompañamiento en el trabajo: adaptación al puesto, vocabulario del oficio, cultura laboral y coaching.',
     let_op: 'Máximo 8 personas por solicitud, con un contrato de al menos un año y de 20 horas semanales como mínimo.',
   },
+}
+/** Lo de 2027 en neerlandés. Va aquí y no en bedrijven.ts porque ese lo comparte
+ *  la página de verdad; al pasar la web nueva, llevarlo allí. */
+const NOG_NIET = 'nog niet bekend. Laat het ons weten, dan geven we je een seintje.'
+const NL_2027: Record<string, Partial<Regeling>> = {
+  slim: { periode: `Elk jaar vaste aanvraagperiodes. Die van 2027 zijn ${NOG_NIET}` },
+  doorzaam: { hoogte: 'In 2027 tot € 1.000 per uitzendkracht per jaar', periode: `In rondes. Die van 2027 zijn ${NOG_NIET}` },
+  ras: { hoogte: 'In 2027 tot € 4.020 per deelnemer per traject', periode: 'Doorlopend, zolang er budget is. Het traject moet in 2027 starten.' },
+  sowis: { periode: `Loopt door tot en met 2029, met elk jaar een aanvraagperiode. Die van 2027 is ${NOG_NIET}` },
 }
 const SIEMPRE = [
   {
@@ -106,5 +121,5 @@ const SIEMPRE = [
   },
 ]
 export const ayudas = (lang: Idioma): Regeling[] =>
-  lang === 'es' ? REGELINGEN.map((r) => ({ id: r.id, ...AYUDAS[r.id] })) : REGELINGEN
+  lang === 'es' ? REGELINGEN.map((r) => ({ id: r.id, ...AYUDAS[r.id] })) : REGELINGEN.map((r) => ({ ...r, ...NL_2027[r.id] }))
 export const siempre = (lang: Idioma) => (lang === 'es' ? SIEMPRE : ALTIJD)

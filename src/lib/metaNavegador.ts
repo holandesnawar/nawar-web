@@ -20,6 +20,8 @@ export const nuevoEventId = (prefijo: string) =>
  * cifrar, no salen.
  */
 export function eventoDelVideo(evento: 'VSLVisto' | 'VSL50', contenido = 'Formación Nawar FB') {
+  // La web anterior guardada (/zz-web-anterior) no avisa a Meta.
+  if (location.pathname.startsWith('/zz-')) return
   const eventId = nuevoEventId(evento.toLowerCase())
   try { (window as any).fbq?.('trackCustom', evento, { content_name: contenido }, { eventID: eventId }) } catch {}
   void (async () => {

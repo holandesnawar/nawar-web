@@ -89,7 +89,7 @@ export const RECURSOS: Recurso[] = [
   },
   {
     slug: 'hebben-zijn',
-    corto: 'Hebben o zijn',
+    corto: 'Hebben of zijn',
     titulo: 'Hebben of zijn? Cuándo usar cada uno',
     lineas: ['Hebben of zijn?', 'Cuándo usar cada uno'],
     formato: 'Guía en PDF',
@@ -107,7 +107,7 @@ export const RECURSOS: Recurso[] = [
     portadaAlt: 'Portada de la guía gratuita Hebben of Zijn',
     mockup: ['/img/home-v2/recursos/hebben.webp', 1136, 1076],
     previa: {
-      entrada: 'Así es por dentro. Estas son tres de las frases que más se confunden.',
+      entrada: 'Así es por dentro. Estas son algunas de las frases que más se confunden.',
       de: 'Frases confusas',
       filas: [['Tengo calor', 'Ik heb het warm', 'Ik ben warm'], ['Tengo hambre', 'Ik heb honger', 'Ik ben honger'], ['Estoy enfermo', 'Ik ben ziek', 'Ik heb ziek']],
       tapado: [['Estoy feliz', 'Ik ben blij', 'Ik heb blij']],
@@ -153,7 +153,7 @@ export const GRACIAS_GUIA = [
     lead: 'Guía Bases del neerlandés',
     descripcion: 'Te hemos enviado la guía de las bases del neerlandés a tu correo.',
     titulo: 'Y si más adelante quieres el camino entero',
-    texto: 'Tenemos una formación para principiantes, desde cero, hecha para hispanohablantes: el programa completo explicado desde el español, con clase en directo cada semana y acompañamiento mientras dura. Lo dejamos aquí por si te interesa mirarlo.',
+    texto: 'Tenemos una formación para principiantes, desde cero, hecha para hispanohablantes: el programa completo explicado desde el español, con 7 horas de clases en directo cada semana y acompañamiento mientras dura. Lo dejamos aquí por si te interesa mirarlo.',
     // Como /agendar en la de siempre: al proceso de admisión, con el vídeo.
     boton: 'Matricularme',
     href: `${BASE_V2}/proceso-de-admision`,
@@ -164,7 +164,7 @@ export const GRACIAS_GUIA = [
     lead: 'Guía Hebben / Zijn',
     descripcion: 'Te hemos enviado la guía Hebben of Zijn a tu correo.',
     titulo: '¿Quieres ir más allá de la guía?',
-    texto: 'La formación para principiantes es el camino entero, explicado desde el español, con clase en vivo cada semana.',
+    texto: 'La formación para principiantes es el camino entero, explicado desde el español, con 7 horas de clases en directo cada semana.',
     boton: 'Ver la formación',
     href: FORMACION_V2,
   },

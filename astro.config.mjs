@@ -25,56 +25,15 @@ export default defineConfig({
     // pone el adaptador el primero, así que vale en cualquier sitio de aquí.
     subdominios(),
     sitemap({
-      // Sólo indexamos home, /nuestra-vision, /blog, /blog/*, /guia/*
-      // El resto (contacto, acceso, lista-de-espera, legales, admin, api,
-      // landings de venta) NO se incluye
-      filter: (page) =>
-        !page.includes('/api/') &&
-        // Todas las landings de venta de un tirón, con el guion incluido
-        // para no cazar nada más. Antes ponía "/formacion-a0-a1" y se
-        // quedaba corto dos veces: al renombrar la landing y al aparecer
-        // /formacion-nawar-a0-a1, que lleva "nawar" en medio y no
-        // contiene esa cadena. Cubre las tres que hay y las que vengan:
-        //   /formacion-a0-a1  ·  /formacion-a0-a1-sept-ads
-        //   /formacion-nawar-a0-a1
-        // (gracias-pre-formacion no empieza por "/formacion-", así que
-        //  no le afecta.)
-        !page.includes('/formacion-') &&
-        // Las páginas en pruebas y el embudo de admisión van con noindex:
-        // en el sitemap le diríamos lo contrario a Google (07/10).
-        !page.includes('/formacion/') &&
-        !page.includes('/proceso-de-admision') &&
-        !page.includes('/proceso-agendar') &&
-        !page.includes('/v4/') &&
-        // Páginas de pruebas internas (las que empiezan por /zz-, 20/12/2026).
-        !page.includes('/zz-') &&
-        // El embudo de Black Friday (29/10): ebook, landing y formulario,
-        // solo por enlace y con noindex.
-        !page.includes('/black-friday') &&
-        // Las guías SÍ se indexan, pero su variante de anuncios no: lleva
-        // noindex y la canónica apuntando a la original. Estando además en
-        // el sitemap le decíamos a Google dos cosas contrarias —"indexa
-        // esto" y "no indexes esto"—, y la que gana no la elegimos
-        // nosotros. Casa /guia/<lo-que-sea>-a y todo lo que cuelgue de
-        // ella (su página de gracias), sin tocar la original, que no
-        // termina en "-a".
-        !/\/guia\/[a-z0-9-]+-a(\/|$)/.test(page) &&
-        // Y las páginas de gracias, que también van con noindex. Se casa el
-        // segmento entero ("…/gracias/" o "…/gracias") y no la palabra
-        // suelta, para no llevarse por delante /gracias-pre-formacion.
-        !/\/gracias\/?$/.test(page) &&
-        !page.includes('/admin/') &&
-        !page.includes('/acceso') &&
-        !page.includes('/contacto') &&
-        !page.includes('/lista-de-espera') &&
-        // Las matrículas y sus páginas de gracias son embudo, no
-        // captación. La de siempre no llegaba aquí porque se renderiza
-        // en servidor, pero la de anuncios sí es estática y entraría.
-        !page.includes('/matricula') &&
-        !page.includes('/cookies') &&
-        !page.includes('/politica-de-privacidad') &&
-        !page.includes('/terminos-y-condiciones') &&
-        !page.includes('/condiciones-de-contratacion'),
+      // Lo que queremos en Google, y nada más (27/12/2026). Lo demás (embudos,
+      // guías, empresas, legales, pruebas, la web anterior…) va con noindex: una
+      // página nueva solo entra aquí si se quiere indexar.
+      filter: (page) => {
+        const ruta = new URL(page).pathname.replace(/\/+$/, '') || '/'
+        return ['/', '/formacion', '/nuestra-vision', '/blog', '/contacto'].includes(ruta) || ruta.startsWith('/blog/')
+      },
+      // Sin barra final, como la canónica de cada página.
+      serialize: (item) => ({ ...item, url: item.url.replace(/(?<=\.com\/.+)\/+$/, '') }),
     }),
   ],
 })

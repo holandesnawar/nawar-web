@@ -1,30 +1,19 @@
 User-agent: *
 Allow: /
 
-# No indexar el studio de Sanity ni las rutas de API
+# El editor del blog y las rutas de API
 Disallow: /admin/
 Disallow: /api/
 
-# Landings de venta: no indexar en Google pero dejar que los crawlers
-# de redes sociales (que ignoran robots.txt) generen preview en DMs
+# Lo que no queremos en Google va con «noindex» en la propia página, y para que
+# Google lo lea NO puede estar bloqueado aquí. Solo se bloquean las páginas
+# antiguas de venta y los embudos que se mandan por enlace. OJO: casa por
+# prefijo, así que nunca poner «/formacion» ni «/formacion/» (27/12/2026).
 Disallow: /ebook-a0-a1
-Disallow: /ebook-a0-a1/
-# Una sola línea para todas las landings de venta: Disallow casa por
-# prefijo, así que "/formacion-" cubre /formacion-a0-a1, la de anuncios
-# (/formacion-a0-a1-sept-ads), /formacion-nawar-a0-a1 y la URL vieja que
-# ahora redirige. Con "/formacion-a0-a1" se escapaba la de "nawar", que
-# lleva esa palabra en medio.
 Disallow: /formacion-
-# El proceso de admisión (embudo nuevo, 02/10): solo por enlace.
 Disallow: /proceso-de-admision
-# El formulario de llamada solo, sin vídeo (06/10): solo por enlace.
 Disallow: /proceso-agendar
-# Páginas de pruebas (04/10): solo para mirar, nunca en Google.
 Disallow: /v4/
-# /formacion/v2: la página de la formación para anuncios, en pruebas (07/10).
-Disallow: /formacion/
-# El embudo de Black Friday (29/10): ebook a 1 €, landing y formulario.
-# En el subdominio blackfriday.holandesnawar.com las páginas llevan noindex.
 Disallow: /black-friday
 
 Sitemap: https://www.holandesnawar.com/sitemap-index.xml

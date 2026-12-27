@@ -457,9 +457,12 @@ export const POST: APIRoute = async ({ request }) => {
   // por aquí: ya avisa por /api/solicitud y avisar dos veces sacaría a la
   // persona dos veces en su historial.
   const esListaDeEspera = !guia && tagName === TAG_NAME
-  if ((guia || esListaDeEspera) && email) {
+  // La de Holandés intermedio (27/12/2026) va a Matrículas de la escuela, a «Más
+  // adelante» con ese nivel puesto.
+  const esListaIntermedio = !guia && tagName === 'Lista de espera A1-A2'
+  if ((guia || esListaDeEspera || esListaIntermedio) && email) {
     await avisarEscuela({
-      kind: guia === 'bases' ? 'guia-bases' : guia === 'hebben' ? 'guia-hebben' : guia ? 'guia' : 'lista-espera',
+      kind: guia === 'bases' ? 'guia-bases' : guia === 'hebben' ? 'guia-hebben' : guia ? 'guia' : esListaIntermedio ? 'lista-intermedio' : 'lista-espera',
       email,
       first_name: firstName,
       last_name: lastName,

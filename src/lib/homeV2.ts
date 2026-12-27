@@ -1,12 +1,13 @@
-// Piezas compartidas de la web nueva en pruebas (/zz-marca-q7x3k9 y sus
-// recursos): iconos, logos y direcciones. 22/12/2026.
+// Piezas compartidas de la web (22/12/2026): iconos, logos y direcciones.
 import { ESCUELA_URL } from './escuela'
 
-export const BASE_V2 = '/zz-marca-q7x3k9'
+// Vacía desde el 27/12/2026: la web nueva ya vive en las direcciones de verdad.
+// La de antes está guardada en /zz-web-anterior.
+export const BASE_V2 = ''
 export const ACCESO = `${ESCUELA_URL}/login`
 export const LOGO = '/img/home-v2/logo-claro.svg'
 export const LOGO_OSCURO = '/img/home-v2/logo-oscuro.svg'
-// La página de la formación en pruebas (23/12/2026): lo que explica el método.
+// La página de la formación (23/12/2026): lo que explica el método.
 export const FORMACION_V2 = `${BASE_V2}/formacion`
 // A donde llevan los «Matricularme» (22/12/2026): a la página de la formación,
 // ARRIBA DEL TODO (el formulario ya está en la cabecera). Sin `#solicitud-a`:
@@ -15,10 +16,14 @@ export const SOLICITUD_V2 = FORMACION_V2
 // La lista de espera de la A1-A2 (23/12/2026): etiqueta «Lista de espera A1-A2» en systeme.io.
 export const LISTA_A1A2 = `${BASE_V2}/lista-de-espera-a1-a2`
 
+// El WhatsApp de los asesores: el de Belén (27/12/2026). El de empresas es otro (lib/bedrijven.ts).
+export const WHATSAPP_ASESOR = '31645607264'
+
 // El dossier de la formación (23/12/2026): se genera con scripts/dossier.cjs.
 export const DOSSIER_PDF = '/dossier/dossier-formacion-nawar-a0-a1.pdf'
 export const DOSSIER_PAGINAS = 16
 
+let copias = 0
 export const ic = {
   descarga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
   flecha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -26,7 +31,9 @@ export const ic = {
   izq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
   der: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
   // La confirmación de los formularios (27/12): se dibuja sola al aparecer (.r-hecho).
-  hecho: '<svg viewBox="0 0 72 72" fill="none" stroke="url(#hecho-g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="hecho-g" x1="10" y1="6" x2="60" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#4da3ff"/><stop offset=".55" stop-color="#2a10a8"/><stop offset="1" stop-color="#1d0084"/></linearGradient></defs><circle cx="36" cy="36" r="32" pathLength="1" transform="rotate(-90 36 36)"/><path pathLength="1" d="m23 37.5 9 9L50 27.5"/></svg>',
+  // Cada copia, con su propio degradado: con el mismo id, la que está dentro de una
+  // ventana cerrada dejaba sin color a las demás.
+  get hecho() { const id = `hecho-g${++copias}`; return `<svg viewBox="0 0 72 72" fill="none" stroke="url(#${id})" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="${id}" x1="10" y1="6" x2="60" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#4da3ff"/><stop offset=".55" stop-color="#2a10a8"/><stop offset="1" stop-color="#1d0084"/></linearGradient></defs><circle cx="36" cy="36" r="32" pathLength="1" transform="rotate(-90 36 36)"/><path pathLength="1" d="m23 37.5 9 9L50 27.5"/></svg>` },
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   directo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',

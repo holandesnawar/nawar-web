@@ -1,74 +1,286 @@
 ---
+import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
-import landing from '../data/landing.json'
-
-import NavbarLanding from '../components/NavbarLanding'
-import HeroNuevo from '../components/HeroNuevo.astro'
-// PainPointsSection eliminada temporalmente — para restaurar: import PainPointsSection from '../components/PainPointsSection.astro'
-import StickyComparisonSection from '../components/StickyComparisonSection'
-// TestimonialsSection («Resultados reales») oculta hasta nuevo aviso (05/12/2026) — para restaurar: import TestimonialsSection from '../components/TestimonialsSection.astro'
-import PorQueNawar from '../components/PorQueNawar.astro'
-// BenefitsSection oculta temporalmente hasta que la formación esté lista — para restaurar: import BenefitsSection from '../components/BenefitsSection.astro'
-import ProcesoSection from '../components/ProcesoSection.astro'
-import ParaQuienSection from '../components/ParaQuienSection.astro'
-import ValorNuevo from '../components/ValorNuevo.astro'
-import BlogNuevo from '../components/BlogNuevo.astro'
-import FAQNuevo from '../components/FAQNuevo.astro'
-import FooterNuevo from '../components/FooterNuevo.astro'
-import '../styles/nawar-sections.css'
+import CalleNawar from '../components/home-v2/CalleNawar.astro'
+import { EQUIPO } from '../lib/equipo'
+import '../styles/home-v2.css'
+import BarraV2 from '../components/home-v2/BarraV2.astro'
+import PieV2 from '../components/home-v2/PieV2.astro'
+import PreguntasV2 from '../components/home-v2/PreguntasV2.astro'
+import { ic, BASE_V2, FORMACION_V2, SOLICITUD_V2, LISTA_A1A2 } from '../lib/homeV2'
+import { CAMBIO, FASES, DUDAS as TODAS } from '../lib/formacionV2'
 
 export const prerender = true
 
-const hero         = (landing as any).hero         ?? null
-const comparison   = (landing as any).comparison   ?? []
-const testimonials = (landing as any).testimonials ?? []
-const porQueNawar  = (landing as any).porQueNawar  ?? null
-const proceso      = (landing as any).proceso      ?? null
-const valor        = (landing as any).valor        ?? null
-const paraQuien    = (landing as any).paraQuien    ?? null
-const faq          = (landing as any).faq          ?? null
+// Web nueva: la home nueva, para mirarla antes de cambiar la de verdad.
+// Sin indexar y fuera del mapa del sitio (regla /zz-).
+// 21/12/2026: rehecha copiando la estructura de udia.es sección a sección
+// (cabecera con caras, bloque oscuro + tres tarjetas, programas con trama de
+// cuadraditos, lista numerada + tarjeta, mosaico, certificado, preguntas con
+// panel, llamada y pie oscuro con el logo en contorno). Sin sonidos.
+// Solo datos reales: nada de opiniones ni cifras inventadas.
+// 23/12/2026: la parte central (situaciones, comparativa, semana, módulos y
+// certificado) pasa a la página de la formación (/zz-marca-q7x3k9/formacion).
+// Aquí queda corta: el problema, la solución y la formación en resumen.
+// 24/12/2026: fuera la sección del equipo (las caras ya salen en la cabecera
+// y en el pie); el equipo vive en /nuestra-vision.
+
+
+
+const persona = (n: string) => EQUIPO.find((p) => p.nombre.startsWith(n))!
+
+// La cabecera: las 8 personas del equipo (solo las fotos), en tres
+// columnas que suben sin parar (21/12). Las tres recorren la MISMA lista,
+// cada una un tercio por delante: como en cada columna se ven menos de tres
+// tarjetas y entre una columna y la siguiente hay 8/3, nunca sale la misma
+// cara dos veces a la vez.
+type Ficha = { foto: string; nombre: string; rol: string }
+const p = (n: string): Ficha => { const x = persona(n); return { foto: x.foto, nombre: x.nombre, rol: x.rol } }
+const ANILLO: Ficha[] = [
+  p('Rida'),
+  p('Luna'),
+  { foto: '/img/equipo/miguel.webp', nombre: 'Miguel', rol: 'Equipo de operaciones' },
+  p('Paul'),
+  { foto: '/img/equipo/claudia.webp', nombre: 'Claudia', rol: '' }, // 23/12: falta su papel
+  p('Diego'),
+  p('Bas'),
+  { foto: '/img/equipo/belen.webp', nombre: 'Belén', rol: 'Equipo de admisiones' },
+]
+
+const QUIEN = [
+  { ico: ic.casa, t: 'Residentes', d: 'Entiendes las cartas, hablas con tus vecinos y haces tus gestiones sin depender de nadie.' },
+  { ico: ic.avion, t: 'Nueva vida', d: 'Aprender antes de llegar te da la confianza para empezar tu nueva etapa con seguridad desde el primer día.' },
+  { ico: ic.maleta, t: 'Profesionales', d: 'Te entiendes mejor con tus compañeros y das el primer paso hacia los trabajos que piden neerlandés.' },
+  { ico: ic.birrete, t: 'Estudios', d: 'Empiezas con una buena base para seguir después hasta el nivel que piden los estudios en Países Bajos.' },
+]
+
+
+// 23/12: en la home, las preguntas generales; las del método van en la
+// página de la formación.
+const DUDAS = [0, 1, 2, 3, 6, 7, 8, 9, 10].map((i) => TODAS[i])
+
+// Los tres últimos del blog (27/12): la portada de antes los enlazaba, y a Google le sirve.
+const ULTIMOS = (await getCollection('blog')).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()).slice(0, 3)
+const CAT: Record<string, string> = { inburgering: 'Inburgering', cultura: 'Cultura', vocabulario: 'Vocabulario', pronunciacion: 'Pronunciación' }
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'Holandés para hispanohablantes: Formación Nawar A0-A1',
+    description: 'Aprende holandés desde cero, explicado en español: 10 módulos, clases en directo cada semana y profesores que resuelven tus dudas. De A0 a A1 en 16 semanas.',
+    inLanguage: 'es',
+    provider: { '@type': 'Organization', name: 'Holandés Nawar', url: 'https://www.holandesnawar.com/' },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: 'es', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Weekly', repeatCount: 16 } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: DUDAS.map((d) => ({ '@type': 'Question', name: d.q, acceptedAnswer: { '@type': 'Answer', text: d.a } })),
+  },
+]
 ---
 
 <Layout
-  consentimiento={true}
+  consentimiento="v2"
   title="Curso de neerlandés online para hispanohablantes | Holandés Nawar"
   description="Aprende neerlandés desde cero y en español: módulos interactivos, clases de conversación en vivo, consultas con profesores y comunidad de hispanohablantes."
-  keywords="curso de neerlandés online, curso de holandés online, aprender neerlandés desde cero, clases de neerlandés en español, neerlandés para hispanohablantes, neerlandés A1, inburgering"
+  keywords="holandés para hispanohablantes, aprender holandés, curso de holandés online, clases de holandés en español, holandés desde cero, neerlandés para hispanohablantes, holandés A1, inburgering"
 >
-  {/* Ficha del curso para Google y las IAs (la de la organización va en el
-      Layout). Solo datos que se pueden comprobar: si cambia la formación
-      (módulos, nivel), cambiarlo también aquí y en public/llms.txt. */}
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Formación Nawar A0-A1: neerlandés desde cero para hispanohablantes",
-    "description": "Curso online de neerlandés para hispanohablantes, desde cero hasta el nivel A1, explicado en español: 10 módulos interactivos con ejercicios y audio, clases de conversación en vivo cada semana, sistema de consultas con profesores que hablan español, progreso siempre a la vista y comunidad privada. Todo el material es propio.",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Holandés Nawar",
-      "url": "https://www.holandesnawar.com"
-    },
-    "inLanguage": "es",
-    "teaches": "Neerlandés (holandés)",
-    "educationalLevel": "Principiante (A0-A1)",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "online",
-      "inLanguage": "es"
-    }
-  })} />
-  <NavbarLanding client:load barraBF="home" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)} />
 
-  <HeroNuevo data={hero} />
-  <PorQueNawar data={porQueNawar} />
-  {/* <BenefitsSection data={benefits} /> — oculta hasta que la formación esté lista */}
-  <ProcesoSection data={proceso} />
-  <ValorNuevo data={valor} />
-  <StickyComparisonSection items={comparison} client:load />
-  <ParaQuienSection data={paraQuien} />
-  {/* <PainPointsSection painPoints={painPoints} /> — eliminada temporalmente */}
-  <BlogNuevo />
-  <FAQNuevo data={faq} />
-  {/* <TestimonialsSection testimonials={testimonials} /> — «Resultados reales», oculta hasta nuevo aviso (05/12/2026) */}
-  <FooterNuevo />
+  <div class="u">
+    <BarraV2 salida />
+
+    <main>
+      <!-- Cabecera -->
+      <section class="u-in">
+        <div class="u-hero">
+          <div class="u-hero-txt">
+            <h1 class="u-h1">La escuela de holandés para <span class="b">hispanohablantes.</span></h1>
+            <p class="u-lead">Aprende holandés desde cero, explicado en español. No es otra app de frases sueltas: <strong>es una formación con profesores, clases en directo y un camino claro de principio a&nbsp;fin.</strong></p>
+            <div class="u-hero-btns">
+              <a href={FORMACION_V2} class="u-btn">Ver formación <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </div>
+
+          <div class="u-mosaico">
+            <div class="u-mosaico-cols" aria-hidden="true">
+              {[0, 1, 2].map((k) => (
+                <div class="u-col" style={`--k:${k}`}>
+                  <div class="u-pista">
+                    {[...ANILLO, ...ANILLO].map((f) => (
+                      <div class="u-ficha"><img src={f.foto} alt="" loading="eager" /></div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="u-franja">
+          <ul>
+            <li><Fragment set:html={ic.globo} />Explicado en español</li>
+            <li><Fragment set:html={ic.gente} />Profesores nativos</li>
+            <li><Fragment set:html={ic.directo} />Clases en directo</li>
+            <li><Fragment set:html={ic.movil} />Desde el móvil</li>
+            <li><Fragment set:html={ic.medalla} />Certificado al terminar</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Por qué existe Nawar (24/12): «Hoy» frente a «Con Nawar», con un
+           interruptor que cambia las cinco situaciones a la vez. -->
+      <section class="h-pq" id="por-que">
+        <div class="u-in rv">
+          <div class="h-pq-cab">
+            <div>
+              <p class="u-eti">Por qué existe Nawar</p>
+              <h2 class="u-h2">No te falta capacidad. <span class="g">Te faltaba un método en español.</span></h2>
+            </div>
+            <div class="h-pq-der">
+              <p>Los cursos de siempre están pensados para angloparlantes. Nawar nació para cambiar eso: <strong>neerlandés desde el español, con profesores, clases en directo y una comunidad que te acompaña.</strong></p>
+              <div class="h-tog" id="h-tog" role="group" aria-label="Cambiar entre hoy y con Nawar">
+                <button type="button" class="on" data-v="hoy">Hoy</button>
+                <button type="button" data-v="con">Con Nawar</button>
+                <i aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+          <ul class="h-pq-lista" id="h-pq">
+            {CAMBIO.map((c) => (
+              <li>
+                <span class="h-pq-ico" set:html={c.ico} />
+                <b>{c.t}</b>
+                <span class="h-pq-txt"><span class="hoy">{c.hoy}</span><span class="con">{c.con}</span></span>
+              </li>
+            ))}
+          </ul>
+          <a href={FORMACION_V2} class="u-btn hoja">Ver cómo funciona <Fragment set:html={ic.flecha} /></a>
+        </div>
+      </section>
+
+      <!-- La formación (24/12): la ficha y, al lado, la escuela por dentro
+           con las cuatro etapas (23/12: las fotos pasando no gustaron). -->
+      <section class="h-ficha-sec" id="formaciones">
+        <div class="u-in">
+        <div class="h-ficha rv">
+          <div class="h-ficha-txt">
+            <p class="u-eti">La formación</p>
+            <h2 class="u-h2 largo">Formación Holandés Nawar <span class="g">para principiantes.</span></h2>
+            <p class="h-ficha-lead">De cero a defenderte en tu día a día en 16 semanas, explicado en español. <strong>Lo que aprendes el lunes lo usas el martes.</strong></p>
+            <ul class="h-ficha-inc">
+              <li><Fragment set:html={ic.libro} />10 módulos en español</li>
+              <li><Fragment set:html={ic.directo} />7 horas en directo cada semana: masterclass y Spreekclub</li>
+              <li><Fragment set:html={ic.chat} />Tus dudas, respondidas por un profesor</li>
+              <li><Fragment set:html={ic.medalla} />Certificado de la escuela al terminar</li>
+            </ul>
+            <div class="h-ficha-btns">
+              <a href={FORMACION_V2} class="u-btn">Ver la formación <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </div>
+          <div class="h-prog">
+            <img src="/img/home-v2/leccion.webp" alt="Una lección de la Formación Nawar abierta en la escuela" width="1200" height="675" loading="lazy" decoding="async" />
+            <ol>
+              {FASES.map((f) => <li><small>{f.semanas}</small><b>{f.nombre}</b></li>)}
+            </ol>
+          </div>
+        </div>
+        <a href={LISTA_A1A2} class="h-a1a2 rv">
+          <span class="h-a1a2-et">Próximamente</span>
+          <span><b>Holandés Intermedio.</b> La continuación, del A1 al A2. Apúntate a la lista de espera.</span>
+          <Fragment set:html={ic.flecha} />
+        </a>
+        </div>
+      </section>
+
+      <!-- Para quién es -->
+      <section class="u-sec u-in">
+        <h2 class="u-h2 h-quien-t largo">El holandés te abre puertas <span class="g">que el inglés no puede.</span></h2>
+        <div class="h-quien">
+          {QUIEN.map((q) => (
+            <article class="rv">
+              <h3><Fragment set:html={q.ico} />{q.t}</h3>
+              <p>{q.d}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Tu matrícula: de noche, con la calle Nawar a los pies -->
+      <section class="h-mat">
+        <div class="u-in">
+          <div class="h-mat-cab">
+            <h2 class="u-h2">Vamos a crear un plan <span class="g">personalizado para ti.</span></h2>
+            <div>
+              <p>Cuéntanos de dónde partes y a dónde quieres llegar. En una llamada de 30 minutos vemos contigo por dónde empiezas, a qué ritmo y cómo encaja la formación en tu semana.</p>
+              <a href={SOLICITUD_V2} class="u-btn blanco">Quiero mi plan personalizado <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </div>
+          <ol>
+            <li><b>Nos cuentas tu situación</b><span>Tu nivel, el tiempo que tienes y para qué lo necesitas.</span></li>
+            <li><b>Vemos tu plan</b><span>Por dónde empiezas, cuántos días a la semana y tus clases en directo.</span></li>
+            <li><b>Empiezas acompañado</b><span>Entras a la escuela y a las clases en directo, con un equipo detrás.</span></li>
+          </ol>
+        </div>
+        <div class="calle-doble"><CalleNawar /><CalleNawar /></div>
+      </section>
+
+      <!-- Preguntas -->
+      <PreguntasV2 dudas={DUDAS} />
+
+      <!-- Lo último del blog -->
+      <section class="u-in h-blog">
+        <div class="h-blog-cab">
+          <h2 class="u-h2">Lo último <span class="g">del blog.</span></h2>
+          <a href={`${BASE_V2}/blog`} class="u-link">Ver todos los artículos <Fragment set:html={ic.flecha} /></a>
+        </div>
+        <div class="b-lista">
+          {ULTIMOS.map((a) => (
+            <a href={`${BASE_V2}/blog/${a.slug}`} class="b-tarj">
+              <span class="b-img">{a.data.mainImage ? <img src={a.data.mainImage.src} alt="" loading="lazy" /> : <i />}</span>
+              <span class="b-cuerpo"><small>{a.data.category ? CAT[a.data.category] : 'Artículo'}</small><b>{a.data.title}</b></span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+    </main>
+
+
+    <PieV2 />
+  </div>
 </Layout>
+
+<script>
+  // «Hoy» / «Con Nawar»: cambia solo una vez al verlo y luego lo maneja quien lee.
+  const tog = document.getElementById('h-tog')
+  const lista = document.getElementById('h-pq')
+  if (tog && lista) {
+    let tocado = false
+    const poner = (v: string) => {
+      tog.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === v))
+      tog.classList.toggle('con', v === 'con')
+      lista.classList.toggle('con', v === 'con')
+      // La sección entera se enciende: clara en «Hoy», azul noche «Con Nawar».
+      lista.closest('.h-pq')?.classList.toggle('con', v === 'con')
+    }
+    tog.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button')
+      if (!b) return
+      tocado = true
+      poner(b.dataset.v || 'hoy')
+    })
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((es) => {
+        if (es[0].isIntersecting) {
+          io.disconnect()
+          setTimeout(() => { if (!tocado) poner('con') }, 2200)
+        }
+      }, { threshold: 0.5 })
+      io.observe(lista)
+    }
+  }
+</script>
+

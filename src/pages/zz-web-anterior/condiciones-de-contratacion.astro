@@ -1,0 +1,255 @@
+---
+/**
+ * Condiciones de contratación de la Formación Nawar A0 → A1.
+ *
+ * Los "Términos y condiciones" que ya existen regulan el USO de la
+ * web: propiedad intelectual, enlaces, responsabilidad. No regulan
+ * una COMPRA, y desde que la landing cobra hace falta un documento
+ * que diga qué se compra, durante cuánto tiempo, cómo se cancela y
+ * cómo se devuelve el dinero.
+ *
+ * Mismo diseño que el resto de páginas legales de nawar-web: fondo
+ * índigo, halo, la caja de 820 px y la misma escala de texto. Se
+ * copia el bloque de estilos entero a propósito, para no tocar los
+ * de las otras tres páginas.
+ *
+ * PUBLICADA el 28/08/2026. Lleva lo que tiene que llevar un contrato:
+ * titular, KVK, BTW, Stripe y sus métodos, Klarna, la garantía, los
+ * plazos de respuesta y la ley aplicable.
+ *
+ * ⚠️ Lo que NO lleva, y no debe volver a llevar: el precio, el número
+ * de plazas, las fechas de una convocatoria concreta y el desglose de
+ * lo que incluye el producto. Todo eso se escribió aquí el 28/08 y
+ * convirtió el documento en una landing. Dos motivos para no repetirlo:
+ *
+ *  - Son datos de la OFERTA, no del contrato, y cambian cada
+ *    convocatoria. Escritos aquí se quedan viejos sin que nadie se
+ *    entere, y un documento legal que se contradice con el checkout es
+ *    peor que uno escueto.
+ *  - Esta página la ve cualquiera desde el pie de la web. El precio no
+ *    tiene por qué estar ahí cuando la matrícula está cerrada.
+ *
+ * La obligación legal de informar del precio total ANTES de pagar se
+ * cumple donde toca: en la página de la formación y en el checkout, que
+ * es donde el comprador decide.
+ *
+ * Está enlazada desde el pie de la web y desde el formulario de
+ * matrícula, que es donde importa: el comprador tiene que poder leer
+ * las condiciones ANTES de pagar, no después.
+ *
+ * BORRADOR vuelve a true si algún día hay que retirarla: saca el
+ * aviso de arriba. Los datos por confirmar se marcan con `.pend`.
+ *
+ * ⚠️ Dos decisiones de fondo que conviene no deshacer sin pensarlo:
+ *
+ *  - **La garantía de 15 días es incondicional.** Se valoró pedir
+ *    "haber entrado a la escuela" y se descartó: quien pide la
+ *    devolución casi siempre ha entrado, así que la condición no
+ *    filtra a nadie; y el único caso en el que sí actuaría —alguien
+ *    que pagó y nunca llegó a entrar— es justo el peor al que
+ *    negarle el dinero. Una garantía con letra pequeña deja de
+ *    quitar miedo, que es su único trabajo.
+ *
+ *  - **No se invoca la excepción del contenido digital.** La versión
+ *    anterior decía que en el pago se marca una casilla de renuncia
+ *    al desistimiento, y esa casilla NO existe en el checkout.
+ *    Describir un trámite que no ocurre es peor que no tenerlo, y
+ *    con una garantía de 15 días sin condiciones la renuncia no
+ *    aportaba nada.
+ */
+import Layout from '../../layouts/Layout.astro'
+import NavbarLanding from '../../components/NavbarLanding'
+import FooterNuevo from '../../components/FooterNuevo.astro'
+import '../../styles/nawar-sections.css'
+
+export const prerender = true
+
+const BORRADOR = false
+const ACTUALIZADO = '28 de agosto de 2026'
+---
+
+<Layout
+  title="Condiciones de contratación — Holandés Nawar"
+  description="Condiciones de contratación de la Formación Nawar A0-A1: acceso, pago, derecho de desistimiento y garantía de devolución."
+  noindex={true}
+>
+  <NavbarLanding client:load />
+
+  <div class="legal-page">
+    <div class="legal-glow" aria-hidden="true"></div>
+    <div class="dots-dark" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:0.3;"></div>
+
+    <div class="legal-shell">
+      <div class="legal-header">
+        <span class="badge-dark">Legal</span>
+        <h1 class="legal-title">Condiciones de contratación</h1>
+        <p class="legal-fecha">Última actualización: {ACTUALIZADO}</p>
+      </div>
+
+      {BORRADOR && (
+        <div class="legal-aviso">
+          <strong>Borrador pendiente de publicar.</strong>
+          El documento está completo y con todos los datos confirmados, pero no ha
+          pasado por un asesor legal y todavía no se enlaza desde ninguna parte de
+          la web.
+        </div>
+      )}
+
+      <div class="legal-body">
+
+        <h2>1. Quién vende</h2>
+        <p>Las presentes condiciones regulan la contratación de la <strong>Formación Nawar A0 → A1</strong> (en adelante, «la formación») a través de <strong>www.holandesnawar.com</strong>.</p>
+        <ul>
+          <li><strong>Titular:</strong> HOLANDÉS NAWAR, empresa individual (<em>eenmanszaak</em>) inscrita en la Cámara de Comercio de los Países Bajos.</li>
+          <li><strong>Dirección:</strong> Kemphaan 11, Waspik, 5165 KH, Países Bajos</li>
+          <li><strong>Número de KVK:</strong> 89985958</li>
+          <li><strong>Número de IVA (BTW):</strong> NL004042623B02</li>
+          <li><strong>Email de contacto:</strong> <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a></li>
+        </ul>
+        <p>Estas condiciones se aplican junto con los <a href="/terminos-y-condiciones">Términos y Condiciones</a> de uso del sitio y la <a href="/politica-de-privacidad">Política de Privacidad</a>. En lo relativo a la compra de la formación, si algo de aquellos textos contradijera lo que dice este documento, prevalece este.</p>
+
+        <h2>2. Qué se contrata</h2>
+        <p>Se contrata el acceso a una formación online de neerlandés de nivel A0 a A1, impartida en español, que incluye contenido grabado, materiales descargables, clases en directo con un profesor del equipo, resolución de dudas y acceso a la comunidad de alumnos.</p>
+        <p>El detalle concreto de cada convocatoria —contenidos, calendario, número de plazas y precio— es el que figure en la página de la formación y en el proceso de matrícula en el momento de contratar, y es el que se aplica a esa compra.</p>
+        <p>La formación es un servicio de contenido digital: no se envía ningún producto físico. Al completarla se entrega un certificado de finalización, que es un documento propio de Holandés Nawar y <strong>no es un título oficial</strong> ni sustituye a los exámenes oficiales de neerlandés (inburgering, NT2 u otros).</p>
+        <p>Las plazas de cada convocatoria son limitadas. Cuando se cubren, la matrícula se cierra hasta la convocatoria siguiente.</p>
+
+        <h2>3. Cómo se contrata</h2>
+        <ul>
+          <li>El alumno selecciona la formación en la web y completa el formulario de matrícula con sus datos.</li>
+          <li>Realiza el pago a través de <strong>Stripe</strong>, que es quien procesa el cobro. Se admiten tarjeta de crédito y débito, iDEAL, Bancontact, Klarna, Apple Pay y Google Pay. Holandés Nawar no ve ni almacena en ningún momento los datos de la tarjeta. Los métodos disponibles pueden variar según el país y el dispositivo del alumno.</li>
+          <li>Una vez confirmado el pago, el alumno recibe por email la confirmación de la compra, la factura y las instrucciones de acceso.</li>
+          <li>El contrato se entiende perfeccionado en el momento en que se confirma el pago.</li>
+        </ul>
+        <p>El idioma del contrato es el español. Si el alumno detecta un error en los datos introducidos, puede escribir a <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a> para corregirlo.</p>
+
+        <h2>4. Precio y pago</h2>
+        <ul>
+          <li>El precio de la formación es el que se muestra en el proceso de matrícula antes de confirmar el pago. Se abona en un <strong>pago único</strong>.</li>
+          <li>El precio mostrado incluye el IVA y es el precio final para el consumidor: no se añaden gastos de gestión ni de envío.</li>
+          <li><strong>Pago a plazos.</strong> En el momento del pago puedes elegir <strong>Klarna</strong> y fraccionar el importe o aplazarlo. Holandés Nawar no cobra ningún recargo por ello: las condiciones concretas —número de plazos, calendario y cualquier coste— las establece Klarna, están sujetas a su aprobación y se te muestran antes de confirmar. La relación de pago aplazado es entre el alumno y Klarna; Holandés Nawar recibe el importe completo desde el primer momento y el acceso se abre igual.</li>
+          <li>La factura se emite y se envía por email a la dirección facilitada en la matrícula.</li>
+        </ul>
+        <p>Los precios de las convocatorias futuras pueden cambiar. El precio aplicable es siempre el que figuraba en la web en el momento de la compra.</p>
+
+        <h2>5. Acceso y duración</h2>
+        <ul>
+          <li>El acceso a la escuela es <strong>inmediato</strong> tras la confirmación del pago, salvo que en la propia oferta se indique una fecha de apertura distinta.</li>
+          <li>Duración del acceso al contenido: <strong>6 meses</strong> desde la fecha de compra. Ese plazo deja margen para repetir contenidos y recuperar semanas perdidas. Durante ese periodo se incluyen las actualizaciones del temario y las grabaciones de las clases en directo.</li>
+          <li>El acceso es <strong>personal e intransferible</strong>. Está prohibido compartir las credenciales, revender el acceso o difundir los materiales. El incumplimiento puede dar lugar a la cancelación del acceso sin derecho a devolución.</li>
+          <li>Las clases en directo se imparten en el horario anunciado para cada convocatoria y quedan grabadas y disponibles en la escuela.</li>
+        </ul>
+
+        <h2>6. Derecho de desistimiento</h2>
+        <p>Como consumidor tienes derecho a desistir del contrato en un plazo de <strong>14 días naturales</strong> desde su celebración, sin necesidad de justificar tu decisión y sin penalización.</p>
+        <p><strong>No aplicamos la excepción del contenido digital.</strong> La normativa europea permite que este derecho decaiga cuando el suministro del contenido digital ya ha comenzado con el consentimiento expreso del consumidor. Holandés Nawar renuncia a ampararse en esa excepción: aunque hayas entrado a la escuela y hayas visto parte del contenido, <strong>conservas íntegro tu derecho de desistimiento durante los 14 días</strong>. El acceso se abre de inmediato tras el pago, sin esperas y sin casillas que firmar.</p>
+        <p>Y por encima de lo anterior se te aplica la garantía de devolución de 15 días de la cláusula siguiente, que es más amplia que el desistimiento legal.</p>
+        <p>Para ejercer el desistimiento basta con comunicarlo por email a <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a> con una declaración inequívoca. Se devolverá el importe pagado en un plazo máximo de 14 días naturales desde la comunicación, por el mismo medio de pago empleado en la compra.</p>
+
+        <h2>7. Garantía de devolución de 15 días</h2>
+        <p>Con independencia del derecho de desistimiento, Holandés Nawar ofrece una <strong>garantía de satisfacción de 15 días naturales</strong> desde la compra: si la formación no es lo que esperabas, escribes a <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a> dentro de ese plazo y se te devuelve el importe íntegro.</p>
+        <ul>
+          <li><strong>Plazo:</strong> 15 días naturales contados <strong>desde la fecha de compra</strong>.</li>
+          <li><strong>Condiciones: ninguna.</strong> No hace falta justificar la decisión, ni haber visto un número mínimo de lecciones, ni haber asistido a ninguna clase. Basta con pedirlo dentro del plazo. Si quieres contarnos qué no ha encajado te lo agradeceremos, pero no es un requisito para que se te devuelva el dinero.</li>
+          <li><strong>Cómo se solicita:</strong> por email, indicando el nombre y el email de la compra.</li>
+          <li><strong>Plazo de devolución:</strong> se tramita en un plazo máximo de <strong>14 días naturales</strong> desde la solicitud, por el mismo medio de pago empleado en la compra. Una vez tramitada, el tiempo que tarda el importe en aparecer en tu cuenta depende de tu banco o de tu método de pago.</li>
+        </ul>
+        <p>Pasado ese plazo, y salvo lo previsto en la cláusula 6, no se admiten devoluciones, dado que se trata de contenido digital al que ya se ha accedido.</p>
+
+        <h2>8. Cancelación o cambios por parte de Holandés Nawar</h2>
+        <ul>
+          <li>Holandés Nawar puede modificar el calendario de las clases en directo por causas justificadas, avisando con la mayor antelación posible y manteniendo el número total de sesiones comprometido.</li>
+          <li>Si una convocatoria tuviera que cancelarse antes de empezar, se devolverá el importe íntegro a todos los matriculados.</li>
+          <li>El contenido del programa puede actualizarse y ampliarse. Las actualizaciones no suponen coste adicional para quien ya tiene acceso.</li>
+        </ul>
+
+        <h2>9. Obligaciones del alumno</h2>
+        <ul>
+          <li>Facilitar datos veraces en la matrícula y mantener actualizada la dirección de email.</li>
+          <li>Custodiar sus credenciales y no cederlas a terceros.</li>
+          <li>Respetar a los profesores y al resto de alumnos en las clases en directo y en la comunidad. Las conductas ofensivas pueden suponer la expulsión de la comunidad sin derecho a devolución.</li>
+        </ul>
+
+        <h2>10. Propiedad intelectual</h2>
+        <p>Todos los materiales de la formación —vídeos, presentaciones, PDFs, ejercicios, grabaciones de las clases— son propiedad de Holandés Nawar y se ceden al alumno con una licencia de uso <strong>personal, intransferible y no exclusiva</strong>, limitada al aprendizaje propio. Queda prohibida su reproducción, distribución, comunicación pública o transformación, total o parcial, incluida la grabación de las clases en directo.</p>
+
+        <h2>11. Protección de datos</h2>
+        <p>Los datos facilitados se tratan conforme al Reglamento (UE) 2016/679 con la finalidad de gestionar la matrícula, dar acceso a la formación y atender al alumno. Puedes consultar el detalle, y cómo ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, en la <a href="/politica-de-privacidad">Política de Privacidad</a>.</p>
+
+        <h2>12. Atención al cliente y reclamaciones</h2>
+        <p>Para cualquier consulta, incidencia o reclamación relacionada con la compra: <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a>. Se responderá en un plazo máximo de <strong>5 días hábiles</strong>.</p>
+
+        <h2>13. Ley aplicable y jurisdicción</h2>
+        <p>Este contrato se rige por la legislación de los Países Bajos. No obstante, si contratas como consumidor con residencia habitual en otro Estado miembro de la Unión Europea, conservas la protección que te otorguen las disposiciones imperativas de tu país de residencia, y podrás acudir a los tribunales de tu domicilio.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <FooterNuevo />
+</Layout>
+
+<style>
+  .legal-page {
+    background: #1D0084; min-height: 100vh;
+    position: relative; overflow: hidden;
+    padding: 140px 0 96px;
+  }
+  .legal-glow {
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 500px;
+    background: radial-gradient(ellipse at center, rgba(11,109,240,0.38) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .legal-shell { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 0 32px; }
+  .legal-header { margin-bottom: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .legal-title {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-size: clamp(32px, 5vw, 52px); font-weight: 700;
+    letter-spacing: -0.035em; line-height: 1.1;
+    background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.5) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin: 0;
+  }
+  .legal-fecha { font-size: 13px; color: rgba(255,255,255,0.55); margin: 0; }
+  /* El aviso de borrador. Sale sólo con BORRADOR = true y se quita
+     cambiando esa constante, sin tocar el texto. */
+  .legal-aviso {
+    position: relative; z-index: 1;
+    background: rgba(255,196,77,0.12);
+    border: 1px solid rgba(255,196,77,0.45);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 40px;
+    font-size: 14px; line-height: 1.6;
+    color: rgba(255,255,255,0.88);
+  }
+  .legal-aviso strong { color: #ffd98a; font-weight: 700; display: block; margin-bottom: 4px; }
+  .legal-body { padding: 0; }
+  .legal-body p { font-size: 15px; color: rgba(255,255,255,0.82); line-height: 1.75; margin: 0 0 16px; }
+  .legal-body h2 {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-size: 17px; font-weight: 700; color: #ffffff;
+    margin: 32px 0 10px; line-height: 1.3;
+  }
+  .legal-body ul { margin: 0 0 16px; padding-left: 0; display: flex; flex-direction: column; gap: 7px; list-style: none; }
+  .legal-body ul li { font-size: 15px; color: rgba(255,255,255,0.78); line-height: 1.65; padding-left: 18px; position: relative; }
+  .legal-body ul li::before { content: "–"; position: absolute; left: 0; color: #4da3ff; font-weight: 700; }
+  .legal-body a { color: #4da3ff; text-decoration: underline; text-decoration-color: rgba(77,163,255,0.35); }
+  .legal-body a:hover { text-decoration-color: #4da3ff; }
+  .legal-body strong { color: rgba(255,255,255,0.95); font-weight: 600; }
+  /* Los huecos por rellenar, visibles a propósito */
+  .pend {
+    background: rgba(255,196,77,0.16);
+    border-bottom: 1px dashed rgba(255,196,77,0.6);
+    color: #ffd98a;
+    padding: 1px 5px; border-radius: 4px;
+  }
+  @media (max-width: 640px) {
+    .legal-page { padding: 100px 0 64px; }
+    .legal-shell { padding: 0 20px; }
+    .legal-header { margin-bottom: 16px; }
+    .legal-aviso { margin-bottom: 28px; }
+    .legal-body { padding: 0; }
+  }
+</style>
