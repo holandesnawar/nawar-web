@@ -416,6 +416,13 @@ la de verdad (Black Friday no: no hace falta).
   campaña activas. Hay justo 10 etiquetas y faltan las que crea la API («Matrícula», «Admisión - datos»…):
   puede ser el tope del plan. Sin confirmar.
 
+### Pasteles en la formación (27/12/2026)
+- «Lo que sabrás hacer» (`.fo-sab`): tres bloques de color por etapa, como UDIA, con una frase en
+  neerlandés. Las fotos con fondo azul, fuera. El temario, en los mismos pasteles (azul, lila, verde,
+  crema, rosa; `--c`/`--ac` en `formacion-v2.css`), no en azules: «cansa un poco azul todo el rato».
+- Temario de la **0 (Introducción) a la 5 (Examen y certificado)**. ⚠️ El examen final lo pidió el
+  usuario para la web, pero **aún no existe en la escuela**.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,

@@ -1,14 +1,18 @@
 ---
 // El temario (27/12/2026), como el de UDIA: cada etapa es una franja de color
-// que se abre con sus módulos. Con <details>, que funciona sin código. Solo
-// azules del logo. Antes era la sección de noche con el recorrido fijo.
+// que se abre con sus módulos. Con <details>, que funciona sin código. En los
+// pasteles de «Al terminar» y la semana (27/12: todo en azul «cansa un poco»).
+// La 0 es la introducción (sale de la primera etapa de FASES) y la 5, el examen
+// y el certificado. ⚠️ El examen aún no está hecho en la escuela (27/12).
 import CertificadoActual from './CertificadoActual.astro'
 import { FASES, MODULOS, PROFES_MODULO, PROFESORES } from '../../lib/formacionV2'
 import { ic } from '../../lib/homeV2'
-const COLOR = ['#edf4ff', '#e0ecff', '#d2e4ff', '#c4dcff']
+const COLOR = ['azul', 'lila', 'verde', 'crema', 'rosa']
+const INTRO = { nombre: 'Introducción', sub: 'Tu llegada a la escuela', semanas: 'Para empezar', objetivo: 'Conoces la escuela y sabes por dónde empezar.', hito: '', modulos: ['Introductie'] }
+const FASES_0 = [INTRO, ...FASES.map((f) => ({ ...f, modulos: f.modulos.filter((m) => m !== 'Introductie') }))]
 const cara = (n: string) => PROFESORES.find((x) => x.nombre.startsWith(n))!.foto
 let n = 0
-const etapas = FASES.map((f, i) => {
+const etapas = FASES_0.map((f, i) => {
   const mods = f.modulos.map((m) => {
     const num = m === 'Repaso final' ? -1 : n++
     return { ...MODULOS[m], n: num, quien: PROFES_MODULO[num] ?? [] }
@@ -24,9 +28,9 @@ const etapas = FASES.map((f, i) => {
       <p class="fo-lado">Cada etapa parte de situaciones que vives aquí: el café, el trabajo, el médico. <strong>Abre cada una y mira lo que vas a aprender.</strong></p>
     </div>
     {etapas.map((f, i) => (
-      <details class="pl-et" name="temario" style={`--c:${f.c}`} open={i === 0}>
+      <details class:list={['pl-et', f.c]} name="temario" open={i === 1}>
         <summary>
-          <b class="pl-n">{i + 1}</b>
+          <b class="pl-n">{i}</b>
           <div><h3>{f.nombre}</h3><p>{f.sub}</p></div>
           <span class="pl-caras">{f.quien.map((x) => <img src={cara(x)} alt="" width="52" height="52" loading="lazy" decoding="async" />)}</span>
           <span class="pl-cuanto">{f.semanas}</span>
@@ -43,24 +47,27 @@ const etapas = FASES.map((f, i) => {
               </li>
             ))}
           </ol>
-          <p class="pl-hito"><Fragment set:html={ic.diana} /><span><b>Al acabar la etapa:</b> {f.hito}</span></p>
+          {f.hito && <p class="pl-hito"><Fragment set:html={ic.diana} /><span><b>Al acabar la etapa:</b> {f.hito}</span></p>}
         </div>
       </details>
     ))}
-    <details class="pl-et noche" name="temario">
+    <details class="pl-et azul" name="temario">
       <summary>
-        <b class="pl-n"><Fragment set:html={ic.medalla} /></b>
-        <div><h3>Tu certificado</h3><p>De la escuela y con tu nombre</p></div>
+        <b class="pl-n">{etapas.length}</b>
+        <div><h3>Examen y certificado</h3><p>Compruebas lo que sabes y te llevas tu certificado</p></div>
         <span></span>
         <span class="pl-cuanto">Al terminar</span>
         <i class="pl-mas" aria-hidden="true"></i>
       </summary>
       <div class="pl-den pl-cert">
-        <CertificadoActual />
         <div>
-          <p class="pl-obj">Acredita tu nivel A1 y el trabajo que has hecho.</p>
-          <p>Lo recibes al completar la formación. Después te contamos el siguiente paso, por si quieres seguir hacia el A2.</p>
+          <p class="pl-obj">Terminas la formación sabiendo lo que has conseguido.</p>
+          <ol>
+            <li><div><b>Examen final</b><p>Repasas todo el nivel y compruebas lo que has aprendido en los diez módulos.</p></div></li>
+            <li><div><b>Certificado de la escuela</b><p>Con tu nombre. Acredita tu nivel A1 y el trabajo que has hecho.</p></div></li>
+          </ol>
         </div>
+        <CertificadoActual />
       </div>
     </details>
   </div>
@@ -73,16 +80,14 @@ const etapas = FASES.map((f, i) => {
   .pl-et summary:focus-visible { outline: 2px solid var(--clave); outline-offset: 3px; }
   /* Con la etapa abierta, las caras ya salen en cada módulo. */
   .pl-et[open] summary .pl-caras { visibility: hidden; }
-  .pl-n { font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: var(--clave); }
-  .pl-n svg { display: block; width: 48px; height: 48px; }
+  .pl-n { font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: var(--ac); }
   .pl-et h3 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 600; letter-spacing: -0.032em; }
   .pl-et summary p { margin: 3px 0 0; font-size: 16px; line-height: 24px; color: #403d6e; }
   .pl-cuanto { font-size: 15px; font-weight: 500; color: #403d6e; white-space: nowrap; }
-  .pl-et.noche summary p, .pl-et.noche .pl-cuanto { color: #cfe5ff; }
   .pl-mas { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #fff; transition: background 0.2s; }
-  .pl-mas::before, .pl-mas::after { content: ''; position: absolute; left: 17px; top: 23px; width: 14px; height: 2px; border-radius: 2px; background: var(--clave); transition: transform 0.25s, background 0.2s; }
+  .pl-mas::before, .pl-mas::after { content: ''; position: absolute; left: 17px; top: 23px; width: 14px; height: 2px; border-radius: 2px; background: var(--ac); transition: transform 0.25s, background 0.2s; }
   .pl-mas::after { transform: rotate(90deg); }
-  .pl-et[open] .pl-mas { background: var(--clave); }
+  .pl-et[open] .pl-mas { background: var(--ac); }
   .pl-et[open] .pl-mas::before { background: #fff; transform: rotate(45deg); }
   .pl-et[open] .pl-mas::after { background: #fff; transform: rotate(-45deg); }
   .pl-caras { display: flex; }
@@ -91,22 +96,18 @@ const etapas = FASES.map((f, i) => {
   .pl-den { padding: 2px 36px 38px 152px; }
   .pl-obj { max-width: 760px; margin: 0 0 28px; font-size: 20px; line-height: 29px; font-weight: 600; letter-spacing: -0.02em; }
   .pl-den ol { list-style: none; margin: 0; padding: 0; }
-  .pl-den li { display: grid; grid-template-columns: 60px minmax(0, 720px) 1fr; gap: 12px 20px; align-items: center; padding: 22px 0; border-top: 1px solid rgba(29, 0, 132, 0.12); }
-  .pl-den small { align-self: start; font-size: 15px; line-height: 26px; font-weight: 600; color: var(--clave); }
+  .pl-den li { display: grid; grid-template-columns: 60px minmax(0, 720px) 1fr; gap: 12px 20px; align-items: center; padding: 22px 0; border-top: 1px solid rgba(18, 10, 77, 0.12); }
+  .pl-den small { align-self: start; font-size: 15px; line-height: 26px; font-weight: 600; color: var(--ac); }
   .pl-den li b { display: block; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.018em; }
   .pl-den li p { margin: 4px 0 0; font-size: 16px; line-height: 25px; color: #403d6e; text-wrap: pretty; }
   .pl-den li .pl-caras { justify-self: end; }
   .pl-den li .pl-caras img { width: 44px; height: 44px; }
-  .pl-hito { display: flex; gap: 12px; margin: 0; padding-top: 20px; border-top: 1px solid rgba(29, 0, 132, 0.12); font-size: 16px; line-height: 25px; }
-  .pl-hito svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--clave); }
+  .pl-hito { display: flex; gap: 12px; margin: 0; padding-top: 20px; border-top: 1px solid rgba(18, 10, 77, 0.12); font-size: 16px; line-height: 25px; }
+  .pl-hito svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--ac); }
   .pl-hito b { font-weight: 600; }
-  .pl-et.noche { background: var(--noche); color: #fff; }
-  .pl-et.noche .pl-n { color: #8cc4ff; }
-  .pl-et.noche[open] .pl-mas { background: #8cc4ff; }
-  .pl-et.noche[open] .pl-mas::before, .pl-et.noche[open] .pl-mas::after { background: var(--noche); }
-  .pl-cert { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; }
-  .pl-cert .pl-obj { margin-bottom: 14px; }
-  .pl-cert p:last-child { margin: 0; font-size: 17px; line-height: 27px; }
+  .pl-cert { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+  .pl-cert li { display: block; }
+  .pl-cert li:last-child { padding-bottom: 0; }
 
   @media (max-width: 1000px) { .pl-den { padding-left: 36px; } .pl-cert { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
@@ -116,7 +117,6 @@ const etapas = FASES.map((f, i) => {
     .pl-et { margin-top: 10px; }
     .pl-et summary { grid-template-columns: 34px 1fr 36px; gap: 12px; padding: 20px 18px; }
     .pl-n { align-self: start; font-size: 38px; }
-    .pl-n svg { width: 32px; height: 32px; }
     .pl-et h3 { font-size: 22px; }
     .pl-et summary p { font-size: 15px; line-height: 22px; }
     .pl-cuanto { grid-column: 2; grid-row: 2; margin-top: -8px; font-size: 14.5px; }
