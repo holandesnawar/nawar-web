@@ -1,0 +1,49 @@
+---
+/**
+ * El paso de la web a la escuela (27/12/2026), como udia.es → campus.udia.es:
+ * al tocar «Acceso alumnos» la pantalla pasa al azul noche con la N hasta que
+ * llega la escuela, para que se note que se sale de la web.
+ *
+ * No añade espera: la dirección se pide en el momento del toque y esto solo
+ * tapa mientras llega. La escuela abre con la MISMA pantalla (repo learnhouse,
+ * components/Objects/Entrada/): si cambia el color, la N o el texto, en los dos.
+ *
+ * `alAbrir`: la enseña al cargar la página (la copia de la entrada, /acceso).
+ */
+import { ESCUELA_URL } from '../../lib/escuela'
+interface Props { alAbrir?: boolean; lang?: 'es' | 'nl' }
+const { alAbrir = false, lang = 'es' } = Astro.props
+---
+
+<div id="ee" class:list={['ee', { si: alAbrir }]} data-escuela={ESCUELA_URL} data-al-abrir={alAbrir ? '1' : undefined} aria-hidden="true">
+  <div><img src="/img/home-v2/logo-n-oscuro.svg" alt="" width="88" height="83" /><p>{lang === 'nl' ? 'Je gaat naar je school' : 'Entrando en tu escuela'}</p></div>
+</div>
+
+<script is:inline>
+  (function () {
+    var ee = document.getElementById('ee')
+    if (!ee) return
+    var quitar = function () { ee.classList.remove('si') }
+    if (ee.dataset.alAbrir) setTimeout(quitar, 1100)
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href]')
+      if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || a.target === '_blank') return
+      if (a.href.indexOf(ee.dataset.escuela + '/login') !== 0) return
+      ee.classList.add('si')
+      setTimeout(quitar, 8000) // si la escuela no llega, la web vuelve
+    })
+    // Al volver atrás, el navegador enseña la página tal como quedó.
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) quitar() })
+  })()
+</script>
+
+<style>
+  .ee { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, #2a10a8 0%, #160e70 58%); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+  .ee.si { opacity: 1; visibility: visible; transition: opacity 0.18s ease; }
+  .ee div { display: grid; justify-items: center; gap: 22px; }
+  .ee img { width: 88px; height: auto; }
+  .ee.si img { animation: ee-late 1.6s ease-in-out infinite; }
+  .ee p { margin: 0; font: 500 15px/1.4 Inter, system-ui, sans-serif; color: rgba(255, 255, 255, 0.9); }
+  @keyframes ee-late { 50% { transform: scale(1.06); opacity: 0.72; } }
+  @media (prefers-reduced-motion: reduce) { .ee.si img { animation: none; } }
+</style>

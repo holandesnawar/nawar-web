@@ -3,6 +3,7 @@
 // (/zz-marca-q7x3k9) y los recursos: el logo en neón con las caras del
 // equipo alrededor y las columnas de enlaces.
 import NeonNawar from './NeonNawar.astro'
+import EntradaEscuela from './EntradaEscuela.astro'
 import { EQUIPO } from '../../lib/equipo'
 import { RUTAS_EMPRESA, type Idioma } from '../../lib/empresasV2'
 import { ic, ACCESO, LOGO_OSCURO, FORMACION_V2, BASE_V2, LISTA_A1A2 } from '../../lib/homeV2'
@@ -73,13 +74,22 @@ const CARAS: { n: string; x: number; y: number; r: number; f?: string }[] = [
         </Fragment>
       )}
       <div>
+        {/* Sin las condiciones de contratación (27/12, el usuario): van donde se
+            paga y en las pestañas de los textos legales. */}
         <h4>{nl ? 'Juridisch' : 'Legal'}</h4>
-        <ul><li><a href={`${BASE_V2}/condiciones-de-contratacion`}>{nl ? 'Verkoopvoorwaarden' : 'Condiciones de contratación'}</a></li><li><a href={`${BASE_V2}/terminos-y-condiciones`}>{nl ? 'Gebruiksvoorwaarden' : 'Términos y condiciones'}</a></li><li><a href={`${BASE_V2}/politica-de-privacidad`}>{nl ? 'Privacyverklaring' : 'Política de privacidad'}</a></li><li><a href={`${BASE_V2}/cookies`}>Cookies</a></li></ul>
+        <ul><li><a href={`${BASE_V2}/terminos-y-condiciones`}>{nl ? 'Gebruiksvoorwaarden' : 'Términos y condiciones'}</a></li><li><a href={`${BASE_V2}/politica-de-privacidad`}>{nl ? 'Privacyverklaring' : 'Política de privacidad'}</a></li></ul>
       </div>
     </div>
-    <div class="u-pie-abajo"><span>© 2026 Holandés Nawar</span><a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a></div>
+    <div class="u-pie-abajo">
+      <span>© 2026 Holandés Nawar</span>
+      <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a>
+      {/* Reabre el aviso de cookies (AvisoV2). A propósito menos visible. */}
+      <button type="button" data-cookies>{nl ? 'Cookievoorkeuren' : 'Preferencias de medición'}</button>
+    </div>
   </div>
 </footer>
+
+<EntradaEscuela lang={nl ? 'nl' : 'es'} />
 
 <script is:inline>
   // El logo del pie se enciende (el neón de NeonNawar): en el ordenador al

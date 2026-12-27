@@ -493,6 +493,17 @@ Sin casilla de privacidad (preferencia del usuario).
 - Copias sueltas en la raíz del repo (`bienvenido.astro`, etc.) **no se
   sirven**: las de verdad están en `src/pages/`.
 
+## Pie y paso a la escuela en la web de pruebas (27/12/2026)
+
+- **«Preferencias de medición»** abajo del pie, en apagado, reabre el aviso de
+  cookies (`data-cookies`). Fuera del pie el enlace «Cookies» y las **condiciones
+  de contratación** (el usuario): siguen en las pestañas de los textos legales y
+  donde se paga (`/matricula-formacion-nawar` y la caja de la escuela). No
+  quitarlas de ahí: quien paga tiene que poder leerlas antes.
+- **`EntradaEscuela.astro`** (la lleva `PieV2`): al tocar «Acceso alumnos», azul
+  noche con la N, «Entrando en tu escuela». Sin espera añadida. La escuela abre con
+  la misma (repo learnhouse, `lib/nawar/entradaWeb.ts`): si cambia una, la otra.
+
 ## Probar en local
 
 ```
