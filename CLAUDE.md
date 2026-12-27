@@ -462,7 +462,9 @@ Las dos animaciones del usuario (`nawar-neon_1.html` y
 - Frases del pie (27/12): «Da igual que empieces de cero.» (negrita, celeste) /
   «Aquí aprendes holandés de verdad.» (grande, 600) / «Escuela de holandés para
   hispanohablantes» (celeste, 600). Las 7 caras repartidas alrededor del logo.
-- Redes del pie: iconos sin fondo, 24 px.
+- Redes del pie: iconos sin fondo, 24 px. **Sin el correo** (27/12, el usuario: «no sirve»): ni icono ni texto.
+- **Aviso legal** (27/12, `aviso-legal.astro`): titular, KVK e IVA; enlazado en los dos pies. Hacía falta porque
+  esos datos solo salían en las condiciones de contratación, que ya no están en el pie.
 
 ### Fondos animados de la marca (`FondoNawar.astro`)
 ⚠️ Desde el 22/12/2026 no se usan en ninguna página (los sustituye la calle).
