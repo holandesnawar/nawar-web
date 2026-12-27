@@ -3,12 +3,55 @@
 // fondo A4 de la escuela, learnhouse → nawar-certificado-fondo.png, 4000 px) con
 // «Tu nombre» puesto. Recto y en tres tamaños: girado y encogido desde uno solo, la
 // letra pequeña se veía pixelada (27/12).
+// Con ratón, se inclina en 3D hacia donde está el cursor, con un brillo que lo sigue.
 const f = (w: number) => `/img/home-v2/certificado-a4-${w}.webp`
 ---
 
-<img class="cert-a4" src={f(1120)} srcset={[560, 1120, 1680].map((w) => `${f(w)} ${w}w`).join(', ')} sizes="(max-width: 1000px) 88vw, 490px"
-  width="1120" height="792" alt="Certificado de finalización de la formación, con el nombre del alumno" loading="lazy" decoding="async" />
+<div class="cert-3d" data-cert>
+  <div class="cert-hoja">
+    <img src={f(1120)} srcset={[560, 1120, 1680].map((w) => `${f(w)} ${w}w`).join(', ')} sizes="(max-width: 1000px) 88vw, 490px"
+      width="1120" height="792" alt="Certificado de finalización de la formación, con el nombre del alumno" loading="lazy" decoding="async" />
+  </div>
+</div>
+
+<script>
+  if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-cert]').forEach((caja) => {
+      const hoja = caja.firstElementChild as HTMLElement
+      // x e y van de -1 a 1; la hoja persigue al ratón poco a poco, nunca a saltos.
+      let x = 0, y = 0, dentro = 0, mx = 0, my = 0, md = 0, antes = 0, cuadro = 0
+      const mover = (t: number) => {
+        const k = 1 - Math.exp(-Math.min(50, t - antes || 16) / 130)
+        antes = t
+        x += (mx - x) * k; y += (my - y) * k; dentro += (md - dentro) * k
+        const quieto = Math.abs(mx - x) + Math.abs(my - y) + Math.abs(md - dentro) < 0.002
+        if (quieto && !md) {
+          hoja.removeAttribute('style'); x = y = dentro = 0
+        } else {
+          hoja.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 17).toFixed(2)}deg) scale(${(1 + dentro * 0.015).toFixed(4)})`
+          hoja.style.setProperty('--sx', `${(-x * 22).toFixed(1)}px`)
+          hoja.style.setProperty('--bx', `${(50 + x * 50).toFixed(1)}%`)
+          hoja.style.setProperty('--by', `${(50 + y * 50).toFixed(1)}%`)
+          hoja.style.setProperty('--b', dentro.toFixed(3))
+        }
+        cuadro = quieto ? 0 : requestAnimationFrame(mover)
+      }
+      const seguir = () => { if (!cuadro) { antes = performance.now(); cuadro = requestAnimationFrame(mover) } }
+      caja.addEventListener('pointermove', (e) => {
+        const r = caja.getBoundingClientRect()
+        mx = ((e.clientX - r.left) / r.width) * 2 - 1
+        my = ((e.clientY - r.top) / r.height) * 2 - 1
+        md = 1; seguir()
+      })
+      caja.addEventListener('pointerleave', () => { mx = my = md = 0; seguir() })
+    })
+  }
+</script>
 
 <style>
-  .cert-a4 { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; box-shadow: 0 1px 2px rgba(18, 10, 77, 0.08), 0 22px 44px -20px rgba(18, 10, 77, 0.35); }
+  .cert-3d { width: 100%; max-width: 560px; perspective: 1100px; }
+  .cert-hoja { position: relative; border-radius: 10px; box-shadow: 0 1px 2px rgba(18, 10, 77, 0.08), var(--sx, 0px) 22px 44px -20px rgba(18, 10, 77, 0.38); }
+  .cert-hoja img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  /* El brillo: azul muy claro, porque sobre papel blanco un reflejo blanco no se ve. */
+  .cert-hoja::after { content: ''; position: absolute; inset: 0; border-radius: 10px; pointer-events: none; opacity: var(--b, 0); background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), rgba(255, 255, 255, 0.16), rgba(140, 196, 255, 0.12) 45%, rgba(18, 10, 77, 0.1)); }
 </style>
