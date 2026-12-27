@@ -19,6 +19,8 @@ export interface Recurso {
   formatoLargo: string
   portada: string
   portadaAlt: string
+  /** La imagen de la página de Recursos (27/12, del usuario): ruta, ancho y alto. */
+  mockup: [string, number, number]
   /** Color de la trama de la tarjeta. */
   color: string
   oscuro: string
@@ -52,6 +54,7 @@ export const RECURSOS: Recurso[] = [
     formatoLargo: 'Guía en PDF de 15 páginas, en seis capítulos. Te llega al correo.',
     portada: '/img/guia-bases.png',
     portadaAlt: 'Portada de la guía gratuita: las bases del neerlandés para hispanohablantes',
+    mockup: ['/img/home-v2/recursos/bases.webp', 1150, 1162],
     color: '#2474e5',
     oscuro: '#160e70',
     landing: {
@@ -79,6 +82,7 @@ export const RECURSOS: Recurso[] = [
     formatoLargo: 'Guía en PDF de más de 25 páginas. Te llega al correo.',
     portada: 'https://d1yei2z3i6k35z.cloudfront.net/9533860/69064525e0b0e_Aprenderneerlandesdesdeelespanol1.png',
     portadaAlt: 'Portada de la guía gratuita Hebben of Zijn',
+    mockup: ['/img/home-v2/recursos/hebben.webp', 1136, 1076],
     color: '#4da3ff',
     oscuro: '#1d0084',
     landing: {
