@@ -71,6 +71,7 @@
   cada página; `robots.txt` no puede bloquear lo que lleva `noindex` ni `/formacion`. Las canónicas van sin barra
   final (las pone el Layout). Los títulos y descripciones son los de antes: no cambiarlos.
 - Del blog no se tocan los artículos de inburgering (lo pidió el usuario).
+- **El blog no va en la portada** («quita blog de inicio», 27/12): solo en el menú y el pie.
 
 ## La web nueva, cómo se hizo: `/zz-marca-q7x3k9`
 
