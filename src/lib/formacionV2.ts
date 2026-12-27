@@ -91,10 +91,10 @@ export const MODULOS: Record<string, { t: string; d: string }> = {
   'Repaso final': { t: 'Repaso de todo el nivel', d: 'Un repaso guiado, con refuerzo de lo que más te cuesta y la revisión final de tu progreso.' },
 }
 
-/** Quién enseña cada módulo, por número (usuario, 26/12). El 0 y el repaso, sin nadie. */
+/** Quién enseña cada módulo, por número (usuario, 26 y 27/12). El 0 y el repaso, sin nadie. */
 export const PROFES_MODULO: string[][] = [
   [], ['Luna', 'Bas'], ['Luna', 'Bas'], ['Luna', 'Bas', 'Paul'], ['Paul', 'Bas'], ['Paul', 'Bas'],
-  ['Marcia', 'Margreet'], ['Marcia', 'Margreet'], ['Marcia', 'Margreet'], ['Margreet', 'Luna'], ['Margreet', 'Luna'],
+  ['Margreet'], ['Marcia', 'Margreet'], ['Marcia', 'Margreet'], ['Margreet', 'Luna'], ['Margreet', 'Luna'],
 ]
 /** «1, 2 y 3» */
 export const lista = (a: (string | number)[]) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : String(a[0] ?? '')
