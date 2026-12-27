@@ -526,7 +526,7 @@ Sin casilla de privacidad (preferencia del usuario).
   donde se paga (`/matricula-formacion-nawar` y la caja de la escuela). No
   quitarlas de ahí: quien paga tiene que poder leerlas antes.
 - **`EntradaEscuela.astro`** (la lleva `PieV2`): al tocar «Acceso alumnos», azul
-  noche con la N, «Entrando en tu escuela». Sin espera añadida. La escuela abre con
+  noche y SOLO la N, sin texto (lo pidió el usuario). Sin espera añadida. La escuela abre con
   la misma (repo learnhouse, `lib/nawar/entradaWeb.ts`): si cambia una, la otra.
 
 ## Probar en local
