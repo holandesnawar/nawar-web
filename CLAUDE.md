@@ -69,6 +69,8 @@
 - Siguen con el diseño antiguo, sin enlazar desde la web: `formacion-nawar-a0-a1` y `formacion-a0-a1-sept-ads` (sin precio),
   `matricula-formacion-nawar` (lleva a la caja; la usa el «Cambiar» de la escuela), `lista-de-espera`, `bienvenido` y
   `ebook-a0-a1`. **Black Friday se queda como está** (27/12): el QR del ebook lleva ahí.
+- **Privacidad: solo se nombran systeme.io, Vercel, Railway y Meta** (27/12, «la competencia puede ver»); lo demás, por tipo de
+  servicio y con «escríbenos y te lo decimos», que es lo que pide la ley. Las cookies sí van con su nombre.
 - **«Masterclass», con mayúscula**, como Spreekclub (27/12), en los textos en español.
 - **Google** (decidido por el usuario): se indexan home, `/formacion`, `/nuestra-vision`, `/blog` y sus artículos y
   `/contacto`. **Nunca las guías, Recursos ni empresas.** Lista en `astro.config.mjs` (mapa del sitio) y `noindex` en
