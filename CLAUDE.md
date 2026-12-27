@@ -334,8 +334,10 @@ la de verdad (Black Friday no: no hace falta).
   usuario, para no perder posiciones): home, formación, visión, contacto, blog y guías. Las
   páginas sin pareja van con «holandés». No cambiarlos sin que lo pida.
 - **Plan en el móvil**: las cuatro etapas plegadas (`.pl-abrir`), sin la barra de píldoras.
-- **Directo**: una hora a la semana con un profesor (masterclass) y dos de conversación
-  en **grupos pequeños**. No escribir «monitor» («baja calidad») ni prometer un profe en los grupos.
+- **Directo** (27/12, dicho por el usuario): **7 horas a la semana**. Masterclass, 1 h (siempre algo nuevo,
+  con un objetivo, grabada). **Spreekclub**, 6 h: lunes 3 h y viernes 3 h, en grupos pequeños para hablar. Y
+  aparte, tutorías privadas. En el Spreekclub la primera hora es con profe y las otras dos con monitor, pero
+  **eso no se escribe en la web** (nada de «monitor»: «baja calidad»).
 - **Logo nuevo en el certificado y en el paquete**: `img/home-v2/{certificado,escuela-todo}.webp`,
   copias retocadas; las de siempre siguen con el viejo porque las usa la web de verdad.
 - **Privacidad**: servicios, grabaciones, borrado y menores salen de la política publicada en la
@@ -365,7 +367,7 @@ la de verdad (Black Friday no: no hace falta).
 
 ### La formación, como la página de curso de UDIA (27/12/2026)
 - Orden: cabecera (formulario fijo a la derecha, cuatro cifras **del mismo ancho** y tres checks) →
-  índice pegado (`.fo-indice`, solo ordenador) → de un vistazo (`FICHA` + bloque de las 3 horas) → al
+  índice pegado (`.fo-indice`, solo ordenador) → de un vistazo (`FICHA` + bloque de las 7 horas) → al
   terminar → una semana (`SEMANA`) → temario → el método → ¿te reconoces? → admisión →
   preguntas de la formación. Abajo, **barra fija** con el botón (`.fo-pegado`), en claro y en oscuro.
 - **Temario** (`PlanV2`, `<details>`): etapas de color que se abren con sus módulos y quién los da
