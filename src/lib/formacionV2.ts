@@ -34,7 +34,7 @@ export const EN_DIRECTO = [
     puntos: ['Un tema por sesión, de principio a fin', 'Preguntas en directo, o antes desde Consultas', 'Queda grabada si no puedes venir'],
   },
   {
-    ico: ic.charla, cuando: 'Dos horas por semana · grupos pequeños', t: 'Grupos de conversación',
+    ico: ic.charla, cuando: 'Lunes y viernes · 3 horas cada día', t: 'Spreekclub',
     d: 'Sesiones para hablar en neerlandés con otros alumnos, en grupos pequeños. Aquí no se explica teoría: se habla.',
     puntos: ['Hablas desde la primera semana', 'Grupos pequeños, para que hables de verdad', 'Sin miedo a equivocarte: es para eso'],
   },
@@ -144,7 +144,7 @@ export const DUDAS: Duda[] = [
   { q: '¿Necesito conocimientos previos?', a: 'No. La formación está pensada para hispanohablantes desde nivel 0. Usamos estructuras claras y comparaciones con el español, incluso si nunca has estudiado otro idioma.', chips: [] },
   { q: '¿Cómo es la matrícula?', a: 'Dejas tus datos, ves cómo es la formación por dentro y hablamos contigo en una llamada de 30 minutos: de dónde partes, qué quieres conseguir y si la formación encaja contigo.', chips: ['Tu punto de partida', 'Tu objetivo', 'Cómo es la formación', 'Las condiciones'] },
   { q: '¿Cuánto tiempo tengo que dedicarle?', a: 'Con 20 o 30 minutos al día avanzas bien. Las lecciones las haces cuando te viene mejor; lo único con horario son las clases en directo de cada semana.', chips: ['20-30 minutos al día', 'Clases en directo cada semana', 'A tu ritmo', 'Desde el móvil'] },
-  { q: '¿Cómo son las clases en directo? ¿Y si no puedo ir?', a: 'Cada semana hay una masterclass en directo con un profesor, sobre un tema concreto que pones en práctica esa misma semana, y dos horas de conversación en grupos pequeños, para hablar en neerlandés con otros alumnos desde el principio. Si un día no puedes ir a la masterclass, queda grabada y la ves después.', chips: [] },
+  { q: '¿Cómo son las clases en directo? ¿Y si no puedo ir?', a: 'Son 7 horas a la semana. Una es la masterclass: cada semana aprendes algo nuevo, con un objetivo claro, y queda grabada por si no puedes ir. Las otras seis son el Spreekclub, los lunes y los viernes: grupos pequeños para hablar en neerlandés con otros alumnos desde el principio.', chips: [] },
   { q: '¿Qué soporte tengo si me surgen dudas?', a: 'Tienes el sistema de consultas de la escuela: dejas tu duda por escrito y te la responde un profesor. Además, asistencia directa por correo y WhatsApp, y la comunidad de alumnos para resolver dudas y practicar con otros hispanohablantes.', chips: [] },
   { q: '¿Es difícil el holandés para un hispanohablante?', a: 'Tiene sonidos nuevos (la g, la ui, la ij) y un orden de las palabras distinto al del español, pero mucho vocabulario se parece al español o al inglés. Lo que lo hace difícil suele ser aprenderlo con explicaciones pensadas para angloparlantes. Explicado desde el español, cada regla se apoya en lo que ya sabes.', chips: [] },
   { q: '¿Por qué aprender holandés si ya hablo inglés?', a: 'Hablar neerlandés es clave para acceder a empleos de calidad, estudios universitarios y beneficios migratorios. El inglés ayuda a defenderse, pero quien de verdad destaca es quien domina el neerlandés.', chips: [] },
