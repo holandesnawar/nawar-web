@@ -10,11 +10,7 @@ mainImage:
 readingMinutes: 3
 seo:
   title: Cómo hacer la compra en neerlandés sin problemas
-  description: Hacer la compra en un país de habla neerlandesa puede parecer
-    complicado al principio, pero con un poco de práctica y conocimiento del
-    vocabulario básico, podrás desenvolverte sin problemas. Aquí te ofrecemos
-    algunos consejos y frases útiles para que tu experiencia de compra sea más
-    sencilla y fluida.
+  description: "Palabras y frases en neerlandés para hacer la compra en Países Bajos: pedir ayuda, preguntar precios y pagar en caja, con su traducción al español."
 ---
 ## **🛒 1. Conoce el vocabulario básico**
 

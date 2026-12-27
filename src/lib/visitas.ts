@@ -146,6 +146,8 @@ function avisar(mas: Record<string, unknown> = {}): void {
 }
 
 export function contarVisita(): void {
+  // La web anterior guardada y las pruebas (/zz-…) no cuentan.
+  if (location.pathname.startsWith('/zz-')) return
   avisar()
 }
 

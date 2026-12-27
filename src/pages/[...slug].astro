@@ -21,6 +21,10 @@ export const prerender = false
 
 const slug = (Astro.params.slug || '').toString().replace(/^\/+|\/+$/g, '')
 
+// Las direcciones de cuando la web nueva estaba en pruebas (27/12/2026).
+const prueba = slug.match(/^zz-marca-q7x3k9(?:\/(.*))?$/)
+if (prueba) return Astro.redirect(`/${prueba[1] ?? ''}${Astro.url.search}`, 302)
+
 // Lo que a todas luces no es un atajo: archivos (con extensión), rutas
 // internas de Astro y la API. Directo al 404, sin molestar a la escuela.
 const noEsAtajo =

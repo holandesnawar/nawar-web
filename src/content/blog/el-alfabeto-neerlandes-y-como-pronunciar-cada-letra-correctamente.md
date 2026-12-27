@@ -10,13 +10,7 @@ mainImage:
 readingMinutes: 5
 seo:
   title: El alfabeto neerlandés y cómo pronunciar cada letra correctamente
-  description: El neerlandés, o holandés, es un idioma germánico hablado
-    principalmente en los Países Bajos, Bélgica y algunas regiones de Surinam y
-    las Antillas Neerlandesas. Al igual que muchos otros idiomas, el neerlandés
-    tiene un alfabeto que contiene 26 letras, similar al alfabeto latino, pero
-    con algunas peculiaridades en cuanto a pronunciación. En este artículo,
-    exploraremos las letras del alfabeto neerlandés y cómo pronunciarlas
-    correctamente.
+  description: "El alfabeto neerlandés letra a letra: cómo se dice cada una, los sonidos que no existen en español y ejemplos para practicarlos."
 ---
 El alfabeto neerlandés tiene 26 letras: las mismas que el español, menos la ñ. Muchas suenan casi igual que en español. Otras engañan, porque las ves escritas y las lees como en español. Aquí tienes las 26, con el nombre de cada una, cómo suena y un ejemplo.
 

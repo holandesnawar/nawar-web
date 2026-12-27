@@ -50,6 +50,8 @@ function primeraVez(clave: string): boolean {
 }
 
 function enviar(embudo: Embudo, paso: Paso | 'video', video = 0): void {
+  // La web anterior guardada (/zz-web-anterior) no cuenta.
+  if (location.pathname.startsWith('/zz-')) return
   const s = sesion()
   if (!s) return
   const u = leerUTM()

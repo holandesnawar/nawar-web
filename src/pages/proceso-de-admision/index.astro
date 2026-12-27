@@ -1,24 +1,11 @@
 ---
-/**
- * /proceso-de-admision — pasos 1 y 2 del embudo nuevo (02/10).
- *
- * Paso 1: el vídeo se ve bloqueado. Al darle al play sale una ventanita con
- * tres datos (nombre, correo y WhatsApp con su prefijo). Al mandarlos, la
- * escuela ya tiene el lead (sale en Panel → Llamadas como "No terminó",
- * marcado "Proceso de admisión") y el vídeo arranca.
- *
- * Paso 2: el vídeo. El botón "Siguiente paso" está a la vista desde el
- * principio pero BLOQUEADO, y se desbloquea y se ilumina al terminar el
- * vídeo (pedido del usuario: que se vea que hay un paso más y que se gana
- * viendo el vídeo). Si el reproductor no deja saber cuándo termina (un
- * bloqueador, un fallo de red), el botón se abre solo: nadie se queda
- * atascado por un fallo nuestro.
- *
- * El paso 3 vive en /proceso-de-admision/paso-3, con los datos ya puestos.
- * Ver src/lib/admision.ts para el porqué de todo el embudo.
- */
+// Web nueva (22/12/2026): /proceso-de-admision con la marca nueva (a donde
+// llevan /agendar y las guías). Paso 1, los datos; paso 2, el vídeo; paso 3, en
+// ./paso-3. El guion es el de siempre: ver src/pages/proceso-de-admision.
 import Layout from '../../layouts/Layout.astro'
+import MarcoEmbudo from '../../components/home-v2/MarcoEmbudo.astro'
 import { PREFIJOS, PREVIEW_DESDE, PREVIEW_HASTA, VIDEO_DURACION, VIDEO_PORTADA, VIDEO_URL, leerVideo } from '../../lib/admision'
+import { BASE_V2 } from '../../lib/homeV2'
 
 export const prerender = true
 
@@ -30,20 +17,13 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
   title="Proceso de admisión — Holandés Nawar"
   description="Proceso de admisión a la Formación Nawar A0-A1."
   noindex={true}
+  consentimiento="v2"
 >
-  <div class="ad-page">
-    <div class="ad-glow1" aria-hidden="true"></div>
-    <div class="ad-glow2" aria-hidden="true"></div>
-    <div class="ad-dots" aria-hidden="true"></div>
-
-    <div class="ad-shell">
-      <a href="/" class="ad-logo-link" aria-label="Volver al inicio">
-        <img src="https://d1yei2z3i6k35z.cloudfront.net/9533860/671a9c9265e23_Logo_Nawar_2.png" alt="Holandés Nawar" class="ad-logo" width="150" height="38" />
-      </a>
-
+  <MarcoEmbudo>
+    <div class="ad">
       <!-- Los tres pasos, siempre a la vista: que se sepa que esto es un proceso. -->
       <div class="ad-pasos" id="ad-pasos" data-paso="1">
-        <p class="ad-eyebrow">Proceso de admisión · <span id="ad-paso-texto">Paso 1 de 3</span></p>
+        <p class="ad-eyebrow">Proceso de admisión</p>
         <ol class="ad-linea">
           <li data-n="1"><span class="ad-bolita">1</span><span class="ad-paso-nombre">Datos</span></li>
           <li data-n="2"><span class="ad-bolita">2</span><span class="ad-paso-nombre">Método</span></li>
@@ -51,7 +31,7 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
         </ol>
       </div>
 
-      <h1 class="ad-title">El método para llegar al A1 en&nbsp;16&nbsp;semanas</h1>
+      <h1 class="ad-title">El método para defenderte en holandés en&nbsp;16&nbsp;semanas</h1>
       <p class="ad-lead">
         <strong>Mira el vídeo entero:</strong> verás cómo es la formación por dentro y si encaja contigo.
         Al terminar, se abre el último paso de tu matrícula.
@@ -80,7 +60,7 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
 
       <!-- El botón del paso 3: siempre a la vista, bloqueado hasta el final del vídeo. -->
       <div class="ad-seguir">
-        <a href="/proceso-de-admision/paso-3" class="ad-btn-seguir" id="ad-seguir" aria-disabled="true" tabindex="-1">
+        <a href={`${BASE_V2}/proceso-de-admision/paso-3`} class="ad-btn-seguir" id="ad-seguir" aria-disabled="true" tabindex="-1">
           <svg class="ad-ico-candado" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           <span>Completar mi matrícula</span>
           <span class="ad-flecha" aria-hidden="true">›</span>
@@ -94,7 +74,7 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
       <div class="ad-modal-fondo" data-cerrar></div>
       <div class="ad-modal-caja" role="dialog" aria-modal="true" aria-labelledby="ad-modal-titulo">
         <button type="button" class="ad-cerrar" data-cerrar aria-label="Cerrar">×</button>
-        <p class="ad-modal-eyebrow">Paso 1 de 3 · Tus datos</p>
+        <p class="ad-modal-eyebrow">Tus datos</p>
         <h2 class="ad-modal-titulo" id="ad-modal-titulo">Desbloquea el vídeo</h2>
         <p class="ad-modal-lead">Déjanos tus datos y empieza tu proceso de admisión.</p>
         <form id="ad-form" novalidate>
@@ -127,18 +107,18 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
             Ver el vídeo
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="ad-legal">Al continuar aceptas la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad</a>. Nada de spam.</p>
+          <p class="ad-legal">Al continuar aceptas la <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank" rel="noopener">política de privacidad</a>. Nada de spam.</p>
         </form>
       </div>
     </div>
-  </div>
+  </MarcoEmbudo>
 </Layout>
 
 <script>
   import { leerUTM, guardarUTM } from '../../lib/utm'
   import { contextoDelLead } from '../../lib/recorrido'
   import { CLAVE_DATOS, CLAVE_POSICION, CLAVE_VIDEO, telefonoCompleto, type DatosAdmision } from '../../lib/admision'
-  import { marcarPaso as pasoEmbudo, marcarVideo } from '../../lib/pasosEmbudo'
+  import { encenderCasas, paso as pasoEmbudo, video as marcarVideo } from '../../lib/embudoV2'
   guardarUTM()
   // KPIs del panel (20/10): cuántos entran, dejan sus datos y ven el vídeo.
   pasoEmbudo('admision', 'visita')
@@ -152,7 +132,6 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
   const seguir = $<HTMLAnchorElement>('ad-seguir')
   const nota = $('ad-seguir-nota')
   const pasos = $('ad-pasos')
-  const pasoTexto = $('ad-paso-texto')
   const proveedor = caja.dataset.proveedor || ''
   const src = caja.dataset.src || ''
 
@@ -171,7 +150,6 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
   // ── La línea de pasos ─────────────────────────────────────────────────
   const marcarPaso = (n: number) => {
     pasos.dataset.paso = String(n)
-    pasoTexto.textContent = `Paso ${Math.min(n, 3)} de 3`
   }
 
   // ── Avisar a la escuela (por la misma puerta que /agendar) ───────────
@@ -233,6 +211,7 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
     nota.textContent = porFallo ? 'Ya puedes seguir con tu matrícula.' : '¡Vídeo terminado! Ya puedes seguir con tu matrícula.'
     nota.classList.add('abierto')
     marcarPaso(3)
+    encenderCasas(10)
   }
   seguir.addEventListener('click', (e) => {
     if (seguir.getAttribute('aria-disabled') === 'true') {
@@ -294,7 +273,11 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
     else if (t > tope) {
       tope = t
       if (tope - guardadoEn >= 2) { guardadoEn = tope; guardar(CLAVE_POSICION, Math.floor(tope)) }
-      if (duracion > 0) marcarVideo('admision', (tope / duracion) * 100)
+      if (duracion > 0) {
+        marcarVideo('admision', (tope / duracion) * 100)
+        // La calle se enciende a la vez que avanza el vídeo.
+        encenderCasas(1 + Math.floor((tope / duracion) * 9))
+      }
     }
   }
   /** Desde dónde arranca el reproductor: donde lo dejó (un pelín antes, para
@@ -507,116 +490,3 @@ const opciones = PREFIJOS.map((p, i) => ({ ...p, valor: `${i}` }))
   else if (datos) marcarPaso(2)
   ponerPreview()
 </script>
-
-<style>
-  .ad-page {
-    min-height: 100vh; background: #1D0084; position: relative; overflow: hidden;
-    display: flex; justify-content: center; padding: 44px 24px 96px;
-  }
-  .ad-glow1 { position: absolute; top: -140px; left: 50%; transform: translateX(-50%); width: 960px; height: 560px; background: radial-gradient(ellipse at center, rgba(11,109,240,0.5) 0%, transparent 65%); pointer-events: none; }
-  .ad-glow2 { position: absolute; bottom: -60px; right: -80px; width: 600px; height: 400px; background: radial-gradient(ellipse at center, rgba(77,163,255,0.16) 0%, transparent 65%); pointer-events: none; }
-  .ad-dots { position: absolute; inset: 0; pointer-events: none; opacity: 0.4; background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 28px 28px; }
-  .ad-shell { position: relative; z-index: 1; width: 100%; max-width: 860px; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .ad-logo-link { display: inline-block; margin-bottom: 28px; }
-  .ad-logo { height: 38px; width: auto; object-fit: contain; }
-
-  /* Los pasos */
-  .ad-pasos { width: 100%; max-width: 520px; margin-bottom: 26px; }
-  .ad-eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #4da3ff; }
-  .ad-linea { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
-  .ad-linea::before { content: ''; position: absolute; top: 15px; left: 16.6%; right: 16.6%; height: 2px; background: rgba(255,255,255,0.18); }
-  .ad-linea li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-  .ad-bolita { width: 32px; height: 32px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #1D0084; border: 2px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.7); position: relative; z-index: 1; transition: all .25s; }
-  .ad-paso-nombre { font-size: 12.5px; color: rgba(255,255,255,0.65); font-weight: 500; }
-  .ad-pasos[data-paso="1"] li[data-n="1"] .ad-bolita,
-  .ad-pasos[data-paso="2"] li[data-n="2"] .ad-bolita,
-  .ad-pasos[data-paso="3"] li[data-n="3"] .ad-bolita { background: #4da3ff; border-color: #4da3ff; color: #0a1656; }
-  .ad-pasos[data-paso="2"] li[data-n="1"] .ad-bolita,
-  .ad-pasos[data-paso="3"] li[data-n="1"] .ad-bolita,
-  .ad-pasos[data-paso="3"] li[data-n="2"] .ad-bolita { background: #fff; border-color: #fff; color: #1D0084; }
-  .ad-pasos[data-paso="1"] li[data-n="1"] .ad-paso-nombre,
-  .ad-pasos[data-paso="2"] li[data-n="2"] .ad-paso-nombre,
-  .ad-pasos[data-paso="3"] li[data-n="3"] .ad-paso-nombre { color: #fff; font-weight: 700; }
-
-  .ad-title { font-family: var(--font-poppins), system-ui, sans-serif; font-size: clamp(29px, 4.7vw, 44px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; margin: 0; max-width: 860px; text-wrap: balance; }
-  /* En el ordenador, en una sola línea (03/10). Con Poppins Bold mide 840 px
-     a 42 px y la columna tiene 860: a 44 px ya no cabía. */
-  @media (min-width: 960px) {
-    .ad-title { font-size: 42px; white-space: nowrap; text-wrap: nowrap; }
-  }
-  .ad-lead { font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.6; color: rgba(255,255,255,0.9); margin: 16px 0 0; max-width: 860px; }
-  .ad-lead strong { color: #fff; }
-
-  /* El vídeo */
-  .ad-video { width: 100%; aspect-ratio: 16 / 9; margin-top: 28px; border-radius: 16px; overflow: hidden; position: relative; background: #0a1656; }
-  .ad-candado { position: absolute; inset: 0; width: 100%; height: 100%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: inherit; padding: 0;
-    background: radial-gradient(circle at 75% 15%, rgba(77,163,255,0.22), transparent 55%), linear-gradient(180deg, #14248f 0%, #0a1656 100%); background-size: cover; background-position: center; }
-  .ad-candado[hidden] { display: none; }
-  .ad-preview { position: absolute; inset: -2px; pointer-events: none; overflow: hidden; }
-  .ad-preview :global(iframe), .ad-preview :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
-  /* Con previsualización, el candado deja ver el vídeo detrás, oscurecido. */
-  .ad-video.con-preview .ad-candado { background: linear-gradient(180deg, rgba(10,22,86,0.30) 0%, rgba(10,22,86,0.55) 100%); }
-  /* Un reproductor normal: botón translúcido en el centro y una barra abajo
-     con la duración. Nada de halos ni pastillas de colores. */
-  .ad-play { width: 72px; height: 72px; border-radius: 9999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); color: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .15s; }
-  .ad-candado:hover .ad-play { background: rgba(255,255,255,0.26); }
-  .ad-barra { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 16px 12px; background: linear-gradient(transparent, rgba(0,0,0,0.38)); font-size: 13px; color: rgba(255,255,255,0.85); }
-  .ad-candado-texto { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
-  .ad-duracion { font-variant-numeric: tabular-nums; font-weight: 500; }
-  /* El reproductor 2 px más grande que su caja por cada lado: así no asoma
-     el filo negro del iframe en los bordes redondeados (03/10). */
-  .ad-reproductor { position: absolute; inset: -2px; }
-  .ad-reproductor :global(iframe), .ad-reproductor :global(video) { width: 100%; height: 100%; border: 0; display: block; background: #000; }
-  .ad-reproductor :global(.ad-sin-video) { margin: 0; height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; font-size: 15px; color: rgba(255,255,255,0.85); }
-
-  /* El botón del paso 3 */
-  .ad-seguir { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-  .ad-btn-seguir { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 30px; border-radius: 12px; font-size: 16.5px; font-weight: 700; text-decoration: none;
-    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55); border: 1px dashed rgba(255,255,255,0.3); cursor: not-allowed; transition: all .3s; }
-  .ad-btn-seguir .ad-flecha { font-size: 20px; line-height: 1; }
-  .ad-btn-seguir.abierto { background: #4da3ff; color: #0a1656; border: 1px solid #4da3ff; cursor: pointer; animation: ad-latido 1.8s ease-out 3; }
-  .ad-btn-seguir.abierto:hover { background: #5eb4ff; }
-  .ad-btn-seguir.abierto .ad-ico-candado { display: none; }
-  @keyframes ad-latido { 0% { box-shadow: 0 0 0 0 rgba(77,163,255,0.6); } 100% { box-shadow: 0 0 0 18px rgba(77,163,255,0); } }
-  .ad-seguir-nota { margin: 0; font-size: 13px; color: rgba(255,255,255,0.65); }
-  .ad-seguir-nota.abierto { color: #9fd0ff; font-weight: 600; }
-  .ad-seguir-nota.sacudir { animation: ad-sacudir .4s; color: #fff; }
-  @keyframes ad-sacudir { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-
-  /* La ventanita (blanca, como la caja de pago de la escuela) */
-  .ad-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
-  .ad-modal[hidden] { display: none; }
-  .ad-modal-fondo { position: absolute; inset: 0; background: rgba(5,10,40,0.72); backdrop-filter: blur(3px); }
-  .ad-modal-caja { position: relative; width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; background: #fff; border-radius: 18px; padding: 30px 26px 24px; color: #1D0084; text-align: left; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5); }
-  .ad-cerrar { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: none; background: transparent; font-size: 26px; line-height: 1; color: #6b7280; cursor: pointer; border-radius: 8px; }
-  .ad-cerrar:hover { background: #F0F5FF; }
-  .ad-modal-eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #025dc7; }
-  .ad-modal-titulo { font-family: var(--font-poppins), system-ui, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; color: #1D0084; }
-  .ad-modal-lead { margin: 0 0 18px; font-size: 14.5px; color: #0a1656; opacity: 0.8; }
-  .ad-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .ad-label { display: block; font-size: 13px; font-weight: 600; color: #0a1656; margin: 12px 0 6px; }
-  .ad-input { width: 100%; box-sizing: border-box; background: #F0F5FF; border: 1px solid transparent; border-radius: 12px; padding: 13px 14px; font-size: 16px; color: #1D0084; font-family: inherit; outline: none; transition: border-color .15s, background .15s; }
-  .ad-input::placeholder { color: rgba(29,0,132,0.42); }
-  .ad-input:focus { background: #fff; border-color: #4da3ff; box-shadow: 0 0 0 3px rgba(77,163,255,0.22); }
-  .ad-tel { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
-  .ad-prefijo { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15.5px; cursor: pointer; white-space: nowrap; }
-  .ad-prefijo:focus-within { background: #fff; border-color: #4da3ff; box-shadow: 0 0 0 3px rgba(77,163,255,0.22); }
-  .ad-prefijo select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
-  .ad-err { display: none; margin: 12px 0 0; font-size: 13px; color: #b91c1c; font-weight: 500; }
-  .ad-err.visible { display: block; }
-  .ad-btn { margin-top: 18px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border: none; border-radius: 12px; background: #4da3ff; color: #0a1656; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; }
-  .ad-btn:hover { background: #5eb4ff; }
-  .ad-legal { margin: 12px 0 0; font-size: 12px; color: #6b7280; text-align: center; }
-  .ad-legal a { color: #025dc7; text-decoration: underline; }
-
-  @media (max-width: 640px) {
-    .ad-page { padding: 28px 16px 72px; }
-    .ad-logo-link { margin-bottom: 22px; }
-    /* Con su margen a los lados, como el resto de la página (03/10: de
-       borde a borde no gustó). */
-    .ad-video { border-radius: 12px; margin-top: 22px; }
-    .ad-play { width: 56px; height: 56px; }
-    .ad-btn-seguir { width: 100%; padding: 16px 18px; font-size: 15.5px; }
-    .ad-tel { grid-template-columns: 104px 1fr; }
-  }
-</style>

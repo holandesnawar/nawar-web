@@ -13,8 +13,7 @@ mainImage:
 readingMinutes: 2
 seo:
   title: Colores de la bandera de Holanda | Origen y Curiosidades
-  description: La bandera de los Países Bajos, también conocida como bandera de
-    Holanda— es una de las más reconocidas de Europa.
+  description: "Qué significan el rojo, el blanco y el azul de la bandera de Países Bajos, por qué antes era naranja y otras curiosidades de su historia."
 ---
 ## **📜 Origen histórico: de naranja a rojo**
 

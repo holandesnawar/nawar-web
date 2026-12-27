@@ -1,12 +1,13 @@
-// Piezas compartidas de la web nueva en pruebas (/zz-marca-q7x3k9 y sus
-// recursos): iconos, logos y direcciones. 22/12/2026.
+// Piezas compartidas de la web (22/12/2026): iconos, logos y direcciones.
 import { ESCUELA_URL } from './escuela'
 
-export const BASE_V2 = '/zz-marca-q7x3k9'
+// Vacía desde el 27/12/2026: la web nueva ya vive en las direcciones de verdad.
+// La de antes está guardada en /zz-web-anterior.
+export const BASE_V2 = ''
 export const ACCESO = `${ESCUELA_URL}/login`
 export const LOGO = '/img/home-v2/logo-claro.svg'
 export const LOGO_OSCURO = '/img/home-v2/logo-oscuro.svg'
-// La página de la formación en pruebas (23/12/2026): lo que explica el método.
+// La página de la formación (23/12/2026): lo que explica el método.
 export const FORMACION_V2 = `${BASE_V2}/formacion`
 // A donde llevan los «Matricularme» (22/12/2026): a la página de la formación,
 // ARRIBA DEL TODO (el formulario ya está en la cabecera). Sin `#solicitud-a`:

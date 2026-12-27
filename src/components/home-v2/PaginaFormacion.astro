@@ -57,14 +57,25 @@ const ONDA = [6, 11, 17, 9, 14, 20, 12, 7, 15, 19, 10, 16, 8, 13, 18, 9, 5, 12, 
 const INDICE = [['vistazo', 'De un vistazo'], ['al-terminar', 'Al terminar'], ['semana', 'Una semana'], ['temario', 'Temario'], ['diferencia', 'El método'], ['preguntas', 'Preguntas']]
 const { anuncio = false } = Astro.props as { anuncio?: boolean }
 const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
+// Lo que lee Google (en la de anuncios da igual: no se indexa). Sin precio, a propósito.
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Course',
+  name: 'Holandés Principiante: Formación Nawar A0-A1',
+  description: 'Curso online de holandés (neerlandés) desde cero para hispanohablantes, explicado en español: 16 semanas, 10 módulos, clases en directo cada semana con profesores nativos y consultas por escrito.',
+  url: 'https://www.holandesnawar.com/formacion', inLanguage: 'es', educationalLevel: 'A1',
+  provider: { '@type': 'EducationalOrganization', name: 'Holandés Nawar', url: 'https://www.holandesnawar.com/' },
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: 'es', courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Weekly', repeatCount: 16 }, courseWorkload: 'PT7H' },
+}
 ---
 
 <Layout
-  noindex={true}
+  noindex={anuncio}
+  canonicalURL="https://www.holandesnawar.com/formacion"
   consentimiento="v2"
   title="Formación Nawar A0-A1 · Neerlandés de cero a A1 — Holandés Nawar"
   description="Neerlandés de cero a A1 para hispanohablantes, en 16 semanas y explicado en español. Masterclass y grupos de conversación en directo cada semana, consultas con el equipo y certificado."
 >
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)} />
   <div class:list={['u', { 'fo-anuncio': anuncio }]}>
     {anuncio
       ? <header class="fo-an-barra"><div class="u-in"><a href={`${BASE_V2}/`} aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" /></a></div></header>

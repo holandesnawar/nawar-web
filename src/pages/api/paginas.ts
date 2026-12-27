@@ -23,7 +23,7 @@ function rutaDe(archivo: string): string | null {
   if (r.endsWith('/index')) r = r.slice(0, -'/index'.length) || '/'
   if (r === '') r = '/'
   // Fuera lo que no es una página para personas.
-  if (r === '/404' || r.includes('[...') || r.startsWith('/_')) return null
+  if (r === '/404' || r.includes('[...') || r.startsWith('/_') || r.startsWith('/zz-')) return null
   // Las dinámicas ([slug]) se enseñan con su patrón.
   return r
 }

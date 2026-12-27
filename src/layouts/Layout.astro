@@ -22,6 +22,8 @@ interface Props {
    *  la persona los acepta (components/AvisoCookies.astro). `'v2'`: el aviso de la web nueva
    *  (home-v2/AvisoV2.astro), que además espera a cargar Metricool. */
   consentimiento?: boolean | 'v2'
+  /** 'article' en los artículos del blog. */
+  ogType?: string
   /** Otro icono de pestaña (20/12/2026, la página de pruebas de la marca nueva). */
   favicon?: { svg?: string; png: string; apple: string }
 }
@@ -30,20 +32,39 @@ const {
   title = 'Nawar — Aprende neerlandés online',
   description = 'Escuela de neerlandés para hispanohablantes. Clases en vivo, método desde el español y comunidad activa.',
   keywords = 'neerlandés, holandés, curso online, hispanohablantes, clases en vivo, Países Bajos',
-  ogImage = 'https://www.holandesnawar.com/og-image.png',
-  canonicalURL = Astro.url.href,
-  noindex = false,
+  ogImage = 'https://www.holandesnawar.com/og-holandes-nawar.png',
+  canonicalURL = `https://www.holandesnawar.com${Astro.url.pathname.replace(/\/+$/, '') || '/'}`,
+  noindex: pideNoindex = false,
+  ogType = 'website',
   fuentesLocales = false,
   lang = 'es',
-  consentimiento = false,
+  consentimiento: pideConsentimiento = false,
   favicon,
 } = Astro.props
+
+// Lo guardado y las pruebas (/zz-…, como la web anterior en /zz-web-anterior):
+// nunca en Google y sin medir nada.
+const archivo = Astro.url.pathname.startsWith('/zz-')
+const noindex = archivo || pideNoindex
+const consentimiento = archivo && pideConsentimiento !== 'v2' ? true : pideConsentimiento
+// La ficha de la escuela para Google.
+const FICHA = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'Holandés Nawar',
+  url: 'https://www.holandesnawar.com/',
+  logo: 'https://www.holandesnawar.com/logo-holandes-nawar.png',
+  description: 'Escuela online de holandés (neerlandés) para hispanohablantes: el idioma explicado en español, con clases en directo cada semana y profesores nativos.',
+  areaServed: [{ '@type': 'Country', name: 'Países Bajos' }, { '@type': 'Country', name: 'Bélgica' }],
+  knowsLanguage: ['es', 'nl'],
+  sameAs: ['https://www.instagram.com/holandes.nawar', 'https://www.facebook.com/holandes.nawar/'],
+}
 
 // ⚠️ Se elige aquí y no en el marcado: con dos `{…}` seguidas dentro del body, el
 // compilador de Astro pinta la segunda como texto (salían los dos avisos y Metricool sin permiso).
 const Aviso: any = consentimiento === 'v2' ? AvisoV2 : AvisoCookies
 const METRICOOL = 'https://tracker.metricool.com/c3po.jpg?hash=2df77e6320bc7d718f71d0b1461f5004'
-const METRICOOL_IMG = consentimiento === 'v2' ? '' : `<img src="${METRICOOL}" alt="" aria-hidden="true" width="1" height="1" style="display:none">`
+const METRICOOL_IMG = archivo || consentimiento === 'v2' ? '' : `<img src="${METRICOOL}" alt="" aria-hidden="true" width="1" height="1" style="display:none">`
 const siteURL = 'https://www.holandesnawar.com'
 
 /* Píxel de Meta (conjunto de datos "Hebben&Zijn").
@@ -111,57 +132,37 @@ const META_PIXEL_NOSCRIPT = `<img height="1" width="1" style="display:none" alt=
       </>
     ) : (
       <>
-        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </>
     )}
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="HolandésNawar" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Holandés Nawar" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:secure_url" content={ogImage} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Descubre el primer método de neerlandés creado para hispanohablantes — Holandés Nawar" />
-    <meta property="og:locale" content="es_ES" />
+    {!Astro.props.ogImage && <meta property="og:image:type" content="image/png" />}
+    {!Astro.props.ogImage && <meta property="og:image:width" content="1200" />}
+    {!Astro.props.ogImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content="Holandés Nawar, la escuela de holandés para hispanohablantes" />
+    <meta property="og:locale" content={lang === 'nl' ? 'nl_NL' : 'es_ES'} />
 
     <!-- Asocia el dominio a la página de Facebook/Instagram @holandes.nawar -->
     <meta property="fb:pages" content="61557311332541" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@holandesnawar" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Descubre el primer método de neerlandés creado para hispanohablantes — Holandés Nawar" />
+    <meta name="twitter:image:alt" content="Holandés Nawar, la escuela de holandés para hispanohablantes" />
 
     <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "HolandésNawar",
-        "url": "https://www.holandesnawar.com",
-        "logo": "https://docs.holandesnawar.com/iconos/logo.png",
-        "description": "Escuela de neerlandés online exclusiva para hispanohablantes. Método práctico, clases en vivo y comunidad activa.",
-        "inLanguage": "es",
-        "areaServed": {
-          "@type": "Place",
-          "name": "Países Bajos"
-        },
-        "teaches": "Neerlandés (holandés)",
-        "sameAs": [
-          "https://www.instagram.com/holandesnawar",
-          "https://www.youtube.com/@holandesnawar"
-        ]
-      }
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(FICHA)} />
 
     <!-- Google Analytics (con aviso de cookies lo carga el aviso, si se acepta) -->
     {!consentimiento && <script async src="https://www.googletagmanager.com/gtag/js?id=G-S3GJTLQHRJ"></script>}
@@ -213,7 +214,7 @@ const META_PIXEL_NOSCRIPT = `<img height="1" width="1" style="display:none" alt=
   </head>
   <body class="min-h-screen antialiased" style="background:#1D0084">
     <slot />
-    {consentimiento && (
+    {consentimiento && !archivo && (
       <Aviso lang={lang === 'nl' ? 'nl' : 'es'} gaId="G-S3GJTLQHRJ" pixelSnippet={META_PIXEL ? META_PIXEL_SNIPPET : ''} metricool={METRICOOL} />
     )}
 

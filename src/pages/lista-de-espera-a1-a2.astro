@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro'
+import BarraV2 from '../components/home-v2/BarraV2.astro'
+import PieV2 from '../components/home-v2/PieV2.astro'
+import { ic, BASE_V2, FORMACION_V2 } from '../lib/homeV2'
+import CampoTelefono from '../components/home-v2/CampoTelefono.astro'
+import '../styles/home-v2.css'
+import '../styles/formacion-v2.css'
+
+// Web nueva (23/12/2026): lista de espera de la formación A1-A2. Envía a
+// /api/waitlist (systeme.io) con la etiqueta «Lista de espera A1-A2». Solo
+// datos que sabemos: continúa la A0-A1 hasta el A2 y aún no tiene fecha.
+// 26/12: con el mismo estilo que la de principiantes (cabecera clara y ficha).
+// 27/12: como la lista de espera de UDIA (formulario más ancho, con teléfono, y
+// «Así funciona» al lado). El teléfono va a systeme.io con el contacto.
+// La calle a oscuras no gustó aquí: no volver a ponerla.
+export const prerender = true
+const FICHA = [
+  ['Empiezas', 'Con una base', 'Has terminado la formación para principiantes o ya te defiendes en lo básico.'],
+  ['Llegas', 'Al nivel A2', 'Es el nivel siguiente: más temas, frases más largas y conversaciones con más soltura.'],
+  ['Método', 'El mismo, desde el español', 'Todo explicado en tu idioma, como en la formación para principiantes.'],
+  ['Inburgering', 'Es el nivel que piden en algunos casos', 'Si tu permiso de residencia es de antes del 1 de enero de 2022, necesitas el A2.'],
+  ['Cuándo', 'Aún sin fecha', 'Quien está en la lista se entera en cuanto abra.'],
+]
+---
+
+<Layout
+  noindex={true}
+  consentimiento="v2"
+  title="Lista de espera · Formación A1-A2 | Holandés Nawar"
+  description="Apúntate a la lista de espera de la formación A1-A2 de Holandés Nawar y te avisamos en cuanto abra."
+>
+  <div class="u">
+    <BarraV2 />
+    <main>
+      <section class="fo-hero fo-clara l-espera">
+        <div class="u-in fo-hero-in">
+          <div class="fo-hero-txt">
+            <ul class="fo-chips"><li>Intermedio</li><li>Próximamente</li><li>En español</li></ul>
+            <h1 class="u-h1">Ya te defiendes en holandés. <span class="g">Ahora, habla con más&nbsp;soltura.</span></h1>
+            <p class="fo-lead">Es la continuación de la formación para principiantes, del A1 al A2. Apúntate <strong>y serás de los primeros en saber cuándo abre.</strong></p>
+          </div>
+          <div class="fo-prueba">
+            <h2>Así funciona la lista de espera</h2>
+            <ul>
+              <li><Fragment set:html={ic.check} />Te avisamos por correo cuando abra la matrícula.</li>
+              <li><Fragment set:html={ic.check} />Te contamos las fechas y el precio, y tú decides.</li>
+              <li><Fragment set:html={ic.check} />Apuntarte es gratis y no te compromete a nada.</li>
+            </ul>
+          </div>
+          <div class="fo-hero-form">
+            <form class="r-form l-form" id="r-form" novalidate>
+              <h2>Apúntate a la lista de espera</h2>
+              <p>Esta formación aún no está abierta. Te avisamos en cuanto abra la matrícula.</p>
+              <label for="r-nombre">Nombre completo</label>
+              <input id="r-nombre" name="nombre" autocomplete="name" placeholder="¿Cómo te llamas?" required />
+              <label for="r-correo">Correo electrónico</label>
+              <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
+              <CampoTelefono />
+              <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <p class="r-error" id="r-error" role="alert" hidden></p>
+              <button type="submit" class="u-btn">Me apunto <Fragment set:html={ic.flecha} /></button>
+              <p class="l-nota">Apuntarte es gratis y no te compromete a nada.</p>
+              <p class="r-legal">Al apuntarte aceptas la <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank">política de privacidad</a>. Usamos tus datos solo para avisarte de esta formación.</p>
+            </form>
+            <div class="r-hecho" id="r-hecho" hidden>
+              <i set:html={ic.hecho} />
+              <h2>¡Estás en la lista!</h2>
+              <p>Te escribimos en cuanto abra la formación de holandés intermedio. Si no ves nuestros correos, mira en la carpeta de spam.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="u-sec u-in fo-vistazo">
+        <h2 class="u-h2 fo-t">La formación, <span class="g">de un vistazo.</span></h2>
+        <div class="fo-vis">
+          <dl class="fo-ficha">{FICHA.map(([k, x, d]) => <div><dt>{k}</dt><dd><b>{x}</b>{d}</dd></div>)}</dl>
+          <div>
+            <aside class="fo-horas l-cero">
+              <p>¿Empiezas de cero?</p>
+              <h3>Tu formación ya está abierta.</h3>
+              <p class="l-d">Holandés Principiante: de cero a defenderte en tu día a día en 16 semanas.</p>
+              <a href={FORMACION_V2} class="u-btn blanco">Ver la formación <Fragment set:html={ic.flecha} /></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <PieV2 />
+  </div>
+</Layout>
+
+<script>
+  import { contextoDelLead } from '../lib/recorrido'
+  import { leerUTM } from '../lib/utm'
+  import { montarTelefono, AVISO_TELEFONO } from '../lib/telefonoV2'
+
+  const form = document.getElementById('r-form') as HTMLFormElement | null
+  const error = document.getElementById('r-error') as HTMLElement | null
+  const hecho = document.getElementById('r-hecho') as HTMLElement | null
+  const decir = (t: string) => { if (error) { error.textContent = t; error.hidden = !t } }
+
+  const telefono = montarTelefono()
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim()
+    const name = v('nombre')
+    const email = v('correo').toLowerCase()
+    if (name.length < 2) return decir('Escribe tu nombre.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
+    const phone = telefono?.() ?? ''
+    if (!phone) return decir(AVISO_TELEFONO)
+    decir('')
+    const boton = form.querySelector('button') as HTMLButtonElement
+    boton.disabled = true
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, tagName: 'Lista de espera A1-A2', website: v('website'), ...leerUTM(), ...contextoDelLead() }),
+      })
+      if (!res.ok) throw new Error()
+      form.hidden = true
+      if (hecho) hecho.hidden = false
+    } catch {
+      boton.disabled = false
+      decir('No se ha podido enviar. Inténtalo de nuevo en un momento.')
+    }
+  })
+</script>
