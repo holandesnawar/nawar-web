@@ -2,22 +2,26 @@
  * El guion del formulario de solicitud para la página de la formación nueva
  * (/zz-marca-q7x3k9/formacion, 22/12/2026). Es una COPIA del de
  * src/pages/formacion/index.astro, palabra por palabra: mismos datos, mismo
- * origen (EMBUDO_WEB), mismo Lead de Meta; salta al vídeo de la web nueva (EMBUDO_V2).
+ * origen, mismo Lead de Meta. Sirve a los dos caminos, la web y los anuncios: lo
+ * que cambia entre ellos está en lib/caminoV2.ts.
  * ⚠️ Si se cambia allí, traerlo aquí. Al pasar esta página a la de verdad,
  * que /formacion use este archivo y se borre la copia.
  *
- * No marca la «visita» del embudo mientras sea una prueba (contaría como
- * visita de /formacion en los KPIs): al pasarla, añadir marcarPaso('web', 'visita').
+ * La «visita» del embudo no se cuenta mientras sea una prueba (bajo /zz-); al
+ * pasar la página a su dirección, empieza sola (`paso`, lib/embudoV2.ts).
  */
 import { aceptaPublicidad } from './consentimientoV2'
 import { leerUTM, guardarUTM } from './utm'
 import { contextoDelLead } from './recorrido'
 import { marcarPaso } from './pasosEmbudo'
-import { EMBUDO_V2 } from './homeV2'
-import { CLAVE_DATOS, EMBUDO_WEB, LEAD_WEB, PIXEL_META, conLaEntrada, telefonoCompleto, type DatosAdmision } from './admision'
+import { paso } from './embudoV2'
+import { caminoActual } from './caminoV2'
+import { CLAVE_DATOS, PIXEL_META, conLaEntrada, telefonoCompleto, type DatosAdmision } from './admision'
 
 export function engancharSolicitud() {
+  const C = caminoActual()
   guardarUTM()
+  paso(C.embudo, 'visita')
 
   const leer = <T>(k: string): T | null => {
     try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null } catch { return null }
@@ -104,7 +108,7 @@ export function engancharSolicitud() {
       const leadId = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
       // Si en esta visita ya se contó el Lead (reenvío), el servidor tampoco
       // lo vuelve a mandar.
-      const leadYaContado = (() => { try { return !!sessionStorage.getItem(LEAD_WEB) } catch { return false } })()
+      const leadYaContado = (() => { try { return !!sessionStorage.getItem(C.lead) } catch { return false } })()
       fetch('/api/cualificacion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -115,7 +119,7 @@ export function engancharSolicitud() {
           matricula: true,
           hito: 'datos',
           embudo: 'admision',
-          origen: EMBUDO_WEB.origen,
+          origen: C.origen,
           video: 'empezado',
           first_name: nombre,
           last_name: '',
@@ -128,7 +132,7 @@ export function engancharSolicitud() {
           ...leerUTM(),
           // Sin permiso de publicidad, el servidor tampoco avisa a Meta.
           lead_event_id: leadYaContado || !aceptaPublicidad() ? '' : leadId,
-          lead_contenido: 'Formación Nawar web',
+          lead_contenido: C.contenido,
           pagina: location.href,
         }),
       })
@@ -141,7 +145,7 @@ export function engancharSolicitud() {
           try {
             if (!sessionStorage.getItem('lead-agendar')) {
               sessionStorage.setItem('lead-agendar', '1')
-              fbq?.('track', 'SubmitApplication', { content_name: 'Formación Nawar web' })
+              fbq?.('track', 'SubmitApplication', { content_name: C.contenido })
             }
           } catch {}
           // ⚠️ El "Lead" (en Meta, «Cliente potencial») es la conversión con
@@ -154,13 +158,13 @@ export function engancharSolicitud() {
           // también lleva el Lead del servidor (CAPI): Meta deduplica.
           if (guardado) {
             try {
-              if (!sessionStorage.getItem(LEAD_WEB)) {
-                sessionStorage.setItem(LEAD_WEB, 'hecho')
+              if (!sessionStorage.getItem(C.lead)) {
+                sessionStorage.setItem(C.lead, 'hecho')
                 fbq?.('init', PIXEL_META, { em: email, ph: phone.replace(/\D/g, ''), fn: nombre.toLowerCase() })
-                fbq?.('track', 'Lead', { content_name: 'Formación Nawar web' }, { eventID: leadId })
+                fbq?.('track', 'Lead', { content_name: C.contenido }, { eventID: leadId })
               }
             } catch {
-              fbq?.('track', 'Lead', { content_name: 'Formación Nawar web' })
+              fbq?.('track', 'Lead', { content_name: C.contenido })
             }
           }
           // Al vídeo, con TODA la dirección de entrada (?fbclid=, ?utm_…):
@@ -168,8 +172,8 @@ export function engancharSolicitud() {
           // `d=1`: por si el navegador no deja guardar nada (ventana
           // privada), que la página del vídeo no le devuelva aquí. Medio
           // segundo de margen para que salga el aviso del píxel.
-          marcarPaso('web', 'datos')
-          setTimeout(() => { window.location.href = conLaEntrada(EMBUDO_V2.video, { d: '1' }) }, guardado ? 500 : 150)
+          marcarPaso(C.embudo, 'datos')
+          setTimeout(() => { window.location.href = conLaEntrada(C.video, { d: '1' }) }, guardado ? 500 : 150)
         })
     })
   })

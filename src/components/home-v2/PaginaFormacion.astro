@@ -1,0 +1,297 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BarraV2 from './BarraV2.astro'
+import PieV2 from './PieV2.astro'
+import PlanV2 from './PlanV2.astro'
+import FormSolicitud from '../../components/formacion-v2/FormSolicitud.astro'
+import PreguntasV2 from './PreguntasV2.astro'
+import SalidaPopup from './SalidaPopup.astro'
+import { ic, BASE_V2, LOGO, LOGO_OSCURO } from '../../lib/homeV2'
+import {
+  SITUACIONES, PASOS_ADMISION, DUDAS as TODAS,
+} from '../../lib/formacionV2'
+import '../../styles/home-v2.css'
+import '../../styles/formacion-v2.css'
+
+// La página de la formación con la marca nueva (rehecha el 22/12/2026). La usan
+// /formacion y, con `anuncio`, /formacion-nawar-fb, la de los anuncios de Meta: la
+// misma sin menú, sin índice, sin popup y con un pie corto, para que nadie se vaya
+// antes de dejar sus datos (como ya estaba la de siempre). Desde el 27/12, el orden de la página de curso de UDIA: cabecera
+// con formulario, índice pegado, de un vistazo, al terminar, una semana,
+// temario que se abre por etapas (PlanV2), el método, la admisión y
+// preguntas de la formación. Abajo, una barra fija con el botón. Sin indexar.
+//
+// ⚠️ El formulario ENVÍA DE VERDAD (lib/solicitudV2.ts, copia del de
+// /formacion): crea el lead en la escuela y pasa al vídeo. Al probar en local,
+// interceptar /api/.
+
+// Las preguntas del método; las generales van en la home.
+// La ficha del curso, de un vistazo (26/12, como la de UDIA): debajo del mockup,
+// en vez de la lista con iconos. Todo sale de las preguntas y las condiciones.
+const FICHA = [
+  ['Duración', '16 semanas', 'De cero a defenderte en tu día a día. Tienes acceso durante 6 meses, por si necesitas ir más despacio.'],
+  ['Lecciones', '+360, en diez módulos', 'Explicadas en español, con ejercicios que se corrigen al momento.'],
+  ['En directo', '7 horas cada semana', 'Una de masterclass y seis de Spreekclub, para hablar en grupos pequeños. La masterclass queda grabada.'],
+  ['Tutorías', 'Privadas, solo para ti', 'Para acompañarte durante el camino.'],
+  ['Dedicación', '20 o 30 minutos al día', 'Las lecciones las haces cuando te venga mejor, también desde el móvil.'],
+  ['Qué necesitas', 'Nada, empiezas desde cero', 'No hace falta saber neerlandés: todo se explica en español.'],
+  ['Dudas', 'Te contesta un profesor', 'Las dejas por escrito en la escuela. También tienes la comunidad de alumnos.'],
+  ['Certificado', 'De la escuela y con tu nombre', 'Lo recibes al terminar.'],
+]
+// Lo que sabrás hacer, con su foto y lo que dirías (la frase, de SITUACIONES).
+const FOTOS = [
+  { s: SITUACIONES[4], t: 'Vas al médico', d: 'Pides la cita y explicas qué te pasa.' },
+  { s: SITUACIONES[1], t: 'Haces la compra', d: 'Preguntas, pides y pagas sin pasarte al inglés.' },
+  { s: SITUACIONES[2], t: 'Te presentas', d: 'Hablas de ti, de tu familia y de tu trabajo.' },
+  { s: SITUACIONES[0], t: 'Hablas con el colegio', d: 'Entiendes los horarios, las fechas y las citas.' },
+  { s: SITUACIONES[3], t: 'Hablas con el casero', d: 'Explicas qué no funciona en casa cuando algo se rompe.' },
+]
+// El método (26/12): lo de siempre frente a Nawar, en dos bloques. Las cuatro piezas
+// con capturas eran «un caos».
+const METODO = [
+  ['Explicaciones pensadas para quien habla inglés.', 'Todo explicado desde el español', 'Cada regla, comparada con tu idioma.'],
+  ['Primero estudias. Hablar queda para más adelante.', 'Hablas desde la primera semana', 'En grupo, con otros hispanohablantes.'],
+  ['Repites frases y nadie te dice qué falla.', 'Un profesor te contesta', 'Te corrige y te explica el porqué.'],
+  ['Practicas a solas, si es que practicas.', 'Tienes con quién practicar', 'Compartes dudas y avances con el resto de alumnos.'],
+]
+// La onda del ejercicio de escuchar («Así es una semana»).
+const ONDA = [6, 11, 17, 9, 14, 20, 12, 7, 15, 19, 10, 16, 8, 13, 18, 9, 5, 12, 16, 8, 11, 6]
+const INDICE = [['vistazo', 'De un vistazo'], ['al-terminar', 'Al terminar'], ['semana', 'Una semana'], ['temario', 'Temario'], ['diferencia', 'El método'], ['preguntas', 'Preguntas']]
+const { anuncio = false } = Astro.props as { anuncio?: boolean }
+const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
+---
+
+<Layout
+  noindex={true}
+  consentimiento="v2"
+  title="Formación Nawar A0-A1 · Neerlandés de cero a A1 — Holandés Nawar"
+  description="Neerlandés de cero a A1 para hispanohablantes, en 16 semanas y explicado en español. Masterclass y grupos de conversación en directo cada semana, consultas con el equipo y certificado."
+>
+  <div class:list={['u', { 'fo-anuncio': anuncio }]}>
+    {anuncio
+      ? <header class="fo-an-barra"><div class="u-in"><a href={`${BASE_V2}/`} aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" /></a></div></header>
+      : <BarraV2 cta="#solicitud-a" />}
+
+    <main>
+      <!-- Cabecera: el texto y el formulario -->
+      <section class="fo-hero fo-clara">
+        <div class="u-in fo-hero-in">
+          <div class="fo-hero-txt">
+            <ul class="fo-chips"><li>Para principiantes</li><li>Online</li><li>En español</li></ul>
+            <h1 class="u-h1">Aprende holandés desde cero <span class="g">y deja de depender de&nbsp;otros.</span></h1>
+            <p class="fo-lead">Con clases en directo cada semana y un equipo que te acompaña hasta que vas al médico, haces tus gestiones y hablas con la gente <strong>por tu cuenta.</strong></p>
+          </div>
+          <div class="fo-prueba">
+          <ul class="fo-cifras">
+            <li><b>16 <small>semanas</small></b><span>de cero a defenderte</span></li>
+            <li><b>+360</b><span>lecciones explicadas en español</span></li>
+            <li><b>7 <small>h</small></b><span>en directo cada semana</span></li>
+            <li><b>20–30 <small>min</small></b><span>al día, a tu ritmo</span></li>
+          </ul>
+          <ul class="fo-checks">
+            <li><Fragment set:html={ic.check} />Empiezas desde cero: no hace falta saber nada de neerlandés.</li>
+            <li><Fragment set:html={ic.check} />Las lecciones las haces cuando quieras y la masterclass queda grabada: lo compaginas con tu trabajo.</li>
+            <li><Fragment set:html={ic.check} />Al completar la formación, recibes el certificado de la escuela.</li>
+          </ul>
+          </div>
+          <div class="fo-hero-form">
+            <FormSolicitud suf="a" eyebrow="Admisión abierta" titulo="Solicita información" lead="Déjanos tus datos y te enseñamos la formación por dentro. Después te contactamos para ver si encaja contigo." />
+            <!-- Reseña real (24/12), con permiso para el texto y la foto. Frase
+                 literal: no retocarla. -->
+            <figure class="fo-resena">
+              <img src="/img/alumnos/alumna-1.webp" alt="Maite Paiva" width="56" height="56" />
+              <div>
+                <blockquote>«Yo llegué aquí sabiendo decir <i lang="nl">bellen</i> y <i lang="nl">nee</i>, y hoy llamo sola al doctor.»</blockquote>
+                <figcaption><b>Maite Paiva</b>, alumna de Nawar</figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- El índice, pegado bajo el menú (solo ordenador: en el móvil nada de sticky) -->
+      {!anuncio && <nav class="fo-indice" aria-label="En esta página"><div class="u-in">{INDICE.map(([id, x]) => <a href={`#${id}`}>{x}</a>)}</div></nav>}
+
+      <section class="u-sec u-in fo-vistazo" id="vistazo">
+        <h2 class="u-h2 fo-t">La formación, <span class="g">de un vistazo.</span></h2>
+        <div class="fo-vis">
+          <dl class="fo-ficha">{FICHA.map(([k, t, d]) => <div><dt>{k}</dt><dd><b>{t}</b>{d}</dd></div>)}</dl>
+          <div>
+            <aside class="fo-horas">
+              <p>En directo contigo, cada semana</p>
+              <strong>7<small>horas</small></strong>
+              <ul>
+                <li>Masterclass<b>1 h</b></li>
+                <li>Spreekclub, lunes y viernes<b>6 h</b></li>
+                <li>En las 16 semanas<b>112 h</b></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Al terminar (27/12): con fotos; la lista de frases era «muy seca». -->
+      <section class="fo-blanca" id="al-terminar">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Lo que sabrás hacer <span class="g">al terminar.</span></h2>
+            <p class="fo-lado">Lo que necesitas para desenvolverte en el día a día <strong>por tu cuenta.</strong></p>
+          </div>
+          <ul class="fo-fotos">
+            {FOTOS.map((x) => (
+              <li>
+                <img src={`/img/home-v2/situaciones/${x.s.foto}.webp`} alt="" style={`object-position:${x.s.pos}`} loading="lazy" decoding="async" />
+                <div>
+                  <p class="nl"><span lang="nl">«{x.s.nl}»</span> {x.s.es}</p>
+                  <h3>{x.t}</h3>
+                  <p>{x.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="u-sec u-in fo-semana" id="semana">
+        <h2 class="u-h2 fo-t">Así es <span class="g">una semana.</span></h2>
+        <ol>
+          <li class="azul">
+            <div class="vis s-eje" aria-hidden="true">
+              <div class="v-h"><b>Escucha y elige</b><i class="avance"></i></div>
+              <div class="audio"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7z"/></svg></span><span class="onda">{ONDA.map((h) => <i style={`height:${h}px`}></i>)}</span></div>
+              <p lang="nl">Dit is mijn zoon.<i></i></p>
+              <p lang="nl" class="bien">Dit is mijn zus.<i set:html={ic.check} /></p>
+            </div>
+            <b>20 o 30 minutos al día</b>
+            <h3>Haces las lecciones</h3>
+            <p>Vídeos cortos en español y ejercicios que se corrigen al momento. Cuando quieras, también desde el móvil.</p>
+          </li>
+          <li class="verde">
+            <div class="vis s-dir" aria-hidden="true">
+              <div class="v-h"><b>Masterclass</b><span class="vivo">En directo</span></div>
+              <small>Hoy aprendes a pedir en una cafetería</small>
+              <p class="frase" lang="nl">Ik wil graag <mark>een koffie.</mark></p>
+              <p>Quiero un café, por favor.</p>
+            </div>
+            <b>Una hora, con un profesor</b>
+            <h3>Vas a la masterclass</h3>
+            <p>Cada semana aprendes algo nuevo, con un objetivo claro. Y queda grabada, por si no puedes venir.</p>
+          </li>
+          <li class="lila">
+            <div class="vis s-hab" aria-hidden="true">
+              <div class="v-h"><b>Spreekclub</b><span class="grupo"><i>A</i><i>M</i><i>J</i><i>S</i></span></div>
+              <p lang="nl"><i>M</i><span>Wat doe je vanavond?</span></p>
+              <p lang="nl" class="yo"><i>A</i><span>Ik ga naar de markt.</span><em>{[7, 14, 10, 16, 8].map((h) => <u style={`height:${h}px`}></u>)}</em></p>
+              <p lang="nl"><i>J</i><span>Leuk! Met wie?</span></p>
+            </div>
+            <b>Seis horas, lunes y viernes</b>
+            <h3>Vas al Spreekclub</h3>
+            <p>Grupos pequeños para hablar en neerlandés desde la primera semana. Aquí no se explica teoría: se habla.</p>
+          </li>
+          <li class="crema">
+            <div class="vis s-dud" aria-hidden="true">
+              <div class="v-h"><b>Tu duda</b><span class="ok"><Fragment set:html={ic.check} />Respondida</span></div>
+              <p>¿Por qué es «hij werkt», pero «werk jij»?</p>
+              <div class="resp"><img src="/img/home-v2/logo-n-oscuro.svg" alt="" width="17" height="17" /><p><b>Tu profesor</b>Con «jij» detrás, el verbo pierde la <mark>-t</mark>.</p></div>
+            </div>
+            <b>Cuando te atasques</b>
+            <h3>Resuelves tus dudas</h3>
+            <p>Las dejas por escrito y te contesta un profesor. Además, tienes tutorías privadas durante el camino.</p>
+          </li>
+        </ol>
+      </section>
+
+      <PlanV2 />
+
+      <section class="u-sec u-in" id="diferencia">
+        <div class="fo-dos">
+          <h2 class="u-h2">Un método pensado <span class="g">desde el español.</span></h2>
+          <p class="fo-lado">Rida lo creó porque es hispanohablante y <strong>pasó por lo mismo que tú.</strong></p>
+        </div>
+        <div class="fo-met">
+          <div class="siempre">
+            <h3>Un curso de siempre</h3>
+            <ul>{METODO.map(([no]) => <li><Fragment set:html={ic.cruz} /><span>{no}</span></li>)}</ul>
+          </div>
+          <div class="nawar">
+            <h3><img src="/img/home-v2/logo-n-oscuro.svg" alt="" width="34" height="34" />Con Nawar</h3>
+            <ul>{METODO.map(([, si, d]) => <li><Fragment set:html={ic.check} /><span><b>{si}</b>{d}</span></li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cómo empezar: la admisión en tres pasos -->
+      <section class="fo-blanca fo-adm">
+        <div class="u-in">
+          <div class="fo-dos">
+            <h2 class="u-h2">Tu admisión empieza <span class="g">en 30 segundos.</span></h2>
+            <div class="fo-lado">
+              <p>Te enseñamos la formación por dentro y hablamos contigo para ver si encaja. <strong>Sin compromiso.</strong></p>
+              <a href="#solicitud-a" class="u-btn" data-ir-form>Solicitar información <Fragment set:html={ic.flecha} /></a>
+            </div>
+          </div>
+          <ol class="fo-pasos">
+            {PASOS_ADMISION.map((x, k) => (
+              <li><i>{k + 1}</i><b>{x.t}</b><span>{x.d}</span></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- Preguntas -->
+      <PreguntasV2 dudas={DUDAS} id="preguntas" titulo={['Preguntas sobre', 'la formación.']} irForm={anuncio} />
+    </main>
+
+    {!anuncio && <SalidaPopup />}
+    <!-- La barra fija (27/12, como la de UDIA): sale al pasar el formulario y se va en el pie. -->
+    <div class="fo-pegado" id="fo-pegado" inert>
+      <p><span>Holandés para principiantes</span><b>De cero a defenderte en 16 semanas</b></p>
+      <a href="#solicitud-a" class="u-btn blanco" data-ir-form>Solicitar información</a>
+    </div>
+
+    {anuncio
+      ? <footer class="fo-an-pie"><div class="u-in">
+          <img src={LOGO_OSCURO} alt="Holandés Nawar" width="121" height="32" loading="lazy" />
+          <nav aria-label="Legal">
+            <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank" rel="noopener">Política de privacidad</a>
+            <a href={`${BASE_V2}/terminos-y-condiciones`} target="_blank" rel="noopener">Términos y condiciones</a>
+            <a href="mailto:info@holandesnawar.com">info@holandesnawar.com</a>
+            <button type="button" data-cookies>Preferencias de medición</button>
+          </nav>
+          <p>© 2026 Holandés Nawar</p>
+        </div></footer>
+      : <PieV2 />}
+  </div>
+</Layout>
+
+<script>
+  import { engancharSolicitud } from '../../lib/solicitudV2'
+  engancharSolicitud()
+
+  // Los botones llevan al formulario y dejan el cursor en el nombre.
+  const caja = document.getElementById('solicitud-a') as HTMLElement
+  document.querySelectorAll('[data-ir-form], a[href="#solicitud-a"]').forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault()
+    // En el ordenador el formulario está en la cabecera: arriba del todo.
+    if (window.matchMedia('(min-width: 1001px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' })
+    else caja.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    setTimeout(() => caja.querySelector<HTMLInputElement>('[data-campo="nombre"]')?.focus({ preventScroll: true }), 600)
+  }))
+
+  const pegado = document.getElementById('fo-pegado') as HTMLElement
+  const visibles = new Set<Element>()
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)))
+    const ver = visibles.size === 0 && caja.getBoundingClientRect().bottom < 0
+    pegado.classList.toggle('visible', ver)
+    pegado.inert = !ver
+  })
+  ;[caja, document.querySelector('.u > footer')].forEach((x) => x && io.observe(x))
+
+  // El índice marca la sección que se está leyendo.
+  const indice = document.querySelectorAll<HTMLAnchorElement>('.fo-indice a')
+  const leer = new IntersectionObserver((es) => es.forEach((e) => {
+    indice.forEach((a) => { if (a.hash === `#${e.target.id}`) a.classList.toggle('on', e.isIntersecting) })
+  }), { rootMargin: '-40% 0px -59% 0px' })
+  indice.forEach((a) => leer.observe(document.querySelector(a.hash)!))
+</script>

@@ -401,6 +401,21 @@ la de verdad (Black Friday no: no hace falta).
   systeme.io.
 - Portadas del menú: `img/home-v2/portada-{principiantes,intermedio}.webp`, hechas por el usuario.
 
+### La página de los anuncios (27/12/2026)
+- **`formacion-nawar-fb`** (+ `/vsl` y `/proceso-de-admision`), con la marca nueva: la MISMA página de la
+  formación (`PaginaFormacion.astro`, `anuncio`), sin menú, índice ni popup, con el pie corto y todos los
+  botones al formulario. Un cambio en la formación vale para las dos. El vídeo es `VideoAdmision.astro`.
+- **`lib/caminoV2.ts`**: lo único que cambia entre la web y los anuncios (rutas, origen, paso del embudo y
+  nombre del Lead: «Formación Nawar web» / «Formación Nawar FB»). La conversión de Meta depende de esos
+  nombres y de la dirección `/formacion-nawar-fb`: **no cambiarlos**.
+- La «visita» de los dos caminos ya empieza a contar sola al salir de `/zz-`.
+- **Formación, 27/12**: fuera «¿Te reconoces?» («sobra un poco») y el cuadro «Y además» («queda soso»;
+  ahora es la foto del casero). Los trozos de la escuela de «Así es una semana», con la misma cabecera y
+  sobre blanco; sin la foto de Luna en la masterclass (no gusta ahí).
+- systeme.io (mirado el 27/12, sin tocar): Guía Bases, Nuevos Bases y Hebben / Zijn tienen su regla y su
+  campaña activas. Hay justo 10 etiquetas y faltan las que crea la API («Matrícula», «Admisión - datos»…):
+  puede ser el tope del plan. Sin confirmar.
+
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
   `--fondo #f4f7fe`, `--azul #2474e5`, `--marino #1d0084`, `--clave #2a10a8`,
@@ -436,8 +451,8 @@ Las dos animaciones del usuario (`nawar-neon_1.html` y
   ratón está a **24 px o menos** del logo y se **apaga fundiéndose en 0,9 s**
   al alejarse más de 60 px (clase `.apagando`). En el móvil, al llegar el logo
   a la franja central de la pantalla.
-- Frases del pie: «Aunque empieces desde cero,» (negrita, celeste) / «aquí
-  aprendes holandés de verdad.» (grande, 600) / «Escuela de holandés para
+- Frases del pie (27/12): «Da igual que empieces de cero.» (negrita, celeste) /
+  «Aquí aprendes holandés de verdad.» (grande, 600) / «Escuela de holandés para
   hispanohablantes» (celeste, 600). Las 7 caras repartidas alrededor del logo.
 - Redes del pie: iconos sin fondo, 24 px.
 

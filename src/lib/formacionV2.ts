@@ -127,7 +127,6 @@ export const PERFILES = [
   { q: 'Empiezo de cero. No sé ni cómo se saluda.', r: 'Todo explicado en español, desde la primera palabra.' },
   { q: 'Probé apps y no paso de ahí.', r: 'Aquí hay un camino, clases en directo para hablar y alguien que te corrige.' },
 ]
-export const NO_ES = ['Ya tienes un nivel A2 o superior', 'Buscas resultados sin práctica', 'No puedes dedicarle al menos dos horas a la semana']
 
 /** Los tres pasos de la admisión (de /formacion). */
 export const PASOS_ADMISION = [

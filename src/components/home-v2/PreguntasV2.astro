@@ -7,8 +7,10 @@
 import { ic, BASE_V2 } from '../../lib/homeV2'
 import type { Duda } from '../../lib/formacionV2'
 
-interface Props { dudas: Duda[]; nl?: boolean; id?: string; titulo?: [string, string] }
-const { dudas, nl = false, id, titulo = ['Lo que nos preguntan', 'antes de empezar.'] } = Astro.props
+interface Props { dudas: Duda[]; nl?: boolean; id?: string; titulo?: [string, string]; irForm?: boolean }
+/** `irForm`: «¿Otra duda?» baja al formulario de la página en vez de llevar a
+ *  Contacto (la de los anuncios, para que no se vayan). */
+const { dudas, nl = false, id, irForm = false, titulo = ['Lo que nos preguntan', 'antes de empezar.'] } = Astro.props
 ---
 
 <section class="u-sec u-in" id={id}>
@@ -35,7 +37,9 @@ const { dudas, nl = false, id, titulo = ['Lo que nos preguntan', 'antes de empez
       </ul>
       <div class="u-otra">
         <div><b>{nl ? 'Nog een vraag?' : '¿Otra duda?'}</b><small>{nl ? 'We helpen je graag.' : 'Pregúntanos lo que quieras.'}</small></div>
-        <a href={`${BASE_V2}/${nl ? 'bedrijven/contact' : 'contacto'}`} class="u-btn chico">{nl ? 'Contact' : 'Escríbenos'} <Fragment set:html={ic.flecha} /></a>
+        {irForm
+          ? <a href="#solicitud-a" class="u-btn chico" data-ir-form>Te llamamos <Fragment set:html={ic.flecha} /></a>
+          : <a href={`${BASE_V2}/${nl ? 'bedrijven/contact' : 'contacto'}`} class="u-btn chico">{nl ? 'Contact' : 'Escríbenos'} <Fragment set:html={ic.flecha} /></a>}
       </div>
     </div>
     <div class="u-panel" id="u-panel">
