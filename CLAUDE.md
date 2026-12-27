@@ -420,8 +420,8 @@ la de verdad (Black Friday no: no hace falta).
 - «Lo que sabrás hacer» (`.fo-sab`): tres bloques de color por etapa, como UDIA, con una frase en
   neerlandés. Las fotos con fondo azul, fuera. El temario, en los mismos pasteles (azul, lila, verde,
   crema, rosa; `--c`/`--ac` en `formacion-v2.css`), no en azules: «cansa un poco azul todo el rato».
-- Temario de la **0 (Introducción) a la 5 (Examen y certificado)**. ⚠️ El examen final lo pidió el
-  usuario para la web, pero **aún no existe en la escuela**.
+- Temario de la **0 (Introducción) a la 5 (Tu certificado)**. El **examen final no se nombra** en la web hasta
+  que exista en la escuela (decidido con el usuario).
 
 ### Colores y estilo (del logo nuevo)
 - Variables en `.u`: `--tinta #120a4d`, `--tinta-2 #4b4a74`, `--tinta-3 #8c8bb0`,
