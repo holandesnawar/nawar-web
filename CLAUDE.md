@@ -371,7 +371,7 @@ la de verdad (Black Friday no: no hace falta).
   terminar → una semana (`SEMANA`) → temario → el método → ¿te reconoces? → admisión →
   preguntas de la formación. Abajo, **barra fija** con el botón (`.fo-pegado`), en claro y en oscuro.
 - **Temario** (`PlanV2`, `<details>`): etapas de color que se abren con sus módulos y quién los da
-  (`PROFES_MODULO`, reparto del usuario: 1-2 Luna y Bas · 3 los dos y Paul · 4-5 Paul y Bas · 6-8 Marcia y
+  (`PROFES_MODULO`, reparto del usuario: 1-2 Luna y Bas · 3 los dos y Paul · 4-5 Paul y Bas · 6 Margreet · 7-8 Marcia y
   Margreet · 9-10 Margreet y Luna; el 0 y el repaso, sin nadie). Textos en `MODULOS`: del 1 al 7 salen
   de las lecciones de la escuela; **el 0 y del 8 al 10, deducidos**. El título, sin hablar de módulos
   ni de A1 (lo pidió). Cada módulo: título con lo que consigues, dos frases desarrolladas y **solo la foto
