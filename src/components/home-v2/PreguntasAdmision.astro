@@ -11,14 +11,26 @@
  */
 import MarcoEmbudo from './MarcoEmbudo.astro'
 import { AGENDA_URL } from '../../lib/agenda'
-import { LETRAS, PREGUNTAS } from '../../lib/cualificacion'
-import { BASE_V2, LOGO_OSCURO } from '../../lib/homeV2'
+import { LETRAS, PREGUNTAS as DE_SIEMPRE } from '../../lib/cualificacion'
+import { BASE_V2, LOGO_OSCURO, WHATSAPP_ASESOR } from '../../lib/homeV2'
 
 interface Props { modo: 'web' | 'anuncio' | 'admision' | 'llamada'; centrada?: boolean }
 const { modo, centrada = false } = Astro.props
 
 const CALENDLY_URL = AGENDA_URL
-const WHATSAPP_URL = 'https://wa.me/31645607264'
+// Los textos de la web nueva (27/12/2026). Las preguntas son las de siempre, que
+// comparten las páginas de verdad: al pasar esta web, llevarlos a cualificacion.ts.
+const CAMBIOS: [string, string][] = [
+  ['en tres meses con Nawar', 'en 16 semanas con Nawar'],
+  ['en los próximos tres meses', 'en las próximas 16 semanas'],
+  ['clases en vivo, profesores que hablan tu idioma y', 'clases en directo, profesores nativos y'],
+]
+const PREGUNTAS = DE_SIEMPRE.map((p) => ({
+  ...p,
+  titulo: CAMBIOS.reduce((t, [a, b]) => t.replace(a, b), p.titulo),
+  ...(p.tipo === 'opciones' ? { opciones: p.opciones.map((o) => (o.valor === 'mas50' ? { ...o, texto: '50 o más' } : o)) } : {}),
+})) as typeof DE_SIEMPRE
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_ASESOR}`
 const parrafos = (t: string) => t.split(/\n\n+/).map((s) => s.trim()).filter(Boolean)
 ---
 
@@ -48,7 +60,7 @@ const parrafos = (t: string) => t.split(/\n\n+/).map((s) => s.trim()).filter(Boo
           </div>
           <div class="ag-field">
             <label class="ag-label" for="email">Tu mejor email <span class="ag-req">*</span></label>
-            <p class="ag-help">Te mandamos tu plan y el acceso. Nada de spam.</p>
+            <p class="ag-help">Te escribimos aquí sobre tu solicitud. Nada de spam.</p>
             <input id="email" name="email" type="email" class="ag-input" placeholder="correo@ejemplo.com" autocomplete="email" required />
           </div>
           <div class="ag-field">
@@ -217,7 +229,7 @@ const parrafos = (t: string) => t.split(/\n\n+/).map((s) => s.trim()).filter(Boo
 
       <section class="ag-pane" data-pane="noapto" hidden>
         <h2 class="ag-title-sm">Gracias por contarnos</h2>
-        <p class="ag-lead">Ahora mismo la formación no es lo que más te ayuda: es un camino de 16 semanas con clases en vivo, y pide un momento que ahora mismo no es el tuyo. Lo que sí te sirve ya es la guía de las bases, gratis. Cuando sea el momento, aquí estamos.</p>
+        <p class="ag-lead">Ahora mismo la formación no es lo que más te ayuda: es un camino de 16 semanas con clases en directo, y pide un momento que ahora mismo no es el tuyo. Lo que sí te sirve ya es la guía de las bases, gratis. Cuando sea el momento, aquí estamos.</p>
         <div class="ag-actions">
           <a class="ag-btn" href={`${BASE_V2}/recursos/bases-neerlandes`}>Descargar la guía gratis ›</a>
         </div>

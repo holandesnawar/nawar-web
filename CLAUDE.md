@@ -390,7 +390,7 @@ la de verdad (Black Friday no: no hace falta).
   de espera» (gratis, sin compromiso). El teléfono viaja a systeme.io en el mismo `/api/waitlist`.
 - **El botón de la portada** dice «Ver formación» y va solo (27/12): el otro enlace llevaba al mismo sitio.
 - **El botón del menú** dice «Hablar con un asesor» (27/12), no «Matricularme»; abre la ventana del
-  asesor (`SalidaPopup`). En el pie, la formación es solo «Principiantes».
+  asesor (`AsesorPopup`). En el pie, la formación es solo «Principiantes».
 - **Una semana** (`.fo-semana`): título en una línea, cuatro pasos con color (azul, **verde**, lila y
   crema: aquí el usuario pidió más colores que los del logo) y un trozo de la escuela en cada uno.
 - **El método** (`METODO`, `.fo-met`): dos bloques, «Un curso de siempre» y «Con Nawar». Las cuatro
@@ -501,9 +501,8 @@ Matrículas de la escuela) y `/api/waitlist` (systeme.io, etiqueta
 «Matrícula»). Sale en ordenador al ir a cerrar la pestaña (tras 8 s); en
 móvil al subir deprisa tras bajar media página (tras 15 s). Una vez cada 7
 días, nunca a quien ya dejó datos. `?salida=1` lo fuerza.
-27/12: la misma ventana se abre con «Hablar con un asesor» del menú, en móvil y en ordenador (`data-asesor`);
-en el móvil, encima del menú y subiendo desde abajo, sin ir a la formación. La pone `BarraV2` en todas las páginas (menos empresas); sola,
-solo sale en la home y la formación (`salida`).
+Solo en la home y la formación (`<BarraV2 salida />`). «Hablar con un asesor» abre OTRA ventana, `AsesorPopup` (ver
+abajo), con los mismos estilos; en el móvil sube desde abajo, encima del menú.
 
 ### Recursos
 `/zz-marca-q7x3k9/recursos` (lista) y `/recursos/bases-neerlandes`,
@@ -548,6 +547,25 @@ La imagen de cada guía ahí es `mockup` (`img/home-v2/recursos/`, del usuario, 
 - **`EntradaEscuela.astro`** (la lleva `PieV2`): al tocar «Acceso alumnos», azul
   noche y SOLO la N, sin texto (lo pidió el usuario). Sin espera añadida. La escuela abre con
   la misma (repo learnhouse, `lib/nawar/entradaWeb.ts`): si cambia una, la otra.
+
+## Asesor por WhatsApp, precios y textos legales (27/12/2026)
+Dicho por el usuario tras el repaso de textos:
+- **«Hablar con un asesor» abre una ventana** (`AsesorPopup.astro`, la monta `BarraV2`; la
+  abre cualquier enlace con `data-asesor`): nombre y teléfono → qué busca → WhatsApp de la
+  asesora con el mensaje escrito (`WHATSAPP_ASESOR` en `homeV2.ts`). Guarda en Matrículas
+  por `/api/asesor`, aunque no llegue a escribir. También en la formación. Estilos compartidos con la ventana de salida: `ventana-v2.css`.
+  ⚠️ Necesita la escuela con `/contactos/asesor` ya publicada.
+- **Ningún precio nuestro, ni nombres de formas de pago, ni en cuántos plazos**, en ninguna
+  página («la competencia mira»). Las ayudas de empresas y los exámenes no son precios nuestros.
+- **Solo se graba la Masterclass.** Los profesores, «nativos». La formación, 16 semanas.
+- **Titular: NAWAR ES**, nombre comercial Holandés Nawar. Los cinco textos legales, al día.
+- **Formularios de solicitud y lista de espera**: solo se escribe a esa persona sobre lo que
+  pidió. Las guías sí dicen «de vez en cuando, consejos y novedades».
+- **Ayudas de 2027** en `lib/empresasV2.ts` (`NL_2027` para el neerlandés). ⚠️ Faltan los
+  plazos de SLIM, Doorzaam y SOWIS: no estaban publicados.
+- Del blog solo se corrigió el alfabeto; los demás artículos se quedan como están.
+- La lista de espera de intermedio avisa a la escuela (`lista-intermedio`): systeme.io no
+  tiene hueco para su etiqueta.
 
 ## Probar en local
 

@@ -1,0 +1,181 @@
+---
+// «Habla con un asesor» (27/12/2026), como la de UDIA: nombre y teléfono, qué
+// busca con la formación, y al WhatsApp de la asesora con el mensaje escrito. La
+// lleva la barra (BarraV2) y la abre cualquier enlace con `data-asesor`; sin
+// JavaScript, el enlace va a donde diga su `href`.
+//
+// Los datos se guardan al dejar el teléfono (/api/asesor) y otra vez al
+// contestar: salen en Matrículas de la escuela aunque no llegue a escribir.
+// Aquí no se pide correo a propósito, así que no entra en systeme.io.
+import { ic, BASE_V2, WHATSAPP_ASESOR } from '../../lib/homeV2'
+import { PREFIJOS } from '../../lib/admision'
+import '../../styles/ventana-v2.css'
+
+// [lo que se lee, cómo sigue «Busco…» en el WhatsApp]
+const BUSCA = [
+  ['Mejorar en mi trabajo o encontrar otro', 'mejorar en mi trabajo o encontrar otro'],
+  ['Valerme por mi cuenta en el día a día', 'valerme por mi cuenta en el día a día'],
+  ['Hablar con mi pareja o con su familia', 'hablar con mi pareja o con su familia'],
+  ['Tener una buena base para el inburgering', 'tener una buena base para el inburgering'],
+]
+---
+
+<div class="sal" id="ase" data-wa={WHATSAPP_ASESOR} hidden>
+  <div class="sal-fondo" data-cerrar></div>
+  <div class="sal-caja" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ase-t1">
+    <div class="sal-arriba">
+      <div class="sal-pasos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <button type="button" class="sal-x" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <form class="sal-paso" data-paso="1" novalidate>
+      <h2 id="ase-t1">Habla con un asesor</h2>
+      <p class="sal-txt">Déjanos tu nombre y tu teléfono y te contactamos para resolver tus dudas.</p>
+      <label class="sal-et" for="ase-nombre">Nombre</label>
+      <input class="sal-in" id="ase-nombre" name="nombre" autocomplete="given-name" required />
+      <p class="sal-err" data-err="nombre">Escribe tu nombre.</p>
+      <label class="sal-et" for="ase-tel">Teléfono</label>
+      <div class="sal-tel">
+        <label class="sal-pref">
+          <span id="ase-pref-ver">🇳🇱 +31</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          <select id="ase-pref" aria-label="Prefijo del país">
+            {PREFIJOS.map((p) => <option value={p.prefijo} data-bandera={p.bandera}>{p.bandera} {p.pais} ({p.prefijo})</option>)}
+          </select>
+        </label>
+        <input class="sal-in" id="ase-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" required />
+      </div>
+      <p class="sal-err" data-err="tel">Escribe tu número de teléfono.</p>
+      <input class="sal-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="sal-btn">Continuar <Fragment set:html={ic.flecha} /></button>
+      <p class="sal-legal">Al continuar aceptas nuestra <a href={`${BASE_V2}/politica-de-privacidad`} target="_blank">política de privacidad</a>. Usaremos tus datos solo para contactarte sobre tu solicitud.</p>
+    </form>
+
+    <div class="sal-paso" data-paso="2" hidden>
+      <p class="sal-guardado" id="ase-guardado" hidden><Fragment set:html={ic.check} /><span></span></p>
+      <h2 tabindex="-1">¿Qué buscas con la formación?</h2>
+      <p class="sal-txt">Es la única pregunta. Así llegamos preparados.</p>
+      {BUSCA.map(([t, frase]) => <button type="button" class="sal-op" data-busca={t} data-frase={frase}>{t} <Fragment set:html={ic.flecha} /></button>)}
+      <button type="button" class="sal-atras sal-izq" data-busca="">Saltar esta pregunta</button>
+    </div>
+
+    <div class="sal-paso" data-paso="3" hidden>
+      <i class="hecho" set:html={ic.hecho} />
+      <h2 tabindex="-1" id="ase-listo">Listo.</h2>
+      <p class="sal-txt" id="ase-fin"></p>
+      <a class="sal-btn" id="ase-wa" href={`https://wa.me/${WHATSAPP_ASESOR}`} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <Fragment set:html={ic.flecha} /></a>
+      <button type="button" class="sal-atras" data-cerrar>Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { telefonoCompleto } from '../../lib/admision'
+  import { contextoDelLead } from '../../lib/recorrido'
+  import { guardarUTM, leerUTM } from '../../lib/utm'
+
+  const caja = document.getElementById('ase') as HTMLElement | null
+  if (caja) {
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+    const pasos = Array.from(caja.querySelectorAll<HTMLElement>('.sal-paso'))
+    const rayas = Array.from(caja.querySelectorAll<HTMLElement>('.sal-pasos i'))
+    let desde: HTMLElement | null = null, reloj = 0
+    const ver = (n: number) => {
+      pasos.forEach((p) => (p.hidden = p.dataset.paso !== String(n)))
+      rayas.forEach((r, i) => r.classList.toggle('on', i < n))
+      // En el móvil no se salta al campo: abriría el teclado encima.
+      const raton = window.matchMedia('(hover: hover)').matches
+      const foco = n === 1 ? (raton ? $('ase-nombre') : null) : pasos[n - 1].querySelector<HTMLElement>('h2')
+      if (foco) setTimeout(() => foco.focus({ preventScroll: true }), 60)
+    }
+    const abrir = (boton: HTMLElement) => {
+      clearTimeout(reloj)
+      desde = boton
+      caja.hidden = false
+      requestAnimationFrame(() => caja.classList.add('abierta'))
+      document.documentElement.style.overflow = 'hidden'
+      ver(1)
+    }
+    const cerrar = () => {
+      caja.classList.remove('abierta')
+      // Si se abrió desde el menú del móvil, el menú sigue detrás: la página, quieta.
+      if (document.getElementById('u-capa')?.hidden !== false) document.documentElement.style.overflow = ''
+      reloj = window.setTimeout(() => { caja.hidden = true }, 260)
+      desde?.focus({ preventScroll: true })
+    }
+    document.addEventListener('click', (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLElement>('[data-asesor]')
+      if (!boton || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return
+      e.preventDefault()
+      setTimeout(() => abrir(boton), 0)
+    })
+    caja.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', cerrar))
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !caja.hidden) cerrar() })
+
+    const pref = $<HTMLSelectElement>('ase-pref')
+    const pintar = () => { $('ase-pref-ver').textContent = `${pref.selectedOptions[0]?.dataset.bandera ?? ''} ${pref.value}` }
+    try {
+      const zona = Intl.DateTimeFormat().resolvedOptions().timeZone
+      const suyo = ({ 'Europe/Brussels': '+32', 'Europe/Madrid': '+34', 'Atlantic/Canary': '+34' } as Record<string, string>)[zona]
+      if (suyo) pref.value = suyo
+    } catch {}
+    pintar()
+    pref.addEventListener('change', pintar)
+
+    const err = (k: string, si: boolean) => caja.querySelector(`[data-err="${k}"]`)?.classList.toggle('si', si)
+    let nombre = '', telefono = '', guardado = false
+    const mandar = async (busca: string) => {
+      try {
+        const res = await fetch('/api/asesor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            nombre, telefono, busca,
+            website: (pasos[0].querySelector('.sal-trampa') as HTMLInputElement).value,
+            ...contextoDelLead(), ...leerUTM(),
+          }),
+        })
+        return res.ok && (await res.json().catch(() => null))?.ok === true
+      } catch { return false }
+    }
+
+    pasos[0].addEventListener('submit', async (e) => {
+      e.preventDefault()
+      nombre = $<HTMLInputElement>('ase-nombre').value.trim()
+      telefono = telefonoCompleto(pref.value, $<HTMLInputElement>('ase-tel').value)
+      const malN = nombre.length < 2, malT = (telefono.match(/\d/g) || []).length < 8
+      err('nombre', malN); err('tel', malT)
+      if (malN || malT) return
+      const boton = pasos[0].querySelector<HTMLButtonElement>('.sal-btn')!
+      boton.disabled = true
+      guardarUTM()
+      guardado = await mandar('')
+      if (guardado) { try { localStorage.setItem('nawar.salida.hecho', '1') } catch {} }
+      boton.disabled = false
+      $('ase-guardado').hidden = !guardado
+      $('ase-guardado').querySelector('span')!.textContent = `Datos guardados, ${nombre.split(' ')[0]}`
+      ver(2)
+    })
+
+    caja.querySelectorAll<HTMLButtonElement>('[data-busca]').forEach((b) => b.addEventListener('click', async () => {
+      const { busca = '', frase = '' } = b.dataset
+      // Si la primera vez no se guardó, esta es la segunda oportunidad.
+      const envio = busca || !guardado ? mandar(busca) : Promise.resolve(true)
+      const texto = `Hola, soy ${nombre}. Acabo de dejar mis datos en la web de Holandés Nawar para hablar con un asesor.${frase ? ` Busco ${frase}.` : ''}`
+      $<HTMLAnchorElement>('ase-wa').href = `https://wa.me/${caja.dataset.wa}?text=${encodeURIComponent(texto)}`
+      $('ase-listo').textContent = `Listo, ${nombre.split(' ')[0]}.`
+      const decir = () => {
+        $('ase-fin').textContent = guardado
+          ? `Un asesor de Nawar te contactará en el ${telefono}. Si prefieres no esperar, escríbenos ahora.`
+          : 'Escríbenos ahora por WhatsApp y te atendemos. El mensaje ya va escrito.'
+      }
+      decir()
+      ver(3)
+      guardado = (await envio) || guardado
+      decir()
+    }))
+  }
+</script>

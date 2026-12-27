@@ -47,7 +47,7 @@ export const FASES = [
     n: '01', nombre: 'Los cimientos', sub: 'Te presentas y te haces entender', semanas: 'Semanas 1-4',
     objetivo: 'Pasas de cero a mantener tu primera conversación: quién eres, tu familia, tu día y lo que quieres tomar.',
     temas: ['Saludar, presentarte y dar tus datos', 'Los verbos en presente y el orden de la frase', 'Números, precios, días, meses y la hora', 'Tu familia, tu rutina y tus planes', 'Pedir en un café y moverte por el supermercado', 'La pronunciación que más cuesta: vocales largas, ei, ij, ui'],
-    hito: 'Te presentas y mantienes tu primera conversación en un grupo de conversación.',
+    hito: 'Te presentas y mantienes tu primera conversación en el Spreekclub.',
     modulos: ['Introductie', 'Over jou', 'Familie & vrienden', 'Eten en drinken'],
   },
   {
@@ -146,10 +146,10 @@ export const DUDAS: Duda[] = [
   { q: '¿Cómo son las clases en directo? ¿Y si no puedo ir?', a: 'Son 7 horas a la semana. Una es la masterclass: cada semana aprendes algo nuevo, con un objetivo claro, y queda grabada por si no puedes ir. Las otras seis son el Spreekclub, los lunes y los viernes: grupos pequeños para hablar en neerlandés con otros alumnos desde el principio.', chips: [] },
   { q: '¿Qué soporte tengo si me surgen dudas?', a: 'Tienes el sistema de consultas de la escuela: dejas tu duda por escrito y te la responde un profesor. Además, asistencia directa por correo y WhatsApp, y la comunidad de alumnos para resolver dudas y practicar con otros hispanohablantes.', chips: [] },
   { q: '¿Es difícil el holandés para un hispanohablante?', a: 'Tiene sonidos nuevos (la g, la ui, la ij) y un orden de las palabras distinto al del español, pero mucho vocabulario se parece al español o al inglés. Lo que lo hace difícil suele ser aprenderlo con explicaciones pensadas para angloparlantes. Explicado desde el español, cada regla se apoya en lo que ya sabes.', chips: [] },
-  { q: '¿Por qué aprender holandés si ya hablo inglés?', a: 'Hablar neerlandés es clave para acceder a empleos de calidad, estudios universitarios y beneficios migratorios. El inglés ayuda a defenderse, pero quien de verdad destaca es quien domina el neerlandés.', chips: [] },
+  { q: '¿Por qué aprender holandés si ya hablo inglés?', a: 'Hablar neerlandés es clave para acceder a empleos de calidad, estudios universitarios y trámites de residencia o nacionalidad. El inglés ayuda a defenderse, pero quien de verdad destaca es quien domina el neerlandés.', chips: [] },
   { q: '¿Qué nivel necesito para el inburgering?', a: 'Depende de cuándo recibiste tu permiso de residencia: antes del 1 de enero de 2022, el nivel A2; desde esa fecha, el B1. En los dos casos se empieza por la base, el A1, que es justo lo que cubre la formación para principiantes.', chips: [] },
   { q: '¿Holandés o neerlandés?', a: 'Es el mismo idioma. «Neerlandés» es su nombre oficial (Nederlands) y «holandés» es como se le suele llamar en español, por la región de Holanda. Se habla en los Países Bajos y en Flandes, en Bélgica.', chips: [] },
   { q: '¿Y si no es para mí?', a: 'Tienes 15 días de garantía. Si en ese tiempo ves que la formación no es para ti, te devolvemos el dinero.', chips: [] },
   { q: '¿Cuánto dura y hasta cuándo tengo acceso?', a: 'Son 16 semanas, unos cuatro meses, y tienes acceso durante 6. Así, si una semana no puedes o necesitas ir más despacio, no pierdes nada.', chips: ['16 semanas', '6 meses de acceso'] },
-  { q: '¿Qué certificado recibo?', a: 'Un certificado de la escuela con tu nombre, cuando completas la formación. Acredita tu nivel A1 y el trabajo que has hecho. No sustituye a los exámenes oficiales, como el de inburgering.', chips: [] },
+  { q: '¿Qué certificado recibo?', a: 'Un certificado de la escuela con tu nombre, cuando completas la formación. Acredita que has completado la formación y el trabajo que has hecho. No sustituye a los exámenes oficiales, como el de inburgering.', chips: [] },
 ]

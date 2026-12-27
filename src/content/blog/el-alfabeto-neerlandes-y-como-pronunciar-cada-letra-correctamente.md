@@ -18,162 +18,134 @@ seo:
     exploraremos las letras del alfabeto neerlandés y cómo pronunciarlas
     correctamente.
 ---
-El neerlandés, o holandés, es un idioma germánico hablado principalmente en los Países Bajos, Bélgica y algunas regiones de Surinam y las Antillas Neerlandesas. Al igual que muchos otros idiomas, el neerlandés tiene un alfabeto que contiene 26 letras, similar al alfabeto latino, pero con algunas peculiaridades en cuanto a pronunciación. En este artículo, exploraremos las letras del alfabeto neerlandés y cómo pronunciarlas correctamente.
+El alfabeto neerlandés tiene 26 letras: las mismas que el español, menos la ñ. Muchas suenan casi igual que en español. Otras engañan, porque las ves escritas y las lees como en español. Aquí tienes las 26, con el nombre de cada una, cómo suena y un ejemplo.
 
-### **A –** /a/
+Las pronunciaciones están escritas «a la española»: son una ayuda para acercarte, no una transcripción exacta. Escucha siempre la palabra a un nativo.
 
-La "A" en neerlandés se pronuncia como una "a" abierta, similar al sonido "a" en español, pero en algunas palabras se puede pronunciar como una "a" más cerrada, dependiendo del contexto.
+## Antes de empezar: vocales cortas y largas
 
-Ejemplo: **appel** (manzana) se pronuncia /ˈɑːpəl/.
+En neerlandés, la misma vocal puede ser corta o larga, y eso cambia la palabra: **man** (hombre) y **maan** (luna) no son lo mismo. La regla general es sencilla:
 
-### **B** – /bei/
+* **Vocal doble** (*maan*, *boot*) o vocal al final de una sílaba (*ma-ken*, *wo-nen*): larga.
+* **Vocal sola** con una consonante detrás en la misma sílaba (*man*, *bot*): corta.
 
-La "B" se pronuncia igual que en español: /b/.
+## Las 26 letras
 
-Ejemplo: **bal** (pelota) se pronuncia /bɑl/.
+### **A** (se llama «aa»)
 
-### **C** – /seiː/
+Larga, es como la «a» española pero alargada: **maan** (luna), «maan». Corta, suena más atrás en la boca: **appel** (manzana), «ápel».
 
-La "C" en neerlandés suena principalmente como una "k", especialmente en palabras de origen extranjero. En algunas situaciones, puede sonar como una "s", como en el caso de palabras que provienen del inglés.
+### **B** (se llama «bee»)
 
-Ejemplo: **cent** (centavo) se pronuncia /sent/ y **kat** (gato) se pronuncia /kɑt/.
+Como la «b» de «barco»: **bal** (pelota). Al final de la palabra suena como una «p»: **ik heb** (tengo) se dice «ik hep».
 
-### **D** – /deiː/
+### **C** (se llama «see»)
 
-La "D" se pronuncia como en español: /d/.
+Suena «s» delante de *e* y de *i*: **cent** (céntimo), «sent». En los demás casos suena «k»: **cola**. La combinación **ch** suena como la «j» española: **acht** (ocho), «ajt».
 
-Ejemplo: **dier** (animal) se pronuncia /diːr/.
+### **D** (se llama «dee»)
 
-### **E** – /ei/
+Como la «d» de «dar»: **dier** (animal), «diir». Al final de la palabra suena como una «t»: **hond** (perro), «hont».
 
-La "E" se pronuncia de forma similar a la "e" española, pero en algunas palabras puede ser más cerrada, similar a la "é" en español.
+### **E** (se llama «ee»)
 
-Ejemplo: **eten** (comer) se pronuncia /ˈeiten/
+Tiene tres sonidos:
 
-### **F** – /ef/
+* Larga, una «e» que se cierra un poco hacia la «i»: **eten** (comer), «eiten».
+* Corta, una «e» abierta: **bed** (cama), «bet».
+* Sin acento, una vocal débil y neutra que en español no existe, como la última de **tafel** (mesa).
 
-La "F" en neerlandés se pronuncia igual que en español: /f/.
+### **F** (se llama «ef»)
 
-Ejemplo: **fiets** (bicicleta) se pronuncia /fiːts/.
+Como en español: **fiets** (bicicleta), «fits», con la «i» clara.
 
-### **G** – /jeiː/
+### **G** (se llama «jee», con «j» española)
 
-El sonido de la "G" en neerlandés no tiene un equivalente exacto en español. Se pronuncia como una "j" muy gutural, similar a la "j" en algunas regiones de España, pero más fuerte y pronunciada en la garganta.
+Como la «j» española, en la garganta: **goed** (bien, bueno), «jut». En el sur de los Países Bajos y en Bélgica es más suave.
 
-Ejemplo: **goed** (bueno) se pronuncia /jut/.
+### **H** (se llama «haa»)
 
-### **H** – /haː/
+No es muda. Es un soplo de aire, como la «h» del inglés *house*: **huis** (casa). Tampoco es una «j»: no rasca en la garganta.
 
-La "H" en neerlandés es muy similar a la "h" en español, pero con más fuerza.
+### **I** (se llama «ie», una «i» española)
 
-Ejemplo: **huis** (casa) se pronuncia /haus/.
+Corta, es un sonido entre la «i» y la «e»: **ik** (yo). La «i» española se escribe normalmente **ie**: **fiets**.
 
-### **I** – /iː/
+La combinación **ij** es un sonido propio, el mismo que **ei**: empieza en una «e» muy abierta y termina en «i». Así suenan **ijs** (hielo, helado) y **wijn** (vino). No es «ais» ni «vain».
 
-La "I" se pronuncia igual que en español, como una "i" cerrada.
+### **J** (se llama «yee»)
 
-Ejemplo: **ijs** (hielo) se pronuncia /ais/.
+Como la «y» de «yo», pero más suave, casi una «i»: **jaar** (año), «iaar».
 
-### **J** – /jeː/
+### **K** (se llama «kaa»)
 
-La "J" en neerlandés se pronuncia como una "y" en español, similar al sonido de "y" en "yo" pero más suave.
+Como la «c» de «casa»: **kat** (gato), «kat».
 
-Ejemplo: **jaar** (año) se pronuncia /yaar/.
+### **L** (se llama «el»)
 
-### **K** – /kaː/
+Casi como en español: **lopen** (caminar), «loopen».
 
-La "K" se pronuncia igual que en español: /k/.
+### **M** (se llama «em»)
 
-Ejemplo: **kat** (gato) se pronuncia /kat/.
+Como en español: **moeder** (madre), «múder».
 
-### **L** – /el/
+### **N** (se llama «en»)
 
-La "L" se pronuncia igual que en español: /l/.
+Como en español: **neus** (nariz). En las palabras que terminan en **-en**, muchos neerlandeses no pronuncian la «n» final: **lopen** suena a menudo «loope».
 
-Ejemplo: **leiden** (guiar) se pronuncia /ˈlɛi̯də(n)/.
+### **O** (se llama «oo»)
 
-### **M** – /em/
+Larga, una «o» que se cierra un poco hacia la «u»: **boot** (barco). Corta, una «o» más abierta: **bot** (hueso).
 
-La "M" se pronuncia igual que en español: /m/.
+### **P** (se llama «pee»)
 
-Ejemplo: **maan** (luna) se pronuncia /maan/.
+Como en español: **pen** (bolígrafo), «pen».
 
-### **N** – /en/
+### **Q** (se llama «kuu»)
 
-La "N" se pronuncia igual que en español: /n/.
+Casi solo aparece en palabras de otros idiomas, con **qu**, que suena «kw»: **quiz**, «kwis».
 
-Ejemplo: **neus** (nariz) se pronuncia /neus/.
+### **R** (se llama «er»)
 
-### **O** – /oː/ o /ɔ/
+Cambia mucho según la región y la posición. Puede vibrar con la punta de la lengua, como en español, o en la garganta. Las dos son correctas: **rood** (rojo), «root».
 
-La "O" se pronuncia como una "o" abierta o cerrada, dependiendo del contexto.
+### **S** (se llama «es»)
 
-Ejemplo: **boot** (barco) se pronuncia /bout/ y **bot** (bota) se pronuncia /bɔt/.
+Como en español: **stoel** (silla), «stul». Ojo, sin poner una «e» delante: no es «estul».
 
-### **P** – /peiː/
+### **T** (se llama «tee»)
 
-La "P" se pronuncia igual que en español: /p/.
+Como en español: **tafel** (mesa), «taafel».
 
-Ejemplo: **pasta** se pronuncia /ˈpɑstə/.
+### **U** (se llama «uu»)
 
-### **Q** – /kʋeː/
+Este sonido no existe en español. Pon la boca como para decir «u» y, sin mover los labios, di «i»: así suena **uur** (hora). La «u» española se escribe **oe**: **goed**, **stoel**. Corta, la «u» es otro sonido, parecido a una «e» con los labios redondeados: **bus** (autobús).
 
-La "Q" en neerlandés casi siempre se utiliza en palabras de origen extranjero y tiene un sonido similar a la "K", como en "qu" en español.
+### **V** (se llama «vee»)
 
-Ejemplo: **quiz** se pronuncia /kwɪz/.
+Los dientes de arriba tocan el labio de abajo, como en una «f» suave. No es una «b». Muchos neerlandeses la dicen casi igual que la «f»: **vader** (padre), «faader».
 
-### **R** – /ɛr/
+### **W** (se llama «wee»)
 
-La "R" se pronuncia de forma más gutural en neerlandés, con un sonido vibrante en la garganta, similar a la "r" en algunas partes de España.
+Los dientes de arriba rozan el labio de abajo, sin soplar: **water** (agua). No suena «gu», como cuando decimos «güisqui».
 
-Ejemplo: **regen** (lluvia) se pronuncia /regen)/.
+### **X** (se llama «iks»)
 
-### **S** – /es/
+Aparece en pocas palabras y suena «ks»: **taxi**, «taksi».
 
-La "S" se pronuncia igual que en español: /s/.
+### **Y** (se llama «griekse ij» o «i-grec»)
 
-Ejemplo: **stoel** (silla) se pronuncia /stul/.
+Aparece sobre todo en palabras de otros idiomas. Suena «i» en **baby**, y como la «y» de «yo» en **yoga**.
 
-### **T** – /teiː/
+### **Z** (se llama «zet»)
 
-La "T" se pronuncia igual que en español: /t/.
+No es la «z» de España ni una «s». Es una «s» con vibración, como el zumbido de una abeja: **zon** (sol). Si sabes inglés, es la «z» de *zoo*.
 
-Ejemplo: **tafel** (mesa) se pronuncia /ˈtɑfəl/.
+## Las combinaciones que más se confunden
 
-### **U** – /üur/
+* **ui**, como en **huis** (casa): empieza en una vocal abierta y termina con los labios redondeados. No es «jaus».
+* **eu**, como en **neus** (nariz): es un solo sonido. Di «e» con los labios redondeados.
+* **oe**, como en **goed** (bien): es la «u» española.
+* **ie**, como en **fiets** (bicicleta): es la «i» española.
 
-La "U" tiene un sonido que no existe en español. Es un sonido cercano a la "u" pero con los labios más redondeados.
-
-Ejemplo: **uur** (hora) se pronuncia /üur/.
-
-### **V** – /feiː/
-
-La "V" en neerlandés se pronuncia como una "f" suave en algunas regiones, y en otras como un sonido entre "f" y "v".
-
-Ejemplo: **vader** (padre) se pronuncia /ˈfader/.
-
-### **W** – /veiː/
-
-La "W" se pronuncia de manera diferente al español. En neerlandés, su sonido se parece más a una "v", pero con los labios más abiertos.
-
-Ejemplo: **wijn** (vino) se pronuncia /wvain/.
-
-### **X** – /eks/
-
-La "X" se usa principalmente en palabras de origen extranjero, y se pronuncia como en español: /ks/.
-
-Ejemplo: **xenon** se pronuncia /ksenon/.
-
-### **Y** – /ɛi/
-
-La "Y" se pronuncia de manera similar al sonido "ei" en neerlandés, que es una combinación de sonidos como en "ai" o "ay" en español.
-
-Ejemplo: **yoga** se pronuncia /ˈjoga/.
-
-### **Z** – /set/
-
-La "Z" se pronuncia como en español: /z/.
-
-Ejemplo: **zoon** (hijo) se pronuncia /zoun/.
-
-El alfabeto neerlandés es muy similar al del español, pero con algunas particularidades que pueden ser un desafío para los hablantes no nativos. Dominar la pronunciación de cada letra te permitirá comunicarte de manera más efectiva en neerlandés y entender mejor el idioma en su forma hablada. ¡Practica y no dudes en escuchar ejemplos nativos para perfeccionar tu pronunciación!
+Empieza por aquí: escucha **huis**, **neus**, **uur** y **wijn** a un nativo, repítelas en voz alta y grábate. Con esas cuatro practicas casi todas las vocales que en español no existen.

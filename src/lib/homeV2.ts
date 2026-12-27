@@ -15,6 +15,9 @@ export const SOLICITUD_V2 = FORMACION_V2
 // La lista de espera de la A1-A2 (23/12/2026): etiqueta «Lista de espera A1-A2» en systeme.io.
 export const LISTA_A1A2 = `${BASE_V2}/lista-de-espera-a1-a2`
 
+// El WhatsApp de los asesores: el de Belén (27/12/2026). El de empresas es otro (lib/bedrijven.ts).
+export const WHATSAPP_ASESOR = '31645607264'
+
 // El dossier de la formación (23/12/2026): se genera con scripts/dossier.cjs.
 export const DOSSIER_PDF = '/dossier/dossier-formacion-nawar-a0-a1.pdf'
 export const DOSSIER_PAGINAS = 16
