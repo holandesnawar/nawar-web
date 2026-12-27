@@ -382,13 +382,15 @@ la de verdad (Black Friday no: no hace falta).
 - **Títulos en una sola línea en ordenador siempre que quepan** (lo pidió el usuario, 26/12), con sus dos
   colores seguidos; en el móvil, un color por línea.
   Excepción: el de la cabecera de la formación va en **tres** líneas en ordenador (27/12, lo pidió).
+- **Títulos en el móvil, en las menos líneas posibles** (27/12): mejor dos que tres. Tamaños en `vw` al final de cada CSS
+  de la web nueva; `.largo` para los que necesitan un punto menos. La portada de la home no se tocó.
 - **La lista de espera de intermedio** lleva el mismo estilo que la de principiantes (cabecera clara con el
   formulario y ficha «de un vistazo»). La calle a oscuras, fuera de ahí.
   27/12, como la de UDIA: formulario ancho (520 px) con teléfono obligatorio, «Me apunto» y «Así funciona la lista
   de espera» (gratis, sin compromiso). El teléfono viaja a systeme.io en el mismo `/api/waitlist`.
 - **El botón de la portada** dice «Ver formación» y va solo (27/12): el otro enlace llevaba al mismo sitio.
-- **El botón del menú** dice «Hablar con un asesor» (27/12), no «Matricularme»; lleva al formulario de la
-  formación. En el pie, la formación es solo «Principiantes».
+- **El botón del menú** dice «Hablar con un asesor» (27/12), no «Matricularme»; abre la ventana del
+  asesor (`SalidaPopup`). En el pie, la formación es solo «Principiantes».
 - **Una semana** (`.fo-semana`): título en una línea, cuatro pasos con color (azul, **verde**, lila y
   crema: aquí el usuario pidió más colores que los del logo) y un trozo de la escuela en cada uno.
 - **El método** (`METODO`, `.fo-met`): dos bloques, «Un curso de siempre» y «Con Nawar». Las cuatro
@@ -400,8 +402,8 @@ la de verdad (Black Friday no: no hace falta).
 - Bloques blancos con filete fino (`rgba(18,10,77,.09)`) y esquinas de 26-30 px, como UDIA.
 
 ### «Principiantes» en vez de «A0-A1» (26/12/2026)
-- En la web nueva la formación se llama **«Holandés principiante»** (27/12, sin «para») y la siguiente **«Holandés
-  intermedio»** (con «del A1 al A2» al lado: el A2 oficial no es intermedio). **Nunca «de cero al A1»**
+- En la web nueva la formación se llama **«Holandés Principiante»** (27/12, sin «para» y con mayúscula) y la siguiente **«Holandés
+  Intermedio»** (con «del A1 al A2» al lado: el A2 oficial no es intermedio). **Nunca «de cero al A1»**
   (26/12): «de cero a defenderte en tu día a día». El A1 queda solo en preguntas, certificado y Google. Sigue «A0-A1» en contratos, certificado, títulos de Google, URLs y etiquetas de
   systeme.io.
 - Portadas del menú: `img/home-v2/portada-{principiantes,intermedio}.webp`, hechas por el usuario.
@@ -499,8 +501,8 @@ Matrículas de la escuela) y `/api/waitlist` (systeme.io, etiqueta
 «Matrícula»). Sale en ordenador al ir a cerrar la pestaña (tras 8 s); en
 móvil al subir deprisa tras bajar media página (tras 15 s). Una vez cada 7
 días, nunca a quien ya dejó datos. `?salida=1` lo fuerza.
-27/12: la misma ventana se abre con «Hablar con un asesor» del **menú del móvil** (`data-asesor`), encima del
-menú y subiendo desde abajo, sin ir a la formación. La pone `BarraV2` en todas las páginas (menos empresas); sola,
+27/12: la misma ventana se abre con «Hablar con un asesor» del menú, en móvil y en ordenador (`data-asesor`);
+en el móvil, encima del menú y subiendo desde abajo, sin ir a la formación. La pone `BarraV2` en todas las páginas (menos empresas); sola,
 solo sale en la home y la formación (`salida`).
 
 ### Recursos
@@ -509,6 +511,10 @@ solo sale en la home y la formación (`salida`).
 siempre: «Guía Bases» + «Nuevo Bases» y salto a
 `/guia/bases-neerlandes/gracias`; «Hebben / Zijn» con «¡Listo!» en la página.
 Sin casilla de privacidad (preferencia del usuario).
+27/12, como la de UDIA: la ficha pide también el **teléfono** (`CampoTelefono` + `lib/telefonoV2.ts`, los mismos de la lista
+de espera) y lleva vista previa, «Todo lo que incluye» y la otra guía. Todo eso sale de los PDF de verdad
+(docs.holandesnawar.com/dossier/…, el enlace está en el correo de systeme.io): si cambia la guía, cambiar `previa` e
+`indice`. Las `/guia/...` de captación siguen pidiendo solo nombre y correo. En el menú: «Recursos gratuitos».
 La imagen de cada guía ahí es `mockup` (`img/home-v2/recursos/`, del usuario, transparente y sin caja); las
 `/guia/...` siguen con `portada`.
 

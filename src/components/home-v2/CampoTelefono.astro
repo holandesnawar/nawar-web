@@ -1,0 +1,17 @@
+---
+// El teléfono con su prefijo (27/12): lo llevan la lista de espera y las guías de
+// Recursos. El guion, en lib/telefonoV2.ts; el aspecto, `.l-tel` en home-v2.css.
+import { ic } from '../../lib/homeV2'
+import { PREFIJOS } from '../../lib/admision'
+---
+
+<label for="r-tel">Teléfono</label>
+<div class="l-tel">
+  <span class="l-pref">
+    <span id="r-pref-ver" aria-hidden="true">🇳🇱 +31</span><Fragment set:html={ic.der} />
+    <select id="r-pref" aria-label="Prefijo del país">
+      {PREFIJOS.map((p) => <option value={p.prefijo} data-bandera={p.bandera}>{p.bandera} {p.pais} ({p.prefijo})</option>)}
+    </select>
+  </span>
+  <input id="r-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="6 12345678" required />
+</div>

@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import BarraV2 from '../../components/home-v2/BarraV2.astro'
 import PieV2 from '../../components/home-v2/PieV2.astro'
 import { ic, BASE_V2, FORMACION_V2 } from '../../lib/homeV2'
-import { PREFIJOS } from '../../lib/admision'
+import CampoTelefono from '../../components/home-v2/CampoTelefono.astro'
 import '../../styles/home-v2.css'
 import '../../styles/formacion-v2.css'
 
@@ -56,16 +56,7 @@ const FICHA = [
               <input id="r-nombre" name="nombre" autocomplete="name" placeholder="¿Cómo te llamas?" required />
               <label for="r-correo">Correo electrónico</label>
               <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
-              <label for="r-tel">Teléfono</label>
-              <div class="l-tel">
-                <span class="l-pref">
-                  <span id="r-pref-ver" aria-hidden="true">🇳🇱 +31</span><Fragment set:html={ic.der} />
-                  <select id="r-pref" aria-label="Prefijo del país">
-                    {PREFIJOS.map((p) => <option value={p.prefijo} data-bandera={p.bandera}>{p.bandera} {p.pais} ({p.prefijo})</option>)}
-                  </select>
-                </span>
-                <input id="r-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="6 12345678" required />
-              </div>
+              <CampoTelefono />
               <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <p class="r-error" id="r-error" role="alert" hidden></p>
               <button type="submit" class="u-btn">Me apunto <Fragment set:html={ic.flecha} /></button>
@@ -89,7 +80,7 @@ const FICHA = [
             <aside class="fo-horas l-cero">
               <p>¿Empiezas de cero?</p>
               <h3>Tu formación ya está abierta.</h3>
-              <p class="l-d">Holandés principiante: de cero a defenderte en tu día a día en 16 semanas.</p>
+              <p class="l-d">Holandés Principiante: de cero a defenderte en tu día a día en 16 semanas.</p>
               <a href={FORMACION_V2} class="u-btn blanco">Ver la formación <Fragment set:html={ic.flecha} /></a>
             </aside>
           </div>
@@ -103,25 +94,14 @@ const FICHA = [
 <script>
   import { contextoDelLead } from '../../lib/recorrido'
   import { leerUTM } from '../../lib/utm'
-  import { telefonoCompleto } from '../../lib/admision'
+  import { montarTelefono, AVISO_TELEFONO } from '../../lib/telefonoV2'
 
   const form = document.getElementById('r-form') as HTMLFormElement | null
   const error = document.getElementById('r-error') as HTMLElement | null
   const hecho = document.getElementById('r-hecho') as HTMLElement | null
   const decir = (t: string) => { if (error) { error.textContent = t; error.hidden = !t } }
 
-  // El prefijo: el del país por la zona horaria; se ve la bandera y el número.
-  const pref = document.getElementById('r-pref') as HTMLSelectElement
-  const pintar = () => {
-    document.getElementById('r-pref-ver')!.textContent = `${pref.selectedOptions[0]?.dataset.bandera ?? ''} ${pref.value}`
-  }
-  try {
-    const zona = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const suyo = ({ 'Europe/Brussels': '+32', 'Europe/Madrid': '+34', 'Atlantic/Canary': '+34' } as Record<string, string>)[zona]
-    if (suyo) pref.value = suyo
-  } catch {}
-  pintar()
-  pref.addEventListener('change', pintar)
+  const telefono = montarTelefono()
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault()
@@ -130,8 +110,8 @@ const FICHA = [
     const email = v('correo').toLowerCase()
     if (name.length < 2) return decir('Escribe tu nombre.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
-    const phone = telefonoCompleto(pref.value, v('tel'))
-    if (phone.replace(/\D/g, '').length < 8) return decir('Revisa el teléfono: parece que faltan números.')
+    const phone = telefono?.() ?? ''
+    if (!phone) return decir(AVISO_TELEFONO)
     decir('')
     const boton = form.querySelector('button') as HTMLButtonElement
     boton.disabled = true
