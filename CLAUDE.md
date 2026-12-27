@@ -64,10 +64,11 @@
 - **La web anterior está guardada en `src/pages/zz-web-anterior/`** (se ve en `/zz-web-anterior`), con su
   logo en `marca/web-anterior/`. El Layout pone `noindex` y no mide nada en todo lo que empiece por `/zz-`.
   **No borrarla** (lo pidió el usuario). Para volver atrás del todo: Vercel → Deployments → el de antes.
-- **`/formacion-nawar` y `/formacion-a0-a1` (las del precio) mandan a `/formacion`** con sus utm (`RETIRADAS` en
-  `lib/redirecciones.ts`); guardadas en `zz-web-anterior`.
+- **`/formacion-nawar`, `/formacion-a0-a1` (las del precio) y `/matricula-formacion-nawar` mandan a `/formacion`** con sus
+  utm (`RETIRADAS` en `lib/redirecciones.ts`); guardadas en `zz-web-anterior`. **Desde la web no se compra**: solo con un
+  enlace del equipo (`/api/enroll` cerrada; abría un pago de 435 € y los enlaces del panel cobran 597 €).
 - Siguen con el diseño antiguo, sin enlazar desde la web: `formacion-nawar-a0-a1` y `formacion-a0-a1-sept-ads` (sin precio),
-  `matricula-formacion-nawar` (lleva a la caja; la usa el «Cambiar» de la escuela), `lista-de-espera`, `bienvenido` y
+  `lista-de-espera`, `bienvenido` y
   `ebook-a0-a1`. **Black Friday se queda como está** (27/12): el QR del ebook lleva ahí.
 - **Privacidad: solo se nombran systeme.io, Vercel, Railway y Meta** (27/12, «la competencia puede ver»); lo demás, por tipo de
   servicio y con «escríbenos y te lo decimos», que es lo que pide la ley. Las cookies sí van con su nombre.
@@ -561,7 +562,7 @@ La imagen de cada guía es `mockup` (`img/home-v2/recursos/`, del usuario, trans
 - **«Preferencias de medición»** abajo del pie, en apagado, reabre el aviso de
   cookies (`data-cookies`). Fuera del pie el enlace «Cookies» y las **condiciones
   de contratación** (el usuario): siguen en las pestañas de los textos legales y
-  donde se paga (`/matricula-formacion-nawar` y la caja de la escuela). No
+  donde se paga (la caja de la escuela). No
   quitarlas de ahí: quien paga tiene que poder leerlas antes.
 - **`EntradaEscuela.astro`** (la lleva `PieV2`): al tocar «Acceso alumnos», azul
   noche y SOLO la N, sin texto (lo pidió el usuario). Sin espera añadida. La escuela abre con

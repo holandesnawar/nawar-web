@@ -126,7 +126,17 @@ async function syncToCRM(
 
 // ── Route handler ──────────────────────────────────────────────────────────────
 
+/**
+ * Desde el 27/12/2026 no se compra desde la web: abría un pago de 435 € cuando
+ * los enlaces del equipo cobran 597 €. La matrícula va por la formación y el
+ * asesor. Para volver a vender aquí, `VENTA_WEB=si` en Vercel y
+ * `LEARNHOUSE_VENTA_WEB=si` en la escuela, que tiene la misma puerta.
+ */
+const VENTA_WEB = ((import.meta.env.VENTA_WEB as string | undefined) ?? process.env.VENTA_WEB ?? '').trim().toLowerCase() === 'si'
+
 export const POST: APIRoute = async ({ request }) => {
+  if (!VENTA_WEB) return json({ detail: 'La matrícula se hace con un asesor. Escríbenos desde la web y te ayudamos.' }, 403)
+
   // ── Puerta 3: red de seguridad ──
   // Para quien tuviera el formulario ya abierto en el móvil cuando cerramos.
   // Va lo primero, antes de tocar systeme.io o la academia: con las puertas
