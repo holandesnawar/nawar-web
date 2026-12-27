@@ -500,6 +500,8 @@ días, nunca a quien ya dejó datos. `?salida=1` lo fuerza.
 siempre: «Guía Bases» + «Nuevo Bases» y salto a
 `/guia/bases-neerlandes/gracias`; «Hebben / Zijn» con «¡Listo!» en la página.
 Sin casilla de privacidad (preferencia del usuario).
+La imagen de cada guía ahí es `mockup` (`img/home-v2/recursos/`, del usuario, transparente y sin caja); las
+`/guia/...` siguen con `portada`.
 
 ## La web de verdad (lo que hay en producción)
 
