@@ -50,7 +50,7 @@ export const EQUIPO: MiembroEquipo[] = [
     nombre: 'Luna Zegers',
     rol: 'Profesora nativa',
     foto: '/img/equipo/luna.webp',
-    bio: '**Nativa**, profesora de **canto flamenco** y profesora en la escuela. Da la **clase semanal** y la **masterclass**, y se encarga también de los **módulos**.',
+    bio: '**Nativa**, profesora de **canto flamenco** y profesora en la escuela. Da la **clase semanal** y la **Masterclass**, y se encarga también de los **módulos**.',
   },
   {
     // 01/11: nombre y papel, del usuario («equipo de admisiones»). La foto

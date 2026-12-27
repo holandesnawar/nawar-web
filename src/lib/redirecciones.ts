@@ -24,3 +24,14 @@ export const REDIRECCIONES: Record<string, { status: 302; destination: string }>
   // (src/pages/) que manda a /agendar CONSERVANDO los ?utm_… (esta
   // redirección los perdía). /matricula-a0-a1 es el formulario corto, vivo.
 }
+
+/**
+ * Páginas retiradas que mandan a la formación nueva (27/12/2026, lo pidió el
+ * usuario: enseñaban el precio y ya no se usan en anuncios). Las aplica
+ * `src/pages/[...slug].astro`, que conserva los ?utm_… del enlace. Las páginas
+ * están guardadas en `src/pages/zz-web-anterior/`.
+ */
+export const RETIRADAS: Record<string, string> = {
+  '/formacion-nawar': '/formacion',
+  '/formacion-a0-a1': '/formacion',
+}

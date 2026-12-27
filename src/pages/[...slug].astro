@@ -16,6 +16,7 @@
  * tarda es mejor que una web que se cuelga por un atajo.
  */
 import { ESCUELA_URL } from '../lib/escuela'
+import { RETIRADAS } from '../lib/redirecciones'
 
 export const prerender = false
 
@@ -24,6 +25,10 @@ const slug = (Astro.params.slug || '').toString().replace(/^\/+|\/+$/g, '')
 // Las direcciones de cuando la web nueva estaba en pruebas (27/12/2026).
 const prueba = slug.match(/^zz-marca-q7x3k9(?:\/(.*))?$/)
 if (prueba) return Astro.redirect(`/${prueba[1] ?? ''}${Astro.url.search}`, 302)
+
+// Páginas retiradas: a la formación, con la campaña del enlace.
+const retirada = RETIRADAS[`/${slug}`]
+if (retirada) return Astro.redirect(`${retirada}${Astro.url.search}`, 302)
 
 // Lo que a todas luces no es un atajo: archivos (con extensión), rutas
 // internas de Astro y la API. Directo al 404, sin molestar a la escuela.

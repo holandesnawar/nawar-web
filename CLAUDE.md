@@ -64,8 +64,14 @@
 - **La web anterior está guardada en `src/pages/zz-web-anterior/`** (se ve en `/zz-web-anterior`), con su
   logo en `marca/web-anterior/`. El Layout pone `noindex` y no mide nada en todo lo que empiece por `/zz-`.
   **No borrarla** (lo pidió el usuario). Para volver atrás del todo: Vercel → Deployments → el de antes.
-- Siguen con el diseño antiguo, sin enlazar desde la web: las landings `formacion-nawar`, `formacion-a0-a1`…
-  (dos con precio), `matricula-formacion-nawar`, `lista-de-espera`, `bienvenido`, `ebook-a0-a1` y Black Friday.
+- **`/formacion-nawar` y `/formacion-a0-a1` (las del precio) mandan a `/formacion`** con sus utm (`RETIRADAS` en
+  `lib/redirecciones.ts`); guardadas en `zz-web-anterior`.
+- Siguen con el diseño antiguo, sin enlazar desde la web: `formacion-nawar-a0-a1` y `formacion-a0-a1-sept-ads` (sin precio),
+  `matricula-formacion-nawar` (lleva a la caja; la usa el «Cambiar» de la escuela), `lista-de-espera`, `bienvenido` y
+  `ebook-a0-a1`. **Black Friday se queda como está** (27/12): el QR del ebook lleva ahí.
+- **Privacidad: solo se nombran systeme.io, Vercel, Railway y Meta** (27/12, «la competencia puede ver»); lo demás, por tipo de
+  servicio y con «escríbenos y te lo decimos», que es lo que pide la ley. Las cookies sí van con su nombre.
+- **«Masterclass», con mayúscula**, como Spreekclub (27/12), en los textos en español.
 - **Google** (decidido por el usuario): se indexan home, `/formacion`, `/nuestra-vision`, `/blog` y sus artículos y
   `/contacto`. **Nunca las guías, Recursos ni empresas.** Lista en `astro.config.mjs` (mapa del sitio) y `noindex` en
   cada página; `robots.txt` no puede bloquear lo que lleva `noindex` ni `/formacion`. Las canónicas van sin barra
@@ -537,7 +543,7 @@ La imagen de cada guía es `mockup` (`img/home-v2/recursos/`, del usuario, trans
   Cambiar el destino ahí, no componente a componente.
 - **Embudos**: `/proceso-de-admision` (vídeo + preguntas + Calendly),
   `/formacion-nawar-fb` (anuncios de Meta) y su copia `/formacion`,
-  landings con precio (`/formacion-nawar`, `/formacion-a0-a1`) y sin precio,
+  landings antiguas sin precio,
   guías (`/guia/...`), Black Friday (subdominio blackfriday.holandesnawar.com,
   terminado el 30/11; sus páginas siguen).
 - **Medición**: píxel de Meta 1410831147818099 (+ API de conversiones en
