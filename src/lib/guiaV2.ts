@@ -6,6 +6,7 @@
  */
 import { contextoDelLead } from './recorrido'
 import { leerUTM } from './utm'
+import { montarTelefono, AVISO_TELEFONO } from './telefonoV2'
 
 export function montarGuia() {
   const form = document.getElementById('r-form') as HTMLFormElement | null
@@ -13,6 +14,8 @@ export function montarGuia() {
   const hecho = document.getElementById('r-hecho') as HTMLElement | null
   const decir = (t: string) => { if (error) { error.textContent = t; error.hidden = !t } }
   if (!form) return
+  // Solo la ficha de Recursos lo pide; las páginas de captación (/guia/…), no.
+  const telefono = montarTelefono()
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
@@ -21,6 +24,8 @@ export function montarGuia() {
     const email = v('correo').toLowerCase()
     if (name.length < 2) return decir('Escribe tu nombre.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
+    const phone = telefono?.() ?? ''
+    if (telefono && !phone) return decir(AVISO_TELEFONO)
     decir('')
     const boton = form.querySelector('button') as HTMLButtonElement
     boton.disabled = true
@@ -32,6 +37,7 @@ export function montarGuia() {
         body: JSON.stringify({
           name,
           email,
+          ...(phone ? { phone } : {}),
           tagName: d.tag,
           ...(d.tagNuevo ? { tagNuevo: d.tagNuevo } : {}),
           website: v('website'),

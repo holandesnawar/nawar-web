@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro'
 import BarraV2 from '../../../components/home-v2/BarraV2.astro'
 import PieV2 from '../../../components/home-v2/PieV2.astro'
+import CampoTelefono from '../../../components/home-v2/CampoTelefono.astro'
 import { ic, BASE_V2 } from '../../../lib/homeV2'
 import { RECURSOS, type Recurso } from '../../../lib/recursosV2'
 import '../../../styles/home-v2.css'
@@ -13,6 +14,7 @@ export function getStaticPaths() {
   return RECURSOS.map((r) => ({ params: { slug: r.slug }, props: { r } }))
 }
 const { r } = Astro.props as { r: Recurso }
+const otra = RECURSOS.find((x) => x.slug !== r.slug)!
 ---
 
 <Layout
@@ -30,7 +32,7 @@ const { r } = Astro.props as { r: Recurso }
         <div class="r-doble-cab">
           <nav class="r-migas" aria-label="Estás en">
             <a href={`${BASE_V2}/`}>Inicio</a><Fragment set:html={ic.der} />
-            <a href={`${BASE_V2}/recursos`}>Recursos</a><Fragment set:html={ic.der} />
+            <a href={`${BASE_V2}/recursos`}>Recursos gratuitos</a><Fragment set:html={ic.der} />
             <span>{r.corto}</span>
           </nav>
           <div class="r-chips"><span class="lleno">{r.formato}</span><span>{r.tema}</span></div>
@@ -54,6 +56,7 @@ const { r } = Astro.props as { r: Recurso }
             <input id="r-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required />
             <label for="r-correo">Correo electrónico</label>
             <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
+            <CampoTelefono />
             <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <p class="r-error" id="r-error" hidden></p>
             <button type="submit" class="u-btn">Descargar la guía <Fragment set:html={ic.flecha} /></button>
@@ -66,19 +69,30 @@ const { r } = Astro.props as { r: Recurso }
           </div>
         </aside>
         <div class="r-texto">
-          <h2 class="u-h3">Qué te llevas</h2>
-          <ul class="r-checks">
-            {r.llevas.map((t) => <li><i set:html={ic.check} />{t}</li>)}
-          </ul>
+          {/* 27/12, como UDIA: un trozo de la guía, el índice y la otra guía. Todo
+              sale del PDF que se manda por correo; nada inventado. */}
+          <h2 class="u-h3">Vista previa</h2>
+          <p class="r-parrafo">{r.previa.entrada}</p>
+          <div class="r-previa">
+            <p>{r.previa.de}</p>
+            <ul>{r.previa.filas.map(([es, nl, mal]) => <li><span>{es}</span><b lang="nl">{nl}</b>{mal && <s lang="nl" aria-label={`No se dice: ${mal}`}>{mal}</s>}</li>)}</ul>
+            <ul class="tapado" aria-hidden="true">{r.previa.tapado.map(([es, nl]) => <li><span>{es}</span><b lang="nl">{nl}</b></li>)}</ul>
+            <button type="button" class="r-resto" id="r-resto"><Fragment set:html={ic.candado} /> Ver el resto: descargar la guía</button>
+          </div>
+
+          <h2 class="u-h3">Todo lo que incluye</h2>
+          <ul class="r-indice">{r.indice.map(([t, n]) => <li>{t}<span>Página {n}</span></li>)}</ul>
 
           <h2 class="u-h3">Para quién es</h2>
           <p class="r-parrafo">{r.paraQuien}</p>
-
-          <h2 class="u-h3">Por dentro</h2>
-          <p class="r-parrafo">{r.formatoLargo}</p>
           <figure class="r-portada">
             <img src={r.mockup[0]} width={r.mockup[1]} height={r.mockup[2]} alt={r.portadaAlt} loading="lazy" decoding="async" />
           </figure>
+
+          <a href={`${BASE_V2}/recursos/${otra.slug}`} class="r-otra">
+            <span><small>La otra guía gratis</small><b>{otra.titulo}</b></span>
+            <Fragment set:html={ic.flecha} />
+          </a>
         </div>
       </div>
     </main>
@@ -89,4 +103,9 @@ const { r } = Astro.props as { r: Recurso }
 <script>
   import { montarGuia } from '../../../lib/guiaV2'
   montarGuia()
+  // «Ver el resto»: al formulario, con el cursor ya en el nombre.
+  document.getElementById('r-resto')?.addEventListener('click', () => {
+    document.querySelector('.r-form-caja')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    document.getElementById('r-nombre')?.focus({ preventScroll: true })
+  })
 </script>

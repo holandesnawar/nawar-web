@@ -21,14 +21,14 @@ const cambio = { href: RUTAS_EMPRESA[otro][pagina], texto: otro === 'es' ? 'Espa
 const inicio = empresa ? R.inicio : `${BASE_V2}/`
 const ENLACES = empresa
   ? [[nl ? 'Opleiding' : 'Formación', R.inicio], [nl ? 'Subsidies' : 'Subsidios', R.subsidios], [nl ? 'Contact' : 'Contacto', R.contacto]]
-  : [['Inicio', inicio], ['Formación', FORMACION_V2], ['Nuestra visión', `${BASE_V2}/nuestra-vision`], ['Recursos', `${BASE_V2}/recursos`], ['Blog', `${BASE_V2}/blog`], ['Contacto', `${BASE_V2}/contacto`]]
+  : [['Inicio', inicio], ['Formación', FORMACION_V2], ['Nuestra visión', `${BASE_V2}/nuestra-vision`], ['Recursos gratuitos', `${BASE_V2}/recursos`], ['Blog', `${BASE_V2}/blog`], ['Contacto', `${BASE_V2}/contacto`]]
 // Las formaciones, para el desplegable de ordenador y el menú del móvil (26/12,
 // como UDIA).
 // Las portadas (`img`) las hizo el usuario (26/12). En el móvil, `mini`: un recorte de los
 // pétalos sin el nombre, que en pequeño no se lee.
 const CURSOS = [
-  { mini: '/img/home-v2/mini-principiantes.webp', img: '/img/home-v2/portada-principiantes.webp', nombre: 'Principiantes', sobre: 'Desde cero', t: 'Holandés principiante', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
-  { mini: '/img/home-v2/mini-intermedio.webp', img: '/img/home-v2/portada-intermedio.webp', nombre: 'Intermedio', sobre: 'Próximamente', t: 'Holandés intermedio', d: 'Del A1 al A2, para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
+  { mini: '/img/home-v2/mini-principiantes.webp', img: '/img/home-v2/portada-principiantes.webp', nombre: 'Principiantes', sobre: 'Desde cero', t: 'Holandés Principiante', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
+  { mini: '/img/home-v2/mini-intermedio.webp', img: '/img/home-v2/portada-intermedio.webp', nombre: 'Intermedio', sobre: 'Próximamente', t: 'Holandés Intermedio', d: 'Del A1 al A2, para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
 ]
 const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Hablar con un asesor'
 ---
@@ -44,7 +44,7 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ha
     </nav>
     <div class="u-nav-der">
       {empresa ? <a href={cambio.href} hreflang={otro} lang={otro} class="acceso idioma"><Fragment set:html={ic.globo} /> {cambio.texto}</a> : <a href={ACCESO} class="acceso">Acceso alumnos <Fragment set:html={ic.diag} /></a>}
-      <a href={cta} class="u-btn chico">{ctaTexto}</a>
+      <a href={cta} class="u-btn chico" data-asesor={empresa ? undefined : ''}>{ctaTexto}</a>
     </div>
     {empresa && <a href={cambio.href} hreflang={otro} lang={otro} class="u-idioma-movil" aria-label={cambio.texto}><Fragment set:html={ic.globo} /> {otro.toUpperCase()}</a>}
     <button class="u-hamb" id="u-hamb" aria-label={nl ? 'Menu openen' : 'Abrir el menú'} aria-expanded="false" set:html={ic.menu} />

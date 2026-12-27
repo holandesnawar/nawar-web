@@ -23,6 +23,11 @@ export interface Recurso {
   portadaAlt: string
   /** La imagen de la página de Recursos (27/12, del usuario): ruta, ancho y alto. */
   mockup: [string, number, number]
+  /** Un trozo de la guía, tal cual está en el PDF: [español, neerlandés, lo que
+   *  no se dice]. `tapado`: las filas que se difuminan. */
+  previa: { entrada: string; de: string; filas: [string, string, string?][]; tapado: [string, string, string?][] }
+  /** El índice, con la página del PDF donde empieza cada parte. */
+  indice: [string, number][]
   /** Color de la trama de la tarjeta. */
   color: string
   oscuro: string
@@ -58,6 +63,20 @@ export const RECURSOS: Recurso[] = [
     portada: '/img/guia-bases.png',
     portadaAlt: 'Portada de la guía gratuita: las bases del neerlandés para hispanohablantes',
     mockup: ['/img/home-v2/recursos/bases.webp', 1150, 1162],
+    previa: {
+      entrada: 'Así es por dentro. Estas son algunas frases del capítulo 5.',
+      de: 'Capítulo 5 · Frases útiles',
+      filas: [['Lo siento', 'Het spijt me'], ['Gracias', 'Bedankt'], ['De nada', 'Graag gedaan'], ['¿Puede hablar más despacio, por favor?', 'Kunt u alstublieft langzamer spreken?']],
+      tapado: [['Me llamo…', 'Ik heet…'], ['Mucho gusto', 'Aangenaam']],
+    },
+    indice: [
+      ['Introducción al idioma neerlandés', 3],
+      ['Los artículos determinados e indeterminados', 5],
+      ['Los pronombres personales y posesivos', 7],
+      ['Los verbos regulares e irregulares en presente', 9],
+      ['Vocabulario y expresiones básicas', 11],
+      ['Gramática y estructura de frases', 13],
+    ],
     color: '#2474e5',
     oscuro: '#160e70',
     landing: {
@@ -87,6 +106,22 @@ export const RECURSOS: Recurso[] = [
     portada: 'https://d1yei2z3i6k35z.cloudfront.net/9533860/69064525e0b0e_Aprenderneerlandesdesdeelespanol1.png',
     portadaAlt: 'Portada de la guía gratuita Hebben of Zijn',
     mockup: ['/img/home-v2/recursos/hebben.webp', 1136, 1076],
+    previa: {
+      entrada: 'Así es por dentro. Estas son tres de las frases que más se confunden.',
+      de: 'Frases confusas',
+      filas: [['Tengo calor', 'Ik heb het warm', 'Ik ben warm'], ['Tengo hambre', 'Ik heb honger', 'Ik ben honger'], ['Estoy enfermo', 'Ik ben ziek', 'Ik heb ziek']],
+      tapado: [['Estoy feliz', 'Ik ben blij', 'Ik heb blij']],
+    },
+    indice: [
+      ['Qué es zijn y qué es hebben', 2],
+      ['Cuándo usamos cada uno', 4],
+      ['Zijn: identidad, origen, salud, horas…', 8],
+      ['Hebben: posesión, sensaciones, expresiones…', 10],
+      ['Frases confusas', 11],
+      ['Cuándo no usar nunca zijn', 12],
+      ['Zijn con adjetivo, hebben con sustantivo', 16],
+      ['Diez parejas de frases para verlo claro', 18],
+    ],
     color: '#4da3ff',
     oscuro: '#1d0084',
     landing: {
