@@ -11,6 +11,8 @@ export interface Recurso {
   /** El nombre corto (migas, portada de la tarjeta). */
   corto: string
   titulo: string
+  /** El mismo título en sus dos líneas, para la página de la guía. */
+  lineas: [string, string]
   formato: string
   tema: string
   descripcion: string
@@ -40,6 +42,7 @@ export const RECURSOS: Recurso[] = [
     slug: 'bases-neerlandes',
     corto: 'Las bases del neerlandés',
     titulo: 'Las bases del neerlandés, desde cero',
+    lineas: ['Las bases del neerlandés,', 'desde cero'],
     formato: 'Guía en PDF',
     tema: 'Desde cero',
     descripcion: 'Los artículos, los pronombres, los verbos en presente y el vocabulario que de verdad se usa. Todo explicado desde el español, en seis capítulos.',
@@ -69,6 +72,7 @@ export const RECURSOS: Recurso[] = [
     slug: 'hebben-zijn',
     corto: 'Hebben o zijn',
     titulo: 'Hebben of zijn? Cuándo usar cada uno',
+    lineas: ['Hebben of zijn?', 'Cuándo usar cada uno'],
     formato: 'Guía en PDF',
     tema: 'Gramática',
     descripcion: 'Cuándo usar hebben y cuándo zijn, con explicaciones claras, ejemplos reales, frases espejo y comparaciones con el español.',
