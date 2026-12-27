@@ -25,6 +25,8 @@ export const ic = {
   diag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   izq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
   der: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  // La confirmación de los formularios (27/12): se dibuja sola al aparecer (.r-hecho).
+  hecho: '<svg viewBox="0 0 72 72" fill="none" stroke="url(#hecho-g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="hecho-g" x1="10" y1="6" x2="60" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#4da3ff"/><stop offset=".55" stop-color="#2a10a8"/><stop offset="1" stop-color="#1d0084"/></linearGradient></defs><circle cx="36" cy="36" r="32" pathLength="1" transform="rotate(-90 36 36)"/><path pathLength="1" d="m23 37.5 9 9L50 27.5"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   directo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',

@@ -1,4 +1,5 @@
 ---
+import { ic } from '../../lib/homeV2'
 // «Antes de irte, ¿hablamos?» de la home en pruebas (/zz-marca-q7x3k9),
 // 22/12/2026, al estilo de la ventana de salida de UDIA. Tres pasos:
 // 1) nombre y teléfono (con su prefijo), 2) correo, 3) hecho.
@@ -59,9 +60,7 @@ import { BASE_V2 } from '../../lib/homeV2'
     </form>
 
     <div class="sal-paso" data-paso="3" hidden>
-      <div class="sal-ok" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-      </div>
+      <i class="hecho" set:html={ic.hecho} />
       <h2 id="sal-hecho">¡Hecho!</h2>
       <p class="sal-txt">Te escribimos por WhatsApp muy pronto para resolver tus dudas. Mientras, puedes seguir mirando la formación.</p>
       <button type="button" class="sal-btn" data-cerrar>Seguir mirando</button>
@@ -234,7 +233,6 @@ import { BASE_V2 } from '../../lib/homeV2'
   .sal-legal { margin: 12px 0 0; font-size: 12px; line-height: 18px; color: #8c8bb0; }
   .sal-legal a { color: #4b4a74; text-decoration: underline; }
   .sal-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .sal-ok { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e4eeff; color: #2474e5; margin-bottom: 14px; }
   @media (max-width: 560px) {
     .sal-caja { padding: 18px 18px 20px; border-radius: 20px; }
     .sal h2 { font-size: 21px; }

@@ -36,7 +36,8 @@
 4. **Fotos reales**, nunca de banco «de sonrisas». Las de las situaciones las
    pasó el usuario (ver abajo); antes de pasarlas a la home de verdad hay que
    confirmar que se pueden usar.
-5. **Iconos sin fondo detrás** (nada de baldosas de colores ni emojis).
+5. **Iconos sin fondo detrás** (nada de baldosas de colores ni emojis). La confirmación de los
+   formularios nuevos es `ic.hecho`: un círculo de línea que se dibuja solo.
 6. **Gris sobre blanco, no**: el texto de lectura va en casi negro / azul
    marino de la marca.
 7. **Móvil: 24 px de margen a los lados.** Y **nada de `position: sticky` en
