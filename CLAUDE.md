@@ -304,7 +304,7 @@ la de verdad (Black Friday no: no hace falta).
 
 ### Octava vuelta (26/12/2026): menú y acceso como UDIA
 - **Menú del móvil** (`.u-capa`): en claro, logo y X en el sitio de la barra, las
-  formaciones primero (`CURSOS` en `BarraV2`, con la chapa del nivel), una fila por enlace
+  formaciones primero (`CURSOS` en `BarraV2`, con su portada en pequeño), una fila por enlace
   y los botones al final. En **ordenador**, «Formación» abre un desplegable
   (`.u-mega`) al pasar el ratón o con su flecha; el clic en el texto va a la página.
 - **«Todo esto es tu formación»** lleva debajo la ficha del curso (`FICHA`: duración,
@@ -405,6 +405,7 @@ la de verdad (Black Friday no: no hace falta).
   (26/12): «de cero a defenderte en tu día a día». El A1 queda solo en preguntas, certificado y Google. Sigue «A0-A1» en contratos, certificado, títulos de Google, URLs y etiquetas de
   systeme.io.
 - Portadas del menú: `img/home-v2/portada-{principiantes,intermedio}.webp`, hechas por el usuario.
+  En el menú del móvil, `mini-*.webp`: un recorte de sus pétalos sin el nombre (27/12), en vez de las chapas A1/A2.
 
 ### La página de los anuncios (27/12/2026)
 - **`formacion-nawar-fb`** (+ `/vsl` y `/proceso-de-admision`), con la marca nueva: la MISMA página de la

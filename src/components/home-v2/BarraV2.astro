@@ -21,11 +21,12 @@ const ENLACES = empresa
   ? [[nl ? 'Opleiding' : 'Formación', R.inicio], [nl ? 'Subsidies' : 'Subsidios', R.subsidios], [nl ? 'Contact' : 'Contacto', R.contacto]]
   : [['Inicio', inicio], ['Formación', FORMACION_V2], ['Nuestra visión', `${BASE_V2}/nuestra-vision`], ['Recursos', `${BASE_V2}/recursos`], ['Blog', `${BASE_V2}/blog`], ['Contacto', `${BASE_V2}/contacto`]]
 // Las formaciones, para el desplegable de ordenador y el menú del móvil (26/12,
-// como UDIA). La chapa es el nivel al que llegas.
-// Las portadas (`img`) las hizo el usuario (26/12). En el móvil, la chapa del nivel.
+// como UDIA).
+// Las portadas (`img`) las hizo el usuario (26/12). En el móvil, `mini`: un recorte de los
+// pétalos sin el nombre, que en pequeño no se lee.
 const CURSOS = [
-  { chapa: 'A1', img: '/img/home-v2/portada-principiantes.webp', nombre: 'Principiantes', sobre: 'Desde cero', t: 'Holandés para principiantes', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
-  { chapa: 'A2', img: '/img/home-v2/portada-intermedio.webp', nombre: 'Intermedio', sobre: 'Próximamente', t: 'Holandés intermedio', d: 'Del A1 al A2, para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
+  { mini: '/img/home-v2/mini-principiantes.webp', img: '/img/home-v2/portada-principiantes.webp', nombre: 'Principiantes', sobre: 'Desde cero', t: 'Holandés para principiantes', d: 'De no saber nada a defenderte en tu día a día, en 16 semanas y explicado en español.', href: FORMACION_V2, pronto: false },
+  { mini: '/img/home-v2/mini-intermedio.webp', img: '/img/home-v2/portada-intermedio.webp', nombre: 'Intermedio', sobre: 'Próximamente', t: 'Holandés intermedio', d: 'Del A1 al A2, para seguir cuando ya tienes la base. Apúntate y te avisamos cuando abra.', href: LISTA_A1A2, pronto: true },
 ]
 const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Hablar con un asesor'
 ---
@@ -79,9 +80,10 @@ const ctaTexto = empresa ? (nl ? 'Voorstel aanvragen' : 'Pedir propuesta') : 'Ha
   <nav class="u-capa-in" aria-label={nl ? 'Menu' : 'Menú'}>
     {!empresa && (
       <div class="u-capa-cursos">
+        <p>Formaciones</p>
         {CURSOS.map((c) => (
           <a href={c.href}>
-            <span class:list={['u-chapa', { pronto: c.pronto }]} aria-hidden="true">{c.chapa}</span>
+            <img src={c.mini} alt="" width="320" height="235" decoding="async" />
             <span class="txt"><small>{c.sobre}</small><b>{c.t}</b></span>
             <Fragment set:html={ic.flecha} />
           </a>
