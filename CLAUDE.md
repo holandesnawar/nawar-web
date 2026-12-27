@@ -400,7 +400,7 @@ la de verdad (Black Friday no: no hace falta).
 - Bloques blancos con filete fino (`rgba(18,10,77,.09)`) y esquinas de 26-30 px, como UDIA.
 
 ### «Principiantes» en vez de «A0-A1» (26/12/2026)
-- En la web nueva la formación se llama **«Holandés para principiantes»** y la siguiente **«Holandés
+- En la web nueva la formación se llama **«Holandés principiante»** (27/12, sin «para») y la siguiente **«Holandés
   intermedio»** (con «del A1 al A2» al lado: el A2 oficial no es intermedio). **Nunca «de cero al A1»**
   (26/12): «de cero a defenderte en tu día a día». El A1 queda solo en preguntas, certificado y Google. Sigue «A0-A1» en contratos, certificado, títulos de Google, URLs y etiquetas de
   systeme.io.
@@ -499,6 +499,9 @@ Matrículas de la escuela) y `/api/waitlist` (systeme.io, etiqueta
 «Matrícula»). Sale en ordenador al ir a cerrar la pestaña (tras 8 s); en
 móvil al subir deprisa tras bajar media página (tras 15 s). Una vez cada 7
 días, nunca a quien ya dejó datos. `?salida=1` lo fuerza.
+27/12: la misma ventana se abre con «Hablar con un asesor» del **menú del móvil** (`data-asesor`), encima del
+menú y subiendo desde abajo, sin ir a la formación. La pone `BarraV2` en todas las páginas (menos empresas); sola,
+solo sale en la home y la formación (`salida`).
 
 ### Recursos
 `/zz-marca-q7x3k9/recursos` (lista) y `/recursos/bases-neerlandes`,

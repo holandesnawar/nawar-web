@@ -5,7 +5,6 @@ import PieV2 from './PieV2.astro'
 import PlanV2 from './PlanV2.astro'
 import FormSolicitud from '../../components/formacion-v2/FormSolicitud.astro'
 import PreguntasV2 from './PreguntasV2.astro'
-import SalidaPopup from './SalidaPopup.astro'
 import { ic, BASE_V2, LOGO, LOGO_OSCURO } from '../../lib/homeV2'
 import {
   SITUACIONES, PASOS_ADMISION, DUDAS as TODAS,
@@ -69,7 +68,7 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
   <div class:list={['u', { 'fo-anuncio': anuncio }]}>
     {anuncio
       ? <header class="fo-an-barra"><div class="u-in"><a href={`${BASE_V2}/`} aria-label="Holandés Nawar"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" /></a></div></header>
-      : <BarraV2 cta="#solicitud-a" />}
+      : <BarraV2 cta="#solicitud-a" salida />}
 
     <main>
       <!-- Cabecera: el texto y el formulario -->
@@ -243,10 +242,9 @@ const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
       <PreguntasV2 dudas={DUDAS} id="preguntas" titulo={['Preguntas sobre', 'la formación.']} irForm={anuncio} />
     </main>
 
-    {!anuncio && <SalidaPopup />}
     <!-- La barra fija (27/12, como la de UDIA): sale al pasar el formulario y se va en el pie. -->
     <div class="fo-pegado" id="fo-pegado" inert>
-      <p><span>Holandés para principiantes</span><b>De cero a defenderte en 16 semanas</b></p>
+      <p><span>Holandés principiante</span><b>De cero a defenderte en 16 semanas</b></p>
       <a href="#solicitud-a" class="u-btn blanco" data-ir-form>Solicitar información</a>
     </div>
 
