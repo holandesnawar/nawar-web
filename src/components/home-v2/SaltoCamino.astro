@@ -1,0 +1,19 @@
+---
+// Mientras no hay vídeo (CON_VIDEO en lib/caminoV2.ts), quien abre /vsl va a las
+// preguntas, con todo lo que traiga el enlace (?fbclid=, ?utm_…).
+import { CAMINOS, type Camino } from '../../lib/caminoV2'
+const { camino } = Astro.props as { camino: Camino }
+const a = CAMINOS[camino].formulario
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Holandés Nawar</title>
+    <script is:inline define:vars={{ a }}>location.replace(a + location.search + location.hash)</script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${a}`} /></noscript>
+  </head>
+  <body><a href={a}>Continuar</a></body>
+</html>

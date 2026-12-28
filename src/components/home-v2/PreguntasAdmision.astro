@@ -12,10 +12,12 @@
 import MarcoEmbudo from './MarcoEmbudo.astro'
 import { AGENDA_URL } from '../../lib/agenda'
 import { LETRAS, PREGUNTAS as DE_SIEMPRE } from '../../lib/cualificacion'
-import { BASE_V2, LOGO_OSCURO, WHATSAPP_ASESOR } from '../../lib/homeV2'
+import { BASE_V2, LOGO, LOGO_OSCURO, WHATSAPP_ASESOR } from '../../lib/homeV2'
 
 interface Props { modo: 'web' | 'anuncio' | 'admision' | 'llamada'; centrada?: boolean }
 const { modo, centrada = false } = Astro.props
+// 28/12: en blanco y sin la calle donde se llega desde el formulario de la formación.
+const claro = modo === 'web' || modo === 'anuncio'
 
 const CALENDLY_URL = AGENDA_URL
 // Los textos de la web nueva (27/12/2026). Las preguntas son las de siempre, que
@@ -34,7 +36,7 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_ASESOR}`
 const parrafos = (t: string) => t.split(/\n\n+/).map((s) => s.trim()).filter(Boolean)
 ---
 
-<MarcoEmbudo>
+<MarcoEmbudo claro={claro}>
   <div class:list={['ag', 'ag-en-portada', { centrada }]} id="ag-page" data-modo={modo}>
     <div class="ag-progress" aria-hidden="true"><div class="ag-progress-fill" id="ag-fill"></div></div>
 
@@ -188,7 +190,7 @@ const parrafos = (t: string) => t.split(/\n\n+/).map((s) => s.trim()).filter(Boo
         <div class="ag-reserva">
           <div class="ag-reserva-texto">
             <div class="ag-reserva-contenido">
-              <img src={LOGO_OSCURO} alt="Holandés Nawar" class="ag-logo-split" width="151" height="40" />
+              <img src={claro ? LOGO : LOGO_OSCURO} alt="Holandés Nawar" class="ag-logo-split" width="151" height="40" />
               <span class="ag-badge">Último paso</span>
               <h2 class="ag-q">Elige el día y la hora que mejor te vengan para tu llamada con el equipo.</h2>
               <p class="ag-lead">

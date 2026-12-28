@@ -15,7 +15,7 @@ import { leerUTM, guardarUTM } from './utm'
 import { contextoDelLead } from './recorrido'
 import { marcarPaso } from './pasosEmbudo'
 import { paso } from './embudoV2'
-import { caminoActual } from './caminoV2'
+import { caminoActual, CON_VIDEO } from './caminoV2'
 import { CLAVE_DATOS, PIXEL_META, conLaEntrada, telefonoCompleto, type DatosAdmision } from './admision'
 
 export function engancharSolicitud() {
@@ -120,7 +120,7 @@ export function engancharSolicitud() {
           hito: 'datos',
           embudo: 'admision',
           origen: C.origen,
-          video: 'empezado',
+          video: CON_VIDEO ? 'empezado' : '',
           first_name: nombre,
           last_name: '',
           email,
@@ -167,13 +167,13 @@ export function engancharSolicitud() {
               fbq?.('track', 'Lead', { content_name: C.contenido })
             }
           }
-          // Al vídeo, con TODA la dirección de entrada (?fbclid=, ?utm_…):
+          // Al vídeo o, sin él, a las preguntas (CON_VIDEO en caminoV2.ts), con TODA la dirección de entrada (?fbclid=, ?utm_…):
           // sin el fbclid no hay cookie _fbc y Meta pierde la atribución.
           // `d=1`: por si el navegador no deja guardar nada (ventana
           // privada), que la página del vídeo no le devuelva aquí. Medio
           // segundo de margen para que salga el aviso del píxel.
           marcarPaso(C.embudo, 'datos')
-          setTimeout(() => { window.location.href = conLaEntrada(C.video, { d: '1' }) }, guardado ? 500 : 150)
+          setTimeout(() => { window.location.href = conLaEntrada(C.siguiente, { d: '1' }) }, guardado ? 500 : 150)
         })
     })
   })
