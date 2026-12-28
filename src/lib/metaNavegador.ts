@@ -46,10 +46,17 @@ export function eventoDelVideo(evento: 'VSLVisto' | 'VSL50', contenido = 'Formac
  * como evento propio (NO «Lead»: ver src/lib/metaCapi.ts) y, con el mismo id,
  * al servidor por /api/embudo. Los datos van cifrados desde aquí.
  */
-export function leadBlackFriday(datos: { email: string; telefono?: string; nombre?: string }, contenido = 'Black Friday') {
-  const eventId = nuevoEventId('bf')
-  try { (window as any).fbq?.('trackCustom', 'LeadBF', { content_name: contenido }, { eventID: eventId }) } catch {}
-  void (async () => {
+type Datos = { email: string; telefono?: string; nombre?: string }
+export const leadBlackFriday = (datos: Datos, contenido = 'Black Friday') => { void leadPropio('LeadBF', 'bf', datos, contenido) }
+/** Apuntarse al reto de 7 días (28/12). Tampoco es «Lead»: las guías ya usan ese, y
+ *  la campaña aprendería de quien baja una guía. Se espera, porque después se sale
+ *  de la página. */
+export const leadReto = (datos: Datos) => leadPropio('LeadReto', 'reto', datos, 'Reto 7 días')
+
+async function leadPropio(evento: 'LeadBF' | 'LeadReto', prefijo: string, datos: Datos, contenido: string) {
+  const eventId = nuevoEventId(prefijo)
+  try { (window as any).fbq?.('trackCustom', evento, { content_name: contenido }, { eventID: eventId }) } catch {}
+  await (async () => {
     let usuario = {}
     try { usuario = await hashUsuario(datos.email, datos.telefono || '', datos.nombre || '') } catch {}
     try {
@@ -57,7 +64,7 @@ export function leadBlackFriday(datos: { email: string; telefono?: string; nombr
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         keepalive: true,
-        body: JSON.stringify({ evento: 'LeadBF', event_id: eventId, pagina: location.href, usuario, contenido }),
+        body: JSON.stringify({ evento, event_id: eventId, pagina: location.href, usuario, contenido }),
       })
     } catch {}
   })()

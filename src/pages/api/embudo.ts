@@ -6,7 +6,8 @@ export const prerender = false
 /**
  * Los eventos del vídeo del embudo del anuncio (VSLVisto y VSL50), mandados
  * también desde el servidor a Meta (ver src/lib/metaCapi.ts). 08/10. Desde el
- * 02/11, también LeadBF (apuntarse a la lista prioritaria de Black Friday).
+ * 02/11, también LeadBF (apuntarse a la lista prioritaria de Black Friday) y, desde el
+ * 28/12, LeadReto (apuntarse al reto de 7 días).
  *
  * El navegador manda el nombre del evento, el MISMO `event_id` que acaba de
  * dar al píxel (así Meta deduplica) y, si los tiene, el correo, el teléfono y
@@ -22,10 +23,10 @@ export const prerender = false
  * de anuncios cortan esas direcciones, y esto existe justo para llegar cuando
  * el píxel no llega.
  */
-const PERMITIDOS = new Set<NombreEvento>(['VSLVisto', 'VSL50', 'LeadBF'])
+const PERMITIDOS = new Set<NombreEvento>(['VSLVisto', 'VSL50', 'LeadBF', 'LeadReto'])
 /** El `content_name` de cada embudo: el del anuncio y el de la web (09/10),
  *  y el de Black Friday (02/11, para LeadBF). */
-const CONTENIDOS = new Set(['Formación Nawar FB', 'Formación Nawar web', 'Black Friday'])
+const CONTENIDOS = new Set(['Formación Nawar FB', 'Formación Nawar web', 'Black Friday', 'Reto 7 días'])
 
 export const POST: APIRoute = async (ctx) => {
   const { request, cookies } = ctx
