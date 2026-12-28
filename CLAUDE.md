@@ -77,6 +77,8 @@
   `/contacto`. **Nunca las guías, Recursos ni empresas.** Lista en `astro.config.mjs` (mapa del sitio) y `noindex` en
   cada página; `robots.txt` no puede bloquear lo que lleva `noindex` ni `/formacion`. Las canónicas van sin barra
   final (las pone el Layout). Los títulos y descripciones son los de antes: no cambiarlos.
+- **Imagen al compartir**: `public/og-nawar-metodo.png` (28/12, hecha por el usuario). Si se cambia, con otro nombre de
+  archivo: WhatsApp y Facebook guardan la vieja. La anterior, `og-holandes-nawar.png`, sigue guardada.
 - Del blog no se tocan los artículos de inburgering (lo pidió el usuario).
 
 ## La web nueva, cómo se hizo: `/zz-marca-q7x3k9`
