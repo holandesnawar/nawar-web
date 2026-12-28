@@ -82,6 +82,8 @@ const PAGINAS: { prueba: RegExp; marca: string }[] = [
   // entraba por Nuestra visión o por un artículo llegaba "sin recorrido".
   { prueba: /^\/nuestra-vision\/?$/, marca: 'vision' },
   { prueba: /^\/blog(\/.*)?$/, marca: 'blog' },
+  // El reto de 7 días (28/12): la campaña de año nuevo.
+  { prueba: /^\/reto\/?$/, marca: 'reto' },
   { prueba: /^\/$/, marca: 'home' },
 ]
 

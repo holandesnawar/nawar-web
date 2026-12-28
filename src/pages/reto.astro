@@ -1,0 +1,219 @@
+---
+import Layout from '../layouts/Layout.astro'
+import CampoTelefono from '../components/home-v2/CampoTelefono.astro'
+import PreguntasV2 from '../components/home-v2/PreguntasV2.astro'
+import { ic, LOGO, LOGO_OSCURO } from '../lib/homeV2'
+import '../styles/home-v2.css'
+import '../styles/formacion-v2.css'
+import '../styles/reto.css'
+
+// El reto de 7 días (28/12/2026): la página de la campaña de año nuevo, para los
+// anuncios, la bio y las historias. Sin menú, para que nadie se vaya. Solo pide
+// nombre, correo y WhatsApp; las preguntas las contesta ya dentro de la escuela.
+// ⚠️ ENVÍA DE VERDAD: al probar, interceptar la escuela (/api/v1/reto/…).
+// Mientras el reto esté cerrado (Panel → Ventas → Reto de 7 días) no hay formulario.
+// `?prueba=1` lo enseña igual y lleva al reto sin apuntar a nadie.
+// Los días y las frases salen de la escuela (services/reto/): si cambian allí,
+// cambiarlos aquí.
+export const prerender = true
+const DIAS = [
+  ['Preséntate', 'Ik ben Ana en ik kom uit Colombia.', 'Tu nombre, de dónde eres y dónde vives.'],
+  ['Las frases salvavidas', 'Kunt u wat langzamer praten?', 'Lo que dices cuando te hablan rápido, para no pasarte al inglés.'],
+  ['Tu día', 'Wat voor werk doe jij?', 'A qué te dedicas. Es lo segundo que te preguntan siempre.'],
+  ['Tu situación', 'Ik wil graag een afspraak maken.', 'La eliges tú: el trabajo, el médico, los trámites, el colegio, su familia o el súper.'],
+  ['Quedar: días y horas', 'Kan het op dinsdag?', 'Y por qué «half drie» son las dos y media, no las tres y media.'],
+  ['En la calle', 'Nee, dank u. Fijne dag!', 'Otra situación de todas las semanas, contestando tú.'],
+  ['Tu presentación entera', 'Dit ben ik.', 'Te grabas otra vez y escuchas tus dos audios seguidos.'],
+]
+const DUDAS = [
+  { q: '¿De verdad es gratis?', a: 'Sí, los siete días enteros. No te pedimos tarjeta. El último día te contamos cómo es nuestra formación, por si quieres seguir.' },
+  { q: '¿Y si no sé nada de holandés?', a: 'Es para ti. Empiezas por tu nombre y todo está explicado en español. Si ya sabes algo, también te sirve: casi todo el reto es hablar.' },
+  { q: '¿Cuánto tiempo necesito?', a: 'Unos diez minutos al día. Cada día se abre uno nuevo. Si un día no puedes, lo haces al siguiente: no se pierde.' },
+  { q: '¿Quién escucha mis audios?', a: 'Los dos que se guardan, el del primer día y el del último, son solo para ti. Los puedes borrar cuando quieras y, si no, se borran solos a los cuatro meses. Los de los ejercicios no se guardan: la corrección es automática.' },
+  { q: '¿Tengo que descargar algo?', a: 'No. Se hace desde el navegador, en el móvil o en el ordenador. Solo necesitas el micrófono.' },
+].map((d) => ({ ...d, chips: [] as string[] }))
+const SEO = 'Siete días para empezar a hablar holandés, diez minutos al día. Te grabas el primero y el último, y oyes la diferencia. Gratis y explicado en español.'
+---
+
+<Layout noindex={true} consentimiento="v2" title="Reto gratis: 7 días para hablar holandés | Holandés Nawar" description={SEO}>
+  <div class="u fo-anuncio rt">
+    <header class="fo-an-barra"><div class="u-in"><img src={LOGO} alt="Holandés Nawar" width="151" height="40" /></div></header>
+    <main>
+      <section class="fo-hero fo-clara l-espera">
+        <div class="u-in fo-hero-in">
+          <div class="fo-hero-txt">
+            <ul class="fo-chips"><li id="rt-fecha">Reto gratis</li><li>10 minutos al día</li><li>En español</li></ul>
+            <h1 class="u-h1">7 días para <span class="g">hablar holandés.</span></h1>
+            <p class="fo-lead">Te grabas hoy, como te salga. Te grabas el día 7. <strong>Y oyes la diferencia.</strong></p>
+          </div>
+          <div class="fo-prueba">
+            <ul>
+              <li><Fragment set:html={ic.check} /><span><b>Con tus frases.</b> Tu nombre, tu ciudad, tu trabajo y la situación que más te cuesta.</span></li>
+              <li><Fragment set:html={ic.check} /><span><b>Hablando.</b> Contestas con tu voz y ves al momento qué ha fallado.</span></li>
+              <li><Fragment set:html={ic.check} /><span><b>Un día cada día.</b> Diez minutos, desde el móvil.</span></li>
+            </ul>
+          </div>
+          <div class="fo-hero-form" id="apuntarme">
+            <form class="r-form l-form" id="r-form" novalidate>
+              <h2>Apúntate al reto</h2>
+              <p id="rt-cuando">Te preparamos tus siete días con lo que nos cuentes.</p>
+              <label for="r-nombre">Nombre</label>
+              <input id="r-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required />
+              <label for="r-correo">Correo electrónico</label>
+              <input id="r-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required />
+              <CampoTelefono etiqueta="WhatsApp" />
+              <input class="r-trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <p class="r-error" id="r-error" role="alert" hidden></p>
+              <button type="submit" class="u-btn">Empezar el reto <Fragment set:html={ic.flecha} /></button>
+              <p class="l-nota">Gratis y sin tarjeta.</p>
+              <p class="r-legal">Al apuntarte aceptas la <a href="/politica-de-privacidad" target="_blank">política de privacidad</a>. Te escribimos durante el reto y, después, de vez en cuando con consejos y novedades. Te das de baja cuando quieras.</p>
+            </form>
+            <div class="r-hecho" id="rt-cerrado" hidden>
+              <h2>El reto abre muy pronto.</h2>
+              <p>Estamos con los últimos detalles. Vuelve en unos días y apúntate gratis.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="u-sec u-in">
+        <h2 class="u-h2 fo-t">Tus siete días, <span class="g">uno a uno.</span></h2>
+        <ol class="rt-dias">
+          {DIAS.map(([t, nl, d], i) => (
+            <li><i>{i + 1}</i><div><h3>{t}</h3><p>{d}</p></div><p class="nl" lang="nl">{nl}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="u-sec u-in rt-habla">
+        <div>
+          <h2 class="u-h2">No lees holandés. <span class="g">Lo hablas.</span></h2>
+          <p>Cada día tienes una conversación. Te hablan, contestas con tu voz y ves qué ha fallado y por qué.</p>
+          <p>Si no te sale, lo repites. Cuando te pase en la caja del súper, ya lo habrás dicho antes.</p>
+          <a href="#apuntarme" class="u-btn" data-ir>Empezar el reto <Fragment set:html={ic.flecha} /></a>
+        </div>
+        <!-- Un turno de la conversación del súper, como se ve en el reto. -->
+        <div class="rt-charla" aria-label="Ejemplo de una conversación del reto">
+          <p class="q">En la caja del súper</p>
+          <p class="el"><b lang="nl">Wilt u het bonnetje?</b><span>¿Quiere el recibo?</span></p>
+          <p class="tu"><b lang="nl">Nee, dank u. Fijne dag!</b><span>Tu respuesta</span></p>
+          <p class="bien"><Fragment set:html={ic.check} /><span><b>Se te ha entendido todo.</b> «Fijne» suena casi como «feine».</span></p>
+        </div>
+      </section>
+
+      <section class="u-sec u-in">
+        <figure class="rt-rida">
+          <img src="/img/equipo/rida.webp" alt="Rida Nawar" width="600" height="800" loading="lazy" />
+          <div>
+            <blockquote>Lo que hace que nos vayamos al inglés no es no saber. Es quedarse en blanco.</blockquote>
+            <figcaption><b>Rida Nawar</b>Fundador de Holandés Nawar. Habla español como tú y también tuvo que aprender holandés desde cero.</figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <PreguntasV2 dudas={DUDAS} id="preguntas" titulo={['Antes de', 'apuntarte.']} irForm={true} />
+    </main>
+
+    <div class="fo-pegado" id="rt-pegado" inert>
+      <p><span>Reto gratis</span><b>7 días para hablar holandés</b></p>
+      <a href="#apuntarme" class="u-btn blanco" data-ir>Empezar el reto</a>
+    </div>
+
+    <footer class="fo-an-pie"><div class="u-in">
+      <img src={LOGO_OSCURO} alt="Holandés Nawar" width="121" height="32" loading="lazy" />
+      <nav aria-label="Legal">
+        <a href="/aviso-legal" target="_blank" rel="noopener">Aviso legal</a>
+        <a href="/politica-de-privacidad" target="_blank" rel="noopener">Política de privacidad</a>
+        <a href="/terminos-y-condiciones" target="_blank" rel="noopener">Términos y condiciones</a>
+        <button type="button" data-cookies>Preferencias de medición</button>
+      </nav>
+      <p>© {new Date().getFullYear()} Holandés Nawar</p>
+    </div></footer>
+  </div>
+</Layout>
+
+<script>
+  import { ESCUELA_URL } from '../lib/escuela'
+  import { contextoDelLead } from '../lib/recorrido'
+  import { leerUTM } from '../lib/utm'
+  import { leadReto } from '../lib/metaNavegador'
+  import { montarTelefono, AVISO_TELEFONO } from '../lib/telefonoV2'
+
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+  const RETO = `${ESCUELA_URL}/auth/primera-semana`
+  const prueba = new URLSearchParams(location.search).has('prueba')
+  const form = el<HTMLFormElement>('r-form')
+  const error = el('r-error')
+  const decir = (t: string) => { error.textContent = t; error.hidden = !t }
+  const telefono = montarTelefono()
+
+  // Abierto o no, y qué día empieza: lo dice la escuela. Si no contesta, el
+  // formulario se queda: al enviarlo se sabrá.
+  fetch(`${ESCUELA_URL}/api/v1/reto/estado`).then((r) => r.json()).then((e: { abierto: boolean; salida: string }) => {
+    if (e.salida) {
+      const dia = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${e.salida}T12:00:00Z`)).replace(',', '')
+      el('rt-fecha').textContent = `Empieza el ${dia}`
+      el('rt-cuando').textContent = `Empezamos el ${dia}. Te preparamos tus siete días con lo que nos cuentes.`
+    }
+    if (e.abierto === false && !prueba) {
+      form.hidden = true
+      el('rt-cerrado').hidden = false
+      document.querySelectorAll('[data-ir]').forEach((x) => x.remove())
+      el('rt-pegado').remove()
+    }
+  }).catch(() => {})
+
+  // La escuela espera utm_source, no utmSource.
+  const campana = () => Object.fromEntries(Object.entries(leerUTM()).map(([k, x]) => [k.replace(/^utm(.)/, (_, l: string) => `utm_${l.toLowerCase()}`), x]))
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault()
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim()
+    const nombre = v('nombre')
+    const email = v('correo').toLowerCase()
+    if (nombre.length < 2) return decir('Escribe tu nombre.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return decir('Revisa el correo: parece que falta algo.')
+    const tel = telefono?.() ?? ''
+    if (!tel) return decir(AVISO_TELEFONO)
+    if (prueba) { location.href = `${RETO}?nuevo=1`; return }
+    decir('')
+    const boton = form.querySelector('button') as HTMLButtonElement
+    boton.disabled = true
+    try {
+      // Directo a la escuela, no por una ruta de la web: el tope es por IP y desde
+      // Vercel todos llegarían con la misma.
+      const res = await fetch(`${ESCUELA_URL}/api/v1/reto/empezar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, email, telefono: tel, website: v('website'), ...campana(), ...contextoDelLead() }),
+      })
+      const d = await res.json().catch(() => null)
+      if (!res.ok || !d?.token) throw new Error(typeof d?.detail === 'string' ? d.detail : '')
+      // Quien ya estaba apuntado no cuenta otra vez.
+      if (d.nuevo) await Promise.race([leadReto({ email, telefono: tel, nombre }), new Promise((ok) => setTimeout(ok, 1200))])
+      location.href = `${RETO}?t=${encodeURIComponent(d.token)}`
+    } catch (e) {
+      boton.disabled = false
+      const m = (e as Error).message
+      decir(m && !/fetch|network|load failed/i.test(m) ? m : 'No se ha podido enviar. Prueba otra vez en un momento.')
+    }
+  })
+  // Al volver atrás desde la escuela, el botón otra vez activo.
+  window.addEventListener('pageshow', () => { (form.querySelector('button') as HTMLButtonElement).disabled = false })
+
+  const caja = el('apuntarme')
+  document.querySelectorAll('[data-ir], [data-ir-form]').forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault()
+    caja.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    setTimeout(() => el('r-nombre').focus({ preventScroll: true }), 600)
+  }))
+  const pegado = el('rt-pegado')
+  const vistos = new Set<Element>()
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)))
+    const ver = vistos.size === 0 && caja.getBoundingClientRect().bottom < 0
+    pegado.classList.toggle('visible', ver)
+    pegado.inert = !ver
+  })
+  ;[caja, document.querySelector('.u > footer')].forEach((x) => x && io.observe(x))
+</script>

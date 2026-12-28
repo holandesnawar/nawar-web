@@ -51,7 +51,7 @@ import { leerEnv } from './systeme'
 /** La versión actual de la Graph API (v26.0 salió el 29/07/2026). */
 const VERSION_API = 'v26.0'
 
-export type NombreEvento = 'Lead' | 'Schedule' | 'VSLVisto' | 'VSL50' | 'Purchase' | 'LeadBF' | 'CompraEbook'
+export type NombreEvento = 'Lead' | 'Schedule' | 'VSLVisto' | 'VSL50' | 'Purchase' | 'LeadBF' | 'LeadReto' | 'CompraEbook'
 
 export type EventoServidor = {
   nombre: NombreEvento
