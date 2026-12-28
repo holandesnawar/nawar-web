@@ -84,8 +84,8 @@ anulado; el montaje (voz, cortes, palabras), la música, el stock restante y la 
 | 19,3–21,8 | «todos hablan y tú SOLO ASIENTES.» | El grupo a pantalla completa. Ellos «Haal jij de kinderen op?» / Tú «Ja… ja…» |
 | 21,8–22,5 | «Y en el trabajo» | La compañera aprieta los labios. Piensas «Tengo una idea.» |
 | 22,5–26,1 | «tienes muchas cosas por decir, pero te las CALLAS.» | Ella; las filas siguen tras el corte. Dices «Nada.» en «callas» |
-| 26,1–29,0 | «Y eso NO SE ARREGLA con los años, porque mientras exista» | Ella. Titular «Tu neerlandés / sigue igual.» (la 2.ª línea en «años») |
-| 29,0–32,3 | «alguien que te traduzca o que te cambie al INGLÉS,» | Ella, con cambio de encuadre. Pareja «Zij wil een afspraak maken.» / Ellos «English is fine.» |
+| 26,1–29,0 | «Y eso NO SE ARREGLA con los años, porque mientras exista» | Ella. Titular «Tu neerlandés / sigue igual.» (la 2.ª línea entra 0,35 s después de la 1.ª) |
+| 29,0–32,3 | «alguien que te traduzca o que te cambie al INGLÉS,» | Ella, con cambio de encuadre. Pareja «Zij is afspraak doen…» (mal dicho a propósito: por eso le cambian al inglés) / Ellos «English is fine.» |
 | 32,3–36,7 | «NUNCA te va a tocar…» → «…las citas,» | Ella y la llamada, limpias: en la llamada la cabeza llega arriba del todo y la letra la taparía |
 | 36,7–38,5 | «el que hable en el trabajo y TODO» | La misma compañera, ahora habla. Las mismas filas: Piensas «Tengo una idea.» / Dices «Ik heb een idee.» |
 | 38,5–41,8 | «EL MUNDO le escuche. La vida que viniste a buscar EXISTE,» | Ella y la terraza, limpio |

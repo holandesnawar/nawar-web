@@ -101,16 +101,16 @@ def work():
 def years():
     """the shade goes on unbroken from work() to english(): same wall, no blink on the two cuts between them."""
     a = JUMP; s = Scene("years", "yr", a, RECUT)
-    s.shade(); s.headline("Tu neerlandés", "sigue igual.", ta=a + 0.05, tb=at("anos", a) - 0.05)
+    s.shade(); s.headline("Tu neerlandés", "sigue igual.", ta=a + 0.05, tb=a + 0.40)
     s.leave(at("exista", a) + 0.05, shade=False)
     return s.build(comp)
 
 
 def english():
-    """she stays on camera. «te traduzca»: her partner says it for her; «te cambie al INGLÉS»: they switch."""
+    """she stays on camera. «te traduzca»: her partner says it for her, in broken Dutch on purpose; «te cambie al INGLÉS»: they switch."""
     s = Scene("english", "en", RECUT, JUMP2); te = at("te", at("traduzca", RECUT) + 0.5)
     s.shade()
-    s.rows([("Pareja", "Zij wil een afspraak maken.", RECUT, "on line"), ("Ellos", "English is fine.", te - 0.2, "on line")])
+    s.rows([("Pareja", "Zij is afspraak doen…", RECUT, "on line"), ("Ellos", "English is fine.", te - 0.2, "on line")])
     s.fill(0, at("te", RECUT), till("traduzca", RECUT))
     s.off(0, te - 0.1)
     s.fill(1, at("ingles", RECUT) - 0.16, at("ingles", RECUT) + 0.30)
