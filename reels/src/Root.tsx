@@ -4,6 +4,7 @@ import { FPS, H, W } from './lib/brand';
 import { chatTimeline } from './lib/chatTimeline';
 import { flashTimeline } from './lib/flashTimeline';
 import { piezasTimeline } from './lib/piezasTimeline';
+import { propositosTimeline } from './lib/propositosTimeline';
 import { erroresTimeline } from './lib/erroresTimeline';
 import { listaTimeline } from './lib/timeline';
 import { reels } from './registry';
@@ -13,6 +14,7 @@ import { FlashCards } from './templates/FlashCards';
 import { Lista } from './templates/Lista';
 import { Piezas } from './templates/Piezas';
 import { Portada } from './templates/Portada';
+import { Propositos } from './templates/Propositos';
 
 const frames = (seconds: number) => Math.ceil(seconds * FPS);
 
@@ -48,6 +50,15 @@ export const RemotionRoot: React.FC = () => (
         );
         cover = spec.cover ? (
           <Still id={`${spec.id}-portada`} component={ChatPortada} width={W} height={H} defaultProps={{ spec }} />
+        ) : null;
+      } else if (spec.template === 'propositos') {
+        const timeline = propositosTimeline(spec, audio);
+        video = (
+          <Composition id={spec.id} component={Propositos} width={W} height={H} fps={FPS}
+            durationInFrames={frames(timeline.duration)} defaultProps={{ spec, audio, timeline }} />
+        );
+        cover = spec.cover ? (
+          <Still id={`${spec.id}-portada`} component={Portada} width={W} height={H} defaultProps={{ cover: spec.cover }} />
         ) : null;
       } else if (spec.template === 'errores') {
         const timeline = erroresTimeline(spec, audio);

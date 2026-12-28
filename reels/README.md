@@ -181,6 +181,21 @@ La palabra montada va en una tarjeta marino, cada pieza en blanco / celeste.
 }
 ```
 
+## Plantilla `propositos` (frases con una estructura: «Ik ga…»)
+
+Ejemplo: `src/reels/propositos-2027.json` (Año Nuevo). Por cada frase:
+
+1. Sale en español en una tarjeta blanca y Yair la dice.
+2. «¿Cómo se dice? 🤔» en cristal, unos segundos para pensar.
+3. Sale en neerlandés (clic), Yair la dice despacio y debajo aparece palabra por palabra
+   (`gloss`). La segunda palabra va en cápsula celeste y la última en celeste.
+4. Con la primera frase sale la regla (`rule`), que Yair explica una vez y se queda en pantalla.
+5. El emoji pasa a la lista de abajo.
+
+Termina con la tarjeta `message` (Yair dice `say` y luego `nl` en neerlandés). Fondo:
+`brand/bg-nochevieja.jpg`, fuegos artificiales desenfocados dibujados para este reel. Música:
+`music/ano-nuevo.mp3`, instrumental original de ElevenLabs Music.
+
 ## Voz
 
 Siempre Yair con `eleven_v4` y sus ajustes guardados (estabilidad 0,9, parecido 0,91, estilo

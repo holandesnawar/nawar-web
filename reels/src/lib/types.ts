@@ -205,7 +205,35 @@ export type PiezasSpec = {
   voice?: { es?: string; nl?: string };
 };
 
-export type ReelSpec = ListaSpec | ErroresSpec | ChatSpec | FlashSpec | PiezasSpec;
+/** Un propósito: en español, en neerlandés y palabra por palabra ("Ik" = yo, "ga" = voy a…). */
+export type PropositoItem = {
+  /** En español, con su emoji ("Voy a hacer más deporte 💪"); Yair lo dice. */
+  es: string;
+  /** En neerlandés ("Ik ga meer sporten."); Yair lo dice despacio. */
+  nl: string;
+  /** Palabra por palabra, solo en pantalla, debajo de cada palabra. */
+  gloss: [string, string][];
+};
+
+export type PropositosSpec = {
+  id: string;
+  template: 'propositos';
+  title: string;
+  hook: { say: string; show?: string };
+  /** La regla (sale con el primer propósito y se queda): Yair la explica una vez. */
+  rule: { say: string; top: string; bottom: string };
+  items: PropositoItem[];
+  message?: PiezasSpec['message'];
+  cta?: { top: string; bottom: string; say: string };
+  cover?: CoverSpec;
+  music?: string | false;
+  musicLevel?: number;
+  outro?: false;
+  bgPhoto?: string;
+  voice?: { es?: string; nl?: string };
+};
+
+export type ReelSpec = ListaSpec | ErroresSpec | ChatSpec | FlashSpec | PiezasSpec | PropositosSpec;
 
 export type WordTime = { w: string; start: number; end: number };
 

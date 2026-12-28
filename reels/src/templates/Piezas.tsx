@@ -445,7 +445,7 @@ const Card: React.FC<{
 };
 
 /** Foto desenfocada con el azul de la marca encima (como los reels con foto de fondo). Quieta. */
-const PhotoBackground: React.FC<{ src: string }> = ({ src }) => (
+export const PhotoBackground: React.FC<{ src: string }> = ({ src }) => (
   <AbsoluteFill>
     {/* En gris y más clara para que, bajo el azul, se vean las formas (como en tus reels con foto) */}
     <Img
@@ -462,7 +462,7 @@ const PhotoBackground: React.FC<{ src: string }> = ({ src }) => (
 );
 
 /** "Hoy es *eerste kerstdag*…" → lo marcado en celeste. */
-const Marked: React.FC<{ text: string }> = ({ text }) => (
+export const Marked: React.FC<{ text: string }> = ({ text }) => (
   <>
     {text.split("\n").map((line, li) => (
       <div key={li} style={{ marginTop: li ? 26 : 0 }}>
@@ -490,7 +490,7 @@ const Marked: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
-const Message: React.FC<{
+export const Message: React.FC<{
   m: NonNullable<PiezasSpec["message"]>;
   at: number;
   out: number;
@@ -557,7 +557,7 @@ const Message: React.FC<{
 /** Intro sin portada: la primera pantalla ya es la del juego. El título sale grande con un
  * mini zoom mientras Yair lo dice, debajo la frase del gancho; luego el título sube a su sitio
  * de cabecera y aparece el contador. */
-const Header: React.FC<{
+export const Header: React.FC<{
   title: string;
   show: string;
   subAt: number;

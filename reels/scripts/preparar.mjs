@@ -296,6 +296,20 @@ async function prepare(file) {
       ],
       es,
     );
+  } else if (spec.template === 'propositos') {
+    // Cada propósito en neerlandés (Yair, despacio); en una sola toma, los propósitos en
+    // español, la regla y el mensaje final (nada en neerlandés dentro de la toma).
+    spec.items.forEach((it, i) => jobs.push([`item-${i}-nl`, it.nl, nl, 'nl']));
+    if (spec.message?.nl) jobs.push(['message-nl', spec.message.nl, nl, 'nl']);
+    takeOut = await take(
+      [
+        // Con punto al final (sin el emoji) para que haga pausa entre uno y otro.
+        ...spec.items.map((it, i) => [`item-${i}-es`, `${clean(it.es).replace(/[.!?]$/, '')}.`]),
+        ['rule', spec.rule.say],
+        ...(spec.message ? [['message', spec.message.say]] : []),
+      ],
+      es,
+    );
   } else if (spec.template === 'chat') {
     // La otra persona con una voz holandesa nativa; "tú" con Yair.
     const them = spec.voice?.them ?? HANNEKE;
