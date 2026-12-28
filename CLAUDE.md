@@ -365,7 +365,7 @@ la de verdad (Black Friday no: no hace falta).
   con un objetivo, grabada). **Spreekclub**, 6 h: lunes 3 h y viernes 3 h, en grupos pequeños para hablar. Y
   aparte, tutorías privadas. En el Spreekclub la primera hora es con profe y las otras dos con monitor, pero
   **eso no se escribe en la web** (nada de «monitor»: «baja calidad»).
-- **Logo nuevo en el certificado y en el paquete**: `img/home-v2/escuela-todo.webp` y `certificado-a4-*.webp` (el A4 de la escuela con «Tu nombre», recto: girado se pixelaba),
+- **Logo nuevo en el certificado y en el paquete**: `img/home-v2/escuela-todo.webp` y `certificado-fin-*.webp` (28/12: el de finalización nuevo; el A4 de la escuela con «Tu nombre», recto: girado se pixelaba),
   copias retocadas; las de siempre siguen con el viejo porque las usa la web de verdad.
 - **Privacidad**: servicios, grabaciones, borrado y menores salen de la política publicada en la
   escuela (`apps/web/app/auth/privacidad`). Plazos decididos por el
