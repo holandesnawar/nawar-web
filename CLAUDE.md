@@ -436,6 +436,8 @@ la de verdad (Black Friday no: no hace falta).
   En el menú del móvil, `mini-*.webp`: un recorte de sus pétalos sin el nombre (27/12), en vez de las chapas A1/A2.
 
 ### La página de los anuncios (27/12/2026)
+- **28/12: «acceso indefinido a la plataforma» SOLO aquí** (lo pidió el usuario), siempre con las 16 semanas de clases en directo al lado.
+  En la web y en las condiciones sigue poniendo 6 meses.
 - **`formacion-nawar-fb`** (+ `/vsl` y `/proceso-de-admision`), con la marca nueva: la MISMA página de la
   formación (`PaginaFormacion.astro`, `anuncio`), sin menú, índice ni popup, con el pie corto y todos los
   botones al formulario. Un cambio en la formación vale para las dos. El vídeo es `VideoAdmision.astro`.
