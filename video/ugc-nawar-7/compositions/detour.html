@@ -1,0 +1,87 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #FFFFFF; }
+
+    .ln-all { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; color: #FFFFFF; }
+    /* neutral, only behind the type, gone (with an eased tail, no edge) above her eyes; fades with the type; never on the CTA */
+    .ln-shade { position: absolute; left: 0; top: 0; width: 1080px; }
+    .ln-h { position: absolute; left: 67px; width: 960px; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 96px; line-height: 1.08;
+      letter-spacing: -0.035em; white-space: nowrap; text-shadow: 0 2px 16px rgba(16,16,20,0.34); }
+    .ln-h div { display: block; } .ln-h .ln-b { color: #9AD8FF; }
+    .ln-q { position: absolute; left: 72px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.015em;
+      color: rgba(255,255,255,0.86); white-space: nowrap; text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-row { position: absolute; left: 72px; width: 936px; }
+    .ln-k { position: absolute; left: 0; font-family: "Inter", sans-serif; font-weight: 600; font-size: 36px; line-height: 1; letter-spacing: -0.01em;
+      white-space: nowrap; color: rgba(255,255,255,0.72); text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-v { position: absolute; top: 0; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 56px; letter-spacing: -0.03em; white-space: nowrap;
+      color: rgba(255,255,255,0.72); text-shadow: 0 2px 16px rgba(16,16,20,0.45); }
+    .ln-v.ln-on { color: #FFFFFF; } .ln-k.ln-on { color: #9AD8FF; }
+    .ln-hair, .ln-line { position: absolute; display: block; left: 0; width: 936px; transform-origin: 0 50%; }
+    .ln-hair { height: 2px; background: rgba(255,255,255,0.45); }
+    .ln-line { height: 4px; background: #9AD8FF; }
+    .ln-stub { width: auto; right: 0; }          /* a line that stops where its words stop */
+
+  </style>
+  <div id="root" data-composition-id="detour" data-width="1080" data-height="1920" data-duration="11.233">
+    <div id="de-all" class="ln-all">
+      <div id="de-shade" class="ln-shade" style="height:700px;background:linear-gradient(180deg, rgba(16,16,20,0.360) 0%, rgba(16,16,20,0.355) 12%, rgba(16,16,20,0.335) 24%, rgba(16,16,20,0.295) 36%, rgba(16,16,20,0.238) 48%, rgba(16,16,20,0.166) 60%, rgba(16,16,20,0.094) 72%, rgba(16,16,20,0.036) 84%, rgba(16,16,20,0.009) 93%, rgba(16,16,20,0.000) 100%)"></div>
+      <div id="de-type">
+      <div class="ln-row" style="top:150px;height:112px"><i class="ln-hair" id="de-h0" style="width:908px;top:110px"></i><span class="ln-k ln-on" id="de-k0" style="top:44.5px">Español</span><span class="ln-v ln-on" id="de-v0" style="left:250px;line-height:112px">Tengo hambre.</span><i class="ln-line" id="de-l0" style="top:109px"></i></div>
+      <div class="ln-row" style="top:262px;height:112px"><i class="ln-hair" id="de-h1" style="width:908px;top:110px"></i><span class="ln-k" id="de-k1" style="top:44.5px">Inglés</span><span class="ln-v" id="de-v1" style="left:250px;line-height:112px">I’m hungry.</span></div>
+      <div class="ln-row" style="top:374px;height:112px"><i class="ln-hair" id="de-h2" style="top:110px"></i><span class="ln-k" id="de-k2" style="top:44.5px">Neerlandés</span><span class="ln-v" id="de-v2" style="left:250px;line-height:112px">Ik heb honger.</span></div>
+      <svg id="de-fars" viewBox="0 0 1080 700" width="1080" height="700" style="position:absolute;left:0;top:0;overflow:visible" fill="none" stroke="#9AD8FF" stroke-width="4"><path id="de-far" d="M72 261 L980 261 A28 28 0 0 1 1008 289 v56 A28 28 0 0 1 980 373 L72 373 A28 28 0 0 0 44 401 v56 A28 28 0 0 0 72 485 L1008 485" stroke-dasharray="3039.9 9119.8" stroke-dashoffset="3045.9"/></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("de-" + id);
+      tl.fromTo(q("shade"), { opacity: 0 }, { opacity: 1, duration: 0.250, ease: "power2.out" }, 1.384);
+      tl.fromTo(q("h0"), { scaleX: 0 }, { scaleX: 1, duration: 0.350, ease: "power2.out" }, 1.384);
+      tl.fromTo(q("k0"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.250, ease: "power2.out" }, 1.484);
+      tl.fromTo(q("v0"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.250, ease: "power2.out" }, 1.484);
+      tl.fromTo(q("h1"), { scaleX: 0 }, { scaleX: 1, duration: 0.350, ease: "power2.out" }, 3.294);
+      tl.fromTo(q("k1"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.250, ease: "power2.out" }, 3.394);
+      tl.fromTo(q("v1"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.250, ease: "power2.out" }, 3.394);
+      tl.fromTo(q("h2"), { scaleX: 0 }, { scaleX: 1, duration: 0.350, ease: "power2.out" }, 5.004);
+      tl.fromTo(q("k2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.250, ease: "power2.out" }, 5.104);
+      tl.fromTo(q("v2"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.250, ease: "power2.out" }, 5.104);
+      tl.fromTo(q("far"), { strokeDashoffset: 3045.9 }, { strokeDashoffset: 2131.9, duration: 1.480, ease: "power1.out" }, 2.014);
+      tl.fromTo(q("far"), { strokeDashoffset: 2131.9 }, { strokeDashoffset: 1988.0, duration: 0.180, ease: "none", immediateRender: false }, 3.494);
+      tl.fromTo(q("far"), { strokeDashoffset: 1988.0 }, { strokeDashoffset: 1080.0, duration: 0.710, ease: "none", immediateRender: false }, 3.674);
+      tl.fromTo(q("k1"), { color: "rgba(255,255,255,0.72)" }, { color: "#9AD8FF", duration: 0.150, ease: "power2.out", immediateRender: false }, 3.574);
+      tl.fromTo(q("v1"), { color: "rgba(255,255,255,0.72)" }, { color: "rgba(255,255,255,1)", duration: 0.150, ease: "power2.out", immediateRender: false }, 3.574);
+      tl.fromTo(q("k0"), { color: "#9AD8FF" }, { color: "rgba(255,255,255,0.72)", duration: 0.200, ease: "power2.out", immediateRender: false }, 3.574);
+      tl.fromTo(q("v0"), { color: "rgba(255,255,255,1)" }, { color: "rgba(255,255,255,0.72)", duration: 0.200, ease: "power2.out", immediateRender: false }, 3.574);
+      tl.fromTo(q("far"), { strokeDashoffset: 1080.0 }, { strokeDashoffset: 936.0, duration: 0.180, ease: "none", immediateRender: false }, 5.574);
+      tl.fromTo(q("far"), { strokeDashoffset: 936.0 }, { strokeDashoffset: 0.0, duration: 1.040, ease: "power1.out", immediateRender: false }, 5.754);
+      tl.fromTo(q("k2"), { color: "rgba(255,255,255,0.72)" }, { color: "#9AD8FF", duration: 0.150, ease: "power2.out", immediateRender: false }, 5.734);
+      tl.fromTo(q("v2"), { color: "rgba(255,255,255,0.72)" }, { color: "rgba(255,255,255,1)", duration: 0.150, ease: "power2.out", immediateRender: false }, 5.734);
+      tl.fromTo(q("k1"), { color: "#9AD8FF" }, { color: "rgba(255,255,255,0.72)", duration: 0.200, ease: "power2.out", immediateRender: false }, 5.734);
+      tl.fromTo(q("v1"), { color: "rgba(255,255,255,1)" }, { color: "rgba(255,255,255,0.72)", duration: 0.200, ease: "power2.out", immediateRender: false }, 5.734);
+      tl.fromTo(q("h1"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.180, ease: "power2.out", immediateRender: false }, 7.233);
+      tl.fromTo(q("k1"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.180, ease: "power2.out", immediateRender: false }, 7.233);
+      tl.fromTo(q("v1"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.180, ease: "power2.out", immediateRender: false }, 7.233);
+      tl.fromTo(q("fars"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.180, ease: "power2.out", immediateRender: false }, 7.233);
+      tl.fromTo(q("h2"), { y: 0 }, { y: -112, duration: 0.350, ease: "power3.out", immediateRender: false }, 7.333);
+      tl.fromTo(q("k2"), { y: 0 }, { y: -112, duration: 0.350, ease: "power3.out", immediateRender: false }, 7.333);
+      tl.fromTo(q("v2"), { y: 0 }, { y: -112, duration: 0.350, ease: "power3.out", immediateRender: false }, 7.333);
+      tl.fromTo(q("h0"), { scaleX: 1 }, { scaleX: 1.0308, duration: 0.180, ease: "power2.out", immediateRender: false }, 7.233);
+      tl.fromTo(q("k2"), { color: "#9AD8FF" }, { color: "rgba(255,255,255,0.72)", duration: 0.200, ease: "power2.out", immediateRender: false }, 7.233);
+      tl.fromTo(q("v2"), { color: "rgba(255,255,255,1)" }, { color: "rgba(255,255,255,0.72)", duration: 0.200, ease: "power2.out", immediateRender: false }, 7.233);
+      tl.fromTo(q("k0"), { color: "rgba(255,255,255,0.72)" }, { color: "#9AD8FF", duration: 0.150, ease: "power2.out", immediateRender: false }, 7.253);
+      tl.fromTo(q("v0"), { color: "rgba(255,255,255,0.72)" }, { color: "rgba(255,255,255,1)", duration: 0.150, ease: "power2.out", immediateRender: false }, 7.253);
+      tl.fromTo(q("l0"), { scaleX: 0 }, { scaleX: 1, duration: 1.020, ease: "power1.out" }, 7.934);
+      tl.fromTo(q("k2"), { color: "rgba(255,255,255,0.72)" }, { color: "#9AD8FF", duration: 0.150, ease: "power2.out", immediateRender: false }, 8.834);
+      tl.fromTo(q("v2"), { color: "rgba(255,255,255,0.72)" }, { color: "rgba(255,255,255,1)", duration: 0.150, ease: "power2.out", immediateRender: false }, 8.834);
+      tl.fromTo(q("all"), { opacity: 1 }, { opacity: 0, duration: 0.200, ease: "power1.in", immediateRender: false }, 10.983);
+
+      window.__timelines["detour"] = tl;
+    })();
+  </script>
+</template>
