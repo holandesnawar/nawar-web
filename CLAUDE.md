@@ -408,7 +408,8 @@ la de verdad (Black Friday no: no hace falta).
 - **Títulos en una sola línea en ordenador siempre que quepan** (lo pidió el usuario, 26/12), con sus dos
   colores seguidos; en el móvil, un color por línea.
   Excepción: el de la cabecera de la formación va en **tres** líneas en ordenador (27/12, lo pidió).
-- **Títulos en el móvil, en las menos líneas posibles** (27/12): mejor dos que tres. Tamaños en `vw` al final de cada CSS
+- **Títulos en el móvil, en UNA línea siempre que quepan** (28/12, pedido dos veces), con los dos colores seguidos; si no, uno por
+  línea (`inline-block`). `.una` (final de `home-v2.css`) ajusta la letra de los que se pasan por poco. Mejor dos que tres. Tamaños en `vw` al final de cada CSS
   de la web nueva; `.largo` para los que necesitan un punto menos. La portada de la home no se tocó.
 - **La lista de espera de intermedio** lleva el mismo estilo que la de principiantes (cabecera clara con el
   formulario y ficha «de un vistazo»). La calle a oscuras, fuera de ahí.
