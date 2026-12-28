@@ -27,5 +27,4 @@ La toma (`test2.mp4`, del cliente) se deja a mano en `.raw/`. Las palabras de Sc
 Para revisar sin renderizar: `npx --yes hyperframes@0.8.139 snapshot . --no-end --at 1.7,18.9,22,31 -o /tmp/capturas`.
 
 Stock (Mixkit, licencia libre): 101720 piso y maletas (se baja a mano desde su página), 39781 videollamada, 995 pan, 41229 mostrador,
-4602 tableta, 4844 portátil, 261 grupo. En su página pone «Free» en todos menos 4602, que no se ha podido volver a leer:
-**hay que mirar su página antes de publicar**. En `.raw/stock/` quedan descartes que ya no se usan (4348 y los `spare-*`).
+4602 tableta, 4844 portátil, 261 grupo. Todos llevan en su página la «Mixkit Stock Video Free License» (4602 comprobado el 28-12-2026).
