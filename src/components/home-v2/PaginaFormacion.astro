@@ -57,7 +57,13 @@ const METODO = [
 const ONDA = [6, 11, 17, 9, 14, 20, 12, 7, 15, 19, 10, 16, 8, 13, 18, 9, 5, 12, 16, 8, 11, 6]
 const INDICE = [['vistazo', 'De un vistazo'], ['al-terminar', 'Al terminar'], ['semana', 'Una semana'], ['temario', 'Temario'], ['diferencia', 'El método'], ['preguntas', 'Preguntas']]
 const { anuncio = false } = Astro.props as { anuncio?: boolean }
-const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i])
+// En la de los anuncios, el acceso a la plataforma es indefinido (28/12, el usuario:
+// «solo en la de ads»). Las clases en directo siguen siendo 16 semanas: decirlo siempre
+// al lado. En la escuela lo respeta `INDEFINIDO_DESDE` (services/panel/cierre.py).
+const ficha = FICHA.map((f) => (anuncio && f[0] === 'Duración' ? ['Duración', '16 semanas', 'De cero a defenderte en tu día a día. Las clases en directo duran esas 16 semanas; el acceso a la plataforma es indefinido.'] : f))
+const DUDAS = [2, 1, 11, 3, 4, 5, 12, 8, 10].map((i) => TODAS[i]).map((d) => (anuncio && d.q.includes('hasta cuándo tengo acceso')
+  ? { ...d, a: 'Son 16 semanas de clases en directo, unos cuatro meses. El acceso a la plataforma es indefinido: las lecciones y la comunidad se quedan contigo, y puedes repetir lo que quieras cuando quieras.', chips: ['16 semanas en directo', 'Plataforma sin fecha de fin'] }
+  : d))
 // Lo que lee Google (en la de anuncios da igual: no se indexa). Sin precio, a propósito.
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Course',
@@ -102,6 +108,7 @@ const jsonld = {
             <li><Fragment set:html={ic.check} />Empiezas desde cero: no hace falta saber nada de neerlandés.</li>
             <li><Fragment set:html={ic.check} />Las lecciones las haces cuando quieras y la Masterclass queda grabada: lo compaginas con tu trabajo.</li>
             <li><Fragment set:html={ic.check} />Al completar la formación, recibes el certificado de la escuela.</li>
+            {anuncio && <li><Fragment set:html={ic.check} />El acceso a la plataforma es indefinido: las lecciones se quedan contigo.</li>}
           </ul>
           </div>
           <div class="fo-hero-form">
@@ -125,7 +132,7 @@ const jsonld = {
       <section class="u-sec u-in fo-vistazo" id="vistazo">
         <h2 class="u-h2 fo-t">La formación, <span class="g">de un vistazo.</span></h2>
         <div class="fo-vis">
-          <dl class="fo-ficha">{FICHA.map(([k, t, d]) => <div><dt>{k}</dt><dd><b>{t}</b>{d}</dd></div>)}</dl>
+          <dl class="fo-ficha">{ficha.map(([k, t, d]) => <div><dt>{k}</dt><dd><b>{t}</b>{d}</dd></div>)}</dl>
           <div>
             <aside class="fo-horas">
               <p>En directo contigo, cada semana</p>
