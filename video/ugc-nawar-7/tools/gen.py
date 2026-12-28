@@ -23,20 +23,24 @@ from linea import CAPTION_CSS, QUIET, SKY2, WHITE, Scene
 
 FACE = (545, 790)                       # zoom origin in the 1080×1920 take (her face is at y ≈ 520–1090)
 RECUT = (round((at("con", at("nosotros")) - 0.06) * 30) * 1000 // 30) / 1000     # her framing changes here, in her pause before «con un equipo de expertos nativos»
+RECUT_QUE = (int((at("que", at("ingles")) - 0.02) * 30)) * 1000 // 30 / 1000        # and here, on «que es como si estuvieras…»: the last frame before the word
+RECUTS = [RECUT_QUE, RECUT]
 JUMP = ED["jumps"][0]                   # the recording's own jump cut into «Pero si te explican en español…»
 # Her framing per stretch: (scale, y). TOP(s) keeps the top edge of the take on the top edge of the screen, so she sits
-# lower and the ceiling above her hair is free for the type. Two contiguous stretches differ by ≥ 6 %. She wears a gold
+# lower and the ceiling above her hair is free for the type; TOP(s, dx, dy) then moves her dx, dy px. Two contiguous stretches differ by ≥ 6 %. She wears a gold
 # pendant at y ≈ 1340–1400 of the take, exactly where the captions go: every stretch is at ≥ 1.04, which puts it under them.
 # The opening zoom is not here: tools/open_zoom.py.
-TOP = lambda s: (s, "top")
+TOP = lambda s, dx=0, dy=0: (s, ("top", dx, dy))
 HOOK = 1.10             # 0.0 the hook: one framing, still (hair at y ≥ 524, the list ends at 454)
-LOOK = [TOP(1.08),      # 8.6  «Comparado con eso…»
-        TOP(1.14),      # 12.4 the three rows
+LOOK = [TOP(1.14),      # 8.6  «Comparado con eso…»
+        TOP(1.05, 25),  # 12.4 «A muchos les cuesta…»: the first two rows
+        TOP(1.18, -92, -42),     # 16.5 «…que es como si estuvieras»: a closer shot, not the same one enlarged: she sits left and higher
+                        #      (her chin stays above the captions, her hair 60 px under the third row)
         TOP(1.05),      # 19.7 (the recording's jump cut) «Pero si te explican en español…»: the two rows
         TOP(1.13),      # 23.7 «Y un día te pasa algo pequeño…»
-        TOP(1.13),      # 32.7 «Ese día por fin sientes que vives aquí de verdad»: her smile, after the bakery
+        TOP(1.13),      # 32.7 «Ese día por fin»: her smile, after the bakery
         TOP(1.05),      # 35.8 (the recording's jump cut) «Nosotros te acompañamos…»
-        TOP(1.13),      # 38.8 «…con un equipo de expertos nativos»
+        TOP(1.18, -80), # 38.8 «…con un equipo de expertos nativos»
         TOP(1.05)]      # 49.7 «Este año puede ser tuyo» (she leans in: hair at y 404 of the take)
 CTA_LOOK = [TOP(1.13)]                   # the CTA: a small push in; it puts her pendant behind the button, not between it and the captions
 OPEN_STILLS = 4
@@ -44,7 +48,7 @@ OPEN_STILLS = 4
 
 # ============================================================================== stock clips
 ORIGIN = {"stock-leave": "62% 45%", "stock-alone": "55% 35%", "stock-bakery-1": "50% 40%", "stock-bakery-2": "40% 10%",
-          "stock-lesson": "45% 21%", "stock-live": "65% 20%", "stock-talk": "60% 15%"}     # keep heads in frame (and out of the type) while the clip pushes in
+          "stock-home": "50% 45%", "stock-lesson": "45% 21%", "stock-live": "65% 20%", "stock-talk": "60% 15%"}     # keep heads in frame (and out of the type) while the clip pushes in
 
 
 def stock(ins, k, whoosh=None):
@@ -208,7 +212,7 @@ CLITIC = {"te", "me", "se", "le", "les", "nos", "os", "lo"}
 
 def captions():
     P = "cap"
-    bounds = sorted({0.0, ED["outro"], RECUT} | set(ED["jumps"]) | {s["start"] for s in ED["shots"]} | {i["start"] for i in ED["inserts"]}
+    bounds = sorted({0.0, ED["outro"], *RECUTS} | set(ED["jumps"]) | {s["start"] for s in ED["shots"]} | {i["start"] for i in ED["inserts"]}
                     | {round(i["start"] + i["duration"], 3) for i in ED["inserts"]})
     def region(t):
         return max(b for b in bounds if b <= t + 0.06)        # a word a hair before a cut (Scribe lag) belongs after it
@@ -280,11 +284,12 @@ def zooms():
     before: HOOK, still, until the first cut; then each stretch of her (a shot, or the part of it between inserts, split
     again on the recording's own jump cuts) its own LOOK, set exactly on its first frame, with an almost invisible push
     (+2 %); no punch-ins. On the CTA the CTA_LOOKs."""
-    G = ED["girl"]; Z = []; shots = ED["shots"]; outro = ED["outro"]; jumps = sorted(ED["jumps"] + [RECUT]); looks = iter(LOOK)
+    G = ED["girl"]; Z = []; shots = ED["shots"]; outro = ED["outro"]; jumps = sorted(ED["jumps"] + RECUTS); looks = iter(LOOK)
     def tw(t0, t1, s0, s1, y):
-        ty = lambda s: round(FACE[1] * (s - 1), 2) if y == "top" else y
-        Z.append((round(t0, 3), round(t1 - t0 - 0.004, 3), "none", {"scale": round(s1, 3), "x": 0, "y": ty(s1)}, {"scale": round(s0, 3), "x": 0, "y": ty(s0)}))
-    tw(0.0, G[0]["end"], HOOK, HOOK, "top")            # the hook: one still framing (the opening zoom is tools/open_zoom.py)
+        _, dx, dy = y; ty = lambda s: round(FACE[1] * (s - 1) + dy, 2)
+        assert -dx <= 535 * (s0 - 1) and dx <= 545 * (s0 - 1) and dy <= 0, "this framing shows an edge of the take"
+        Z.append((round(t0, 3), round(t1 - t0 - 0.004, 3), "none", {"scale": round(s1, 3), "x": dx, "y": ty(s1)}, {"scale": round(s0, 3), "x": dx, "y": ty(s0)}))
+    tw(0.0, G[0]["end"], HOOK, *TOP(HOOK))           # the hook: one still framing (the opening zoom is tools/open_zoom.py)
     cta = iter(CTA_LOOK); log = []
     for g in G:
         for sh in shots:

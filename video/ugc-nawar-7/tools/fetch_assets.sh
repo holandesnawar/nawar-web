@@ -38,7 +38,7 @@ rm -rf "$SFX"
 
 echo "stock clips (Mixkit Stock Video Free License): short extracts of the full files, cropped and graded by prep_media.py"
 # source id:resolution:from s:length s
-for e in 39781:2160:9.05:3.66 995:2160:14.6:3.17 41229:2160:2.0:4.5 4602:2160:0.9:5.4 4844:2160:0.0:6.0 261:2160:2.8:5.2; do
+for e in 39781:2160:9.05:3.66 995:2160:14.6:3.17 41229:2160:2.0:4.5 42730:2160:12.2:3.9 4602:2160:0.9:5.4 4844:2160:0.0:6.0 261:2160:2.8:5.2; do
   IFS=: read -r id r ss t <<<"$e"; [ -s "$RAW/stock/mixkit-$id.mp4" ] && continue
   curl -sS -L --fail --retry 3 -o "$RAW/stock/full-$id.mp4" "https://assets.mixkit.co/videos/$id/$id-$r.mp4"
   ffmpeg -v error -y -ss "$ss" -i "$RAW/stock/full-$id.mp4" -t "$t" -an -vf setpts=PTS-STARTPTS -fps_mode passthrough -pix_fmt yuv420p -c:v libx264 -crf 15 -preset veryfast "$RAW/stock/mixkit-$id.mp4"
@@ -59,4 +59,4 @@ LESSON="../clases/.raw/out/Modulo 7 - Leccion 5.mp4"          # the finished les
 echo "take.mp4 (zero-based, voice levelled and cleaned, −16 LUFS; one file for the two ads) and the stock clips → assets/"
 python3 tools/prep_media.py
 
-echo "done. Then: bash tools/build.sh  → renders/nawar-ad7-v1.mp4"
+echo "done. Then: bash tools/build.sh  → renders/nawar-ad7-v2.mp4"

@@ -55,6 +55,9 @@ STOCK = {
     # start, and the one who talks to the seller stays in frame when the camera moves. The bread is cropped above the wiped sign at the bottom
     "stock-bakery-1": ("bread-clean.mp4",   0.0, 1.6, "960:1706:60:0", P916, 1, "eq=gamma=1.10:saturation=0.80,colorbalance=rm=-0.01:bm=0.03"),
     "stock-bakery-2": ("mixkit-41229.mp4",  0.6, 3.9, "1215:2160:1885:0", P916, "1:1", "eq=gamma=1.10:saturation=0.86"),
+    # two of a group of friends walking by the house, laughing (nothing in it says which country). The crop drifts after the pair, so
+    # both faces stay whole; the other two are left out (one wears a brand on his shirt)
+    "stock-home":     ("mixkit-42730.mp4",  1.15, 2.9, "1215:2160:'470+30*(1+cos(PI*min(n/18,1)))+65*(1-cos(PI*clip((n-18)/47,0,1)))':0", P916, "1:1", "eq=gamma=1.10:contrast=1.02:saturation=0.92,colorbalance=rm=0.02:bm=-0.02"),
     # a real lesson of the academy (module 7, lesson 5) on the tablet of the clip (tools/make_lesson_tablet.py)
     "stock-lesson":   ("lesson-tablet.mp4", 0.1, 3.6, "1080:1920:0:0", P916, 1, "eq=gamma=1.10:saturation=0.90"),
     "stock-live":     ("mixkit-4844.mp4",   0.0, 2.0, "1215:2160:1950:0", P916, "1:1", "eq=gamma=1.06:saturation=0.88,colorbalance=rm=0.03:bm=-0.05:rs=0.02:bs=-0.03"),

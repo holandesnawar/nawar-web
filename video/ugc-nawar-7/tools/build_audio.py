@@ -5,7 +5,7 @@ Track: «Hollidays» (Grigoriy Nuzhny, Mixkit Stock Music Free License, #690): c
 107.67 BPM, no vocals. tools/arrange_690.py cuts it on its bar lines to this ad: guitar alone from frame 0; bass and drums
 exactly on «Y un día te pasa algo pequeño…» (the shot `dia`); the bass rests on «Lecciones grabadas…»; everything back on
 «Este año puede ser tuyo» (8 and 12 bars after the lift). Shaping: less low end and a dip at 2.5 kHz to stay out of her voice;
-the calm part at CALM_LUFS (the take is at −16 LUFS, so 23 LU under her: the client's level), the lift trimmed; short fades.
+the calm part at CALM_LUFS (the take is at −16 LUFS, so 25 LU under her: the client's level), the lift trimmed; short fades.
 """
 import json, os, re, subprocess
 import numpy as np, soundfile as sf
@@ -13,7 +13,7 @@ import numpy as np, soundfile as sf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRACK, SRC = "Mixkit #690 «Hollidays»", "mixkit-690-hollidays.mp3"      # in .raw/music/
 EQ = "highpass=f=110,lowshelf=f=180:g=-4,equalizer=f=2500:t=q:w=0.9:g=-3"
-CALM_LUFS, LIFT_TRIM_DB = -39.0, -3.5
+CALM_LUFS, LIFT_TRIM_DB = -41.0, -3.5
 FADE_IN, FADE_OUT = 0.3, 1.2
 SR = 48000
 

@@ -11,7 +11,7 @@ no repetir nada de `ugc-nawar-5` ni `ugc-nawar-6`.
 - CTA: solo ella, los subtítulos y el botón celeste «Haz clic en el botón», que entra justo antes de «haz clic». Sin difuminados ni logo.
 - Nada congelado, repetido ni a tirones; ningún fotograma suelto tras un corte.
 - Gráficos: solo letra y línea celeste fina. Ni tarjetas, ni burbujas, ni iconos, ni emojis, ni naranja, ni rebotes, ni sonidos de juguete, ni fondos de color a pantalla completa.
-- Música muy por debajo de la voz (−39 LUFS en la parte tranquila).
+- Música muy por debajo de la voz (−41 LUFS en la parte tranquila desde la v2).
 - Titular de dos líneas: la segunda entra como mucho 0,35 s después de la primera.
 - Neerlandés correcto y natural; una etiqueta pequeña dice quién habla.
 - El stock enseña literalmente lo que ella nombra: adultos, vida real, sin rótulos legibles en otro idioma ni marcas.

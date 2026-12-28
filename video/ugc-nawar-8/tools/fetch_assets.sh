@@ -13,7 +13,8 @@ echo "the take: test2.mp4 — 1080×1920, 30 fps, 118.2 s; video starts at 0.066
 [ -s "$RAW/test2.scribe.json" ] || cp tools/align/scribe_test2.json "$RAW/test2.scribe.json"
 
 echo "music (Mixkit Stock Music Free License)"
-[ -s "$RAW/music/mixkit-351-slow-pop.mp3" ] || curl -sS -L --fail --retry 3 -o "$RAW/music/mixkit-351-slow-pop.mp3" "https://assets.mixkit.co/music/351/351.mp3"
+for m in 1030:i-believe-in-us 1087:a-special-feeling; do id=${m%%:*}; f="$RAW/music/mixkit-$id-${m#*:}.mp3"
+  [ -s "$f" ] || curl -sS -L --fail --retry 3 -o "$f" "https://assets.mixkit.co/music/$id/$id.mp3"; done
 
 echo "fonts + gsap (npm, pinned)"
 NPM=$(mktemp -d)
@@ -53,4 +54,4 @@ teacher m6l4 m6l4-bruto/les4.mp4 521.6 2.6
 echo "take.mp4 (zero-based, voice levelled and cleaned, −16 LUFS; one file for the two ads) and the stock clips → assets/"
 python3 tools/prep_media.py
 
-echo "done. Then: bash tools/build.sh  → renders/nawar-ad8-v1.mp4"
+echo "done. Then: bash tools/build.sh  → renders/nawar-ad8-v2.mp4"

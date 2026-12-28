@@ -38,12 +38,15 @@ INSERTS = [
     # «Comparado con eso…»: her, clean. «A muchos les cuesta… Pero si te explican en español…»: her, the three rows. «Y un día…»: her, clean
     ("stock-bakery-1", "stock", "en la panaderia", "con tu"),       # the bread; no type
     ("stock-bakery-2", "stock", "con tu", None),                    # the two women at the counter; rows Tú / Ellos
-    # «Ese día por fin sientes que vives aquí de verdad. Nosotros te acompañamos… que hablan tu idioma»: her, clean, three framings
+    # «Ese día por fin»: her smile, 1 s
+    ("stock-home", "stock", "sientes que vives", "nosotros"),        # two people laughing as they walk home; it ends on the recording's own jump cut
+    # «Nosotros te acompañamos… que hablan tu idioma»: her, clean, two framings
     ("stock-lesson", "stock", "lecciones", "clases"),               # a real recorded lesson of the academy
     ("stock-live", "stock", "clases", "grupos de"),                  # live video class (only ≈1.2 s: she says it fast)
     ("stock-talk", "stock", "grupos de", None),                      # a small group of adults talking
     # «Este año puede ser tuyo.»: her, headline. CTA: her, button
 ]
+START = {"stock-home": 0.007}      # clips that come in on the word itself, not in the pause before it: seconds before its start
 # ======================================================================================
 
 # where Scribe starts a word late after a pause: Scribe's start → the voice on the 10 ms envelope (source seconds)
@@ -115,7 +118,7 @@ def main():
     inserts = []
     for iid, kind, p0, p1 in INSERTS:
         after = inserts[-1]["start"] if inserts else 0.0
-        i0 = find(p0, after); start = cut_before(i0)
+        i0 = find(p0, after); start = fr(words[i0]["t"] - START[iid]) if iid in START else cut_before(i0)
         if p1:
             end = cut_before(find(p1, words[i0]["t"]))
         else:
