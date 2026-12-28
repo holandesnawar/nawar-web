@@ -4,18 +4,26 @@
  * con la marca nueva, 22/12/2026: noche, solo el logo arriba (sin menú, para no
  * distraer) y abajo la calle Nawar, que se enciende casa a casa según se
  * avanza (`encenderCasas` de lib/embudoV2.ts). `encendida`: ya con luz.
+ *
+ * `claro` (28/12, el usuario: «más seriedad»): fondo blanco y, en vez de la calle,
+ * un pie con el logo y sin enlaces. Lo lleva «¡Te falta un paso!».
  */
 import CalleNawar from './CalleNawar.astro'
-import { BASE_V2, LOGO_OSCURO } from '../../lib/homeV2'
+import { BASE_V2, LOGO, LOGO_OSCURO } from '../../lib/homeV2'
 import '../../styles/home-v2.css'
 import '../../styles/embudo-v2.css'
-interface Props { aviso?: string; encendida?: boolean }
-const { aviso = '', encendida = false } = Astro.props
+interface Props { aviso?: string; encendida?: boolean; claro?: boolean }
+const { aviso = '', encendida = false, claro = false } = Astro.props
 ---
 
-<div class="u em">
+<div class:list={['u', 'em', { claro }]}>
   {aviso && <p class="em-aviso">{aviso}</p>}
-  <a href={`${BASE_V2}/`} class="em-logo" aria-label="Volver al inicio"><img src={LOGO_OSCURO} alt="Holandés Nawar" width="151" height="40" /></a>
+  <a href={`${BASE_V2}/`} class="em-logo" aria-label="Volver al inicio"><img src={claro ? LOGO : LOGO_OSCURO} alt="Holandés Nawar" width="151" height="40" /></a>
   <main class="em-in"><slot /></main>
-  <CalleNawar apagada={!encendida} id="em-calle" class="em-calle" />
+  {claro
+    ? <footer class="em-pie">
+        <img src={LOGO_OSCURO} alt="Holandés Nawar" width="136" height="36" />
+        <p>© {new Date().getFullYear()} Holandés Nawar</p>
+      </footer>
+    : <CalleNawar apagada={!encendida} id="em-calle" class="em-calle" />}
 </div>
