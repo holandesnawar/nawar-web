@@ -16,13 +16,17 @@ FPS, W, H, CY, SAMPLES = 30, 1080, 1920, 0.48, 40
 
 
 def main(src, dst):
-    n = int(np.ceil(T[-1] * FPS))
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-frames:v", str(n), "-an", "-pix_fmt", "yuv444p", "-f", "rawvideo", "-"],
+    n = int(np.ceil(T[-1] * FPS)); LOOK = n + 6
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-frames:v", str(LOOK), "-an", "-pix_fmt", "yuv444p", "-f", "rawvideo", "-"],
                          capture_output=True, check=True).stdout
-    fr = np.frombuffer(raw, np.uint8).reshape(n, 3, H, W)
-    # the renderer sometimes captures frame 0 before its picture (blank) or before its type (no headline, no caption), and frame 0
-    # is the ad's thumbnail: frame 1 always stands in for it (each has its own scale, so nothing looks held)
-    fr = fr.copy(); fr[0] = fr[1]
+    fr = np.frombuffer(raw, np.uint8).reshape(LOOK, 3, H, W).copy()
+    # the renderer sometimes captures the first frame or two before their picture (blank) or before their type (no headline, no
+    # caption), and frame 0 is the ad's thumbnail: the first good frame stands in for them (each has its own scale, so nothing
+    # looks held)
+    ok = lambda k: np.abs(fr[k, 0].astype(int) - fr[LOOK - 1, 0]).mean() < 40
+    good = next(k for k in range(1, LOOK) if ok(k)); fr[:good] = fr[good]
+    if good > 1:
+        print(f"  frames 0-{good - 1} came out blank: frame {good} used in their place")
     out = []
     for k in range(n):
         ts = np.linspace(k / FPS, (k + 1) / FPS, SAMPLES)
