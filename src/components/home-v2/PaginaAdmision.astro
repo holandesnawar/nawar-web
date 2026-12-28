@@ -1,0 +1,51 @@
+---
+// Las preguntas del proceso de admisión: /proceso-de-admision/paso-3 y, mientras no
+// hay vídeo (CON_VIDEO en lib/admision.ts), también /proceso-de-admision. Pide los
+// datos ella misma y se ve como la de la formación.
+import Layout from '../../layouts/Layout.astro'
+import PreguntasAdmision from './PreguntasAdmision.astro'
+import { CON_VIDEO } from '../../lib/admision'
+---
+
+<Layout
+  title="Proceso de admisión — Holandés Nawar"
+  description="Proceso de admisión a la formación de Holandés Nawar."
+  noindex={true}
+  consentimiento="v2"
+>
+  {CON_VIDEO ? (
+  <PreguntasAdmision modo="admision">
+    <section class="ag-pane" data-pane="intro">
+      <h1 class="ag-title-sm">Último paso: completa tu matrícula</h1>
+      <p class="ag-lead">
+        Ya has visto cómo funciona la formación. Ahora queremos <strong>conocerte</strong>: son unas preguntas rápidas
+        sobre tu nivel, tu situación y tu momento.
+      </p>
+      <p class="ag-sub">Qué pasa después:</p>
+      <ul class="ag-list">
+        <li><strong>Si encajas</strong>, eliges día y hora para una llamada con el equipo.</li>
+        <li><strong>En la llamada</strong> vemos tu caso y te damos un plan concreto.</li>
+        <li><strong>Si no es tu momento</strong>, te lo decimos con honestidad.</li>
+      </ul>
+      <p class="ag-lead">Solo te pedimos <strong>honestidad</strong>: de tus respuestas depende tu plaza.</p>
+      <div class="ag-actions">
+        <button type="button" class="ag-btn" data-go="datos" id="ag-empezar">Empezar</button>
+        <span class="ag-hint">Tarda dos minutos</span>
+      </div>
+    </section>
+  </PreguntasAdmision>
+  ) : (
+  <PreguntasAdmision modo="admision" centrada>
+    <section class="ag-pane" data-pane="intro">
+      <h1 class="ag-title-sm">Tu proceso de admisión</h1>
+      <p class="ag-lead">
+        Contesta unas preguntas cortas y <strong>elige el día de tu llamada con el equipo</strong>.
+      </p>
+      <p class="ag-lead">
+        Con lo que nos cuentes preparamos la llamada para ti: así vamos directos a lo que necesitas.
+      </p>
+      <div class="ag-actions"><button type="button" class="ag-btn" data-go="datos" id="ag-empezar">Comenzar</button></div>
+    </section>
+  </PreguntasAdmision>
+  )}
+</Layout>

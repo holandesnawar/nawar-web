@@ -28,7 +28,10 @@ export function engancharPreguntas() {
   const paso = (p: 'formulario' | 'preguntas' | 'reserva') => { if (M.embudo) marcar(M.embudo, p) }
   guardarUTM()
   // KPIs del panel (20/10): llegó al formulario de admisión.
-  paso('formulario')
+  // Sin vídeo, /proceso-de-admision empieza aquí: es la visita, y los datos se piden dentro.
+  const pideDatos = M.embudo === 'admision' && !CON_VIDEO
+  if (pideDatos) marcar('admision', 'visita')
+  else paso('formulario')
 
   const form = document.getElementById('ag-form') as HTMLFormElement
 
@@ -40,8 +43,7 @@ export function engancharPreguntas() {
   const delPaso1 = leerLocal<DatosAdmision>(CLAVE_DATOS)
   // Sin vídeo en este camino no se dice que lo empezó: solo si lo vio otro día.
   const visto = leerLocal<string>(CLAVE_VIDEO) === 'visto'
-  const conVideo = CON_VIDEO || M.embudo === 'admision'
-  const EMBUDO = M.embudo ? { embudo: 'admision', video: visto ? 'visto' : conVideo ? 'empezado' : '' } : {}
+  const EMBUDO = M.embudo ? { embudo: 'admision', video: visto ? 'visto' : CON_VIDEO ? 'empezado' : '' } : {}
   if (M.embudo && delPaso1) {
     ;(document.getElementById('first_name') as HTMLInputElement).value = delPaso1.first_name || ''
     ;(document.getElementById('email') as HTMLInputElement).value = delPaso1.email || ''
@@ -92,7 +94,14 @@ export function engancharPreguntas() {
       const destino = b.dataset.go as string
       if (destino === 'q0') {
         if (!datosOk()) return
-        guardarParcial()
+        if (pideDatos) {
+          marcar('admision', 'datos')
+          paso('formulario')
+        }
+        // Lo que hacía la ventanita del vídeo: su matrícula y la etiqueta de systeme.io, una vez.
+        const primera = pideDatos && !delPaso1
+        if (primera) recordarDatos()
+        guardarParcial('', primera ? { matricula: true, hito: 'datos' } : {})
         contarLead()
       }
       mostrar(destino)
@@ -121,13 +130,18 @@ export function engancharPreguntas() {
     evento()
   }
 
+  const recordarDatos = () => {
+    try { localStorage.setItem(CLAVE_DATOS, JSON.stringify({ first_name: val('first_name'), email: val('email').toLowerCase(), phone: val('phone') })) } catch {}
+  }
+
   let parcialEnviado = ''
-  const guardarParcial = (ultima = '') => {
+  const guardarParcial = (ultima = '', mas: Record<string, unknown> = {}) => {
     const email = val('email').toLowerCase()
     if (!email) return
     const cuerpo = JSON.stringify({
       parcial: true,
       ...EMBUDO,
+      ...mas,
       first_name: val('first_name'),
       last_name: val('last_name'),
       email,

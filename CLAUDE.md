@@ -213,7 +213,7 @@ la de verdad (Black Friday no: no hace falta).
   enciende casa a casa** según se contesta o avanza el vídeo (`encenderCasas`).
   Las tres de preguntas comparten `PreguntasAdmision.astro` (`modo`) y
   `lib/preguntasV2.ts`; si se cambia el guion de las de siempre, cambiarlo ahí.
-  28/12: **sin vídeo por ahora** (el usuario lo va a mejorar): `CON_VIDEO = false` en `lib/caminoV2.ts`. Del formulario de la
+  28/12: **sin vídeo por ahora** (el usuario lo va a mejorar): `CON_VIDEO = false` en `lib/admision.ts`, y así no sale en ningún sitio (tampoco en `/proceso-de-admision`, que sin él pide los datos y pasa a las preguntas con `PaginaAdmision`, ni en la web anterior). Del formulario de la
   formación (web y anuncios) se va directo a las preguntas, que se titulan «¡Te falta un paso!»; `/vsl` lleva allí. Con `true`
   vuelve. Esas dos páginas van **en blanco, con un pie de logo sin enlaces y sin la calle** («más seriedad»): `MarcoEmbudo claro`.
   `/proceso-de-admision` (y `/agendar`) y `/proceso-agendar` siguen de noche.

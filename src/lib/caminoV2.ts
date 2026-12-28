@@ -6,13 +6,10 @@
  * con el que Meta cuenta cada lead. Los valores son los de EMBUDO_FB y EMBUDO_WEB
  * (lib/admision.ts): no cambiarlos, la conversión de la campaña depende de ellos.
  */
-import { EMBUDO_FB, EMBUDO_WEB, LEAD_FB, LEAD_WEB } from './admision'
+import { CON_VIDEO, EMBUDO_FB, EMBUDO_WEB, LEAD_FB, LEAD_WEB } from './admision'
 import { BASE_V2 } from './homeV2'
 
-/** El vídeo entre el formulario y las preguntas. `false` desde el 28/12/2026 (el
- *  usuario va a mejorarlo): del formulario se va directo a las preguntas y las
- *  direcciones /vsl llevan allí. Para que vuelva, `true`. */
-export const CON_VIDEO = false
+export { CON_VIDEO }
 
 const con = (e: typeof EMBUDO_FB | typeof EMBUDO_WEB) => ({
   landing: BASE_V2 + e.landing, video: BASE_V2 + e.video, formulario: BASE_V2 + e.formulario,
