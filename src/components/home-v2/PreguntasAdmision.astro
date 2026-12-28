@@ -10,6 +10,7 @@
  * está en lib/preguntasV2.ts. La portada de cada una va en el <slot />.
  */
 import MarcoEmbudo from './MarcoEmbudo.astro'
+import { CON_VIDEO } from '../../lib/admision'
 import { AGENDA_URL } from '../../lib/agenda'
 import { LETRAS, PREGUNTAS as DE_SIEMPRE } from '../../lib/cualificacion'
 import { BASE_V2, LOGO, LOGO_OSCURO, WHATSAPP_ASESOR } from '../../lib/homeV2'
@@ -17,7 +18,7 @@ import { BASE_V2, LOGO, LOGO_OSCURO, WHATSAPP_ASESOR } from '../../lib/homeV2'
 interface Props { modo: 'web' | 'anuncio' | 'admision' | 'llamada'; centrada?: boolean }
 const { modo, centrada = false } = Astro.props
 // 28/12: en blanco y sin la calle donde se llega desde el formulario de la formación.
-const claro = modo === 'web' || modo === 'anuncio'
+const claro = modo === 'web' || modo === 'anuncio' || (modo === 'admision' && !CON_VIDEO)
 
 const CALENDLY_URL = AGENDA_URL
 // Los textos de la web nueva (27/12/2026). Las preguntas son las de siempre, que

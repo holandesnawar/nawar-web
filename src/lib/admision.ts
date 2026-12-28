@@ -27,7 +27,12 @@
  * vale el de abajo (el vídeo de matrícula, en su propia biblioteca de Bunny, 03/10).
  */
 export const VIDEO_POR_DEFECTO = 'https://player.mediadelivery.net/play/769328/90342e57-d3b6-4e08-ad96-0f664cbcf531'
-export const VIDEO_URL = ((import.meta.env.PUBLIC_ADMISION_VIDEO as string | undefined) || VIDEO_POR_DEFECTO).trim()
+/** `false` desde el 28/12/2026: el vídeo tiene la marca antigua y explica el producto de
+ *  antes; el usuario prepara otro. Así no sale en NINGÚN sitio, tampoco en la copia de la
+ *  web anterior: de los datos se va directo a las preguntas. Con el nuevo: ponerlo arriba,
+ *  cambiar VIDEO_DURACION y VIDEO_SEGUNDOS, y `true`. */
+export const CON_VIDEO = false
+export const VIDEO_URL = CON_VIDEO ? ((import.meta.env.PUBLIC_ADMISION_VIDEO as string | undefined) || VIDEO_POR_DEFECTO).trim() : ''
 
 /** Imagen de portada del vídeo bloqueado (la miniatura de Bunny, si se pone
  *  una). Vacío = el fondo de la marca. */
