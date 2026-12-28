@@ -9,6 +9,7 @@ import { aceptaPublicidad } from './consentimientoV2'
 import { leerUTM, guardarUTM } from './utm'
 import { contextoDelLead } from './recorrido'
 import { CLAVE_DATOS, CLAVE_VIDEO, type DatosAdmision } from './admision'
+import { CON_VIDEO } from './caminoV2'
 import { nuevoEventId } from './metaNavegador'
 import { encenderCasas, paso as marcar } from './embudoV2'
 
@@ -37,7 +38,10 @@ export function engancharPreguntas() {
     try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null } catch { return null }
   }
   const delPaso1 = leerLocal<DatosAdmision>(CLAVE_DATOS)
-  const EMBUDO = M.embudo ? { embudo: 'admision', video: leerLocal<string>(CLAVE_VIDEO) === 'visto' ? 'visto' : 'empezado' } : {}
+  // Sin vídeo en este camino no se dice que lo empezó: solo si lo vio otro día.
+  const visto = leerLocal<string>(CLAVE_VIDEO) === 'visto'
+  const conVideo = CON_VIDEO || M.embudo === 'admision'
+  const EMBUDO = M.embudo ? { embudo: 'admision', video: visto ? 'visto' : conVideo ? 'empezado' : '' } : {}
   if (M.embudo && delPaso1) {
     ;(document.getElementById('first_name') as HTMLInputElement).value = delPaso1.first_name || ''
     ;(document.getElementById('email') as HTMLInputElement).value = delPaso1.email || ''

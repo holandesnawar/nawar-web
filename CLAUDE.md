@@ -213,8 +213,10 @@ la de verdad (Black Friday no: no hace falta).
   enciende casa a casa** según se contesta o avanza el vídeo (`encenderCasas`).
   Las tres de preguntas comparten `PreguntasAdmision.astro` (`modo`) y
   `lib/preguntasV2.ts`; si se cambia el guion de las de siempre, cambiarlo ahí.
-  28/12: **«¡Te falta un paso!»** (`VideoAdmision`, web y anuncios) va en blanco, con un pie de logo sin enlaces y **sin la
-  calle** («más seriedad»): `MarcoEmbudo claro`. Las demás del embudo siguen de noche.
+  28/12: **sin vídeo por ahora** (el usuario lo va a mejorar): `CON_VIDEO = false` en `lib/caminoV2.ts`. Del formulario de la
+  formación (web y anuncios) se va directo a las preguntas, que se titulan «¡Te falta un paso!»; `/vsl` lleva allí. Con `true`
+  vuelve. Esas dos páginas van **en blanco, con un pie de logo sin enlaces y sin la calle** («más seriedad»): `MarcoEmbudo claro`.
+  `/proceso-de-admision` (y `/agendar`) y `/proceso-agendar` siguen de noche.
 - `lib/embudoV2.ts`: bajo `/zz-` **no** se marcan los pasos de vídeo ni del
   embudo en los KPIs; al mover las páginas empiezan a contar solas. Los
   formularios **sí envían de verdad**. `EMBUDO_V2` (`homeV2.ts`) = las rutas.

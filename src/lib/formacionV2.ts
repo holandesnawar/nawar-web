@@ -4,6 +4,7 @@
 // método entero. Casi todo viene de /formacion (src/pages/formacion/index.astro)
 // y de la home actual: si se cambia allí, mirar si traerlo aquí.
 // Nada inventado: ni opiniones, ni testimonios, ni cifras sin fuente.
+import { CON_VIDEO } from './caminoV2'
 import { ic } from './homeV2'
 
 import { EQUIPO, type MiembroEquipo } from './equipo'
@@ -131,7 +132,9 @@ export const PERFILES = [
 /** Los tres pasos de la admisión (de /formacion). */
 export const PASOS_ADMISION = [
   { t: 'Dejas tus datos', d: 'Nombre, correo y WhatsApp. Te lleva treinta segundos.' },
-  { t: 'Ves la formación por dentro', d: 'Un vídeo de 3 minutos: cómo se aprende y qué vas a encontrar.' },
+  CON_VIDEO
+    ? { t: 'Ves la formación por dentro', d: 'Un vídeo de 3 minutos: cómo se aprende y qué vas a encontrar.' }
+    : { t: 'Nos cuentas tu caso', d: 'Unas preguntas cortas, y eliges el día de tu llamada.' },
   { t: 'Hablamos contigo', d: 'Una llamada para conocerte y ver si la formación encaja contigo. Sin compromiso.' },
 ]
 
@@ -141,7 +144,7 @@ export type Duda = { q: string; a: string; chips: string[] }
 export const DUDAS: Duda[] = [
   { q: '¿Qué es Nawar?', a: 'Nawar es nuestra escuela de neerlandés para hispanohablantes. En árabe «Nawar» significa «flor»: crecimiento, constancia y progreso real. Todo el material lo creamos nosotros desde el español: módulos interactivos en nuestra propia plataforma, ejercicios con audio y tu progreso siempre a la vista, clases en directo con profesores, un sistema de consultas para tus dudas y una comunidad de hispanohablantes que avanzan contigo.', chips: [] },
   { q: '¿Necesito conocimientos previos?', a: 'No. La formación está pensada para hispanohablantes desde nivel 0. Usamos estructuras claras y comparaciones con el español, incluso si nunca has estudiado otro idioma.', chips: [] },
-  { q: '¿Cómo es la matrícula?', a: 'Dejas tus datos, ves cómo es la formación por dentro y hablamos contigo en una llamada de 30 minutos: de dónde partes, qué quieres conseguir y si la formación encaja contigo.', chips: ['Tu punto de partida', 'Tu objetivo', 'Cómo es la formación', 'Las condiciones'] },
+  { q: '¿Cómo es la matrícula?', a: 'Dejas tus datos, ' + (CON_VIDEO ? 'ves cómo es la formación por dentro' : 'contestas unas preguntas cortas') + ' y hablamos contigo en una llamada de 30 minutos: de dónde partes, qué quieres conseguir y si la formación encaja contigo.', chips: ['Tu punto de partida', 'Tu objetivo', 'Cómo es la formación', 'Las condiciones'] },
   { q: '¿Cuánto tiempo tengo que dedicarle?', a: 'Con 20 o 30 minutos al día avanzas bien. Las lecciones las haces cuando te viene mejor; lo único con horario son las clases en directo de cada semana.', chips: ['20-30 minutos al día', 'Clases en directo cada semana', 'A tu ritmo', 'Desde el móvil'] },
   { q: '¿Cómo son las clases en directo? ¿Y si no puedo ir?', a: 'Son 7 horas a la semana. Una es la Masterclass: cada semana aprendes algo nuevo, con un objetivo claro, y queda grabada por si no puedes ir. Las otras seis son el Spreekclub, los lunes y los viernes: grupos pequeños para hablar en neerlandés con otros alumnos desde el principio.', chips: [] },
   { q: '¿Qué soporte tengo si me surgen dudas?', a: 'Tienes el sistema de consultas de la escuela: dejas tu duda por escrito y te la responde un profesor. Además, asistencia directa por correo y WhatsApp, y la comunidad de alumnos para resolver dudas y practicar con otros hispanohablantes.', chips: [] },
