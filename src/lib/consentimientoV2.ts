@@ -9,10 +9,9 @@ export const CLAVE_COOKIES = 'nawar.cookies'
 
 /**
  * Las páginas de los anuncios y de las guías miden con Meta DE ENTRADA, salvo que la
- * persona lo rechace (29/12/2026, decisión del usuario, avisado de que en Países Bajos se
- * pide permiso antes). En el resto de la web sigue haciendo falta aceptar. Dos
- * condiciones: «Rechazar» a la vista y que pare de verdad, y que las políticas de cookies
- * y de privacidad lo digan. Si cambia esta lista, cambiarlas también.
+ * persona lo rechace (29/12/2026). En el resto de la web hace falta aceptar. «Rechazar» va
+ * a la vista y tiene que parar de verdad. Las políticas de cookies y de privacidad, cortas
+ * y sin decir nada que no sea verdad (nada de «solo si la aceptas»).
  */
 export const mideDeEntrada = (ruta: string) => /^\/(formacion-nawar-fb|guia)(\/|$)/.test(ruta)
 

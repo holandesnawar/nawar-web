@@ -568,10 +568,9 @@ La imagen de cada guía es `mockup` (`img/home-v2/recursos/`, del usuario, trans
   (`utm.ts`, `recorrido.ts`) que viajan a la escuela; visitas anónimas de toda
   la web (`visitas.ts` → escuela `/api/v1/contactos/visita`); pasos del embudo
   (`pasosEmbudo.ts`).
-- **Meta mide de entrada en `/formacion-nawar-fb…` y `/guia/…`** (29/12/2026, decisión del usuario, avisado de que en
-  Países Bajos se pide permiso antes: con solo quien aceptaba, los anuncios se quedaban sin `Lead`). Manda `mideDeEntrada` en
-  `lib/consentimientoV2.ts` (cabecera: LEERLA). «Rechazar» sale a la vista y lo para. En el resto, y Google en todas, solo si se
-  acepta. **Si cambia, cambiar también las páginas de cookies y de privacidad**, que lo dicen. Las compras siguen pidiendo un sí.
+- **Meta mide de entrada en `/formacion-nawar-fb…` y `/guia/…`** (29/12/2026): manda `mideDeEntrada` en
+  `lib/consentimientoV2.ts` (cabecera: LEERLA). «Rechazar» sale a la vista y lo para. En el resto, y Google en todas, si se
+  acepta. Las páginas de cookies y privacidad, cortas y sin afirmar nada falso. Las compras siguen pidiendo un sí.
 - **Las compras** (29/12/2026): se pagan en la escuela, que avisa a Meta (`Purchase`) solo si la persona aceptó la
   publicidad. Por eso el formulario de admisión manda `publicidad` y `/api/cualificacion` pasa el permiso
   (`permisoDe`, `metaCapi.ts`). Un formulario nuevo que capte alumnos: mandarlo también.
