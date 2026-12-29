@@ -13,3 +13,15 @@ export function aceptaPublicidad(): boolean {
     return false
   }
 }
+
+/** Lo que eligió, para mandarlo con sus datos: la escuela solo le cuenta a Meta una
+ *  compra si esa persona dijo que sí (learnhouse, services/stats/meta_compras.py).
+ *  Vacío = todavía no ha elegido. */
+export function permisoPublicidad(): 'si' | 'no' | '' {
+  try {
+    const v = JSON.parse(localStorage.getItem(CLAVE_COOKIES) || 'null')?.publicidad
+    return v === true ? 'si' : v === false ? 'no' : ''
+  } catch {
+    return ''
+  }
+}
