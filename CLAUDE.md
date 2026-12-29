@@ -544,7 +544,8 @@ abajo), con los mismos estilos; en el móvil sube desde abajo, encima del menú.
 `/zz-marca-q7x3k9/recursos` (lista) y `/recursos/bases-neerlandes`,
 `/recursos/hebben-zijn`. El formulario envía lo mismo que las guías de
 siempre: «Guía Bases» + «Nuevo Bases» y salto a
-`/guia/bases-neerlandes/gracias`; «Hebben / Zijn» con «¡Listo!» en la página.
+`/guia/bases-neerlandes/gracias`; «Hebben / Zijn», a `/guia/hebben-zijn/gracias` (29/12; antes, «¡Listo!» en la página).
+El botón de los dos gracias lleva a `/formacion`, no al proceso de admisión (29/12).
 Sin casilla de privacidad (preferencia del usuario).
 27/12, como la de UDIA: la ficha pide también el **teléfono** (`CampoTelefono` + `lib/telefonoV2.ts`, los mismos de la lista
 de espera) y lleva vista previa, «Todo lo que incluye» y la otra guía. Todo eso sale de los PDF de verdad
