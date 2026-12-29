@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro'
 import { normalizarTelefono } from '../../lib/telefono'
 import { MAX_TEXTO, PREGUNTAS, puntuar } from '../../lib/cualificacion'
 import { ESCUELA_URL, avisarEscuela } from '../../lib/escuela'
-import { enviarEventoServidor, ipDe, urlDelEvento } from '../../lib/metaCapi'
+import { enviarEventoServidor, ipDe, permisoDe, urlDelEvento } from '../../lib/metaCapi'
 import { hashUsuario } from '../../lib/metaUsuario'
 import {
   asignarEtiqueta,
@@ -97,6 +97,8 @@ export const POST: APIRoute = async (ctx) => {
   const recorridoParcial: string[] = Array.isArray(body?.recorrido)
     ? body.recorrido.filter((x: unknown) => typeof x === 'string' && /^[a-z-]{1,24}$/.test(x)).slice(-12)
     : []
+
+  const permiso = permisoDe(ctx, body?.publicidad, (body?.pagina ?? '').toString())
 
   const respuestas: Record<string, string> = {}
   for (const [k, v] of Object.entries((body?.respuestas ?? {}) as Record<string, unknown>)) {
@@ -192,6 +194,7 @@ export const POST: APIRoute = async (ctx) => {
       first_name: firstName,
       last_name: lastName,
       phone,
+      permiso,
       source: 'llamada',
       recorrido: recorridoParcial,
       referrer: (body?.referrer ?? '').toString().trim().slice(0, 120),
@@ -265,6 +268,7 @@ export const POST: APIRoute = async (ctx) => {
       first_name: firstName,
       last_name: lastName,
       phone,
+      permiso,
       source: 'llamada',
       extra: { ...marcaEmbudo, ...(/^https:\/\/api\.calendly\.com\/scheduled_events\/[\w-]{1,80}$/.test(uri) ? { calendly_evento: uri } : {}) },
     })
@@ -304,6 +308,7 @@ export const POST: APIRoute = async (ctx) => {
     first_name: firstName,
     last_name: lastName,
     phone,
+    permiso,
     source: 'llamada',
     tag: ETIQUETA,
     recorrido,

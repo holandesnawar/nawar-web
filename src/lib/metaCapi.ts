@@ -117,6 +117,18 @@ export function ipDe(ctx: APIContext): string {
   try { return ctx.clientAddress } catch { return '' }
 }
 
+/** Para la escuela: si esta persona aceptó la publicidad y, solo entonces, con qué
+ *  reconocerla si algún día compra (el pago es allí, sin píxel). */
+export function permisoDe(ctx: APIContext, eleccion: unknown, pagina: string): Record<string, string> {
+  if (eleccion !== 'si') return eleccion === 'no' ? { publicidad: 'no' } : {}
+  return {
+    publicidad: 'si',
+    fbc: fbcDe(ctx.cookies.get('_fbc')?.value, urlDelEvento(pagina, ctx.request)),
+    fbp: fbpDe(ctx.cookies.get('_fbp')?.value),
+    agente: (ctx.request.headers.get('user-agent') || '').slice(0, 500),
+  }
+}
+
 /** El cuerpo que se manda a Meta. Aparte para poder probarlo sin red. */
 export function cuerpoEvento(e: EventoServidor, ahora = Date.now()) {
   const user_data: Record<string, unknown> = {}

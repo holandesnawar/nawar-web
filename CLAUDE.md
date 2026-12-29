@@ -568,6 +568,9 @@ La imagen de cada guía es `mockup` (`img/home-v2/recursos/`, del usuario, trans
   (`utm.ts`, `recorrido.ts`) que viajan a la escuela; visitas anónimas de toda
   la web (`visitas.ts` → escuela `/api/v1/contactos/visita`); pasos del embudo
   (`pasosEmbudo.ts`).
+- **Las compras** (29/12/2026): se pagan en la escuela, que avisa a Meta (`Purchase`) solo si la persona aceptó la
+  publicidad. Por eso el formulario de admisión manda `publicidad` y `/api/cualificacion` pasa el permiso
+  (`permisoDe`, `metaCapi.ts`). Un formulario nuevo que capte alumnos: mandarlo también.
 - **La escuela**: `ESCUELA_URL` (`src/lib/escuela.ts`). Las APIs de la web
   (`src/pages/api/*`) llaman a la escuela y a systeme.io.
 - Copias sueltas en la raíz del repo (`bienvenido.astro`, etc.) **no se

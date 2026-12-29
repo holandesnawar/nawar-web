@@ -56,6 +56,8 @@ export interface EventoEscuela {
   utm_term?: string
   utm_placement?: string
   extra?: Record<string, unknown>
+  /** Lo que eligió en el aviso de cookies y las cookies de Meta (metaCapi.ts, `permisoDe`). */
+  permiso?: Record<string, string>
 }
 
 export async function avisarEscuela(evento: EventoEscuela): Promise<boolean> {

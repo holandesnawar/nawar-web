@@ -10,7 +10,7 @@
  * La «visita» del embudo no se cuenta mientras sea una prueba (bajo /zz-); al
  * pasar la página a su dirección, empieza sola (`paso`, lib/embudoV2.ts).
  */
-import { aceptaPublicidad } from './consentimientoV2'
+import { aceptaPublicidad, permisoPublicidad } from './consentimientoV2'
 import { leerUTM, guardarUTM } from './utm'
 import { contextoDelLead } from './recorrido'
 import { marcarPaso } from './pasosEmbudo'
@@ -133,6 +133,7 @@ export function engancharSolicitud() {
           // Sin permiso de publicidad, el servidor tampoco avisa a Meta.
           lead_event_id: leadYaContado || !aceptaPublicidad() ? '' : leadId,
           lead_contenido: C.contenido,
+          publicidad: permisoPublicidad(),
           pagina: location.href,
         }),
       })
