@@ -1,5 +1,6 @@
 ---
 import { PIXEL_META } from '../lib/admision'
+import { mideDeEntrada } from '../lib/consentimientoV2'
 import '../styles/global.css'
 import AvisoCookies from '../components/AvisoCookies.astro'
 import AvisoV2 from '../components/home-v2/AvisoV2.astro'
@@ -216,7 +217,7 @@ const META_PIXEL_NOSCRIPT = `<img height="1" width="1" style="display:none" alt=
   <body class="min-h-screen antialiased" style="background:#1D0084">
     <slot />
     {consentimiento && !archivo && (
-      <Aviso lang={lang === 'nl' ? 'nl' : 'es'} gaId="G-S3GJTLQHRJ" pixelSnippet={META_PIXEL ? META_PIXEL_SNIPPET : ''} metricool={METRICOOL} />
+      <Aviso lang={lang === 'nl' ? 'nl' : 'es'} gaId="G-S3GJTLQHRJ" pixelSnippet={META_PIXEL ? META_PIXEL_SNIPPET : ''} metricool={METRICOOL} {...(consentimiento === 'v2' ? { deEntrada: mideDeEntrada(Astro.url.pathname) } : {})} />
     )}
 
     <!-- Metricool tracking pixel — métricas de visitas del blog/web -->

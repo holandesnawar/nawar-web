@@ -130,7 +130,7 @@ export function engancharSolicitud() {
           textos: {},
           ...contextoDelLead(),
           ...leerUTM(),
-          // Sin permiso de publicidad, el servidor tampoco avisa a Meta.
+          // Si no se mide a esta persona, el servidor tampoco avisa a Meta.
           lead_event_id: leadYaContado || !aceptaPublicidad() ? '' : leadId,
           lead_contenido: C.contenido,
           publicidad: permisoPublicidad(),
@@ -141,7 +141,8 @@ export function engancharSolicitud() {
         .catch(() => false)
         .then((guardado) => {
           clearTimeout(reloj)
-          const fbq = (window as any).fbq
+          // Quien ha rechazado la publicidad en esta misma página no sale hacia Meta.
+          const fbq = aceptaPublicidad() ? (window as any).fbq : undefined
           // Píxel: la misma marca que el proceso de admisión, para no contar doble.
           try {
             if (!sessionStorage.getItem('lead-agendar')) {

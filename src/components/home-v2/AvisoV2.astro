@@ -7,17 +7,19 @@
  *  - Metricool entra en Analítica (antes se cargaba siempre);
  *  - de entrada, solo Ajustes y Aceptar (26/12, decisión del usuario); «Rechazar»
  *    sale al abrir Ajustes, de un toque y con el mismo peso;
+ *  - `deEntrada` (29/12, páginas de los anuncios y guías; lib/consentimientoV2.ts): Meta mide
+ *    desde el principio y «Rechazar» sale ya, sin abrir Ajustes;
  *  - si alguien cambia a «no», se paran Google y Meta y se borran sus cookies.
  * Lo pone el Layout con `consentimiento="v2"`. Se reabre con cualquier
  * elemento que lleve `data-cookies` (el botón de la página de cookies y, desde el 27/12, «Preferencias de medición» del pie).
  */
 import { BASE_V2 } from '../../lib/homeV2'
-interface Props { lang?: 'es' | 'nl'; gaId: string; pixelSnippet?: string; metricool: string }
-const { lang = 'es', gaId, pixelSnippet = '', metricool } = Astro.props
+interface Props { lang?: 'es' | 'nl'; gaId: string; pixelSnippet?: string; metricool: string; deEntrada?: boolean }
+const { lang = 'es', gaId, pixelSnippet = '', metricool, deEntrada = false } = Astro.props
 const T = {
   es: {
     titulo: 'Aviso de cookies',
-    texto: 'Usamos cookies para medir visitas y anuncios.',
+    texto: deEntrada ? 'Medimos nuestros anuncios con Meta. Puedes rechazarlo.' : 'Usamos cookies para medir visitas y anuncios.',
     info: 'Más info', ajustes: 'Ajustes', rechazar: 'Rechazar', aceptar: 'Aceptar', guardar: 'Guardar',
     analitica: 'Analítica', analiticaD: 'Contar visitas con Google Analytics y Metricool.',
     publicidad: 'Publicidad', publicidadD: 'Medir nuestros anuncios con Meta. Si nos dejas tu nombre, correo o teléfono, le llegan cifrados.',
@@ -32,7 +34,7 @@ const T = {
 }[lang]
 ---
 
-<div id="ck" class="ck" hidden data-ga={gaId} data-pixel={pixelSnippet} data-metricool={metricool} role="region" aria-label={T.titulo}>
+<div id="ck" class="ck" hidden data-ga={gaId} data-pixel={pixelSnippet} data-metricool={metricool} data-entrada={deEntrada ? 'si' : undefined} role="region" aria-label={T.titulo}>
   <div class="ck-caja">
     <div class="ck-ajustes" hidden>
       <label><span><strong>{T.analitica}</strong>{T.analiticaD}</span><input type="checkbox" data-cat="analitica" /></label>
@@ -43,7 +45,7 @@ const T = {
       <div class="ck-botones">
         <button type="button" class="ck-ver">{T.ajustes}</button>
         <button type="button" class="ck-guardar" hidden>{T.guardar}</button>
-        <button type="button" class="ck-no ck-lleno" hidden>{T.rechazar}</button>
+        <button type="button" class="ck-no ck-lleno" hidden={!deEntrada}>{T.rechazar}</button>
         <button type="button" class="ck-si ck-lleno">{T.aceptar}</button>
       </div>
     </div>
@@ -57,6 +59,7 @@ const T = {
     if (!el) return
     var q = function (s) { return el.querySelector(s) }
     var cargado = {}
+    var entrada = el.dataset.entrada === 'si'
 
     function analitica() {
       window['ga-disable-' + el.dataset.ga] = false
@@ -104,17 +107,18 @@ const T = {
     function guardar(a, p) {
       var e = { analitica: a, publicidad: p, fecha: new Date().toISOString() }
       try { localStorage.setItem(CLAVE, JSON.stringify(e)) } catch (x) {}
+      document.documentElement.dataset.publicidad = p ? 'si' : 'no'
       el.hidden = true
       aplicar(e)
     }
     var casillas = el.querySelectorAll('input')
     function abrir(ajustes) {
-      var e = leer() || {}
+      var e = leer() || { publicidad: entrada }
       casillas.forEach(function (c) { c.checked = !!e[c.dataset.cat] })
       q('.ck-ajustes').hidden = !ajustes
       q('.ck-ver').hidden = ajustes
       q('.ck-guardar').hidden = !ajustes
-      q('.ck-no').hidden = !ajustes
+      q('.ck-no').hidden = !ajustes && !entrada
       el.hidden = false
     }
     q('.ck-ver').onclick = function () { abrir(true); casillas[0].focus() }
@@ -128,7 +132,7 @@ const T = {
 
     var hecho = leer()
     if (hecho) aplicar(hecho)
-    else abrir(false)
+    else { if (entrada) publicidad(); abrir(false) }
   })()
 </script>
 
