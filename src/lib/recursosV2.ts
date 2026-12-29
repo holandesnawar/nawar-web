@@ -130,7 +130,7 @@ export const RECURSOS: Recurso[] = [
       puntos: ['Ideal para principiantes', 'Explicado en español', 'Con frases útiles y visuales'],
       llevasTitulo: ['Qué trae', 'la guía'],
     },
-    envio: { tag: 'Hebben / Zijn', guia: 'hebben' },
+    envio: { tag: 'Hebben / Zijn', guia: 'hebben', gracias: `${BASE_V2}/guia/hebben-zijn/gracias` },
   },
 ]
 
@@ -142,10 +142,11 @@ const [bases, hebben] = RECURSOS
 export const GUIAS: { ruta: string; r: Recurso; gracias?: string; anuncio?: boolean }[] = [
   { ruta: 'bases-neerlandes', r: bases, gracias: bases.envio.gracias },
   { ruta: 'bases-neerlandes-a', r: bases, gracias: bases.envio.gracias, anuncio: true },
-  { ruta: 'hebben-zijn', r: hebben },
+  { ruta: 'hebben-zijn', r: hebben, gracias: hebben.envio.gracias },
   { ruta: 'hebben-zijn-a', r: hebben, gracias: `${BASE_V2}/guia/hebben-zijn-a/gracias`, anuncio: true },
 ]
-/** Los gracias: el de las bases lo comparten la normal y la de anuncios. */
+/** Los gracias: el de las bases lo comparten la normal y la de anuncios. Hebben of zijn tiene dos iguales
+    (29/12), para que la dirección de los anuncios solo cuente a los de los anuncios. */
 export const GRACIAS_GUIA = [
   {
     ruta: 'bases-neerlandes',
@@ -154,12 +155,12 @@ export const GRACIAS_GUIA = [
     descripcion: 'Te hemos enviado la guía de las bases del neerlandés a tu correo.',
     titulo: 'Y si más adelante quieres el camino entero',
     texto: 'Tenemos una formación para principiantes, desde cero, hecha para hispanohablantes: el programa completo explicado desde el español, con 7 horas de clases en directo cada semana y acompañamiento mientras dura. Lo dejamos aquí por si te interesa mirarlo.',
-    // Como /agendar en la de siempre: al proceso de admisión, con el vídeo.
+    // 29/12: a la formación, no al proceso de admisión (lo pidió el usuario).
     boton: 'Matricularme',
-    href: `${BASE_V2}/proceso-de-admision`,
+    href: FORMACION_V2,
   },
-  {
-    ruta: 'hebben-zijn-a',
+  ...['hebben-zijn', 'hebben-zijn-a'].map((ruta) => ({
+    ruta,
     marca: 'lead-hebben-zijn-a',
     lead: 'Guía Hebben / Zijn',
     descripcion: 'Te hemos enviado la guía Hebben of Zijn a tu correo.',
@@ -167,5 +168,5 @@ export const GRACIAS_GUIA = [
     texto: 'La formación para principiantes es el camino entero, explicado desde el español, con 7 horas de clases en directo cada semana.',
     boton: 'Ver la formación',
     href: FORMACION_V2,
-  },
+  })),
 ]
