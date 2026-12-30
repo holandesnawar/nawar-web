@@ -7,6 +7,8 @@ import { Emoji, Rich } from '../components/Text';
 import { C, FONT } from '../lib/brand';
 import { loadFonts } from '../lib/fonts';
 import type { CoverLine, CoverSpec } from '../lib/types';
+import { LOGO_SHADOW, logoSrc } from '../lib/logo';
+import { AuroraBackground, ConfettiBackground } from './Propositos';
 
 loadFonts();
 
@@ -46,7 +48,11 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
   const align = cover.align ?? 'center';
   return (
     <AbsoluteFill style={{ backgroundColor: azul ? C.azul : C.crema, fontFamily: FONT }}>
-      {cover.photo ? (
+      {cover.bg === 'aurora' ? (
+        <AuroraBackground />
+      ) : cover.bg === 'confeti' ? (
+        <ConfettiBackground />
+      ) : cover.photo ? (
         <>
           <Img
             src={staticFile(cover.photo)}
@@ -81,14 +87,13 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
         </>
       )}
       <Img
-        src={staticFile('brand/logo-nawar.webp')}
+        src={staticFile(logoSrc(cover.theme))}
         style={{
           position: 'absolute',
           top: 375,
-          left: (1080 - 240) / 2,
-          width: 240,
-          filter:
-            'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)',
+          left: (1080 - 334) / 2,
+          width: 334,
+          filter: LOGO_SHADOW,
         }}
       />
       <AbsoluteFill

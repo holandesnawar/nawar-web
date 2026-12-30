@@ -6,6 +6,7 @@ import { C, FONT } from '../lib/brand';
 import { splitEmoji } from '../lib/emoji';
 import type { WordTime } from '../lib/types';
 import { Emoji, Rich } from './Text';
+import { LOGO_SHADOW, logoSrc } from '../lib/logo';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -79,14 +80,13 @@ export const KineticHook: React.FC<{
       }}
     >
       <Img
-        src={staticFile('brand/logo-nawar.webp')}
+        src={staticFile(logoSrc('azul'))}
         style={{
           position: 'absolute',
           top: 290,
-          left: (1080 - 220) / 2,
-          width: 220,
-          filter:
-            'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 12px 20px rgba(0,0,0,.25))',
+          left: (1080 - 306) / 2,
+          width: 306,
+          filter: LOGO_SHADOW,
         }}
       />
       {emoji && (
@@ -184,14 +184,13 @@ export const TitleHook: React.FC<{
       }}
     >
       <Img
-        src={staticFile('brand/logo-nawar.webp')}
+        src={staticFile(logoSrc('azul'))}
         style={{
           position: 'absolute',
           top: 300,
-          left: (1080 - 200) / 2,
-          width: 200,
-          filter:
-            'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 12px 20px rgba(0,0,0,.25))',
+          left: (1080 - 278) / 2,
+          width: 278,
+          filter: LOGO_SHADOW,
         }}
       />
       {emoji && (

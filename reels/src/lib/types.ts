@@ -39,6 +39,8 @@ export type CoverSpec = {
   photoPosition?: string;
   /** Filtro CSS de la foto (p. ej. en gris y más clara para que se vea bajo el azul). */
   photoFilter?: string;
+  /** Fondo animado de la plantilla propositos, quieto en la portada. */
+  bg?: 'aurora' | 'confeti';
   align?: 'left' | 'center';
   lines: CoverLine[];
   emojis?: CoverEmoji[];
@@ -230,6 +232,9 @@ export type PropositosSpec = {
   musicLevel?: number;
   outro?: false;
   bgPhoto?: string;
+  /** Fondo: aurora (degradado con luces que se mueven), foto (bgPhoto desenfocada en azul),
+   * confeti (confeti suave de la marca) o chispas (fuegos y bengalas). */
+  bg?: 'aurora' | 'foto' | 'confeti' | 'chispas';
   voice?: { es?: string; nl?: string };
 };
 

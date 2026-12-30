@@ -12,6 +12,7 @@ import { loadFonts } from '../lib/fonts';
 import type { PropositosTimeline, PropositoTiming } from '../lib/propositosTimeline';
 import type { AudioMap, PropositoItem, PropositosSpec } from '../lib/types';
 import { Header, Message } from './Piezas';
+import { LOGO_SHADOW, logoSrc } from '../lib/logo';
 
 loadFonts();
 
@@ -305,6 +306,96 @@ const SparkleBackground: React.FC<{ src: string }> = ({ src }) => {
   );
 };
 
+
+/** Aurora: degradado azul de la marca con grandes manchas de luz celeste que se mueven muy despacio. */
+export const AuroraBackground: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const blobs = [
+    { x: 250, y: 380, r: 520, c: 'rgba(154,216,255,.55)', ax: 160, ay: 120, f: 0.11, p: 0 },
+    { x: 860, y: 820, r: 600, c: 'rgba(77,161,255,.55)', ax: 140, ay: 180, f: 0.08, p: 2 },
+    { x: 300, y: 1450, r: 620, c: 'rgba(120,140,255,.45)', ax: 180, ay: 110, f: 0.09, p: 4 },
+    { x: 900, y: 1750, r: 480, c: 'rgba(154,216,255,.35)', ax: 120, ay: 140, f: 0.12, p: 1 },
+  ];
+  return (
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, #1F5FCF 0%, #1A3FA8 45%, #1B237E 100%)', overflow: 'hidden' }}>
+      {blobs.map((b, i) => {
+        const x = b.x + Math.sin(t * b.f * 2 * Math.PI + b.p) * b.ax;
+        const y = b.y + Math.cos(t * b.f * 1.6 * Math.PI + b.p) * b.ay;
+        return (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              left: x - b.r,
+              top: y - b.r,
+              width: b.r * 2,
+              height: b.r * 2,
+              borderRadius: '50%',
+              background: `radial-gradient(circle, ${b.c} 0%, rgba(0,0,0,0) 65%)`,
+              filter: 'blur(40px)',
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Foto desenfocada con el azul de la marca encima y un zoom muy lento. */
+const BlurPhotoBackground: React.FC<{ src: string }> = ({ src }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const z = interpolate(frame, [0, durationInFrames], [1.12, 1.22]);
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      <Img
+        src={staticFile(src)}
+        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '40% 50%', filter: 'blur(9px) saturate(.95)', transform: `scale(${z})` }}
+      />
+      <AbsoluteFill style={{ background: 'linear-gradient(170deg, rgba(25,80,200,.70) 0%, rgba(13,60,170,.80) 45%, rgba(20,30,150,.90) 100%)' }} />
+    </AbsoluteFill>
+  );
+};
+
+/** Confeti suave: puntos y tiras cortas en blanco, celeste y crema que caen despacio (sin girar). */
+export const ConfettiBackground: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const cols = ['#FFFFFF', C.celeste, C.crema];
+  const bits = Array.from({ length: 60 }, (_, i) => {
+    const r = (k: string) => random(`c${i}${k}`);
+    const speed = 45 + r('v') * 55;
+    const y = ((r('y') * 2100 + t * speed) % 2100) - 90;
+    const x = r('x') * 1080 + Math.sin(t * (0.5 + r('f')) + r('p') * 6) * 22;
+    const strip = r('k') > 0.55;
+    const s = 10 + r('s') * 12;
+    return { x, y, w: strip ? s * 0.55 : s, h: strip ? s * 1.9 : s, c: cols[Math.floor(r('c') * 3)], o: 0.5 + r('o') * 0.4, a: (r('a') - 0.5) * 50 };
+  });
+  return (
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, #1F5FCF 0%, #1A3FA8 45%, #1B237E 100%)' }}>
+      {bits.map((b, i) => (
+        <div
+          key={i}
+          style={{
+            position: 'absolute',
+            left: b.x,
+            top: b.y,
+            width: b.w,
+            height: b.h,
+            borderRadius: b.w / 2,
+            background: b.c,
+            opacity: b.o,
+            transform: `rotate(${b.a}deg)`,
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
 /** La regla: sale con el primer propósito y se queda. */
 const Rule: React.FC<{ rule: PropositosSpec['rule']; at: number }> = ({ rule, at }) => {
   const frame = useCurrentFrame();
@@ -353,7 +444,17 @@ export const Propositos: React.FC<{ spec: PropositosSpec; audio: AudioMap; timel
     <AbsoluteFill style={{ backgroundColor: C.azul }}>
       {/* Zoom de entrada (con whoosh) para enganchar desde el primer fotograma */}
       <AbsoluteFill style={{ transform: `scale(${interpolate(frame, [0, 0.45 * fps], [1.3, 1], { ...clamp, easing: easeOut })})` }}>
-        {spec.bgPhoto ? <SparkleBackground src={spec.bgPhoto} /> : <Background theme="azul" />}
+        {spec.bg === 'aurora' ? (
+          <AuroraBackground />
+        ) : spec.bg === 'confeti' ? (
+          <ConfettiBackground />
+        ) : spec.bg === 'foto' && spec.bgPhoto ? (
+          <BlurPhotoBackground src={spec.bgPhoto} />
+        ) : spec.bgPhoto ? (
+          <SparkleBackground src={spec.bgPhoto} />
+        ) : (
+          <Background theme="azul" />
+        )}
         {!inMessage && (
           <Header
             title={spec.title}
@@ -373,17 +474,16 @@ export const Propositos: React.FC<{ spec: PropositosSpec; audio: AudioMap; timel
               <List items={spec.items} tms={items} />
             </AbsoluteFill>
             <Img
-              src={staticFile('brand/logo-nawar.webp')}
+              src={staticFile(logoSrc('azul'))}
               style={{
                 position: 'absolute',
                 top: LOGO_TOP,
-                left: (1080 - 170) / 2,
-                width: 170,
+                left: (1080 - 320) / 2,
+                width: 320,
                 opacity: listIn,
-                filter:
-                  'drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 18px rgba(0,0,0,.25))',
+                filter: LOGO_SHADOW,
               }}
-            />
+      />
           </>
         )}
       </AbsoluteFill>

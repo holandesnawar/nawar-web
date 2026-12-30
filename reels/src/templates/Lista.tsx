@@ -23,6 +23,7 @@ import { splitEmoji } from '../lib/emoji';
 import { loadFonts } from '../lib/fonts';
 import type { ItemTiming, ListaTimeline } from '../lib/timeline';
 import type { AudioMap, ListaSpec, WordTime } from '../lib/types';
+import { LOGO_SHADOW, logoSrc } from '../lib/logo';
 
 loadFonts();
 
@@ -94,15 +95,14 @@ const Hook: React.FC<{ show: string; words?: WordTime[]; voiceAt: number; out: n
       }}
     >
       <Img
-        src={staticFile('brand/logo-nawar.webp')}
+        src={staticFile(logoSrc('azul'))}
         style={{
           position: 'absolute',
           top: 300,
-          left: (1080 - 260) / 2,
-          width: 260,
+          left: (1080 - 362) / 2,
+          width: 362,
           transform: `scale(${logo})`,
-          filter:
-            'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 12px 20px rgba(0,0,0,.25))',
+          filter: LOGO_SHADOW,
         }}
       />
       <div

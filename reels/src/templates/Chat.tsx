@@ -15,6 +15,7 @@ import { C, FONT } from '../lib/brand';
 import type { ChatTimeline } from '../lib/chatTimeline';
 import { loadFonts } from '../lib/fonts';
 import type { AudioMap, ChatMessage, ChatSpec } from '../lib/types';
+import { LOGO_SHADOW, logoSrc } from '../lib/logo';
 
 loadFonts();
 
@@ -640,13 +641,13 @@ export const ChatPortada: React.FC<{ spec: ChatSpec }> = ({ spec }) => {
         }}
       />
       <Img
-        src={staticFile('brand/logo-nawar.webp')}
+        src={staticFile(logoSrc('azul'))}
         style={{
           position: 'absolute',
           top: 360,
-          left: (1080 - 230) / 2,
-          width: 230,
-          filter: 'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)',
+          left: (1080 - 320) / 2,
+          width: 320,
+          filter: LOGO_SHADOW,
         }}
       />
       <div style={{ position: 'absolute', top: 540, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>

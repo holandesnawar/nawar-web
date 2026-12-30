@@ -18,6 +18,7 @@ import { splitEmoji } from "../lib/emoji";
 import { loadFonts } from "../lib/fonts";
 import type { PiezasTimeline, PiezasTiming } from "../lib/piezasTimeline";
 import type { AudioMap, PiezasItem, PiezasSpec } from "../lib/types";
+import { LOGO_SHADOW, logoSrc } from '../lib/logo';
 
 loadFonts();
 
@@ -713,17 +714,16 @@ export const Piezas: React.FC<{
             </AbsoluteFill>
             {/* Logo de la escuela, con el mismo borde blanco que en el resto de reels */}
             <Img
-              src={staticFile("brand/logo-nawar.webp")}
+              src={staticFile(logoSrc('azul'))}
               style={{
                 position: "absolute",
                 top: 1490,
-                left: (1080 - 170) / 2,
-                width: 170,
+                left: (1080 - 320) / 2,
+                width: 320,
                 opacity: albumIn,
-                filter:
-                  "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 18px rgba(0,0,0,.25))",
+                filter: LOGO_SHADOW,
               }}
-            />
+      />
           </>
         )}
         {inOutro && (
