@@ -3,8 +3,19 @@
 .rt .fo-an-barra img { display: block; }
 .rt .fo-prueba li b { font-weight: 600; }
 /* «¿Otra duda?» llevaba al formulario: aquí no contesta nadie. */
-#rt-cerrado { text-align: left; }
 .rt .u-otra { display: none; }
+
+/* La casa del reto, con el botón encima del agua. */
+.rt .fo-hero-in > .rt-casa { grid-row: 1 / 5; grid-column: 2; position: relative; overflow: hidden; border-radius: 30px; background: #0b1424; color: #fff; }
+.rt-casa img { display: block; width: 100%; height: auto; aspect-ratio: 52 / 64; object-fit: cover; object-position: 50% 30%; }
+.rt-casa .off { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; }
+.rt-casa.apagada .off { opacity: 1; }
+.rt-entra { position: absolute; inset: auto 0 0; padding: 130px 32px 30px; background: linear-gradient(#060b1a00, #060b1ae6 42%, #060b1a); }
+.rt-entra[hidden] { display: none; }
+.rt-entra h2 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; color: #fff; }
+.rt-entra p { margin: 8px 0 0; font-size: 17px; line-height: 25px; color: #fff; }
+.rt-entra .u-btn { width: 100%; margin-top: 20px; }
+.rt-entra small { display: block; margin-top: 12px; font-size: 14.5px; line-height: 21px; color: #dce6f8; }
 
 /* Los siete días: una línea por día, con la frase a la derecha. */
 .rt-dias { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(18, 10, 77, 0.12); }
@@ -36,6 +47,10 @@
 .rt-rida figcaption b { display: block; font-weight: 600; color: #fff; }
 
 @media (max-width: 960px) {
+  .rt .fo-hero-in > .rt-casa { grid-row: auto; grid-column: auto; border-radius: 24px; }
+  .rt-entra { padding: 100px 20px 22px; }
+  .rt-entra h2 { font-size: 25px; }
+  .rt-entra p { font-size: 16px; line-height: 23px; }
   .rt-dias > li { grid-template-columns: 36px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 22px 0; }
   .rt-dias i { font-size: 30px; line-height: 28px; }
   .rt-dias h3 { font-size: 20px; line-height: 28px; }

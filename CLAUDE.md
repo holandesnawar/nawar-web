@@ -523,12 +523,13 @@ confirmar los derechos antes de pasarlas a la home de verdad. Desde este
 entorno **Unsplash y Wikimedia no dejan descargar** (bot-check y límites):
 las fotos las pasa el usuario.
 
-### El reto de 7 días: `/reto` (28/12/2026)
-La página de la campaña de año nuevo (anuncios, bio, historias): sin menú, `noindex`, formulario de nombre, correo y WhatsApp.
-Envía DIRECTO del navegador a la escuela (`/api/v1/reto/empezar`: el tope es por IP) y lleva a `/auth/primera-semana?t=…`, donde
-contesta las preguntas. Pregunta a la escuela si el reto está abierto y qué día empieza: cerrado, no hay formulario;
-`?prueba=1` lo enseña sin apuntar a nadie. A Meta va `LeadReto` (píxel y `/api/embudo`), nunca «Lead». Los días y las frases son
-los de la escuela (`services/reto/`).
+### El reto de 7 días: `/reto` (28/12/2026; desde el 30/12, sin formulario)
+La página de la campaña de año nuevo (anuncios, bio, historias): sin menú y `noindex`. **No pide datos**: «Empezar el reto» lleva a la
+casa del reto, en la escuela (`/auth/reto`), que pregunta primero y los pide al final. El enlace lleva las utm, las páginas vistas, la web
+de origen, el número de visita y `m=1` si se puede avisar a Meta; se monta al pulsar (`direccion()`). Al apuntarse, la escuela manda
+`LeadReto` a `/api/embudo` (único evento que se admite desde `app.holandesnawar.com`), nunca «Lead». Pregunta a la escuela si está abierto y qué
+día empieza: cerrado, la casa sale a oscuras y sin botón; `?prueba=1` lo enseña, pero dentro solo entran las cuentas de prueba. Los días y
+las frases son los de la escuela (`services/reto/`).
 
 ### Popup «Antes de irte, ¿hablamos?» (`SalidaPopup.astro`)
 420 px, tres pasos: nombre + teléfono (prefijo por zona horaria) → correo →

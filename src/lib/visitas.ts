@@ -145,6 +145,10 @@ function avisar(mas: Record<string, unknown> = {}): void {
   } catch {}
 }
 
+/** El número de esta visita, para que el reto (que se hace en la escuela) pueda decir
+ *  que en ella se dejaron datos. Vacío donde no se cuentan visitas. */
+export const numeroDeVisita = (): string => (location.pathname.startsWith('/zz-') ? '' : sesion())
+
 export function contarVisita(): void {
   // La web anterior guardada y las pruebas (/zz-…) no cuentan.
   if (location.pathname.startsWith('/zz-')) return

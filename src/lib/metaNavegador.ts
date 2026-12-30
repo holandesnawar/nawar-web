@@ -48,12 +48,10 @@ export function eventoDelVideo(evento: 'VSLVisto' | 'VSL50', contenido = 'Formac
  */
 type Datos = { email: string; telefono?: string; nombre?: string }
 export const leadBlackFriday = (datos: Datos, contenido = 'Black Friday') => { void leadPropio('LeadBF', 'bf', datos, contenido) }
-/** Apuntarse al reto de 7 días (28/12). Tampoco es «Lead»: las guías ya usan ese, y
- *  la campaña aprendería de quien baja una guía. Se espera, porque después se sale
- *  de la página. */
-export const leadReto = (datos: Datos) => leadPropio('LeadReto', 'reto', datos, 'Reto 7 días')
+// Apuntarse al reto de 7 días es `LeadReto`. Desde el 30/12 la gente se apunta en la
+// escuela y lo manda ella a /api/embudo (learnhouse, lib/nawar/casa/desdeLaWeb.ts).
 
-async function leadPropio(evento: 'LeadBF' | 'LeadReto', prefijo: string, datos: Datos, contenido: string) {
+async function leadPropio(evento: 'LeadBF', prefijo: string, datos: Datos, contenido: string) {
   const eventId = nuevoEventId(prefijo)
   try { (window as any).fbq?.('trackCustom', evento, { content_name: contenido }, { eventID: eventId }) } catch {}
   await (async () => {
