@@ -90,9 +90,9 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
         src={staticFile(logoSrc(cover.theme))}
         style={{
           position: 'absolute',
-          top: 375,
-          left: (1080 - 334) / 2,
-          width: 334,
+          top: cover.logoWidth ? 360 : 375,
+          left: (1080 - (cover.logoWidth ?? 334)) / 2,
+          width: cover.logoWidth ?? 334,
           filter: LOGO_SHADOW,
         }}
       />
@@ -112,6 +112,7 @@ export const Portada: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
             textAlign: align,
             gap: 18,
             lineHeight: 1.12,
+            zoom: cover.scale ?? 1,
           }}
         >
           {cover.lines.map((l, i) => (

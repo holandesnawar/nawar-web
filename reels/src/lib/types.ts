@@ -39,6 +39,10 @@ export type CoverSpec = {
   photoPosition?: string;
   /** Filtro CSS de la foto (p. ej. en gris y más clara para que se vea bajo el azul). */
   photoFilter?: string;
+  /** Tamaño del texto (1 = el de siempre; 1.35 = como las portadas del perfil de Instagram). */
+  scale?: number;
+  /** Ancho del logo en px (por defecto 334). */
+  logoWidth?: number;
   /** Fondo animado de la plantilla propositos, quieto en la portada. */
   bg?: 'aurora' | 'confeti';
   align?: 'left' | 'center';
