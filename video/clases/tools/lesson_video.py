@@ -9,6 +9,7 @@ PLAN = {
   "keep":  [[t0, t1], ...],              # raw-time intervals kept, in order (cuts between them); output = their concat
   "shots": [{"t": raw_time, "img": "slide-03--oog.png", "layout": "cover" | "slot"}, ...]
                                          # sorted; each shot lasts until the next one (or the end)
+  "cover_dx": 0,                         # optional: px of the camera the cover crop moves right (a teacher sitting off centre)
   "lufs": -19, "true_peak": -1
 }
 Layouts (measured on the finished lessons, see PLAYBOOK.md):
@@ -133,7 +134,7 @@ def main():
         crop_w = round(rh * COVER_W / H / 2) * 2
         fc.append(f"[cv]fps={FPS},crop=iw:ih-2:0:0,scale={rw}:{rh},split[c1][c2]")   # 2px: some raws carry a green bottom line
         fc.append(f"[c1]scale={w}:{h}:flags=lanczos,format=yuva420p[s0];[s0][{n + 1}:v]alphamerge[slotcam]")
-        fc.append(f"[c2]crop={crop_w}:{rh}:(iw-{crop_w})/2:0,scale={COVER_W}:{H}:flags=lanczos[covcam]")
+        fc.append(f"[c2]crop={crop_w}:{rh}:(iw-{crop_w})/2+{plan.get('cover_dx', 0)}:0,scale={COVER_W}:{H}:flags=lanczos[covcam]")
         fc.append(f"[{n}:v]fps={FPS},scale={W}:{H},format=yuv420p,trim=0:{dur:.3f}[bg]")
         fc.append(f"[bg][slotcam]overlay={x}:{y}:enable='not({cov_en})':eof_action=pass[b1]")
         fc.append(f"[b1][covcam]overlay=0:0:enable='{cov_en}':eof_action=pass,format=yuv420p[vout]")

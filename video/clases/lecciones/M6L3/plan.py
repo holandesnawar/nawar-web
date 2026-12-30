@@ -279,8 +279,8 @@ def main():
     for s in shots:
         s["t"] = round(s["t"] - T0, 3)
     plan = {"raw": "../../.raw/m6l3-bruto/les3_sync.mp4", "slides": "../../.raw/render-m6l3",
-            "out": "../../.raw/out/Modulo 6 - Leccion 3.mp4",
-            "keep": [[round(a - T0, 3), round(b - T0, 3)] for a, b in keep], "shots": shots, "lufs": -19, "true_peak": -1}
+            "out": "../../.raw/out/Modulo 6 - Leccion 3 (portada nueva).mp4",
+            "keep": [[round(a - T0, 3), round(b - T0, 3)] for a, b in keep], "shots": shots, "cover_dx": 60, "lufs": -19, "true_peak": -1}
     json.dump(plan, sys.stdout, indent=1)
     kept = sum(b - a for a, b in keep)
     speech = sum(max(0.0, min(x["end"], b) - max(x["start"], a)) for x in W for a, b in keep)
