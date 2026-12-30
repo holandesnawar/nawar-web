@@ -193,7 +193,9 @@ Ejemplo: `src/reels/propositos-2027.json` (Año Nuevo). Por cada frase:
    y la regla se queda en pantalla.
 5. El emoji pasa a la lista de abajo.
 
-Termina con la tarjeta `message` (Yair dice `say` y luego `nl` en neerlandés). Fondo:
+Termina con la tarjeta `message` (Yair dice `say` y luego `nl` en neerlandés). Fondo (`bg`):
+`foto` (la de `bgPhoto`, desenfocada en azul con zoom lento; el elegido para Año Nuevo), `aurora`
+(degradado con luces que se mueven), `confeti`, o `chispas` (por defecto con `bgPhoto`):
 `brand/bg-nochevieja.jpg`, fuegos artificiales desenfocados dibujados para este reel, con luces
 y chispas de bengala que suben despacio y titilan para que el fondo no quede estático. Música:
 `music/ano-nuevo.mp3`, instrumental original de ElevenLabs Music.
