@@ -3,7 +3,7 @@
 // lista de abajo. Con el primero sale la regla (ga + verbo al final) y se queda.
 // Movimiento tranquilo: entradas suaves sin rebote, nada tiembla ni gira.
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Background, SoundTrack } from '../components/Scene';
 import { Emoji, Rich } from '../components/Text';
 import { C, FONT } from '../lib/brand';
@@ -11,7 +11,7 @@ import { splitEmoji } from '../lib/emoji';
 import { loadFonts } from '../lib/fonts';
 import type { PropositosTimeline, PropositoTiming } from '../lib/propositosTimeline';
 import type { AudioMap, PropositoItem, PropositosSpec } from '../lib/types';
-import { Header, Message, PhotoBackground } from './Piezas';
+import { Header, Message } from './Piezas';
 
 loadFonts();
 
@@ -57,7 +57,11 @@ const Pills: React.FC<{ text: string }> = ({ text }) => (
 const SLOT = 96;
 const GAP = 14;
 const slotX = (i: number, n: number) => (1080 - (n * SLOT + (n - 1) * GAP)) / 2 + i * (SLOT + GAP);
-const SLOT_TOP = 1330;
+// Mismo hueco (unos 90 px) entre la cabecera y la frase que entre la regla y la lista.
+const RULE_TOP = 975;
+const RULE_H = 194;
+const SLOT_TOP = RULE_TOP + RULE_H + 90;
+const LOGO_TOP = SLOT_TOP + SLOT + 60;
 const BLOCK_TOP = 590;
 const BLOCK_H = 330;
 
@@ -113,7 +117,7 @@ const Card: React.FC<{ item: PropositoItem; tm: PropositoTiming }> = ({ item, tm
   const word = ease(frame, fps, tm.snap, 0.25);
   const gloss = ease(frame, fps, tm.gloss, 0.4);
   const exit = interpolate(t, [tm.collect, tm.collect + 0.3], [0, 1], clamp);
-  const playing = t >= tm.snap + 0.1 && t < tm.nlEnd;
+  const playing = (t >= tm.snap + 0.1 && t < tm.nlEnd) || (!!tm.repeat && t >= tm.repeat.at && t < tm.repeat.end);
 
   const words = item.gloss;
   const len = item.nl.length;
@@ -235,6 +239,72 @@ const Card: React.FC<{ item: PropositoItem; tm: PropositoTiming }> = ({ item, tm
   );
 };
 
+/** Fondo de Nochevieja que se mueve: la foto desenfocada en gris y, encima, chispas de bengala
+ * y luces desenfocadas que suben despacio y titilan; todo bajo el azul de la marca. */
+const SparkleBackground: React.FC<{ src: string }> = ({ src }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const bokeh = Array.from({ length: 34 }, (_, i) => {
+    const r = (k: string) => random(`b${i}${k}`);
+    const size = 30 + r('s') * 90;
+    const speed = 14 + r('v') * 26; // px/s hacia arriba
+    const y = (((r('y') * 2200 - t * speed) % 2200) + 2200) % 2200 - 140;
+    const x = r('x') * 1080 + Math.sin(t * 0.35 + r('p') * 6) * 18;
+    const tw = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * (0.8 + r('f') * 1.4) + r('q') * 6));
+    return { x, y, size, o: (0.45 + r('o') * 0.45) * tw, blur: 6 + r('b') * 10 };
+  });
+  const sparks = Array.from({ length: 55 }, (_, i) => {
+    const r = (k: string) => random(`s${i}${k}`);
+    const speed = 30 + r('v') * 50;
+    const y = (((r('y') * 2100 - t * speed) % 2100) + 2100) % 2100 - 90;
+    const x = r('x') * 1080 + Math.sin(t * 0.6 + r('p') * 6) * 10;
+    const tw = Math.max(0, Math.sin(t * (2 + r('f') * 3) + r('q') * 6));
+    return { x, y, size: 3 + r('s') * 5, o: tw * (0.35 + r('o') * 0.4) };
+  });
+  return (
+    <AbsoluteFill>
+      <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.5) brightness(1.3)' }} />
+      {bokeh.map((b, i) => (
+        <div
+          key={`b${i}`}
+          style={{
+            position: 'absolute',
+            left: b.x - b.size / 2,
+            top: b.y - b.size / 2,
+            width: b.size,
+            height: b.size,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 55%, rgba(255,255,255,0) 72%)',
+            opacity: b.o,
+            filter: `blur(${b.blur}px)`,
+          }}
+        />
+      ))}
+      <AbsoluteFill
+        style={{ background: 'linear-gradient(180deg, rgba(48,112,218,.72) 0%, rgba(42,70,184,.72) 50%, rgba(36,28,150,.74) 100%)' }}
+      />
+      {/* Chispas por encima del azul, para que se vea que el fondo se mueve */}
+      {sparks.map((p, i) => (
+        <div
+          key={`s${i}`}
+          style={{
+            position: 'absolute',
+            left: p.x,
+            top: p.y,
+            width: p.size,
+            height: p.size,
+            borderRadius: '50%',
+            background: '#fff',
+            opacity: p.o,
+            boxShadow: `0 0 ${p.size * 2.5}px ${p.size}px rgba(255,255,255,.7)`,
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
 /** La regla: sale con el primer propósito y se queda. */
 const Rule: React.FC<{ rule: PropositosSpec['rule']; at: number }> = ({ rule, at }) => {
   const frame = useCurrentFrame();
@@ -245,9 +315,10 @@ const Rule: React.FC<{ rule: PropositosSpec['rule']; at: number }> = ({ rule, at
     <div
       style={{
         position: 'absolute',
-        top: 975,
+        top: RULE_TOP,
         left: 90,
         right: 90,
+        height: RULE_H,
         borderRadius: 36,
         ...GLASS,
         padding: '30px 40px 32px',
@@ -282,7 +353,7 @@ export const Propositos: React.FC<{ spec: PropositosSpec; audio: AudioMap; timel
     <AbsoluteFill style={{ backgroundColor: C.azul }}>
       {/* Zoom de entrada (con whoosh) para enganchar desde el primer fotograma */}
       <AbsoluteFill style={{ transform: `scale(${interpolate(frame, [0, 0.45 * fps], [1.3, 1], { ...clamp, easing: easeOut })})` }}>
-        {spec.bgPhoto ? <PhotoBackground src={spec.bgPhoto} /> : <Background theme="azul" />}
+        {spec.bgPhoto ? <SparkleBackground src={spec.bgPhoto} /> : <Background theme="azul" />}
         {!inMessage && (
           <Header
             title={spec.title}
@@ -305,7 +376,7 @@ export const Propositos: React.FC<{ spec: PropositosSpec; audio: AudioMap; timel
               src={staticFile('brand/logo-nawar.webp')}
               style={{
                 position: 'absolute',
-                top: 1490,
+                top: LOGO_TOP,
                 left: (1080 - 170) / 2,
                 width: 170,
                 opacity: listIn,

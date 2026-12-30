@@ -189,11 +189,13 @@ Ejemplo: `src/reels/propositos-2027.json` (Año Nuevo). Por cada frase:
 2. «¿Cómo se dice? 🤔» en cristal, unos segundos para pensar.
 3. Sale en neerlandés (clic), Yair la dice despacio y debajo aparece palabra por palabra
    (`gloss`). La segunda palabra va en cápsula celeste y la última en celeste.
-4. Con la primera frase sale la regla (`rule`), que Yair explica una vez y se queda en pantalla.
+4. Con la primera frase sale la regla (`rule`): Yair la explica una vez, repite la frase entera
+   y la regla se queda en pantalla.
 5. El emoji pasa a la lista de abajo.
 
 Termina con la tarjeta `message` (Yair dice `say` y luego `nl` en neerlandés). Fondo:
-`brand/bg-nochevieja.jpg`, fuegos artificiales desenfocados dibujados para este reel. Música:
+`brand/bg-nochevieja.jpg`, fuegos artificiales desenfocados dibujados para este reel, con luces
+y chispas de bengala que suben despacio y titilan para que el fondo no quede estático. Música:
 `music/ano-nuevo.mp3`, instrumental original de ElevenLabs Music.
 
 ## Voz

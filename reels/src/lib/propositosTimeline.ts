@@ -5,7 +5,12 @@ import { VOL } from './sfx';
 import type { SfxCue, VoiceCue } from './timeline';
 import type { AudioMap, PropositosSpec } from './types';
 
-export type PropositoTiming = { start: number; esIn: number; snap: number; nlEnd: number; gloss: number; rule?: number; collect: number; end: number };
+export type PropositoTiming = {
+  start: number; esIn: number; snap: number; nlEnd: number; gloss: number; rule?: number;
+  /** Tras la regla, Yair repite la frase entera (solo en el primero). */
+  repeat?: { at: number; end: number };
+  collect: number; end: number;
+};
 
 export type PropositosTimeline = {
   duration: number;
@@ -21,8 +26,8 @@ export type PropositosTimeline = {
 const HOOK_VOICE_AT = 0.03;
 /** Tiempo para pensar cómo se dice antes de que salga en neerlandés. */
 const THINK = 1.5;
-/** Tiempo mínimo para leer el palabra por palabra. */
-const READ = 2.6;
+/** Tiempo para leer el palabra por palabra tras la voz (sin tiempos muertos). */
+const READ = 1.7;
 
 export const propositosTimeline = (spec: PropositosSpec, audio: AudioMap): PropositosTimeline => {
   const speech = (key: string) => audio[key]?.speechEnd ?? 1;
@@ -54,17 +59,22 @@ export const propositosTimeline = (spec: PropositosSpec, audio: AudioMap): Propo
     const gloss = nlEnd + 0.4;
     let readUntil = gloss + READ;
     let rule: number | undefined;
+    let repeat: PropositoTiming['repeat'];
     if (i === 0) {
       rule = gloss + 0.6;
       ruleIn = rule;
       sfx.push({ name: 'pop', at: rule, volume: VOL.pop });
       say('rule', rule + 0.1);
-      readUntil = Math.max(readUntil, rule + 0.1 + speech('rule') + 1.2);
+      // Tras la explicación, Yair repite la frase entera antes de pasar a la siguiente.
+      const at = rule + 0.1 + speech('rule') + 0.5;
+      say(`item-${i}-nl`, at);
+      repeat = { at, end: at + speech(`item-${i}-nl`) };
+      readUntil = Math.max(readUntil, repeat.end + 0.9);
     }
     const collect = readUntil;
     sfx.push({ name: 'swish-whoosh', at: collect, volume: VOL.whoosh * 0.7 });
-    const end = collect + 0.35;
-    items.push({ start, esIn, snap, nlEnd, gloss, rule, collect, end });
+    const end = collect + 0.3;
+    items.push({ start, esIn, snap, nlEnd, gloss, rule, repeat, collect, end });
     t = end;
   });
 
