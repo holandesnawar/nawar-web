@@ -55,7 +55,7 @@ def main():
             f = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32); last = b
             bg = A @ (pinv @ f[ring]); smooth = np.abs(f - bg)[ring].mean(); inside = np.abs(f - bg)[box].mean()
             red = ((f[..., 0] > 120) & (f[..., 1] < 60) & (f[..., 2] < 70))[BY0:BY1, BX0:BX0 + 50].mean()     # the red «Na»
-            state = "logo" if smooth < 5 and inside > 12 and red > .12 else ("doubt" if red > .05 else "none")
+            state = "logo" if smooth < 5 and inside > 12 and red > .12 else ("doubt" if red > .05 or (smooth < 2 and inside > 4) else "none")
             if state == "logo":
                 L = logos["claro" if bg.mean() > 128 else "oscuro"]; a = L[..., 3:] / 255
                 rgb = np.clip(bg, 0, 255) * (1 - a) + L[..., :3] * a
