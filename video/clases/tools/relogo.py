@@ -4,7 +4,8 @@
 The logo never moves and what is behind it is always smooth (the blue gradient or white), so for every frame: fit the
 background from the pixels around the logo, check that the old logo is there (the teacher full screen has none: the frame is
 not touched), paint the background over it and set the new logo on top, in its version for dark or light grounds. Only the
-pixels of the two logos change; the sound is copied. Prints how many frames carried the logo and any frame in doubt."""
+pixels of the two logos change; the sound is copied. Read and written as BT.709 whatever the file says: our own finals carry no
+colour tag, ffmpeg would read them as BT.601 and the patch would come out a shade darker than the blue around it. Prints how many frames carried the logo and any frame in doubt."""
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image
@@ -33,10 +34,10 @@ def main():
                                   capture_output=True, text=True).stdout)["streams"][0]
     assert (p["width"], p["height"]) == (1920, 1080), p
     fps = p["r_frame_rate"]
-    rd = subprocess.Popen(["ffmpeg", "-v", "error", *cut, "-i", src, "-an", "-vf", f"fps={fps},crop={W}:{H}:{X}:{Y},format=rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    rd = subprocess.Popen(["ffmpeg", "-v", "error", *cut, "-i", src, "-an", "-vf", f"fps={fps},crop={W}:{H}:{X}:{Y},scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
     wr = None if dry else subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", *cut, "-i", src, "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", fps, "-i", "-", "-filter_complex",
-         f"[0:v]fps={fps}[a];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva444p[b];[a][b]overlay={X}:{Y}:format=yuv420:eof_action=pass,format=yuv420p[v]", "-map", "[v]", "-map", "0:a", "-c:v", "libx264",
+         f"[0:v]fps={fps}[a];[1:v]scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuva444p[b];[a][b]overlay={X}:{Y}:format=yuv420:eof_action=pass,format=yuv420p[v]", "-map", "[v]", "-map", "0:a", "-c:v", "libx264",
          "-preset", "medium", "-crf", "17", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy" if not cut else "aac", "-movflags", "+faststart", dst], stdin=subprocess.PIPE)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); u, v = xx / W - .5, yy / H - .5
     A = np.stack([np.ones_like(u), u, v, u * u, u * v, v * v], -1)
