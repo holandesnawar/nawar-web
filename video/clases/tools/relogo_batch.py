@@ -56,6 +56,8 @@ def one(j):
         if r["relogo"]["in_doubt"]: why.append(f"{r['relogo']['in_doubt']} frames in doubt")
         d = json.loads(sh("python3", os.path.join(HERE, "relogo.py"), out, "x", "--dry").stdout.strip().splitlines()[-1]); r["left"] = d
         if d["with_logo"]: why.append(f"old logo left in {d['with_logo']} frames")
+        e = sh("python3", os.path.join(HERE, "relogo_left.py"), out).stdout.strip(); r["around"] = e
+        if "bad frames: 0" not in e: why.append("something left around the new logo: " + e[-120:])
         x, y = frames(src), frames(out); worst = 0
         while True:
             p, q = x.stdout.read(W * H * 3), y.stdout.read(W * H * 3)

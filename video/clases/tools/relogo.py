@@ -9,6 +9,7 @@ colour tag, ffmpeg would read them as BT.601 and the patch would come out a shad
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image
+from scipy.ndimage import distance_transform_edt, label
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRAND = os.path.join(HERE, "..", "..", "ugc-nawar-5", "brand", "logo-1", "04-corto-nawar", "holandes-nawar-corto-nawar-para-fondo-{}.png")
@@ -53,13 +54,30 @@ def main():
             break
         if b != last:                                        # most frames repeat the one before
             f = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32); last = b
-            bg = A @ (pinv @ f[ring]); smooth = np.abs(f - bg)[ring].mean(); inside = np.abs(f - bg)[box].mean()
+            bg = A @ (pinv @ f[ring]); keep = ring; smooth_first = np.abs(f - bg)[ring].mean()
+            for _ in range(8 if smooth_first >= 5 else 0):       # a long title reaches this corner: fit without its pixels
+                keep = ring & (np.abs(f - bg).max(-1) < max(12, np.percentile(np.abs(f - bg).max(-1)[keep], 85)))
+                bg = A @ (np.linalg.pinv(A[keep]) @ f[keep])
+            if keep.sum() < .6 * ring.sum(): keep = ring
+            # the logo is bigger or further right on some covers: what touches its box and is not background goes too
+            lab, k = label(np.abs(f - bg).max(-1) > 10, np.ones((3, 3))); grown = box.copy()
+            for i in set(np.unique(lab[BY0 - 2:BY1 + 2, BX0 - 2:BX1 + 2])) - {0}:
+                yy0, xx0 = np.where(lab == i)
+                if (~box)[yy0, xx0].any() and yy0.max() < H - 3 and xx0.min() > 3:
+                    grown[max(0, yy0.min() - 3):yy0.max() + 4, max(0, xx0.min() - 3):xx0.max() + 4] = True
+            if grown.sum() > box.sum():
+                keep = keep & ~grown; bg = A @ (np.linalg.pinv(A[keep]) @ f[keep])
+                pt = np.clip(1 - distance_transform_edt(~grown) / 14, 0, 1)
+            else:
+                pt = patch
+            clear = ring & ~grown & (np.abs(f - bg).max(-1) > 12) if smooth_first >= 5 else np.zeros((H, W), bool)      # that title: never painted over
+            smooth = np.abs(f - bg)[keep].mean(); inside = np.abs(f - bg)[box].mean()
             red = ((f[..., 0] > 120) & (f[..., 1] < 60) & (f[..., 2] < 70))[BY0:BY1, BX0:BX0 + 50].mean()     # the red «Na»
             state = "logo" if smooth < 5 and inside > 12 and red > .12 else ("doubt" if red > .05 or (smooth < 2 and inside > 4) else "none")
             if state == "logo":
                 L = logos["claro" if bg.mean() > 128 else "oscuro"]; a = L[..., 3:] / 255
                 rgb = np.clip(bg, 0, 255) * (1 - a) + L[..., :3] * a
-                al = np.where(L[..., 3] > 0, 255, 255 * patch)[..., None]
+                al = np.where(L[..., 3] > 0, 255, np.where(clear, 0, 255 * pt))[..., None]
                 out = np.concatenate([rgb + .5, al], -1).clip(0, 255).astype(np.uint8).tobytes()
             else:
                 out = blank
