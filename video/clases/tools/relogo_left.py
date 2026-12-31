@@ -28,7 +28,7 @@ def whole(f):
 
 for f in sys.argv[1:]:
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f, "-an", "-vf", f"crop={W}:{H}:{X}:{Y},format=rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
-    n = 0; bad = []; last = None; b0 = False
+    n = new = 0; bad = []; last = None; b0 = on = False
     while True:
         b = p.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
@@ -36,7 +36,10 @@ for f in sys.argv[1:]:
             last = b; a = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float64); keep = ~logo
             for _ in range(5):
                 K = A[keep]; bg = A @ np.linalg.solve(K.T @ K, K.T @ a[keep]); r = np.abs(a - bg).max(-1); keep = ~logo & (r < max(8, np.percentile(r[~logo], 80)))
-            has = r[logo].mean() > 12; b0 = has and r[~logo].mean() < 40 and (r[near] > 16).sum() > 12
+            # only frames that carry the new logo: the teacher full screen has none, and the room behind is not a smooth ground
+            on = min(float(np.median(np.abs(a - L[:, P:, :3]).mean(-1)[L[:, P:, 3] > 250])) for L in REF.values()) < 20
+            b0 = on and (r[near] > 16).sum() > 12
+        new += on
         if b0: bad.append(n)
         n += 1
-    sec = sorted({x // 30 for x in bad}); w = whole(f); print(f.split("/")[-1], n, f"logo whole in {w[0] - w[1]} of {w[0]} looks;", "bad frames:", len(bad), "seconds:", sec[:12], "…" if len(sec) > 12 else "", flush=True)
+    sec = sorted({x // 30 for x in bad}); w = whole(f); print(f.split("/")[-1], n, f"logo whole in {w[0] - w[1]} of {w[0]} looks; on {new} frames;", "bad frames:", len(bad), "seconds:", sec[:12], "…" if len(sec) > 12 else "", flush=True)

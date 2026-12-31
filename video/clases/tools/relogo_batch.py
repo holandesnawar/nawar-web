@@ -59,6 +59,8 @@ def one(j):
         e = sh("python3", os.path.join(HERE, "relogo_left.py"), out).stdout.strip(); r["around"] = e
         m = re.search(r"whole in (\d+) of (\d+)", e)
         if not m or m[1] != m[2] or int(m[2]) < 20: why.append("the new logo is not whole: " + e[-160:])
+        k = re.search(r"on (\d+) frames", e)
+        if not k or abs(int(k[1]) - r["relogo"]["with_logo"]) > 30: why.append(f"the new logo is on {k and k[1]} frames, the old one was on {r['relogo']['with_logo']}")
         if "bad frames: 0" not in e: why.append("something left around the new logo: " + e[-120:])
         x, y = frames(src), frames(out); worst = 0
         while True:
