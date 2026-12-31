@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put the «(logo nuevo)» videos of Bunny in their lessons in the school (LearnHouse), in place: same class, so nobody loses progress.
+"""Put the «(logo completo)» videos of Bunny in their lessons in the school (LearnHouse), in place: same class, so nobody loses progress.
   python3 tools/escuela_videos.py BACKUP_DIR [M7L6 M5L1 …] [--dry]      (no ids: every lesson that has a finished new video)
 Per lesson: the class «N - Video | …» of «MODULE M» → its Bunny guid → the new guid, only that text, everything else as it was. Before:
 the new video has to be encoded and last what the one in the school lasts (±2 s). The class as it was goes to BACKUP_DIR/ID.json (first
@@ -30,7 +30,7 @@ def main():
         page += 1
     by = {v["guid"]: v for v in vids}; new = {}
     for v in vids:
-        m = re.fullmatch(r"Modulo (\d) - Leccion (\d) \(logo nuevo\)", v["title"].strip())
+        m = re.fullmatch(r"Modulo (\d) - Leccion (\d) \(logo completo\)", v["title"].strip())
         if m:
             k = f"M{m[1]}L{m[2]}"; assert k not in new, f"two new videos for {k}: pick one by hand"; new[k] = v
     course = call(f"{SCHOOL}/courses/{COURSE}/meta?with_unpublished_activities=true"); bad = 0

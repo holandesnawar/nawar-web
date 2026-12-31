@@ -5,7 +5,7 @@ JOBS: [{"id": "M1L1", "title": "Modulo 1 - Leccion 1 (logo nuevo)", "src": path 
 Per lesson: get the source (Drive) → same length as the one in Bunny → relogo → same frames, same length, same sound, no old logo
 in any frame, nothing else changed → STATE_DIR/ID.json ({"ok": …, "why": …}) and ID.png, a sheet of the corner every 12 s.
 Sources that came from Drive are deleted when done. Skips what is already ok."""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
@@ -57,12 +57,14 @@ def one(j):
         d = json.loads(sh("python3", os.path.join(HERE, "relogo.py"), out, "x", "--dry").stdout.strip().splitlines()[-1]); r["left"] = d
         if d["with_logo"]: why.append(f"old logo left in {d['with_logo']} frames")
         e = sh("python3", os.path.join(HERE, "relogo_left.py"), out).stdout.strip(); r["around"] = e
+        m = re.search(r"whole in (\d+) of (\d+)", e)
+        if not m or m[1] != m[2] or int(m[2]) < 20: why.append("the new logo is not whole: " + e[-160:])
         if "bad frames: 0" not in e: why.append("something left around the new logo: " + e[-120:])
         x, y = frames(src), frames(out); worst = 0
         while True:
             p, q = x.stdout.read(W * H * 3), y.stdout.read(W * H * 3)
             if len(p) < W * H * 3 or len(q) < W * H * 3: break
-            e = np.abs(np.frombuffer(p, np.uint8).astype(int) - np.frombuffer(q, np.uint8)).reshape(H, W, 3).mean(2); e[2:30, 330:382] = 0; worst = max(worst, float(e.mean()))
+            e = np.abs(np.frombuffer(p, np.uint8).astype(int) - np.frombuffer(q, np.uint8)).reshape(H, W, 3).mean(2); e[2:30, 325:382] = 0; worst = max(worst, float(e.mean()))
         x.kill(); y.kill(); r["rest_max_diff"] = round(worst, 2)
         if worst > 3: why.append(f"the rest of the picture changed ({worst:.1f})")
         sh("ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "fps=1/12,crop=420:190:1500:0,scale=280:-1,tile=12x9", "-frames:v", "1", "-update", "1", os.path.join(st, j["id"] + ".png"))
