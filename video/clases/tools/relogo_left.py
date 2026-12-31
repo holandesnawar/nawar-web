@@ -12,6 +12,7 @@ import os
 from PIL import Image
 sys.argv, keepargv = [sys.argv[0], "x", "x"], sys.argv; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import relogo; sys.argv = keepargv
 REF = {k: relogo.new_logo(k) for k in ("oscuro", "claro")}; P = relogo.PAD
+SOLID = [(L[:, P:, 3] > 250, L[:, P:, :3][L[:, P:, 3] > 250]) for L in REF.values()]
 
 
 def whole(f):
@@ -33,12 +34,12 @@ for f in sys.argv[1:]:
         b = p.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
         if b != last:
-            last = b; a = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float64); keep = ~logo
-            for _ in range(5):
-                K = A[keep]; bg = A @ np.linalg.solve(K.T @ K, K.T @ a[keep]); r = np.abs(a - bg).max(-1); keep = ~logo & (r < max(8, np.percentile(r[~logo], 80)))
+            last = b; a = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float64); keep = ~logo; b0 = False
             # only frames that carry the new logo: the teacher full screen has none, and the room behind is not a smooth ground
-            on = min(float(np.median(np.abs(a - L[:, P:, :3]).mean(-1)[L[:, P:, 3] > 250])) for L in REF.values()) < 20
-            b0 = on and (r[near] > 16).sum() > 12
+            on = min(float(np.median(np.abs(a[s] - c).mean(-1))) for s, c in SOLID) < 20
+            for _ in range(5 if on else 0):
+                K = A[keep]; bg = A @ np.linalg.solve(K.T @ K, K.T @ a[keep]); r = np.abs(a - bg).max(-1); keep = ~logo & (r < max(8, np.percentile(r[~logo], 80)))
+            if on: b0 = (r[near] > 16).sum() > 12
         new += on
         if b0: bad.append(n)
         n += 1
