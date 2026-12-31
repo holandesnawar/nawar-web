@@ -497,6 +497,8 @@ Las dos animaciones del usuario (`nawar-neon_1.html` y
   ratón está a **24 px o menos** del logo y se **apaga fundiéndose en 0,9 s**
   al alejarse más de 60 px (clase `.apagando`). En el móvil, al llegar el logo
   a la franja central de la pantalla.
+- **El resplandor es una imagen** (`img/home-v2/neon-brillo.webp`, 31/12): con `filter: drop-shadow` en el SVG, Safari lo recorta
+  y en el iPhone se veía un cuadro detrás del logo. No volver a los filtros.
 - Frases del pie (27/12): «Da igual que empieces de cero.» (negrita, celeste) /
   «Aquí aprendes holandés de verdad.» (grande, 600) / «Escuela de holandés para
   hispanohablantes» (celeste, 600). Las 7 caras repartidas alrededor del logo.
