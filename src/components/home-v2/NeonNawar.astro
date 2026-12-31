@@ -12,6 +12,7 @@
 
 <div class="neon-stage">
   <div class="halo"></div>
+  <img class="brillo" src="/img/home-v2/neon-brillo.webp" width="1310" height="700" alt="" loading="lazy" />
   <svg viewBox="0.00 -216.00 830.09 220.00" aria-hidden="true" class="neon-svg">
     <defs><linearGradient id="neon-gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1F6FF"/><stop offset="1" stop-color="#C9DCFF"/></linearGradient>
 <linearGradient id="neon-gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6D6FF"/><stop offset=".5" stop-color="#4DA3FF"/><stop offset="1" stop-color="#1F7BF2"/></linearGradient>
@@ -39,21 +40,24 @@
 <style>
   .neon-stage { position: relative; }
   .halo { position: absolute; inset: -18% -8%; border-radius: 50%; pointer-events: none; opacity: 0;
-    background: radial-gradient(ellipse at 50% 55%, rgba(36, 116, 229, 0.42), rgba(29, 43, 255, 0.16) 45%, transparent 70%);
-    filter: blur(30px); }
+    background: radial-gradient(ellipse at 50% 55%, rgba(36, 116, 229, 0.42), rgba(29, 43, 255, 0.16) 45%, transparent 70%); }
+  /* El resplandor va en una imagen (31/12): con `filter: drop-shadow` dentro del SVG,
+     Safari lo recorta y en el iPhone se veía un rectángulo detrás del logo. Es ese
+     mismo resplandor, con 240 unidades de aire por lado. No volver a poner filtros. */
+  .brillo { position: absolute; left: -28.91%; top: -109.09%; width: 157.82%; height: 318.18%; max-width: none; pointer-events: none; opacity: 0; }
   .neon-svg { display: block; width: 100%; height: auto; overflow: visible; position: relative; }
 
   /* Quieto: solo el contorno, tenue. */
   .ln { fill: none; stroke: #d9e2f2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 0.22; }
   .ln.b { stroke: #4da3ff; }
   .ln.s { stroke: #9fc8ff; }
-  .fill { opacity: 0;
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 10px #2474e5) drop-shadow(0 0 28px #1d2bff) drop-shadow(0 0 60px #160e70); }
+  .fill { opacity: 0; }
 
   /* Encendido: se dibuja el contorno, se enciende el logo y respira. */
   :global(.on) .ln { stroke-dashoffset: 1; opacity: 0;
     animation: draw var(--t) cubic-bezier(.55, .1, .35, 1) var(--d) forwards, lineOut .2s ease 2.05s forwards; }
-  :global(.on) .fill { animation: neonOn .18s ease-out 2s forwards, breathe 4s ease-in-out 3.2s infinite; }
+  :global(.on) .fill { animation: neonOn .18s ease-out 2s forwards; }
+  :global(.on) .brillo { animation: neonOn .18s ease-out 2s forwards, breathe 4s ease-in-out 3.2s infinite; }
   :global(.on) .halo { animation: haloOn .35s ease-out 2s forwards; }
 
   /* Ya visto (nawar-neon-solo-encendido.html, 22/12/2026): quien ya vio la
@@ -61,12 +65,14 @@
      pasar el ratón o llegar al pie, el logo solo se enciende. */
   :global(.visto) .ln { opacity: 0.9; }
   :global(.visto.on) .ln { stroke-dashoffset: 0; opacity: 0.9; animation: lineOut .22s ease-out forwards; }
-  :global(.visto.on) .fill { animation: neonOn .2s ease-out forwards, breathe 4s ease-in-out .4s infinite; }
+  :global(.visto.on) .fill { animation: neonOn .2s ease-out forwards; }
+  :global(.visto.on) .brillo { animation: neonOn .2s ease-out forwards, breathe 4s ease-in-out .4s infinite; }
   :global(.visto.on) .halo { animation: haloOn .35s ease-out forwards; }
 
   /* Al apagarse (clase .apagando, 0,9 s): el logo se va fundiendo y el
      contorno vuelve poco a poco. */
   :global(.apagando) .fill { animation: neonOff .9s ease-in forwards; }
+  :global(.apagando) .brillo { animation: neonOff .9s ease-in forwards; }
   :global(.apagando) .halo { animation: neonOff .9s ease-in forwards; }
   :global(.apagando) .ln { stroke-dashoffset: 0; animation: lineBack .9s ease-in forwards; }
   :global(.apagando.visto) .ln { animation-name: lineBackVisto; }
@@ -78,12 +84,9 @@
   @keyframes lineOut { to { opacity: 0; } }
   @keyframes neonOn { 0% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes haloOn { 0% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes breathe {
-    0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .55)) drop-shadow(0 0 10px #2474e5) drop-shadow(0 0 28px #1d2bff) drop-shadow(0 0 60px #160e70); }
-    50% { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .45)) drop-shadow(0 0 7px #2474e5) drop-shadow(0 0 20px #1d2bff) drop-shadow(0 0 44px #160e70); }
-  }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
   @media (prefers-reduced-motion: reduce) {
     :global(.on) .ln, :global(.visto.on) .ln { animation: none; opacity: 0; }
-    :global(.on) .fill, :global(.on) .halo, :global(.visto.on) .fill, :global(.visto.on) .halo { animation: none; opacity: 1; }
+    :global(.on) .fill, :global(.on) .halo, :global(.on) .brillo, :global(.visto.on) .brillo, :global(.visto.on) .fill, :global(.visto.on) .halo { animation: none; opacity: 1; }
   }
 </style>
