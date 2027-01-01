@@ -1,0 +1,33 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #FFFFFF; }
+
+    #o-btn { position: absolute; left: 200px; top: 1448px; width: 680px; height: 120px; border-radius: 24px; background: #4DA3FF; color: #1D0084;
+      display: flex; align-items: center; justify-content: center; gap: 20px; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 50px;
+      line-height: 1; letter-spacing: -0.025em; white-space: nowrap; transform-origin: 50% 50%; }
+    #o-btn svg { display: block; width: 46px; height: 46px; overflow: visible; }
+
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-duration="6.567">
+    <div id="o-btn"><span>Haz clic en el botón</span><svg viewBox="3 3 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path id="o-arr" d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("o-" + id);
+
+      const B = q("btn"), A = q("arr"), F = { immediateRender: false };
+      tl.fromTo(B, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 1.117);
+      tl.fromTo(B, { scale: 1 }, { scale: 0.98, duration: 0.09, ease: "power2.out", ...F }, 1.687);
+      tl.fromTo(B, { scale: 0.98 }, { scale: 1, duration: 0.22, ease: "power2.out", ...F }, 1.797);
+      tl.fromTo(A, { y: 0 }, { y: 2.35, duration: 0.18, ease: "power2.out", ...F }, 2.167);
+      tl.fromTo(A, { y: 2.35 }, { y: 0, duration: 0.30, ease: "power2.out", ...F }, 2.347);
+
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #FFFFFF; }
+
+    #s6-z { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 30%; }
+    #s6-v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; object-fit: cover; }
+
+  </style>
+  <div id="root" data-composition-id="stock-phone" data-width="1080" data-height="1920" data-duration="1.633">
+    <div id="s6-z" data-layout-allow-overflow><video id="s6-v" class="clip" src="assets/video/stock-phone.mp4" muted playsinline data-start="0" data-duration="1.633" data-track-index="1"></video></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (id) => document.getElementById("s6-" + id);
+
+      tl.fromTo(q("z"), { scale: 1.0 }, { scale: 1.05, duration: 1.633, ease: "none" }, 0);
+
+      window.__timelines["stock-phone"] = tl;
+    })();
+  </script>
+</template>
